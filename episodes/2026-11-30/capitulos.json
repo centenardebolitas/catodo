@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 24.78,
+      "title": "Ciberataque a Sanitas"
+    },
+    {
+      "startTime": 155.14,
+      "title": "Huang llega al Congreso"
+    },
+    {
+      "startTime": 282.58,
+      "title": "Starlink, Irán y la negativa de SpaceX"
+    },
+    {
+      "startTime": 386.5,
+      "title": "El INE abre sus datos a la IA"
+    },
+    {
+      "startTime": 466.42,
+      "title": "ARTEX, agentes de IA para atacar"
+    },
+    {
+      "startTime": 540.26,
+      "title": "GTA VI, récord y padres preocupados"
+    },
+    {
+      "startTime": 617.46,
+      "title": "Cierre"
+    }
+  ]
+}

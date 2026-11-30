@@ -1,0 +1,188 @@
+{
+  "fecha": "2026-11-30",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Ciberataque a Sanitas: DNI y listados de informes médicos expuestos",
+      "resumen": "Sanitas confirmó un ataque a su app MiSanitas tras detectar la semana pasada una avalancha de intentos de acceso. Los atacantes vieron nombre, DNI y el listado (no el contenido) de los informes médicos de parte de los clientes. En el correo a los afectados, la propia Sanitas habla de riesgo alto de suplantación. Dice que lo controló en horas, que no le consta que se hayan usado los datos y que avisó a la policía y a la AEPD. No se sabe cuántos afectados hay, cómo entraron ni si se llevaron los datos. Dimos consejos contra el phishing y la suplantación y lo enlazamos con lo de 1Password.",
+      "asuntos_abiertos": [
+        "Número de afectados",
+        "Cómo entraron y si los datos se descargaron",
+        "Actuación de la AEPD y posible sanción",
+        "Campañas de fraude que se hagan pasar por Sanitas"
+      ],
+      "temas": [
+        "Sanitas",
+        "MiSanitas",
+        "Agencia Española de Protección de Datos",
+        "datos de salud",
+        "suplantación de identidad"
+      ]
+    },
+    {
+      "titulo": "Huang comparece ante el Congreso entre críticas de los dos partidos",
+      "resumen": "Previa de la semana de Jensen Huang: el martes, a puerta cerrada ante tres comités de la Cámara (entre ellos el de China y el de Inteligencia), y el jueves, sesión pública en el comité de Banca del Senado como único invitado a declarar. El republicano McCaul criticó en ABC la intervención de Trump. Hassett defendió la vuelta de Huang, pero dijo que hay que apretar las tuercas si los chips acaban en malas manos. Nvidia ha parado los envíos a cuatro países del Sudeste Asiático (FT y WSJ). Himes quiere centrarse en la antigua directiva de Megaspeed: según el NYT, la inteligencia de EEUU sospecha que presuntamente trabajaba para China; Pekín lo niega, Megaspeed niega irregularidades y no hay cargos. Huang tampoco tiene cargos.",
+      "asuntos_abiertos": [
+        "Qué dice Huang el martes y el jueves",
+        "Si contesta sobre Megaspeed",
+        "Cuánto dura la pausa de envíos al Sudeste Asiático",
+        "Posible endurecimiento de los controles de exportación",
+        "Reacción de Nvidia en bolsa"
+      ],
+      "temas": [
+        "Jensen Huang",
+        "Nvidia",
+        "Megaspeed",
+        "Jim Himes",
+        "controles de exportación de chips",
+        "Kevin Hassett"
+      ]
+    },
+    {
+      "titulo": "SpaceX niega que Irán usara Starlink en la guerra con EEUU",
+      "resumen": "El Washington Post publicó, con fuentes anónimas y un informe clasificado, que Irán habría usado Starlink para comunicarse y supervisar ataques con drones. El diario recuerda el ataque de Kuwait que mató a seis militares, pero no dice que Starlink tuviera papel en él. SpaceX lo niega y exige una rectificación; el Pentágono dice que no le consta el informe. Himes pide explicaciones a SpaceX y recuerda los recortes de Starshield en Ucrania. El dilema: los disidentes iraníes usan Starlink (EEUU llegó a introducir terminales, según el WSJ), así que bloquearlo también los dejaría sin conexión.",
+      "asuntos_abiertos": [
+        "Si el Washington Post rectifica o aporta más pruebas",
+        "Respuesta de Musk a los congresistas",
+        "Si EEUU decide bloquear Starlink en Irán"
+      ],
+      "temas": [
+        "Starlink",
+        "SpaceX",
+        "Irán",
+        "Elon Musk",
+        "Starshield",
+        "Washington Post"
+      ]
+    },
+    {
+      "titulo": "El INE publica un conector MCP oficial para asistentes de IA",
+      "resumen": "El INE publicó en GitHub un servidor MCP para consultar con lenguaje natural paro, IPC o población desde asistentes de IA. Xataka lo probó y obtuvo una gráfica del paro en minutos. De momento hay que instalarlo con Python, y el INE promete una versión alojada en sus servidores. Avisamos de que la IA puede equivocarse al elegir o interpretar el dato, de que las preguntas pasan por la empresa del asistente y de que el estándar MCP lo lanzó Anthropic.",
+      "asuntos_abiertos": [
+        "Versión alojada en los servidores del INE",
+        "Quién mantiene el conector",
+        "Si otros organismos públicos lo imitan"
+      ],
+      "temas": [
+        "INE",
+        "Instituto Nacional de Estadística",
+        "Model Context Protocol",
+        "datos abiertos",
+        "Anthropic"
+      ]
+    },
+    {
+      "titulo": "ARTEX: Microsoft dice que hackers de Estados usan agentes de IA",
+      "resumen": "Microsoft publicó un informe sobre ARTEX, una herramienta de ataque de código abierto aparecida en GitHub este verano, con varios agentes que se reparten las tareas. Según Microsoft, la usan grupos presuntamente vinculados a China y Corea del Norte, como Salt Typhoon, y puede llegar a control de administrador en minutos. No hay respuesta de esos países. Matizamos que acelera técnicas conocidas y que a Microsoft le interesa la historia. El NCSC británico dice que estas herramientas hacen ruido y se pueden detectar. En el cierre contamos cómo nombra Microsoft a los grupos (Typhoon, Sleet, Storm, Derecho).",
+      "asuntos_abiertos": [
+        "Nuevos ataques atribuidos a ARTEX",
+        "Respuesta de China o Corea del Norte"
+      ],
+      "temas": [
+        "ARTEX",
+        "Microsoft",
+        "Salt Typhoon",
+        "Corea del Norte",
+        "agentes de IA ofensivos"
+      ]
+    },
+    {
+      "titulo": "GTA VI: 3.790 millones en el estreno y padres preocupados",
+      "resumen": "Según Rockstar, GTA VI ingresó 3.790 millones de dólares en 24 horas, más que Endgame en toda su carrera en cines. Un jugador de Xbox lo completó al 100 por cien en nueve días. El modo online se espera para 2027, según Bloomberg vía Xataka. En EEUU hay padres preocupados y expertos citados por ABC News piden prudencia; en Europa es PEGI 18. Take-Two sigue sin fecha para PC y tumba versiones no oficiales como Leonida.",
+      "asuntos_abiertos": [
+        "Fecha de la versión para PC",
+        "Lanzamiento de GTA Online",
+        "Nuevas acciones de Take-Two contra versiones no oficiales"
+      ],
+      "temas": [
+        "GTA VI",
+        "Rockstar",
+        "Take-Two",
+        "PEGI",
+        "GTA Online"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Google rectifica tras el bloqueo viral de una cuenta",
+      "candidata": 4,
+      "motivo": "Interesa a cualquiera que dependa de una cuenta de Google, pero la segunda fuente es la web del propio afectado: falta un segundo medio independiente de verdad. Entra si lo cubre otro medio o si Google cambia su proceso de forma oficial.",
+      "resumen": "La suspensión de una cuenta de Google, relacionada con Antigravity y Gemini, se hizo viral, opinaron Musk y Tim Sweeney, y Google promete arreglarlo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://bannedfromgoogle.com/",
+        "https://www.androidauthority.com/google-account-suspension-mistake-antigravity-gemini-3741096/"
+      ]
+    },
+    {
+      "titulo": "El negocio de las newsletters se frena",
+      "candidata": 3,
+      "motivo": "El WSJ no se puede leer y solo queda TechCrunch. Tiene poco interés para el oyente de España. Puede servir en un día flojo.",
+      "resumen": "Según el WSJ, Substack crece más despacio y ha perdido directivos, y Beehiiv no llegó a su objetivo del tercer trimestre.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.wsj.com/business/media/the-newsletter-bonanza-is-slowing-down-32a8ba0a?st=axDDCg&amp;reflink=desktopwebshare_permalink",
+        "https://techcrunch.com/2026/11/29/is-the-newsletter-business-slowing-down/"
+      ]
+    },
+    {
+      "titulo": "El token cripto de World Liberty, respaldado por Trump, vuelve a hundirse",
+      "candidata": 6,
+      "motivo": "Solo TechCrunch se puede leer (Gizmodo está bloqueada) y es un tema político delicado. Entra si hay más cobertura o consecuencias regulatorias.",
+      "resumen": "El token WLFI acumula una caída de más del 90 por ciento desde su máximo, tras un préstamo garantizado con su propio token que estuvo a punto de estallar.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/11/29/trump-backed-crypto-token-takes-another-dive/",
+        "https://gizmodo.com/trumps-wlfi-crypto-token-crashes-50-as-world-libertys-ftx-esque-loan-nearly-blows-up-2000846556"
+      ]
+    },
+    {
+      "titulo": "Reino Unido estudia que los usuarios de streaming paguen la licencia de la BBC",
+      "candidata": 9,
+      "motivo": "Es un plan que publica el Sunday Times, todavía no es oficial, y es británico. Entra si el Gobierno británico lo confirma.",
+      "resumen": "Según The Sunday Times, quienes usen Netflix o Prime Video en Reino Unido pagarían la tasa de la BBC.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-11-29/uk-streaming-services-viewers-to-pay-bbc-license-fee-times-says",
+        "https://thenextweb.com/news/uk-streaming-viewers-would-pay-the-bbc-licence-fee-sunday-times-reports"
+      ]
+    },
+    {
+      "titulo": "Un hombre usó IA para planificar citas y las grabó en secreto",
+      "candidata": 5,
+      "motivo": "Afecta a particulares, el NYT no se puede leer y solo queda TechCrunch. Podría servir para una pieza sobre IA y privacidad, con mucho cuidado.",
+      "resumen": "Un gestor de fondos de Manhattan usó chatbots y agentes de IA para sus citas y grababa las conversaciones sin que ellas lo supieran.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/",
+        "https://news.google.com/rss/articles/CBMiogFBVV95cUxPa0R5X0M0QXcyU3h6UDRFY0M1OUFIZXpWdERDZDBtMFVKZC1tazNVWGxvMlZRdzVZZ29xWEgzOUp0amxsay02TFExYndZemRWeDdZRExoYlc3enlqbTVOeXE0SGJQT1RUNm1fb1kwMmVORTZ0SGtPWkVBSFFkS3VJd2J1MzlXeXBxcE4waVQtU3N4aEpmNm91OTRmOW44Qmcya1E?oc=5",
+        "https://www.nytimes.com/2026/11/29/technology/ai-dating-chatgpt-claude.html"
+      ]
+    },
+    {
+      "titulo": "SAP prepara al menos 10.000 despidos",
+      "motivo": "Sigue dependiendo de Bloomberg (no se puede leer). Entra si SAP lo confirma o hay más cobertura legible, porque tiene plantilla en España.",
+      "resumen": "Según Bloomberg, SAP eliminaría alrededor del 9 por ciento de su plantilla mundial para reorientarse a la IA.",
+      "anunciar": false
+    },
+    {
+      "titulo": "OpenAI y el diseño de proteínas con GPT-6",
+      "motivo": "Sigue siendo la mejor candidata para profundizar en un día flojo.",
+      "resumen": "OpenAI dice que GPT-6 diseña proteínas sin modelos biológicos especializados; Nature recoge el interés de los científicos.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Ucrania derriba un dron a reacción con un láser",
+      "motivo": "Tiene tres grupos legibles, pero hoy no cabe. Puede entrar en un día con hueco, con tono serio.",
+      "resumen": "Un sistema láser ucraniano de prueba, de unos 4 kilovatios, ha abatido un dron Geran o Shahed a reacción.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-11-30T05:25",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

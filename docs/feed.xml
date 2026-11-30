@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Fri, 27 Nov 2026 05:22:41 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 05:25:17 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -22,6 +22,43 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Ciberataque a Sanitas, Huang ante el Congreso y Starlink en Irán</title>
+      <link>https://catodo.es/episodios/2026-11-30.html</link>
+      <guid isPermaLink="false">catodo-2026-11-30</guid>
+      <pubDate>Mon, 30 Nov 2026 05:25:17 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:24 Ciberataque a Sanitas<br>2:35 Huang llega al Congreso<br>4:42 Starlink, Irán y la negativa de SpaceX<br>6:26 El INE abre sus datos a la IA<br>7:46 ARTEX, agentes de IA para atacar<br>9:00 GTA VI, récord y padres preocupados<br>10:17 Cierre</p>
+<h4>Sanitas confirma un ataque a su app MiSanitas</h4>
+<p>Los atacantes vieron nombre, DNI y el listado de informes médicos de parte de los clientes, y la propia aseguradora avisa de un riesgo alto de suplantación: qué se sabe, qué no y cómo protegerte.<br><a href="https://www.xataka.com/seguridad/sanitas-confirma-ciberataque-a-su-app-advierte-riesgo-alto-fraude-estafas">Xataka</a> · <a href="https://wwwhatsnew.com/2026/11/30/sanitas-ciberataque-dni-datos-medicos-riesgo-fraude/">WWWhat's new</a></p>
+<h4>La semana de Jensen Huang en el Congreso</h4>
+<p>El jefe de Nvidia comparece a puerta cerrada en la Cámara y en público en el Senado, con críticas de republicanos y demócratas y preguntas sobre los chips y la antigua directiva de Megaspeed.<br><a href="https://www.washingtonpost.com/politics/2026/11/29/jensen-juang-goes-before-congress-this-week-heres-what-lawmakers-want-know/">The Washington Post</a> · <a href="https://www.washingtonpost.com/politics/2026/11/29/gop-house-member-criticizes-trump-intervention-huangs-nvidia-reinstatement/">The Washington Post</a> · <a href="https://www.washingtonpost.com/politics/2026/11/29/us-should-tighten-access-ai-chips-if-theyre-bad-hands-trump-adviser-says/">The Washington Post</a> · <a href="https://www.pbs.org/newshour/politics/top-trump-economic-adviser-downplays-security-risk-of-huang-affair-as-nvidia-ceo-heads-to-d-c">PBS</a> · <a href="https://www.aol.com/articles/house-republican-says-trump-intervening-162326000.html">AOL</a> · <a href="https://www.elnuevodia.com/noticias/estados-unidos/notas/nvidia-celebra-esta-semana-su-gran-conferencia-mientras-huang-comparece-ante-el-congreso/">El Nuevo Día</a> · <a href="https://www.businessinsider.es/mercados/dow-jones-gana-5-4-mejor-semana-wall-street-nvidia-semana-clave_7066928_0.html">Business Insider</a> · <a href="https://www.bloomberg.com/news/articles/2026-11-29/huang-s-nvidia-comeback-tour-takes-him-to-a-hostile-congress">Bloomberg</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week">The Verge</a></p>
+<h4>SpaceX niega que Irán usara Starlink</h4>
+<p>El Washington Post informa de que Irán habría usado Starlink en la guerra con Estados Unidos; SpaceX lo niega y exige una rectificación, y Washington duda en bloquearlo porque también lo usan los disidentes.<br><a href="https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/">TechCrunch</a> · <a href="https://www.tomshardware.com/service-providers/network-providers/iran-reportedly-used-starlink-to-attack-u-s-forces-with-drones-in-the-middle-east-analysts-say-washington-hesitant-on-geo-blocking-country-due-to-dissident-use">Tom's Hardware</a> · <a href="https://www.washingtonpost.com/politics/2026/11/29/elon-musk-must-answer-irans-starlink-use-key-house-democrat-says/">The Washington Post</a> · <a href="https://www.aljazeera.com/news/2026/11/29/patently-false-spacex-denies-claims-that-iran-used-starlink-to-attack-us">Al Jazeera</a> · <a href="https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html">CNBC</a></p>
+<h4>El INE abre sus estadísticas a los asistentes de IA</h4>
+<p>El Instituto Nacional de Estadística publica un conector MCP oficial para consultar paro, IPC o población con tus palabras, aunque conviene comprobar siempre la cifra en la tabla original.<br><a href="https://www.xataka.com/robotica-e-ia/ine-permite-conectar-agentes-ia-su-mcp-oficial-acabo-probarlo-me-ha-creado-grafica-paro-minutos">Xataka</a> · <a href="https://wwwhatsnew.com/2026/11/30/ine-conector-mcp-oficial-agentes-ia-estadisticas/">WWWhat's new</a></p>
+<h4>ARTEX: agentes de IA para atacar, según Microsoft</h4>
+<p>Microsoft dice que grupos presuntamente vinculados a China y Corea del Norte usan ARTEX, una herramienta que acelera técnicas de ataque conocidas; por eso las defensas básicas siguen siendo lo que más importa.<br><a href="https://www.theregister.com/security/2026/11/26/microsoft-hackers-in-china-n-korea-using-artex-ai-tool-to-break-into-global-tech-systems/5312433">The Register</a> · <a href="https://thenextweb.com/news/microsoft-artex-salt-typhoon-north-korea-state-hackers">The Next Web</a> · <a href="https://learn.microsoft.com/microsoft-365/security/intelligence/microsoft-threat-actor-naming">Microsoft</a></p>
+<h4>GTA VI: estreno de récord y padres preocupados</h4>
+<p>Rockstar habla de 3.790 millones de dólares en el primer día, un jugador ya lo ha completado al cien por cien y en Estados Unidos crece la preocupación de los padres; en Europa es PEGI 18.<br><a href="https://www.foxbusiness.com/entertainment/grand-theft-auto-vi-shatters-entertainment-records-staggering-3-79b-debut">Fox Business</a> · <a href="https://www.gamingbible.com/news/gta-6-complete-game-mythic-achievement-115049-20261129">GamingBible</a> · <a href="https://abcnews.com/GMA/Family/parents-gta-6-kids/story?id=138089889">ABC News</a> · <a href="https://www.xataka.com/videojuegos/todo-que-sabemos-gta-online-modo-multijugador-gta-vi">Xataka</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2026-11-30-50c55608.mp3" length="8026848" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2026-11-30-1f92b797.jpg"/>
+      <podcast:chapters url="https://catodo.es/episodios/2026-11-30-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Apertura"/>
+        <psc:chapter start="00:00:24.780" title="Ciberataque a Sanitas"/>
+        <psc:chapter start="00:02:35.140" title="Huang llega al Congreso"/>
+        <psc:chapter start="00:04:42.580" title="Starlink, Irán y la negativa de SpaceX"/>
+        <psc:chapter start="00:06:26.500" title="El INE abre sus datos a la IA"/>
+        <psc:chapter start="00:07:46.420" title="ARTEX, agentes de IA para atacar"/>
+        <psc:chapter start="00:09:00.260" title="GTA VI, récord y padres preocupados"/>
+        <psc:chapter start="00:10:17.460" title="Cierre"/>
+      </psc:chapters>
+      <itunes:duration>00:11:09</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Nvidia para envíos a Asia, Google Play y tu dirección, y Rockstar sin sindicato</title>
       <link>https://catodo.es/episodios/2026-11-27.html</link>
