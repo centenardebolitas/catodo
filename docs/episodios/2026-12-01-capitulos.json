@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 31.1,
+      "title": "Claude y el cifrado poscuántico"
+    },
+    {
+      "startTime": 185.06,
+      "title": "Nvidia se vigila a sí misma"
+    },
+    {
+      "startTime": 277.98,
+      "title": "Anthropic pisa el freno"
+    },
+    {
+      "startTime": 369.78,
+      "title": "Google rectifica dos veces"
+    },
+    {
+      "startTime": 450.02,
+      "title": "Una app espía en la App Store"
+    },
+    {
+      "startTime": 540.1,
+      "title": "Amazon entra en la ofimática"
+    },
+    {
+      "startTime": 609.62,
+      "title": "Cierre"
+    }
+  ]
+}

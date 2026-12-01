@@ -1,0 +1,204 @@
+{
+  "fecha": "2026-12-01",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Claude encuentra un ataque teórico contra el cifrado poscuántico",
+      "resumen": "Anthropic publicó un algoritmo cuántico, encontrado por una versión interna de Claude, que debilita sobre el papel los problemas de retículos en los que se basan las normas poscuánticas del NIST (ML-KEM y ML-DSA). Con las claves reales es más caro incluso que los ataques que ya existían: los propios autores lo llaman «galáctico». Anthropic dice que no amenaza a los sistemas actuales, pero que reduce su confianza a largo plazo en esos retículos. Antes del anuncio, un ingeniero de Anthropic compartió sin explicaciones la web del CIRG, un comité independiente de criptógrafos, y corrió el falso rumor de que RSA estaba roto. El CIRG revisó el trabajo y recomienda seguir migrando al cifrado poscuántico con los niveles más altos. Consejo: no hay que hacer nada, solo mantenerlo todo actualizado. Se avisó del conflicto de interés (el guion lo escribe Claude) y en el cierre se explicaron los algoritmos galácticos (Lipton y Regan, Harvey y van der Hoeven, 1729).",
+      "asuntos_abiertos": [
+        "Revisión independiente del resultado por otros criptógrafos",
+        "Si el NIST o el CIRG cambian sus recomendaciones sobre los parámetros",
+        "Cuánto del hallazgo fue de Claude y cuánto de los investigadores",
+        "Despliegue de las firmas poscuánticas (ML-DSA) en navegadores"
+      ],
+      "temas": [
+        "Anthropic",
+        "ML-KEM",
+        "cifrado poscuántico",
+        "CIRG",
+        "NIST",
+        "algoritmo galáctico"
+      ]
+    },
+    {
+      "titulo": "Nvidia crea su propio control de exportaciones antes de que Huang vaya al Congreso",
+      "resumen": "Justo antes de la semana de Jensen Huang ante el Congreso, Nvidia anunció un director de cumplimiento normativo y otros dos altos cargos de seguridad, que responden ante Huang según The Register. Además, obligará a las empresas de fuera de EEUU que compren sus chips para alquilarlos en la nube a instalar Fleet Intelligence, un programa de código abierto que verifica dónde está cada chip y cómo está configurado, para frenar el contrabando hacia China. TechCrunch dice que los datos no van directamente a Nvidia y The Register, que pasan por un servicio de verificación suyo. No está claro si se aplicará a lo ya vendido ni cuánto costará. Se recordó que Huang no tiene cargos y se planteó quién vigila a los vigilantes.",
+      "asuntos_abiertos": [
+        "Sesión pública de Huang en el comité de Banca del Senado el jueves",
+        "Si Fleet Intelligence se aplica a chips ya vendidos y cuánto cuesta",
+        "Quién recibe realmente los datos de ubicación",
+        "Efecto en clientes europeos de nube de GPU"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Fleet Intelligence",
+        "controles de exportación de chips",
+        "contrabando de chips a China"
+      ]
+    },
+    {
+      "titulo": "Anthropic retrasa su próximo modelo y pide un límite de velocidad a la automejora",
+      "resumen": "Anthropic retrasa al menos seis semanas, hasta enero, el preentrenamiento de su próximo modelo. Dice que no ha habido ningún incidente y que quiere reforzar la protección frente a robos y el control del comportamiento del modelo. Ha movido a más de cien técnicos a seguridad, dice haber corregido miles de fallos internos y no descarta alargar el retraso. Dario Amodei publicó un ensayo con propuestas para el Congreso, entre ellas que un modelo avanzado espere de 60 a 90 días antes de usarse para crear a su sucesor; Anthropic se aplicará 14 días como prueba. Según TechCrunch, Charlie Bullock (LawAI) ve una contradicción con lo que la empresa ha defendido ante los legisladores. Ese día la acción superó por primera vez los 100 dólares, coincidiendo con un rebote general de la tecnología. Se avisó del conflicto de interés.",
+      "asuntos_abiertos": [
+        "Si el retraso se cumple en enero o se alarga",
+        "Si otros laboratorios frenan o siguen",
+        "Respuesta del Congreso a las propuestas de Amodei"
+      ],
+      "temas": [
+        "Anthropic",
+        "Dario Amodei",
+        "automejora de la IA",
+        "regulación de la IA en EEUU",
+        "retraso del próximo modelo de Anthropic"
+      ]
+    },
+    {
+      "titulo": "Google rectifica en el entrenamiento de su IA y en las cuentas bloqueadas",
+      "resumen": "Google añadirá en Mi actividad un ajuste para conservar el historial sin que la actividad futura se use para entrenar su IA generativa. Llegará en los próximos meses, sin fechas por países, así que no se sabe cuándo estará en España. Tras el caso viral de un usuario suspendido por error (Google dice que saltó un sistema automático y que no tuvo que ver con Antigravity), activa la verificación por SMS para recuperar algunas cuentas suspendidas por falsos positivos sin revisión manual, si tienen un teléfono vinculado. Se criticó que haga falta ruido para corregir y que el SMS no sea seguro (duplicado de SIM). Aviso práctico: no actualizar Google Authenticator en el iPhone, porque la última versión (5.2.2) se cierra en muchos aparatos con iOS 27.",
+      "asuntos_abiertos": [
+        "Fecha de llegada a España del ajuste para no entrenar la IA",
+        "Corrección del fallo de Google Authenticator en iOS 27",
+        "Si la recuperación por SMS se amplía a más casos"
+      ],
+      "temas": [
+        "Google",
+        "Mi actividad",
+        "entrenamiento de IA con datos de usuarios",
+        "Google Authenticator",
+        "cuentas de Google suspendidas",
+        "Antigravity"
+      ]
+    },
+    {
+      "titulo": "Un programa espía estuvo seis meses en la App Store",
+      "resumen": "El Osservatorio Nessuno encontró UltraMob dentro de MySupport, una falsa app italiana para medir la velocidad y la cobertura. Podía activar el micrófono, seguir la ubicación, ver fotos y, en algunos casos, entrar en WhatsApp aprovechando fallos de iOS. Los investigadores apuntan a Robco, una empresa italiana que, según la prensa, vendería tecnología de vigilancia a gobiernos y que estaría presuntamente detrás; no consta su versión. Tuvo menos de cinco mil descargas y no hay víctimas confirmadas. Las funciones espía se activaban con un código enviado por SMS o por llamada. Apple la retiró, y las fuentes no coinciden en quién la detectó. Consejo: actualizar iOS y revisar los permisos. Opinión: la revisión de Apple no es infalible, aunque fuera de la tienda el filtro sería menor.",
+      "asuntos_abiertos": [
+        "Respuesta de Robco",
+        "Si aparecen víctimas o más apps parecidas",
+        "Uso del caso en el debate europeo sobre tiendas alternativas"
+      ],
+      "temas": [
+        "Apple App Store",
+        "UltraMob",
+        "Robco",
+        "Osservatorio Nessuno",
+        "programas espía"
+      ]
+    },
+    {
+      "titulo": "Amazon lanza una ofimática con agentes de IA",
+      "resumen": "AWS presentó Quick Docs, Quick Sheets y Quick Slides, una suite para empresas en la que los agentes de IA editan y comentan dentro del archivo con su propio cursor (chiste de Clippy). Compite con Microsoft 365 y Google Workspace. Docs entra en pruebas en diciembre y Sheets y Slides, en enero. Importan y exportan archivos de Office y van dentro de la suscripción a Quick, desde unos 20 dólares por usuario al mes según TechCrunch, sin datos para España. Se recordó que Amazon ya cerró WorkDocs y que el analista Jason Wong (en Xataka) duda de que las grandes empresas cambien pronto.",
+      "asuntos_abiertos": [
+        "Disponibilidad general y llegada a España",
+        "Política de uso de los documentos para entrenar IA",
+        "Acogida real frente a Microsoft y Google"
+      ],
+      "temas": [
+        "Amazon Web Services",
+        "AWS Quick",
+        "Quick Docs",
+        "WorkDocs",
+        "Microsoft 365",
+        "Google Workspace"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Apple y OpenAI endurecen su guerra judicial por secretos de hardware",
+      "candidata": 8,
+      "resumen": "Apple dice haber identificado más de 481 secretos comerciales que presuntamente se llevó OpenAI al fichar a su personal, y acusa al exvicepresidente Tang Tan de clonar su Mac de trabajo. OpenAI contrademanda a Apple por presunto robo de secretos y presiones a proveedores.",
+      "motivo": "Es interesante y tiene fuentes legibles (9to5Mac y MacRumors), pero hoy no cabe y exige mucho cuidado con las acusaciones contra una persona con nombre y apellidos. Entra en otro día, con «presuntamente» y las dos versiones.",
+      "anunciar": false,
+      "enlaces": [
+        "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/",
+        "http://twitter.com/home?status=OpenAI+Says+Apple+Is+Trying+To+Crush+Its+Hardware+Ambitions%3A+https%3A%2F%2Fyro.slashdot.org%2Fstory%2F26%2F11%2F30%2F1756231%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://www.macrumors.com/2026/11/30/openai-apple-counterclaim/",
+        "https://9to5mac.com/2026/11/30/apple-escalates-openai-lawsuit-alleges-ex-hardware-vp-cloned-his-work-mac-before-leaving/",
+        "https://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg"
+      ]
+    },
+    {
+      "titulo": "Irán llama «botín de guerra» a los terminales de Starlink",
+      "candidata": 7,
+      "resumen": "Irán dice que los terminales de Starlink que llegaron al país son botín de guerra legítimo, sin confirmar ni negar que los usara contra bases de EEUU. SpaceX y el Pentágono niegan la información del Washington Post.",
+      "motivo": "Es un avance menor sobre lo contado ayer. Entra si el Washington Post rectifica o aporta pruebas, o si Musk responde a los congresistas.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.elespanol.com/omicrono/defensa-y-espacio/20261130/iran-usado-satelites-starlink-unidos-empresa-dirigida-elon-musk-niega/1003744477456_0.html",
+        "https://www.businessinsider.es/defensa-espacio/spacex-pentagono-niegan-iran-utilizado-starlink-los-ataques-fuerzas-eeuu_7067476_0.html",
+        "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+        "https://gizmodo.com/elon-musks-starlink-is-at-the-center-of-a-very-awkward-iran-war-controversy-2000846954",
+        "https://www.washingtonpost.com/world/2026/11/30/iran-calls-seized-starlink-gear-lawful-spoils-war/"
+      ]
+    },
+    {
+      "titulo": "China restringe la exportación de robots humanoides",
+      "candidata": 13,
+      "resumen": "Pekín impone controles de exportación a los robots humanoides y con patas más avanzados, por seguridad nacional, lo que podría afectar a empresas como Tesla.",
+      "motivo": "Todas las fuentes (Bloomberg, Ars Technica y CNBC) están marcadas como no legibles. Entra si la recoge un medio que se pueda leer.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-11-30/china-curbs-some-humanoid-robot-exports-over-security-concerns",
+        "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+        "http://twitter.com/home?status=China+Curbs+Some+Humanoid+Robot+Exports+Over+Security+Concerns%3A+https%3A%2F%2Fhardware.slashdot.org%2Fstory%2F26%2F11%2F30%2F2240222%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html"
+      ]
+    },
+    {
+      "titulo": "Siri con IA mostrará noticias gracias a acuerdos de Apple con medios",
+      "candidata": 16,
+      "resumen": "Apple ha cerrado acuerdos con medios como Associated Press para que Siri responda con información de actualidad.",
+      "motivo": "Interés medio; falta saber si llega en español y a España. Puede servir un día flojo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://9to5mac.com/2026/11/30/apple-announces-siri-ai-upgrade-to-integrate-news-from-many-publishers/",
+        "https://www.muycomputer.com/2026/11/30/siri-se-pone-al-dia-apple-firma-acuerdos-con-grandes-medios/",
+        "https://www.theregister.com/ai-and-ml/2026/11/30/siri-ai-will-start-regurgitating-news-articles-from-major-publishers/5313439"
+      ]
+    },
+    {
+      "titulo": "Google quiere convertir el buscador en un agente de conocimiento personal",
+      "candidata": 19,
+      "resumen": "Google plantea que la Búsqueda sea un agente de IA proactivo alimentado con los datos del usuario, y sus acciones se dispararon.",
+      "motivo": "Por ahora es un plan sin producto concreto, y hoy ya hay un bloque de Google. Encaja como seguimiento del Modo IA y Personal Intelligence cuando haya algo tangible.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdW5xcUZvSTh6OXJjX0V5VEU0RWxRNUI0bG1JcXM0YlVJckpESy1JU0VEd1VzTm44TmtsUEp3ckM3UGJ3VXNuNjFQbE9aX01ZOElreWNOUDByUUVjRHFlN1UwQUlWOUhwZE9ZUzJCUDJONENiczdDLUNhbGU1aTlSVEFTNHNEMlJSSjk2eFdIbHJsNE95OHc3TmxSVlA1czNLOFZVWGRvSlJCd09BSUFnTnJGTG0tQW9Xdjl6ZDZrZzhPa3ljaVNGLXhB?oc=5",
+        "https://www.zdnet.com/innovation/google-search-to-become-ai-agent/",
+        "https://www.androidauthority.com/google-search-personal-knowledge-agent-3741411/"
+      ]
+    },
+    {
+      "titulo": "EEUU advierte a sus empresas de los riesgos de hacer negocios en China",
+      "candidata": 14,
+      "resumen": "El gobierno de Trump avisa de que las nuevas normas de Pekín suponen riesgos elevados para las empresas estadounidenses.",
+      "motivo": "Puede caber en una frase dentro del bloque de Nvidia. Si no, queda como contexto para la tensión entre EEUU y China en chips.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.businessinsider.es/economia/nueva-advertencia-administracion-trump-las-empresas-eeuu-sobre-riesgos-china_7067886_0.html",
+        "https://www.cnbc.com/2026/11/30/trump-china-business-risks-nvidia.html",
+        "https://www.washingtonpost.com/national-security/2026/11/30/trump-administration-issues-warning-about-dangers-doing-business-china/"
+      ]
+    },
+    {
+      "titulo": "OpenAI y el diseño de proteínas con GPT-6",
+      "resumen": "OpenAI dice que GPT-6 diseña proteínas sin modelos biológicos especializados; Nature recoge el interés de los científicos.",
+      "motivo": "Arrastrada de días anteriores. Sigue siendo la mejor candidata para profundizar en un día flojo.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Ucrania derriba un dron a reacción con un láser",
+      "resumen": "Un sistema láser ucraniano de prueba, de unos 4 kilovatios, ha abatido un dron Geran o Shahed a reacción.",
+      "motivo": "Arrastrada: tiene tres grupos legibles, pero hoy tampoco cabe. Puede entrar un día con hueco, con tono serio.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-01T05:27",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
