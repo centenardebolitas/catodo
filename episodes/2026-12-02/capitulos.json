@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 29.34,
+      "title": "Huang declara ante el Congreso"
+    },
+    {
+      "startTime": 191.1,
+      "title": "Canadá reconoce un ciberataque con ayuda de IA"
+    },
+    {
+      "startTime": 282.46,
+      "title": "China pone licencia a sus robots"
+    },
+    {
+      "startTime": 366.18,
+      "title": "Nvidia lleva sus servidores a la órbita"
+    },
+    {
+      "startTime": 437.26,
+      "title": "Muere Warren Buffett"
+    },
+    {
+      "startTime": 491.58,
+      "title": "Valve cancela el Next Fest de febrero"
+    },
+    {
+      "startTime": 573.1,
+      "title": "Cierre"
+    }
+  ]
+}

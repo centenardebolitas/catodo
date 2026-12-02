@@ -1,0 +1,201 @@
+{
+  "fecha": "2026-12-02",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Jensen Huang declara ante el Congreso y niega haber pasado secretos",
+      "resumen": "Jensen Huang declaró a puerta cerrada ante los comités de Asuntos Exteriores y de China de la Cámara de Representantes. En una declaración escrita de unas cinco páginas niega haber pasado información confidencial a Alice Huang (nombrada por primera vez en el podcast), haber creído que era espía y cualquier relación con el contrabando de chips. Según TechCrunch, dice que nunca recibió una sesión informativa de contrainteligencia sobre ella y defiende vender en China porque, si no, gana Huawei. Contamos que, según el NYT, la inteligencia de EEUU cree que ella presuntamente trabajaba para China, que Pekín y Megaspeed lo niegan y que no nos constan cargos contra ella ni contra él. Según CBS, Brian Mast le reprochó ignorancia deliberada y John Moolenaar le llamó ingenuo con el Partido Comunista Chino y se quejó de sus ocho abogados. Ambos son republicanos. Trump dijo que su declaración le pareció muy sincera, le comparó con Babe Ruth y quitó importancia a endurecer los controles de los Blackwell. Lutnick, que se había echado atrás, declarará ante el comité de Banca del Senado, sin fecha. Opinión: la cuestión de fondo es la gobernanza de Nvidia, no solo lo que sabía Huang.",
+      "asuntos_abiertos": [
+        "Comparecencia pública de Jensen Huang en el comité de Banca del Senado el jueves",
+        "Fecha y contenido de la declaración de Howard Lutnick sobre Nvidia",
+        "Si se endurecen los controles de exportación de los chips Blackwell",
+        "Posibles cargos o novedades judiciales sobre Alice Huang o Megaspeed",
+        "Choque entre la Casa Blanca y el Congreso sobre Nvidia"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Alice Huang",
+        "Megaspeed",
+        "Howard Lutnick",
+        "controles de exportación de chips"
+      ]
+    },
+    {
+      "titulo": "Canadá reconoce un ciberataque con ayuda de IA",
+      "resumen": "Canadá reconoció un ataque contra varios departamentos en el que, según el Gobierno, se usaron herramientas de IA. Según la ministra Anita Anand, se habrían llevado unos 125.000 archivos del sistema de permisos de exportación militar. El Gobierno avisa de que podría desconectar servicios en internet, y Mark Carney dijo que estas amenazas irán a más. Antes lo habían reconocido el Reino Unido (ministerio de Trabajo y Pensiones) y la Comisión Europea (robo de datos personales). Fuimos escépticos: no se sabe quién está detrás, ARTEX no está confirmado y el propio Gobierno dice que la IA acelera la explotación de fallos ya conocidos. Planteamos si hablar de IA sirve para tapar parches que no se pusieron a tiempo.",
+      "asuntos_abiertos": [
+        "Quién está detrás del ataque y qué herramientas se usaron",
+        "Si Canadá llega a desconectar servicios públicos",
+        "Más detalles del robo de datos a la Comisión Europea",
+        "Nuevos gobiernos que reconozcan ataques parecidos"
+      ],
+      "temas": [
+        "ciberataque a Canadá",
+        "Anita Anand",
+        "Comisión Europea",
+        "ARTEX",
+        "permisos de exportación militar"
+      ]
+    },
+    {
+      "titulo": "China pide licencia para exportar sus robots con patas",
+      "resumen": "Desde el 29 de diciembre, China exigirá licencia para exportar robots con patas o con patas y ruedas que superen ciertos umbrales, sus articulaciones de alto rendimiento y su software. Los humanoides se libran en buena parte del hardware, pero no del software. Lo justifica por seguridad nacional y por ser tecnología de doble uso. Xataka pone como ejemplo un modelo de Unitree, y según The Next Web sus acciones cayeron. Según datos oficiales chinos que recoge Xataka, de China sale cerca del setenta por ciento de los cuadrúpedos vendidos en el mundo. Recordamos que este verano la FCC metió los robots humanoides y cuadrúpedos extranjeros en su lista de riesgo. Opinión: un poco de seguridad nacional y un poco de baza negociadora.",
+      "asuntos_abiertos": [
+        "Aplicación de la licencia a partir del 29 de diciembre",
+        "Efecto en precios y plazos de los robots chinos en Europa",
+        "Si entra en las negociaciones entre EEUU y China"
+      ],
+      "temas": [
+        "Unitree",
+        "control de exportaciones de robots en China",
+        "robots cuadrúpedos",
+        "Ministerio de Comercio de China"
+      ]
+    },
+    {
+      "titulo": "Kyber Galaxy: Nvidia y SpaceX llevan servidores de IA a la órbita",
+      "resumen": "Nvidia presentó en su conferencia de Washington, el mismo día en que Huang declaraba, Kyber Galaxy: servidores de IA preparados contra la radiación, con refrigeración líquida y radiadores desplegables, para la constelación Starmind de SpaceX. La primera unidad sale el año que viene. Según los cálculos de TechCrunch, si se cumplen los planes de Musk serían unos diecinueve mil millones de dólares al año solo en chips. Dudas: disipar el calor en el vacío, que según un analista de Gartner en The Register construir en tierra sale mucho más barato, y que los satélites duran unos cinco años. No hay clientes ni precios conocidos. Opinión: anuncio vistoso en una semana que le venía bien a Nvidia.",
+      "asuntos_abiertos": [
+        "Lanzamiento de la primera unidad el año que viene",
+        "Clientes y precios de Kyber Galaxy",
+        "Avances de Starmind y su relación con xAI"
+      ],
+      "temas": [
+        "Kyber Galaxy",
+        "Starmind",
+        "SpaceX",
+        "Nvidia",
+        "centros de datos en el espacio"
+      ]
+    },
+    {
+      "titulo": "Muere Warren Buffett",
+      "resumen": "Murió Warren Buffett a los 96 años, el inversor de Berkshire Hathaway. Contamos que durante décadas evitó la tecnología porque decía no entenderla y que, según MacRumors, a principios de la década pasada aún descartaba Apple y Google. Hace unos diez años empezó a comprar Apple, que llegó a ser cerca de la mitad de la cartera de Berkshire. Tim Cook (ahora presidente del consejo de Apple) dijo que creyó en Apple cuando otros no lo hacían, y John Ternus (consejero delegado) le puso como ejemplo de liderazgo. Tono sobrio.",
+      "asuntos_abiertos": [
+        "Qué hace Berkshire Hathaway con su participación en Apple"
+      ],
+      "temas": [
+        "Warren Buffett",
+        "Berkshire Hathaway",
+        "Apple",
+        "Tim Cook",
+        "John Ternus"
+      ]
+    },
+    {
+      "titulo": "Valve cancela el Steam Next Fest de febrero",
+      "resumen": "Valve canceló el Next Fest de febrero porque su equipo de revisión no da abasto con tantos juegos nuevos. Según The Next Web, las revisiones han llegado a tardar doce días laborables en lugar de tres a cinco. Promete más personal y mejores herramientas y vuelve en junio, así que quien lance antes se queda fuera. Valve no menciona la IA, pero según The Next Web casi la mitad de los juegos lanzados en octubre declaraban usarla, y Vandal lo relaciona con las quejas por juegos de baja calidad. Lo enlazamos con lo de Tidal. Itch.io anunció su propio festival para juegos sin publicar. Opinión: lo pagan los estudios pequeños.",
+      "asuntos_abiertos": [
+        "Nuevo formato del Next Fest de junio",
+        "Cómo le va al festival de itch.io",
+        "Si Valve endurece los filtros a juegos hechos con IA"
+      ],
+      "temas": [
+        "Valve",
+        "Steam Next Fest",
+        "itch.io",
+        "juegos generados con IA",
+        "estudios independientes"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Amazon lanza Ergo, su primer modelo de IA de pesos abiertos",
+      "candidata": 12,
+      "resumen": "AWS presenta un modelo de pesos abiertos de más de un billón de parámetros, pensado para empresas y presentado como alternativa estadounidense a los modelos chinos.",
+      "motivo": "Interesante, y tiene dos fuentes legibles (TechCrunch y The Register), pero hoy no cabe. Puede entrar mañana como continuación de lo de Amazon Quick.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+        "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+        "http://twitter.com/home?status=Amazon+Releases+Its+First+Open-Weight+Model+'Ergo'%3A+https%3A%2F%2Fslashdot.org%2Fstory%2F26%2F12%2F01%2F1839240%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://www.bloomberg.com/news/videos/2026-12-01/aws-ceo-garman-on-amazon-ergo-faster-ai-chip-outages-video",
+        "https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855"
+      ]
+    },
+    {
+      "titulo": "Actualización de diciembre de Android 17",
+      "candidata": 10,
+      "resumen": "Multitarea en plegables, Tap to Share con Fotos, transcripción de lengua de signos en más móviles, controles de audífonos y Gemini en Family Link y Android Auto.",
+      "motivo": "Es útil para el oyente y tiene dos grupos legibles (Android Authority y Engadget). Encaja en un día con hueco; hay que comprobar qué llega a España.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.engadget.com/2332328/family-link-is-the-latest-app-google-has-bolted-a-chatbot-to/",
+        "https://arstechnica.com/gadgets/2026/12/december-android-drop-brings-expanded-theme-colors-family-link-improvements-and-more/",
+        "https://www.androidauthority.com/android-17-custom-hues-and-themes-3741751/",
+        "https://www.androidauthority.com/tap-to-share-expansion-3741891/",
+        "https://www.androidauthority.com/gboard-sign-to-text-expand-3741829/"
+      ]
+    },
+    {
+      "titulo": "Meta pone a la venta el Muse Charm",
+      "candidata": 7,
+      "resumen": "El aparato de IA del agente Muse cuesta 299 dólares e incluye un año de conexión móvil con Verizon.",
+      "motivo": "Sigue lo de Muse del 25 de noviembre, pero de momento solo está en EEUU. Entra si llega a Europa o en un día flojo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.macrumors.com/2026/12/01/meta-launches-muse-charm/",
+        "https://www.engadget.com/2332605/metas-muse-charm-is-on-sale-now-for-dollar299-but-you-have-to-ask-your-agent-to-buy-one/",
+        "https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html",
+        "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/",
+        "https://news.google.com/rss/articles/CBMifkFVX3lxTE0yemh2WGNqZl9WR3NpaEVteDl6ZVNKT3BCdDhmaEJhaXhacFBPMjRSaFlIcmJtVWFnQnAteUx5Z2JGRGFqQmZvaS1sMHZXNVgtQmpBc1Zuc1FreDhRR1lzeUNmR0RnWktfSHkyVTBDV2gyRzE0YndWYkxKcTZ3UQ?oc=5"
+      ]
+    },
+    {
+      "titulo": "Crece el escrutinio sobre el contrabando de chips de Nvidia",
+      "candidata": 15,
+      "resumen": "Justicia envió citaciones a Nvidia, el NYT encontró chips restringidos en empresas vinculadas a Alice Huang y Marco Rubio pide investigar.",
+      "motivo": "Todas las fuentes son no legibles. Entra en el bloque de Nvidia si lo recoge un medio legible, con «presuntamente» y las versiones de las partes.",
+      "anunciar": false,
+      "enlaces": [
+        "https://gizmodo.com/marco-rubio-wants-a-probe-into-whether-nvidia-chips-got-diverted-to-china-2000847635",
+        "https://www.bloomberg.com/news/videos/2026-12-01/nvidia-chip-probe-puts-export-control-oversight-in-focus-video",
+        "https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
+        "https://www.bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes",
+        "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html"
+      ]
+    },
+    {
+      "titulo": "Reacciones a la investigación criptográfica de Anthropic",
+      "candidata": 1,
+      "resumen": "Medios y expertos rebajan el alarmismo: la debilidad es teórica y no supone un riesgo inmediato.",
+      "motivo": "Ayer se contó a fondo. Solo entra si otros criptógrafos publican una revisión independiente o si el NIST cambia sus recomendaciones.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.theregister.com/security/2026/12/01/phew-ai-hasnt-broken-encryption-and-thrown-the-world-into-chaos/5313561",
+        "https://www.bbc.co.uk/news/articles/c6y80vl349zko?at_medium=RSS&at_campaign=rss",
+        "https://www.elconfidencial.com/tecnologia/2026-12-01/hallazgo-anthropic-seguridad-mucho_4476243/",
+        "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+        "https://www.technologyreview.com/2026/12/01/1150269/the-download-anthropic-cryptography-ai-medicine/"
+      ]
+    },
+    {
+      "titulo": "Google lanza Favoritos y muestra los clics de la búsqueda con IA",
+      "candidata": 6,
+      "resumen": "Google unifica las fuentes preferidas de la Búsqueda y Discover y muestra en Search Console los clics que llegan desde AI Overviews y el Modo IA.",
+      "motivo": "Interesa sobre todo a medios y webs. Puede ir junto al plan de Google de convertir la Búsqueda en un agente personal (candidata 17) cuando haya algo concreto.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidauthority.com/google-preferred-sources-discover-favorites-3741582/",
+        "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRVBuVllsV2g4WHkzYVA4S2htYjhXZTZudWRtNFdXakZKalBrdDlhVDZXM1V3ZmNhTzJTMzlxUXdsc01NMFM2LVdoOFBYRjVpQThLbURobG52WHZKWTlmdzAwUzMxNVpfdXduZzRpZjJnN0hYY0N6Z2QxeDU4Sk1ydDhoV0JsWUphd0pJYlZpclFPQ1BmZkZjSQ?oc=5",
+        "https://www.zdnet.com/innovation/google-ai-search-favorites-preferred-sources-discover/",
+        "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+        "https://www.macrumors.com/2026/12/01/google-launches-favorites/"
+      ]
+    },
+    {
+      "titulo": "Apple y OpenAI endurecen su guerra judicial por secretos de hardware",
+      "resumen": "Apple y OpenAI se acusan mutuamente de robo de secretos comerciales.",
+      "motivo": "Sigue pendiente. Exige mucho cuidado con las acusaciones contra personas con nombre y apellidos; entra un día con hueco, con «presuntamente» y las dos versiones.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-02T05:26",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
