@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Wed, 02 Dec 2026 05:26:24 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 05:23:07 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -22,6 +22,43 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Huang admite chips en China, la NSA pide prisa con el cifrado y llegan los Dots</title>
+      <link>https://catodo.es/episodios/2026-12-03.html</link>
+      <guid isPermaLink="false">catodo-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 05:23:07 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:27 Huang admite que los chips llegaron a China<br>2:45 La NSA pide prisa con el cifrado poscuántico<br>4:52 Los agentes Dots de ChatGPT llegan a España<br>6:31 Meta castigará la IA realista sin etiquetar<br>7:52 Faltan pantallas para reparar el iPhone Duo<br>9:14 Llega Spotify Wrapped<br>10:17 Cierre</p>
+<h4>Huang reconoce que chips de Nvidia llegaron a China</h4>
+<p>Según los congresistas, Jensen Huang admitió que hubo chips de Nvidia en China aunque niega haber tenido nada que ver, y el jefe jurídico de la empresa, Tim Teter, dio una versión que no encaja con la suya.<br><a href="https://www.xataka.com/empresas-y-economia/jensen-huang-reconoce-primera-vez-que-chips-nvidia-se-han-colado-china">Xataka</a> · <a href="https://www.engadget.com/2333270/jensen-huang-admits-nvidia-ai-chips-were-shipped-to-china/">Engadget</a> · <a href="https://www.tomshardware.com/tech-industry/policy/jensen-huang-accused-of-willful-blindness-over-testimony-given-in-committee-hearings-admitted-chips-were-diverted-to-china-lawmakers-complain-nvidia-ceo-couldnt-recall-key-details-about-megaspeed-affair-with-alice-huang">Tom's Hardware</a> · <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/">TechCrunch</a> · <a href="https://www.cbsnews.com/news/nvidia-lawyer-tim-teter-contradicted-jensen-huang-interview/">CBS News</a> · <a href="https://www.nbcnews.com/business/business-news/jensen-huang-gtc-tim-teter-house-testimony-rcna612374">NBC News</a> · <a href="https://www.washingtonpost.com/technology/2026/12/01/nvidia-signals-new-stance-washington-ahead-huangs-testimony/">The Washington Post</a> · <a href="https://www.technologyreview.com/2026/12/02/1150424/the-download-nvidia-chip-smuggling-noise-pollution/">MIT Technology Review</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-02/nvidia-s-top-lawyer-heads-into-lawmakers-grilling-on-compliance">Bloomberg</a> · <a href="https://www.bbc.co.uk/news/articles/ckjrej1x8zdno">BBC</a></p>
+<h4>La NSA mete prisa con la criptografía poscuántica</h4>
+<p>La agencia pide acelerar el cambio de cifrado y cita, además de los ordenadores cuánticos, hallazgos comunicados por empresas de IA, aunque asegura que no hay una amenaza inmediata.<br><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA</a> · <a href="https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095">The Register</a> · <a href="https://words.filippo.io/nsa-advisory/">Filippo Valsorda</a> · <a href="https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers">VentureBeat</a> · <a href="https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html">CNBC</a> · <a href="https://gizmodo.com/nsa-urges-immediate-encryption-upgrades-following-discoveries-by-ai-companies-2000848325">Gizmodo</a></p>
+<h4>Los Dots de ChatGPT llegan a Plus y a España</h4>
+<p>OpenAI abre sus agentes proactivos al plan Plus en el Espacio Económico Europeo, con un límite de trabajo menor que en Pro y preguntas abiertas sobre permisos y privacidad.<br><a href="https://www.xataka.com/robotica-e-ia/dots-chatgpt-fin-llegan-a-europa-usuarios-plus-pro-tienen-acceso-a-su-agente">Xataka</a> · <a href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/">TechCrunch</a> · <a href="https://www.engadget.com/2333031/openai-brings-its-dots-personal-agents-to-users-of-its-20-per-month-plus-tier/">Engadget</a> · <a href="https://www.androidauthority.com/chatgpt-plus-dots-rollout-3742219/">Android Authority</a> · <a href="https://9to5mac.com/2026/12/02/openai-just-made-chatgpt-dots-way-more-affordable-while-vastly-expanding-availability/">9to5Mac</a></p>
+<h4>Meta castigará la IA realista sin etiquetar</h4>
+<p>Instagram y Facebook dejarán de recomendar las publicaciones, y en los casos repetidos los perfiles, que no avisen de que su contenido realista está hecho con IA.<br><a href="https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/">TechCrunch</a> · <a href="https://www.engadget.com/2333080/meta-will-start-penalizing-accounts-that-dont-label-realistic-ai-content/">Engadget</a> · <a href="https://www.macrumors.com/2026/12/02/instagram-cracking-down-ai-content-labeling/">MacRumors</a> · <a href="https://gizmodo.com/instagram-is-coming-for-unlabeled-ai-slop-2000848155">Gizmodo</a></p>
+<h4>Faltan piezas para reparar el iPhone Duo</h4>
+<p>Las tiendas de Apple no tienen suficientes pantallas para arreglar los plegables agrietados, mientras que los teléfonos nuevos ya llegan sin problema.<br><a href="https://9to5mac.com/2026/12/02/iphone-duo-repairs-shortages-cracked-screens/">9to5Mac</a> · <a href="https://www.macrumors.com/2026/12/02/iphone-duo-repair-parts-shortage/">MacRumors</a> · <a href="https://techcrunch.com/2026/12/02/apples-rocky-iphone-duo-rollout-continues-with-screen-shortage-at-retail-stores/">TechCrunch</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-02/apple-faces-shortages-of-iphone-duo-screens-and-other-repair-parts-amid-cracks">Bloomberg</a> · <a href="https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs">The Verge</a></p>
+<h4>Spotify Wrapped trae gemelo musical</h4>
+<p>El resumen anual ya está disponible en España y su novedad, Audio Twin, te empareja con un desconocido de gustos parecidos y deja ver más datos de los que parece.<br><a href="https://www.xataka.com/aplicaciones/spotify-wrapped-2026-como-ver-tu-resumen-escuchado-ano">Xataka</a> · <a href="https://hipertextual.com/musica/spotify-wrapped-2026-ya-disponible/">Hipertextual</a> · <a href="https://www.engadget.com/2333246/spotify-wrapped-2026-will-reveal-an-audio-twin-that-shares-your-musical-tastes/">Engadget</a> · <a href="https://www.elespanol.com/omicrono/software/20261202/spotify-lanza-wrapped-puedes-descubrir-canciones-artistas-escuchados-ano/1003744480012_0.html">El Español</a> · <a href="https://9to5mac.com/2026/12/02/spotify-wrapped-2026/">9to5Mac</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2026-12-03-414bc454.mp3" length="7985276" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2026-12-03-d91fbd45.jpg"/>
+      <podcast:chapters url="https://catodo.es/episodios/2026-12-03-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Apertura"/>
+        <psc:chapter start="00:00:27.620" title="Huang admite que los chips llegaron a China"/>
+        <psc:chapter start="00:02:45.340" title="La NSA pide prisa con el cifrado poscuántico"/>
+        <psc:chapter start="00:04:52.660" title="Los agentes Dots de ChatGPT llegan a España"/>
+        <psc:chapter start="00:06:31.860" title="Meta castigará la IA realista sin etiquetar"/>
+        <psc:chapter start="00:07:52.820" title="Faltan pantallas para reparar el iPhone Duo"/>
+        <psc:chapter start="00:09:14.500" title="Llega Spotify Wrapped"/>
+        <psc:chapter start="00:10:17.140" title="Cierre"/>
+      </psc:chapters>
+      <itunes:duration>00:11:05</itunes:duration>
+      <itunes:episode>8</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Huang ante el Congreso, ciberataque con IA en Canadá y Nvidia en órbita</title>
       <link>https://catodo.es/episodios/2026-12-02.html</link>

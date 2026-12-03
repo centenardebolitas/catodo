@@ -1,0 +1,179 @@
+{
+  "fecha": "2026-12-03",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Huang admite que chips de Nvidia llegaron a China y el jefe jurídico da otra versión",
+      "resumen": "Según el demócrata Gregory Meeks, Jensen Huang reconoció bajo juramento, en la sesión a puerta cerrada de más de once horas, que algunos chips de Nvidia acabaron en China, aunque niega haberlo sabido o haber participado. Sobre Megaspeed, el cliente de Singapur al que los congresistas señalan por presuntamente desviar chips, Huang dijo que no lo hizo hasta donde él sabe, y la empresa lo niega. Los congresistas le criticaron por no saber datos básicos, como cuántos chips le vendió. El jefe jurídico, Tim Teter, declaró después y, según los legisladores, le contradijo. Moolenaar (según CBS) dijo que Megaspeed llevaba años en una lista interna de clientes vetados que puso el propio Teter, aunque también le reprochó a este falta de claridad. Según Meeks, Teter contó que Alice Huang pidió trabajo a Jensen Huang y que él desaconsejó contratarla. Alice Huang presuntamente trabajaba para los servicios chinos según el NYT, Pekín lo niega, Huang dijo que no lo creía y no constan cargos. Nvidia dice que Teter respondió sobre cumplimiento y explicó las nuevas medidas. Opinión: crecen las dudas sobre quién controla el cumplimiento, Fleet Intelligence y el nuevo director tienen mucho que demostrar, y hay efectos en la nube europea y en ASML.",
+      "asuntos_abiertos": [
+        "Comparecencia pública de Huang ante el comité de Banca del Senado: qué dijo y si aclara las diferencias con Teter",
+        "Posibles consecuencias legislativas o investigaciones a raíz de las contradicciones",
+        "Comparecencia de Lutnick, aún sin fecha",
+        "Situación de Megaspeed y de Alice Huang; si hay cargos o novedades",
+        "Si Fleet Intelligence y el nuevo director de cumplimiento muestran resultados"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Tim Teter",
+        "Megaspeed",
+        "Alice Huang",
+        "controles de exportación de chips"
+      ]
+    },
+    {
+      "titulo": "La NSA pide acelerar ya el paso a la criptografía poscuántica",
+      "resumen": "La NSA, con otros dos organismos federales, pide a los sistemas de seguridad nacional acelerar la migración poscuántica. Entre los motivos, además de los ordenadores cuánticos, cita hallazgos recientes que empresas de IA comunicaron al Gobierno, sin nombrarlas, y aclara que no suponen una amenaza inmediata ni generalizada. Según VentureBeat, Anthropic había compartido borradores con el Gobierno, pero el aviso no la nombra. Filippo Valsorda sospecha que se trata de un ataque clásico contra las curvas elípticas, cosa que la NSA no confirma, y el aviso pide localizar esas curvas para sustituirlas. Valsorda ve puramente teórico el hallazgo de la versión interna de Claude contado el 1 de diciembre. Se explicaron con la imagen de dos familias de candados (curvas y retículos). Escepticismo por el caso Dual EC, aunque esta vez la NSA coincide con criptógrafos independientes y con el NCSC británico (lo urgente, antes de 2031). Opinión: a los laboratorios de IA les beneficia este tipo de titulares. Para el oyente basta con tener todo actualizado. Dato del cierre: Koblitz y Miller propusieron las curvas elípticas a mediados de los ochenta.",
+      "asuntos_abiertos": [
+        "Qué hallazgos y qué empresas hay detrás del aviso",
+        "Si se confirma la hipótesis de Valsorda sobre un ataque clásico a las curvas elípticas",
+        "Si otras agencias, incluidas las europeas o la española, cambian sus recomendaciones o plazos"
+      ],
+      "temas": [
+        "NSA",
+        "criptografía poscuántica",
+        "curvas elípticas",
+        "Filippo Valsorda",
+        "Dual EC",
+        "NCSC"
+      ]
+    },
+    {
+      "titulo": "Los agentes Dots de ChatGPT llegan al plan Plus y a España",
+      "resumen": "OpenAI abre los Dots, agentes proactivos que trabajan en segundo plano en un ordenador virtual en la nube, a los suscriptores de Plus (unos 20 dólares al mes) del Espacio Económico Europeo, incluida España, y también del Reino Unido y Suiza, con un despliegue gradual. Ejemplos: el aviso de una subida del seguro del coche (Engadget) y la sugerencia de una exposición en Barcelona (Xataka). Todos los planes tienen un solo Dot, pero en Plus el límite diario de trabajo es menor que en Pro y no se ha detallado. Además, las tareas gastan de los límites de uso, y se apuntó que eso empuja a pagar más. Se conecta a Gmail, Drive o Slack y puede usar el gestor de contraseñas. No se pueden borrar recuerdos sueltos sin borrar el Dot entero, y se opinó que eso choca con el derecho europeo de supresión. La app móvil se ha rediseñado.",
+      "asuntos_abiertos": [
+        "Si los reguladores europeos de protección de datos se pronuncian sobre los Dots",
+        "Si OpenAI publica los límites de uso de Plus y Pro",
+        "Precio oficial en euros y la evolución de los agentes de Meta y Google"
+      ],
+      "temas": [
+        "OpenAI",
+        "ChatGPT Dots",
+        "ChatGPT Plus",
+        "agentes de IA proactivos",
+        "RGPD"
+      ]
+    },
+    {
+      "titulo": "Meta castigará el contenido realista hecho con IA que no se etiquete",
+      "resumen": "Instagram y Facebook dejarán de recomendar a quien no te sigue las publicaciones realistas generadas con IA que no lleven etiqueta, y si se repite, todo el perfil saldrá de las recomendaciones. Los dibujos, las animaciones y los retoques menores no cuentan. Meta lo detecta con marcas de agua y señales de las herramientas, y avisa antes de publicar. Instagram estrena además una etiqueta para fotos verificadas como hechas con cámara. No se han anunciado excepciones por países. Escepticismo: Meta también ofrece herramientas de generación, reconoce que su detección falla, quitar metadatos es fácil y no está claro si se puede reclamar un falso positivo.",
+      "asuntos_abiertos": [
+        "Cómo funciona la reclamación si Meta marca por error contenido real",
+        "Relación con las obligaciones de etiquetado de la ley europea de IA",
+        "Eficacia real de la detección"
+      ],
+      "temas": [
+        "Meta",
+        "Instagram",
+        "Facebook",
+        "etiquetado de contenido generado con IA"
+      ]
+    },
+    {
+      "titulo": "Faltan pantallas para reparar el iPhone Duo",
+      "resumen": "Según Bloomberg, recogido por 9to5Mac, MacRumors y TechCrunch, a las tiendas de Apple les faltan pantallas y otras piezas para reparar los iPhone Duo con la pantalla interior agrietada (Apple habló en octubre de pocas unidades afectadas). Desde finales de noviembre se reparan en lugar de cambiarse, cambiando la pantalla interior, la bisagra, las dos baterías y la capa protectora. Según un memorando interno, se resolverá pronto. Según MacRumors, empleados de las tiendas han visto unidades en las que la bisagra parece empujar la pantalla, pero no es un defecto confirmado. Las unidades nuevas ya llegan sin problema. De España no se sabe nada; si es un defecto de fabricación, entra en la garantía legal de tres años. En EEUU parte de casi dos mil dólares.",
+      "asuntos_abiertos": [
+        "Si se resuelve la falta de piezas",
+        "Si se confirma algún problema de diseño en la bisagra",
+        "Situación de las reparaciones en España y Europa"
+      ],
+      "temas": [
+        "Apple",
+        "iPhone Duo",
+        "móviles plegables",
+        "reparaciones",
+        "garantía legal"
+      ]
+    },
+    {
+      "titulo": "Llega Spotify Wrapped con Audio Twin",
+      "resumen": "Spotify Wrapped ya está disponible, también en España. La novedad es Audio Twin, que te empareja de forma anónima con alguien de otro país de gustos parecidos: ves de dónde es y una de sus canciones favoritas y, según Hipertextual, también su edad y su signo. Vuelven la edad musical, los recibos de escucha y una máquina del tiempo con los resúmenes de otros años. Opinión: Wrapped es sobre todo publicidad que los usuarios hacen gratis, y el anonimato tiene límites porque ciudad, edad y signo dan pistas. No estaba claro si Audio Twin se puede desactivar.",
+      "asuntos_abiertos": [
+        "Si Audio Twin se puede desactivar y qué datos comparte exactamente"
+      ],
+      "temas": [
+        "Spotify",
+        "Spotify Wrapped",
+        "Audio Twin",
+        "privacidad de datos de escucha"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Amazon lanza Ergo, su primer modelo de IA de pesos abiertos",
+      "motivo": "Arrastrada de ayer y con fuentes legibles (TechCrunch y The Register), pero hoy no cabe. Puede entrar mañana, que es viernes y suele tener más hueco, o junto a cualquier novedad de Amazon Quick.",
+      "resumen": "AWS presenta un modelo de pesos abiertos de más de un billón de parámetros para empresas, como alternativa estadounidense a los modelos chinos.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Actualización de diciembre de Android 17",
+      "motivo": "Útil para el oyente y con dos grupos legibles. Hay que comprobar qué llega a España. Buena candidata para mañana.",
+      "resumen": "Multitarea en plegables, Tap to Share con Fotos, transcripción de lengua de signos, controles de audífonos y Gemini en Family Link y Android Auto.",
+      "anunciar": false
+    },
+    {
+      "titulo": "China prueba un arma espacial capaz de atacar satélites",
+      "candidata": 16,
+      "motivo": "Seria e interesante, con El Confidencial legible y El Mundo como segunda fuente. Hoy no cabe. Puede entrar mañana, con tono serio y atribuyendo la confirmación al Pentágono.",
+      "resumen": "China probó a finales de octubre un arma en órbita capaz de atacar satélites, lo que preocupa al Pentágono y acelera la militarización del espacio.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMigwFBVV95cUxPeno2T2ljZ1o0ZGFBN0tON2VlcmhKM3NfNDNONktzRjJJNm5yS2JidUhsN19NY1pfMTV2WENYSHN3cHpPc1J2TU1EaXpDdTZnbUNCWksydXZRV043TjVtUnBBSFVRTUM2U0hfcUNKbVNWOW5xVGpXUzZ1d3QyWWkybXR0VdIBgwFBVV95cUxQaldEeDE0ZVhDVmo0dzVpOVRUbEhneHZWZGhHWXgyT2JyZG5iQ2cyNG9ESy1CVmFUVE1OX2xvNnJaSHltSkVCRkx0Y3NqRU8yX1B6dmZBeHc4bjU0Q3hJbGRzWkhLZEFCUlZ6QVpDcmktMHBuT2J1ZXFLVkxCeXFjWFhWOA?oc=5",
+        "https://www.elconfidencial.com/tecnologia/2026-12-02/china-satelites-orbita-pentagono-1qrt_4477148/",
+        "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/"
+      ]
+    },
+    {
+      "titulo": "OpenAI vuelve a dar sus modelos a Grok Build, el antiguo Cursor",
+      "candidata": 8,
+      "motivo": "Solo TechCrunch se puede leer y es un tema para programadores. Entra si hay más cobertura legible o junto a otra noticia de SpaceX o xAI.",
+      "resumen": "Un acuerdo con SpaceX lleva los modelos de OpenAI a Grok Build, después de que OpenAI anunciara en agosto que dejaría de suministrarlos a Cursor.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.reuters.com/business/media-telecom/openai-spacex-reach-deal-bring-openai-models-grok-build-2026-12-03/",
+        "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+        "https://gizmodo.com/openai-and-grok-build-formerly-cursor-can-be-friends-again-2000848432"
+      ]
+    },
+    {
+      "titulo": "Flock despide al 28 por ciento de su plantilla",
+      "candidata": 4,
+      "motivo": "Tiene buenas fuentes legibles (404 Media, TechCrunch, Washington Post y Engadget), pero es una empresa estadounidense de cámaras de vigilancia con poco efecto en España. Puede servir en una pieza sobre vigilancia o en un día flojo.",
+      "resumen": "Segundo gran recorte en pocos meses, tras la cancelación de contratos en muchas ciudades por las críticas a su red de vigilancia.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.404media.co/flock-to-layoff-more-than-a-quarter-of-staff-after-the-companys-most-challenging-year-yet/",
+        "https://techcrunch.com/2026/12/02/flock-to-lay-off-28-percent-of-its-staff/",
+        "https://www.washingtonpost.com/technology/2026/12/02/flock-safety-lay-off-28-percent-staff-after-most-challenging-year/",
+        "https://www.engadget.com/2334277/flock-cuts-over-a-quarter-of-its-workforce-after-many-cities-ditch-its-despised-cameras/",
+        "https://gizmodo.com/the-flock-gets-culled-as-surveillance-company-lays-off-28-of-workforce-2000848253"
+      ]
+    },
+    {
+      "titulo": "Google estrena Gemini 4 Live y Live Translate",
+      "candidata": 12,
+      "motivo": "Solo Android Authority es legible (The Verge y Ars Technica no). Entra si lo recoge otro medio legible y si se confirma que llega en español.",
+      "resumen": "Nuevo modelo de voz que responde más de tres veces más rápido, con traducción en directo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+        "https://www.androidauthority.com/gemini-4-live-and-live-translate-launch-3742277/",
+        "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUmhlbHY3QjNzbjRaSkNPR21JV21IbXVFSzJwYklBZzRQU0VvWVpzUEY4VnhjT2N1dTctWnJsS0U5QUpCdmN5Wm1kUWYxQTRaNGJ6ZkFyVzlyUnRENU9KYkZuM01uTDNBak53TzdscE5YX29WUVdSUURfZEZPakZId3hLdnZwTTVBZTBOM0V0cHc4cDNSYjJGZE9mQ2QxS3cyTFNKYkN2YVJyMGh4Unp5V2puYUJXUENn?oc=5"
+      ]
+    },
+    {
+      "titulo": "Apple y OpenAI endurecen su guerra judicial por secretos de hardware",
+      "motivo": "Lleva varios días pendiente y tiene fuentes legibles (9to5Mac y MacRumors), pero exige mucho cuidado con las acusaciones contra una persona con nombre y apellidos. Entra un día con hueco, con «presuntamente» y las dos versiones.",
+      "resumen": "Apple acusa a OpenAI de llevarse secretos comerciales al fichar a su personal, y OpenAI contrademanda por presunto robo de secretos y presiones a proveedores.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-03T05:23",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

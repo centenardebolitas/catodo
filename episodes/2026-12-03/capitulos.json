@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 27.62,
+      "title": "Huang admite que los chips llegaron a China"
+    },
+    {
+      "startTime": 165.34,
+      "title": "La NSA pide prisa con el cifrado poscuántico"
+    },
+    {
+      "startTime": 292.66,
+      "title": "Los agentes Dots de ChatGPT llegan a España"
+    },
+    {
+      "startTime": 391.86,
+      "title": "Meta castigará la IA realista sin etiquetar"
+    },
+    {
+      "startTime": 472.82,
+      "title": "Faltan pantallas para reparar el iPhone Duo"
+    },
+    {
+      "startTime": 554.5,
+      "title": "Llega Spotify Wrapped"
+    },
+    {
+      "startTime": 617.14,
+      "title": "Cierre"
+    }
+  ]
+}
