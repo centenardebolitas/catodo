@@ -1,0 +1,204 @@
+{
+  "fecha": "2026-12-04",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Las grandes tecnológicas se suman a la NSA sobre el cifrado poscuántico",
+      "resumen": "Seguimiento del aviso de la NSA. Ocho empresas, entre ellas Apple, Google, Microsoft, OpenAI y Anthropic, respaldan la petición de pasarse ya a los algoritmos poscuánticos del NIST. Según el Financial Times, el aviso viene de hallazgos privados de Anthropic y OpenAI, no del artículo público de noviembre, y no rompen RSA-2048; el Gobierno insiste en que no hay amenaza inmediata. El bitcoin cayó más de un diez por ciento hasta mínimos de unos dos años: firma con curvas elípticas y Matthew Prince dijo que RSA y las curvas elípticas están en el punto de mira, lo que encaja con la hipótesis de Valsorda, sin confirmar. También se dijo que ya venía de su peor mes en años, con liquidaciones forzadas, y que CoinDesk recoge que no hay pruebas de que su criptografía esté rota. Según el NYT, la NSA habría pedido a OpenAI y Anthropic pausar esa investigación y dejarla en un equipo pequeño coordinado con la agencia; nadie lo ha confirmado. Opinión: pánico en parte justificado y en parte mal explicado; Cloudflare adelanta a 2027 su paso a poscuántica y vende la migración; dos lecturas de la pausa, y preocupa más que la decida una agencia de inteligencia. Consejo: tenerlo todo actualizado. No se repitió el aviso de conflicto de interés con Anthropic.",
+      "asuntos_abiertos": [
+        "Si OpenAI, Anthropic o la NSA confirman la petición de pausar la investigación",
+        "Qué hallazgos concretos hay detrás del aviso y si afectan a las curvas elípticas",
+        "Evolución del bitcoin y debate sobre migrar su firma a algoritmos poscuánticos",
+        "Calendario de migración de Cloudflare (2027) y de otros grandes servicios"
+      ],
+      "temas": [
+        "NSA",
+        "cifrado poscuántico",
+        "bitcoin",
+        "Cloudflare",
+        "Matthew Prince",
+        "Filippo Valsorda"
+      ]
+    },
+    {
+      "titulo": "Jensen Huang comparece en público ante el comité de Banca del Senado",
+      "resumen": "Unas tres horas de comparecencia con críticas de los dos partidos. Huang admitió en público que chips de Nvidia llegaron a China de contrabando y que hay fugas en la distribución, pero dijo que la empresa no vendió a sabiendas y que él ni lo sabía ni participó. Se le reprochó no haber comunicado su vínculo con Alice Huang, antigua directiva de Megaspeed, pese a tener habilitación de seguridad; él dijo que sus abogados le indicaron que no estaba obligado. Sobre Alice Huang: según el NYT, un informe de inteligencia la señala como presunta agente de los servicios chinos; Pekín lo niega, Justicia no ha llegado a conclusiones y no hay cargos. Warren sostiene que Huang presuntamente mintió al Congreso, sin precisar en qué, y quiere iniciar la remisión a Justicia; Huang lo niega y no tiene cargos. Trump volvió a compararle con Babe Ruth, pero acepta una investigación del Congreso dura y breve, y criticó a Warren y Blumenthal. El comité aprobó por unanimidad citar a Lutnick solo si no acude a su comparecencia de mediados de diciembre.",
+      "asuntos_abiertos": [
+        "Comparecencia de Howard Lutnick (17 de diciembre) y posible citación si no acude",
+        "Si Warren y el comité remiten el caso al Departamento de Justicia",
+        "Investigación del Congreso respaldada por Trump",
+        "Contradicciones entre Huang y su jefe jurídico Tim Teter",
+        "Acusación del comité de la Cámara sobre un presunto acuerdo de Nvidia con el Partido Comunista Chino (no contada, sin confirmar)"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Elizabeth Warren",
+        "Alice Huang",
+        "Howard Lutnick",
+        "contrabando de chips a China"
+      ]
+    },
+    {
+      "titulo": "Bruselas concluye de forma preliminar que Meta no frena los anuncios fraudulentos",
+      "resumen": "Por la Ley de Servicios Digitales, en un expediente abierto hace más de dos años, la Comisión Europea concluye de forma preliminar que Facebook e Instagram no protegen lo suficiente frente a los anuncios fraudulentos, incluidos los vídeos con famosos hechos con IA. Habla de millones de anuncios y miles de millones de visualizaciones, y pide saber quién se anuncia y que denunciar sea fácil. Meta lo rechaza: dice que retiró más de 150 millones de anuncios fraudulentos el año pasado, cerró millones de cuentas y quitó la mayoría antes de que nadie los denunciara. Puede alegar; la multa, de hasta el seis por ciento de la facturación mundial, solo llegaría si se confirma. Opinión marcada: contraste con la exigencia de etiquetar el contenido de IA a los usuarios, contada el día anterior. Consejos: desconfiar y denunciar, llamar al banco y la línea 017 del INCIBE.",
+      "asuntos_abiertos": [
+        "Respuesta formal de Meta y decisión final de la Comisión",
+        "Posible multa a Meta por la Ley de Servicios Digitales"
+      ],
+      "temas": [
+        "Meta",
+        "Comisión Europea",
+        "Ley de Servicios Digitales",
+        "anuncios fraudulentos",
+        "Facebook e Instagram"
+      ]
+    },
+    {
+      "titulo": "Modelos de pesos abiertos: Amazon Ergo frente a MiniMax M4",
+      "resumen": "Pieza de contexto: los modelos abiertos como pulso entre China y Estados Unidos. Amazon Ergo, su primer modelo de pesos abiertos, de más de un billón de parámetros, para programar y agentes, se presenta como respuesta a los modelos chinos; es gratis, pero exige un acuerdo aparte a los grandes revendedores y funciona mejor en los chips de AWS. MiniMax M4, multimodal y aún más grande, está preparado para los chips Ascend de Huawei; sus acciones se dispararon, pero los pesos aún no se han publicado. Según Raschka, recogido por The Register, Kimi va a unos tres meses de los modelos cerrados y Ergo a casi seis; la distancia oscila. Matices: soberanía de datos para empresas europeas, pero hace falta un hardware caro, abierto no significa datos ni código de entrenamiento, y las comparativas, con reservas.",
+      "asuntos_abiertos": [
+        "Publicación real de los pesos de MiniMax M4",
+        "Adopción de Ergo y si Amazon cambia la licencia",
+        "Evolución de la distancia entre modelos abiertos y cerrados"
+      ],
+      "temas": [
+        "Amazon Ergo",
+        "MiniMax M4",
+        "Huawei Ascend",
+        "Sebastian Raschka",
+        "Kimi",
+        "modelos de pesos abiertos"
+      ]
+    },
+    {
+      "titulo": "El Pentágono confirma la prueba china de un arma antisatélites",
+      "resumen": "Un responsable del Pentágono confirmó, sin detalles, que China probó a finales de octubre en órbita baja un arma cinética contra satélites; lo había adelantado Reuters con cuatro fuentes anónimas. Dijo que el espacio ya se trata como terreno de combate. La embajada china dice no tener constancia y se opone a las armas en el espacio; según dos fuentes, no quedaron escombros peligrosos. Según Xataka, dos satélites experimentales chinos vuelan en formación entre los Starlink y uno pasó a poco más de quinientos metros de uno de SpaceX, aunque un analista no ve indicios de que apunten a ninguno. Se presentó como observación, no como amenaza. Enlace con los servidores en órbita de Nvidia y SpaceX, y la pregunta de quién pone las normas en el espacio.",
+      "asuntos_abiertos": [
+        "Más detalles oficiales sobre la prueba china",
+        "Qué hacen los satélites chinos que vuelan en formación entre los Starlink",
+        "Normas internacionales sobre armas en el espacio"
+      ],
+      "temas": [
+        "Pentágono",
+        "armas antisatélite",
+        "China",
+        "Starlink",
+        "basura espacial",
+        "síndrome de Kessler"
+      ]
+    },
+    {
+      "titulo": "Un viejo controlador de grabación de discos bloquea Windows 11",
+      "resumen": "Microsoft reconoce que las actualizaciones recientes de Windows 11 chocan con un controlador antiguo de grabación, el PxHlpa64, que instalaban Photoshop Elements 9 y versiones viejas de Roxio, Corel o Sonic. Con la seguridad basada en virtualización activada, el equipo puede colgarse en el logo o reiniciarse sin parar. Microsoft recomienda actualizar o desinstalar el programa; si el equipo no arranca, hay que ir al modo de recuperación y puede pedir la clave de BitLocker. El arreglo se prometió para los próximos días. Chiste sobre los recopilatorios en CD y pregunta sobre las pruebas de Microsoft.",
+      "asuntos_abiertos": [
+        "Publicación del arreglo definitivo de Microsoft"
+      ],
+      "temas": [
+        "Windows 11",
+        "Microsoft",
+        "PxHlpa64",
+        "Roxio",
+        "BitLocker"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Tesla y SpaceX todavía no han cerrado su fusión",
+      "candidata": 4,
+      "motivo": "Interesante, pero todavía no hay acuerdo: Denholm dice que no pueden garantizarlo. Según CNBC (no legible), quieren anunciarlo antes de Navidad. Se puede leer TechCrunch y, en principio, el Washington Post. Entra el día que se anuncie o se descarte.",
+      "resumen": "En la junta de Tesla, Robyn Denholm dice que no hay acuerdo de fusión con SpaceX y que no pueden garantizar que lo haya. Musk avisa de los riesgos del Cybercab.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html",
+        "https://www.cnbc.com/2026/12/03/tesla-sa.html",
+        "https://techcrunch.com/2026/12/03/tesla-and-spacex-arent-merging-yet-we-cannot-guarantee-that-we-will/",
+        "https://www.washingtonpost.com/business/2026/12/03/tesla-is-exploring-possible-merger-with-spacex-automakers-board-chair-says/",
+        "https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence"
+      ]
+    },
+    {
+      "titulo": "Meta estudia un aparato parecido a un móvil y un reloj para su agente Muse",
+      "candidata": 2,
+      "motivo": "Son planes, sin producto ni fechas. Puede ir junto al Muse Charm (pendiente desde el 2 de diciembre) si llega a Europa o en un día flojo. Hay fuentes legibles: MacRumors, Engadget, Android Authority y The Next Web.",
+      "resumen": "Andrew Bosworth no descarta un aparato parecido a un móvil y Meta retoma la idea del reloj inteligente, dentro de una familia de dispositivos alrededor de Muse.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTHN2XzVXa21HakxBTjFHd0R2MVJMWWgzYWVjcS1SNjNVNkRGd0ZQYkxBSlhTY1ZFRWVwSGtUMWNNSmpEYW84WDAwU3NFWE1sOV96UU5zRTN6VXBJbHZpbjduUFRibHV5ZnlaV0J0TkdsZHlMbGFhcGhwbDllWUNPal9xcjk2WkRKaHUtTHQ4a1lEeWJMTVZkNWZvZHA2MlU3SHQ0NkVWZEhEMU1BWkRYakNjc3NzNW9waGFtaldEbWQzc3N6UXc?oc=5",
+        "https://www.macrumors.com/2026/12/03/meta-considers-iphone-rival-and-smartwatch/",
+        "https://thenextweb.com/news/meta-muse-charm-successors-sales-bosworth",
+        "https://www.engadget.com/2335192/meta-wont-rule-out-a-phone-like-device-for-muse-ai/",
+        "https://www.androidauthority.com/meta-open-to-phone-like-device-muse-3742776/"
+      ]
+    },
+    {
+      "titulo": "Ganadores de los App Store Awards 2026",
+      "candidata": 3,
+      "motivo": "Tema ligero con fuentes legibles (9to5Mac, MacRumors y Hipertextual). La app del año, una cámara que rehúye la IA, puede servir como recomendación de cierre otro día, y es curioso que el juego del año no esté optimizado para el iPhone Duo.",
+      "resumen": "(Not Boring) Camera es la app del año para iPhone; el juego del año no está optimizado para el iPhone Duo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://9to5mac.com/2026/12/03/2026-app-store-awards-winners/",
+        "https://www.zdnet.com/tech/apple-iphone-app-of-the-year-2026-not-boring-camera/",
+        "https://www.macrumors.com/2026/12/03/apple-announces-2026-iphone-app-of-year/",
+        "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZmtfUHk0TndKbjJ5d1k3UzJ6dWpRRkZ0U0V3Z0UyVk1icThiMS1wZ0s1Qk90Ykk4dG5kbXVWZ3ZLTFRMdVZrTWUxTXhDMGxBVG01SF8zUGM5MTktU1Q4RmVRLW5yVjVRR1QzNkZVNDM0NWRhQXdSNlhEM242MmFUR3dyUGVabHNoQlpmMmF2WnRRT3BjMWNldXd3YTVLU2lpMFlSTA?oc=5",
+        "https://hipertextual.com/apple/app-store-awards-2026-estos-son-todos-los-ganadores/"
+      ]
+    },
+    {
+      "titulo": "Actualización de diciembre de Android 17",
+      "motivo": "Lleva tres días pendiente y empieza a envejecer. Solo entra si hay hueco a principios de semana y se confirma qué llega a España; si no, se descarta.",
+      "resumen": "Multitarea en plegables, Tap to Share con Fotos, transcripción de lengua de signos, controles de audífonos y Gemini en Family Link y Android Auto.",
+      "anunciar": false
+    },
+    {
+      "titulo": "DoorDash sufre un hackeo en el que se usaron herramientas de IA",
+      "candidata": 15,
+      "motivo": "Solo se puede leer Android Authority, y no afecta a España. Puede entrar en una pieza sobre ataques con ayuda de IA (Canadá, ARTEX) si aparece más cobertura legible.",
+      "resumen": "DoorDash dice que unos atacantes usaron IA para acceder a direcciones y datos de contacto de usuarios de EEUU, Canadá, Australia y Nueva Zelanda, sin tocar tarjetas ni contraseñas.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-04/doordash-says-ai-used-to-hack-customers-in-us-canada-australia",
+        "https://www.androidauthority.com/doordash-hack-ai-customer-data-breach-3742837/",
+        "https://www.bloomberg.com/news/articles/2026-12-04/doordash-says-ai-used-to-hack-customers-in-us-canada-australia"
+      ]
+    },
+    {
+      "titulo": "Anthropic entrará en el Nasdaq 100",
+      "candidata": 14,
+      "motivo": "Las dos fuentes (Bloomberg y CNBC) no se pueden leer con IA. Entra si la recoge un medio legible, cerca del 21 de diciembre. Si entra, cuidado con no hacer publicidad.",
+      "resumen": "Anthropic se incorporará al Nasdaq 100 gracias a unas reglas que aceleran la entrada de las empresas recién salidas a bolsa, lo que abre la puerta a compras de los fondos pasivos.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-04/anthropic-to-join-nasdaq-100-at-annual-index-review",
+        "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html",
+        "https://www.bloomberg.com/news/articles/2026-12-04/anthropic-to-join-nasdaq-100-at-annual-index-review"
+      ]
+    },
+    {
+      "titulo": "Apple y OpenAI endurecen su guerra judicial por secretos de hardware",
+      "motivo": "Sigue pendiente. Exige mucho cuidado con las acusaciones contra personas con nombre y apellidos. Entra un día con hueco, con «presuntamente» y las dos versiones.",
+      "resumen": "Apple y OpenAI se acusan mutuamente de robo de secretos comerciales.",
+      "anunciar": false
+    },
+    {
+      "titulo": "La subasta de recuerdos de videojuegos de GameStop llega a los 100 millones",
+      "candidata": 12,
+      "motivo": "Curiosa, con fuentes legibles (Tom's Hardware y CBS), y tiene el ángulo del enfado de los antiguos redactores de Game Informer. Buena para un día flojo o como dato de cierre.",
+      "resumen": "GameStop subasta en eBay la colección Game Informer Vault, con 14.000 objetos, y las pujas llegan a los 100 millones de dólares.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.tomshardware.com/video-games/gamestops-14-000-item-ebay-auction-of-gaming-memorabilia-reaches-usd100-million-game-informer-vault-collection-built-over-three-decades-by-former-magazine-staff-sparking-anger-from-ex-editors-who-wanted-it-donated-instead",
+        "https://news.google.com/rss/articles/CBMie0FVX3lxTFB1Z0x6c2JJZ21hbGFvVjZHSHctYl9GaDVWMkE4RmNucHRoam5pTVhkM1NTc1FPeFdndGNLZXpVQlMtdGVwcGdrdUVjb3ZzcmRLU1YtQ1o5Z3BEemszT3lDeUY4X0hGNGNIbEZ6S09ZaWJWVDVGMTRRdWp5TQ?oc=5",
+        "https://www.bloomberg.com/news/articles/2026-12-03/gamestop-lists-vintage-items-on-ebay-bidding-hits-100-million"
+      ]
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-04T05:28",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 30.7,
+      "title": "Las tecnológicas se suman a la NSA"
+    },
+    {
+      "startTime": 198.3,
+      "title": "Huang, en público ante el Senado"
+    },
+    {
+      "startTime": 319.34,
+      "title": "Bruselas frente a Meta por los anuncios fraudulentos"
+    },
+    {
+      "startTime": 401.74,
+      "title": "Modelos abiertos, de Amazon a MiniMax"
+    },
+    {
+      "startTime": 495.86,
+      "title": "El arma antisatélites de China"
+    },
+    {
+      "startTime": 572.14,
+      "title": "Un viejo controlador bloquea Windows 11"
+    },
+    {
+      "startTime": 632.26,
+      "title": "Cierre"
+    }
+  ]
+}
