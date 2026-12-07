@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Fri, 04 Dec 2026 05:28:51 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 05:24:22 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -22,6 +22,43 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>La NSA y el cifrado, Justicia habla de Nvidia y las cuentas de OpenAI</title>
+      <link>https://catodo.es/episodios/2026-12-07.html</link>
+      <guid isPermaLink="false">catodo-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 05:24:22 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:24 La NSA quiere ver primero los hallazgos sobre cifrado<br>3:07 Nvidia: Justicia habla tras las comparecencias<br>4:46 Las cuentas de OpenAI no terminan de cuadrar<br>6:06 YouTube deja sin suscripciones a la música hecha solo con IA<br>7:29 Chrome pone fecha a millones de certificados<br>8:58 Apple estudia una tienda de agentes de IA<br>10:13 Cierre</p>
+<h4>La NSA quiere ver antes que nadie lo que descubren las IA sobre cifrado</h4>
+<p>Según Reuters, Google, OpenAI y Anthropic han parado su investigación criptográfica a petición de la NSA, que estudia exigir habilitaciones de seguridad y ser la primera en conocer los hallazgos; según Axios, la agencia también ha frenado varios modelos antes de su lanzamiento.<br><a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/">Reuters</a> · <a href="https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823">The Block</a> · <a href="https://www.axios.com/2026/12/06/ai-encryption-nsa-slow-down-models">Axios</a> · <a href="https://thenextweb.com/news/nsa-ai-labs-encryption-pause-axios">The Next Web</a> · <a href="https://www.xataka.com/seguridad/openai-anthropic-se-ponen-cripticas-debilidades-cifrado-internet-no-amenaza-inmediata">Xataka</a> · <a href="https://computerhoy.20minutos.es/tecnologia/openai-anthropic-calman-miedo-ia-reconocen-fallos-criptografia-internet-pero-niegan-una-amenaza-inmediata_7070306_0.html">Computer Hoy</a> · <a href="https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html">CNBC</a> · <a href="https://www.elconfidencial.com/tecnologia/2026-12-07/elon-musk-actualizar-criptogragia-poscuantica-1qrt_4478130/">El Confidencial</a></p>
+<h4>Nvidia: Justicia habla tras las comparecencias</h4>
+<p>El fiscal general Todd Blanche dice que no ve pruebas de delito ni en Nvidia ni en Jensen Huang, mientras siguen las investigaciones sobre cómo llegan sus servidores a China y, según CBS, el FBI investiga a una antigua directiva de Megaspeed, que no tiene cargos.<br><a href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/">TechCrunch</a> · <a href="https://thenextweb.com/news/blanche-nvidia-huang-no-evidence-crime-abc-this-week">The Next Web</a> · <a href="https://www.cbsnews.com/news/alice-huang-justice-department-investigation-foreign-agent-violations-nvidia/">CBS News</a> · <a href="https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html">CNBC</a> · <a href="https://www.nytimes.com/2026/12/05/us/politics/ratcliffe-cia-alice-huang-chinese-intelligence.html?unlocked_article_code=1.V1E.OOw7.eHVhcE2628Mc&amp;amp;smid=url-share">The New York Times</a> · <a href="https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi">The New Republic</a></p>
+<h4>Las cuentas de OpenAI no terminan de cuadrar</h4>
+<p>Las filtraciones previas a su salida a bolsa hablan de un gasto muy por encima de lo que ingresa y de unos ingresos estancados, y la preocupación ya se nota en SoftBank, uno de sus grandes inversores.<br><a href="https://wwwhatsnew.com/2026/12/06/openai-gasto-45000-millones-ingresos-estancados-salida-bolsa/">wwwhatsnew</a> · <a href="https://www.xataka.com/opinion/openai-tiene-mala-pinta">Xataka</a> · <a href="https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/">MLQ</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/softbank-credit-risk-hits-highest-since-2009-on-openai-woes">Bloomberg</a></p>
+<h4>YouTube deja sin suscripciones a la música hecha solo con IA</h4>
+<p>Las canciones generadas por completo con IA dejan de cobrar de Premium y Music, aunque siguen en la plataforma y pueden ganar dinero con la publicidad; Deezer y Tidal ya habían dado pasos parecidos.<br><a href="https://thenextweb.com/news/youtube-ai-music-subscription-royalties-voice-detection">The Next Web</a> · <a href="https://wwwhatsnew.com/2026/12/06/youtube-musica-ia-excluida-pagos-suscripciones/">wwwhatsnew</a> · <a href="https://www.muycomputer.com/2026/12/06/youtube-pone-coto-al-negocio-de-la-musica-generada-con-ia/">MuyComputer</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music">The Verge</a></p>
+<h4>Chrome pone fecha a millones de certificados</h4>
+<p>A partir del 15 de marzo de 2027, Chrome dejará de confiar en las autoridades de certificación con claves P-256, y las webs que dependan de ellas mostrarán un aviso de seguridad.<br><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google</a> · <a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/">BleepingComputer</a> · <a href="https://www.muycomputer.com/2026/12/06/chrome-pone-fecha-limite-a-millones-de-certificados-https/">MuyComputer</a> · <a href="https://computerhoy.20minutos.es/software/chrome-mostrara-una-advertencia-seguridad-millones-webs-si-no-se-actualizan-antes-marzo-2027_7070312_0.html">Computer Hoy</a></p>
+<h4>Apple estudia una tienda de agentes de IA</h4>
+<p>Según Mark Gurman, Apple ha debatido montar una App Store para agentes de IA, en plena carrera con OpenAI y Meta por ser el aparato donde vivan los agentes. Por ahora es un rumor.<br><a href="https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement">Bloomberg</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store">The Verge</a> · <a href="https://www.iclarified.com/104130/apple-considers-an-app-store-for-ai-agents-gurman">iClarified</a> · <a href="https://www.macrumors.com/2026/12/06/apple-not-fundamentally-rebuilding-ios/">MacRumors</a> · <a href="https://www.macrumors.com/2026/12/03/meta-considers-iphone-rival-and-smartwatch/">MacRumors</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2026-12-07-0e7997f7.mp3" length="8025061" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2026-12-07-ebc6d891.jpg"/>
+      <podcast:chapters url="https://catodo.es/episodios/2026-12-07-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Apertura"/>
+        <psc:chapter start="00:00:24.260" title="La NSA quiere ver primero los hallazgos sobre cifrado"/>
+        <psc:chapter start="00:03:07.060" title="Nvidia: Justicia habla tras las comparecencias"/>
+        <psc:chapter start="00:04:46.940" title="Las cuentas de OpenAI no terminan de cuadrar"/>
+        <psc:chapter start="00:06:06.060" title="YouTube deja sin suscripciones a la música hecha solo con IA"/>
+        <psc:chapter start="00:07:29.460" title="Chrome pone fecha a millones de certificados"/>
+        <psc:chapter start="00:08:58.100" title="Apple estudia una tienda de agentes de IA"/>
+        <psc:chapter start="00:10:13.420" title="Cierre"/>
+      </psc:chapters>
+      <itunes:duration>00:11:09</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>La NSA suma aliados, Huang ante el Senado y Bruselas frente a Meta</title>
       <link>https://catodo.es/episodios/2026-12-04.html</link>

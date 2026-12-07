@@ -1,0 +1,190 @@
+{
+  "fecha": "2026-12-07",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "La NSA quiere ver antes que nadie lo que descubren las IA sobre cifrado",
+      "resumen": "Según Reuters, con dos fuentes anónimas, Google, OpenAI y Anthropic han parado su investigación criptográfica con IA a petición de la NSA. La agencia estudia exigir habilitaciones de seguridad, limitar que los usuarios de IA comerciales busquen fallos de cifrado y ver antes que nadie los hallazgos. Es una propuesta y no se sabe si será norma. Según Axios, los laboratorios creen que podrían llegar a romper el cifrado con suficiente cálculo, y la NSA ha rechazado o frenado varios modelos sin publicar, sin que se sepa cuáles. OpenAI y Anthropic, en un comunicado conjunto, reconocen debilidades en parte de la criptografía de internet, niegan una amenaza inmediata y dicen que no afecta a los estándares poscuánticos del NIST, pero no dicen qué algoritmos. Opinión: preocupa que una agencia de espionaje decida en secreto qué modelos salen. Se recordó Dual EC, se citó a Soghoian (no se pueden monopolizar las matemáticas) y se señaló la contradicción de que los laboratorios dicen que frenar no sirve y aun así han frenado. Consejo: nada distinto, todo actualizado.",
+      "asuntos_abiertos": [
+        "Si la propuesta de la NSA se convierte en norma y quién la haría cumplir",
+        "Qué algoritmos concretos afectan los hallazgos de los laboratorios",
+        "Qué modelos ha frenado la NSA (Axios no lo dice)",
+        "Qué pasa con los investigadores europeos y fuera de Estados Unidos",
+        "Confirmación oficial de la pausa por parte de la NSA o de las empresas"
+      ],
+      "temas": [
+        "NSA",
+        "criptografía poscuántica",
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "Dual EC"
+      ]
+    },
+    {
+      "titulo": "Nvidia: Justicia habla tras las comparecencias",
+      "resumen": "El fiscal general Todd Blanche dijo el domingo en la ABC estadounidense que no ha visto pruebas de delito de Nvidia ni de Jensen Huang, y presentó a Nvidia como una empresa que colabora. Según TechCrunch, siguen las investigaciones sobre cómo llegan a China servidores con chips de Nvidia a través de intermediarios como Megaspeed; Blanche dice que Nvidia está en el foco por eso, no por delitos propios. Huang no tiene cargos. Se recordó que Warren quería remitir a Justicia el caso por presuntamente mentir al Congreso (Huang lo niega), y se planteó como opinión la falta de distancia entre Blanche, que fue abogado de Trump, y Trump, que defiende a Huang. Según CBS, el FBI investiga si Alice Huang, antigua directiva de Megaspeed, presuntamente actuó para un gobierno extranjero sin registrarse. Está investigada, no acusada, sin cargos; Pekín calificó el mes pasado de infundadas las acusaciones. Lutnick comparece en el Senado el jueves de la semana siguiente.",
+      "asuntos_abiertos": [
+        "Comparecencia de Howard Lutnick en el Senado a mediados de diciembre",
+        "Si Warren logra remitir el caso de Huang a Justicia",
+        "Evolución de la investigación del FBI sobre Alice Huang",
+        "Investigaciones sobre intermediarios como Megaspeed"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Todd Blanche",
+        "Alice Huang",
+        "Megaspeed",
+        "controles de exportación de chips"
+      ]
+    },
+    {
+      "titulo": "Las cuentas de OpenAI no terminan de cuadrar",
+      "resumen": "Según filtraciones a The Information y el Wall Street Journal, OpenAI gastará este año unos cuarenta y cinco mil millones de dólares más de lo que ingresa, y sus ingresos llevan un par de meses estancados, por debajo de lo esperado. La salida a bolsa se iría al año que viene. Según Bloomberg, el coste de asegurarse contra un impago de SoftBank está en su nivel más alto desde la crisis financiera. Dato de OpenAI: más o menos uno de cada doce usuarios semanales de ChatGPT paga. Matiz: son filtraciones, no cuentas auditadas, y las cifras oficiales llegarán con el folleto. Opinión: la factura puede acabar en el usuario (precios, límites, anuncios), con un enlace a los límites de los Dots en Plus.",
+      "asuntos_abiertos": [
+        "Publicación del folleto de la salida a bolsa de OpenAI con cifras oficiales",
+        "Si los ingresos vuelven a crecer",
+        "Situación financiera de SoftBank",
+        "Posibles subidas de precio, límites o anuncios en ChatGPT"
+      ],
+      "temas": [
+        "OpenAI",
+        "salida a bolsa de OpenAI",
+        "SoftBank",
+        "ChatGPT Plus",
+        "Dots de ChatGPT"
+      ]
+    },
+    {
+      "titulo": "YouTube deja sin suscripciones a la música hecha solo con IA",
+      "resumen": "YouTube deja de repartir el dinero de Premium y YouTube Music con las canciones generadas por completo con IA. No las borra y pueden ganar con publicidad. La música hecha con ayuda de IA sigue cobrando. Según The Next Web, detecta esas canciones combinando tecnología propia, declaraciones de los artistas y marcas de agua, y estrena una herramienta que busca voces que imitan a cantantes. Deezer ya etiqueta esta música y Tidal empieza el miércoles a retirar cerca de treinta millones de pistas. Dudas: dónde pone la raya, cuánto acierta el detector, cómo se reclama y si cambia según el país. Incoherencia: YouTube sigue ganando con la publicidad de esas canciones.",
+      "asuntos_abiertos": [
+        "Criterio y fiabilidad del detector de YouTube y forma de reclamar",
+        "Si la medida se aplica igual en España",
+        "Retirada de pistas de Tidal desde el 9 de diciembre",
+        "Si Spotify u otras plataformas siguen el mismo camino"
+      ],
+      "temas": [
+        "YouTube Music",
+        "música generada con IA",
+        "Tidal",
+        "Deezer",
+        "derechos de autor musicales"
+      ]
+    },
+    {
+      "titulo": "Chrome pone fecha a millones de certificados",
+      "resumen": "Desde el 15 de marzo de 2027, Chrome dejará de confiar en las autoridades de certificación con claves de curva elíptica P-256, y las webs afectadas mostrarán un aviso a pantalla completa. Según MuyComputer, más de una cuarta parte de los certificados nuevos de noviembre dependían de estas claves. Google lo justifica por la urgencia del paso a la criptografía poscuántica. Se señaló que Google es una de las empresas que, según Reuters, pararon su investigación; BleepingComputer dice que no está clara la relación. Encajaría con la sospecha de Filippo Valsorda sobre las curvas de 256 bits, pero nadie ha demostrado un ataque. Consejos para quien tiene una web y para quien navega. Opinión: Chrome actúa como árbitro de la web. En el cierre se habló de los certificados de árbol de Merkle que Google prepara para principios de año.",
+      "asuntos_abiertos": [
+        "Aplicación del corte el 15 de marzo de 2027 y cuántas webs migran a tiempo",
+        "Si la decisión tiene relación con los hallazgos de los laboratorios",
+        "Hipótesis de Valsorda sobre las curvas elípticas, sin confirmar",
+        "Llegada de los certificados de árbol de Merkle a principios de 2027"
+      ],
+      "temas": [
+        "Google Chrome",
+        "certificados HTTPS",
+        "curva elíptica P-256",
+        "Filippo Valsorda",
+        "certificados de árbol de Merkle"
+      ]
+    },
+    {
+      "titulo": "Apple estudia una tienda de agentes de IA",
+      "resumen": "Rumor: según Mark Gurman (Bloomberg), recogido por The Verge y otros, Apple ha debatido una App Store para agentes de IA, con la idea de que una app instale su agente al descargarla. Según MacRumors, Craig Federighi se resiste a rehacer iOS desde cero. Según Gurman, la App Store deja a Apple más de veinte mil millones de dólares al año, y los agentes amenazan ese negocio. Contexto: OpenAI con los Dots y Meta con Muse, que según Andrew Bosworth no descarta un móvil o un reloj. En Europa, la Ley de Mercados Digitales y el retraso de la IA de Apple: habrá que ver si llegaría a España. Hubo un chiste: más agentes que Matrix.",
+      "asuntos_abiertos": [
+        "Si Apple anuncia la tienda de agentes, quizá en la WWDC",
+        "Si la Ley de Mercados Digitales obligaría a abrir una tienda de agentes",
+        "Aparato de Meta para Muse",
+        "Cambios en iOS para los agentes"
+      ],
+      "temas": [
+        "Apple",
+        "App Store",
+        "Mark Gurman",
+        "Craig Federighi",
+        "Ley de Mercados Digitales",
+        "Meta Muse"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Un directivo despedido usó Claude para copiar todo el código de la startup danesa Float",
+      "candidata": 5,
+      "motivo": "Es una exclusiva de Bloomberg (no legible) que The Next Web solo resume, así que no hay una segunda fuente independiente. Hay acusaciones contra una persona identificable y toca de lleno un producto de Anthropic. Entra si aparece más cobertura legible (por ejemplo, prensa danesa) y la versión del acusado o el estado judicial, siempre con «presuntamente».",
+      "resumen": "Según Bloomberg, el antiguo director técnico de Float usó un agente de Anthropic para copiar el código fuente de la empresa y ocultarlo. El caso plantea cómo la IA puede agravar las amenazas internas.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/features/2026-12-03/anthropic-s-claude-helped-in-an-insider-plot-to-steal-code-from-a-danish-startup?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NjI5NjI1OSwiZXhwIjoxNzk2OTAxMDU5LCJhcnRpY2xlSWQiOiJUUEdEWTNLSVVQU0UwMCIsImJjb25uZWN0SWQiOiI1RTgwNzAzQzhERTM0N0Q4QTY4RkNGM0EwQUZGQjFCQiJ9.g6WuAfRjxrd31qdDKD9mQboML5jefP8K-Xzbj9oCims&amp;leadSource=article-gifting",
+        "https://thenextweb.com/news/float-claude-code-insider-codebase-theft-bloomberg"
+      ]
+    },
+    {
+      "titulo": "Jaan Tallinn, inversor de Anthropic, pide parar el entrenamiento de IA",
+      "candidata": 11,
+      "motivo": "Son declaraciones a la BBC sin una decisión detrás. Encaja en una pieza sobre la seguridad de la IA, junto con el retraso del preentrenamiento de Anthropic (1 de diciembre) o con su entrada en el Nasdaq 100 (pendiente, hacia el 21 de diciembre; la URL de The Next Web sugiere que lo menciona).",
+      "resumen": "El cofundador de Skype dijo en la BBC que hay que detener el entrenamiento de IA y avisó del riesgo de extinción si no se controla.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMikgJBVV95cUxNb28talBVV1hObnZWRmU2cXpGR2k5NEZIV0s0T2cwYU10RzRwemRfRG1IYmtZQTB4UUU4dVZkcTJPS0RzSXV1OF9nUUcwQk5vakxmM0JERGo0dGFwekxnSFpjZmdUaFlUemM5dXV4YkpkZUFKU0Q2a2hscmtKRVd4bjZEbWdtU3hxUlZMYlYwMlI1WTFjb0dGWE9XQ0ZnSU56VGFOR2NQdmgtaGpiRDJ3ZGs4VUhoSExUM1hLcEU0VVVZbHFDX1NGV2xNbEkzX3hFWjIycGxRRWxKUktCT3hWY3hnekQ0a24xOEhPZlIyY1dlMG9jYzRlMF82c3I2M01UUlVudlU2elJZTFZSTnluQm5R0gGsAkFVX3lxTE5UYUFFQ0hqb0Q1RzFhN1BKeWt4cnQtYXRRUHNTS2VSN21la3RtSlJySERDSXNwZFpMMWk5TGZnakZSem1udGpSbFlYbXp3b3BMV1NpTGphN0JuN3J3ZEtwTFVidndTbnVneUplX0ItZVN5QjFzN2ZBT2hqWWl5NHpmeFRqNDl6RXRsRnJKZ3FWUU84QnUwSVNHdkZZTzZUbXY4blEzQWY2Ym5tdzV6MjNtRXVXWFA5QmFxT0ZpazdiZDBPVHk4ODFRRHR5UWpFbTl4ZWQyYW9xT2d0cnJlZ0xLbHV3enRQU21LanBLR2l3VEpGcmd2aE9SXzlPdjloUmxsQnJLTHR2a3NnNTRuZzdxbXZsVjRkZkc5cnBZN2lNYWYwM1VRUWRmV25mYg?oc=5",
+        "https://thenextweb.com/news/tallinn-ai-training-moratorium-anthropic-pacing-nasdaq-100"
+      ]
+    },
+    {
+      "titulo": "Muere James T. Russell, el inventor no reconocido del CD",
+      "candidata": 9,
+      "motivo": "Las dos fuentes (NYT y The Verge) no se pueden leer con IA. Si la recoge un medio legible, es un dato de cierre perfecto, que enlaza con el controlador de grabación de discos del 4 de diciembre y con la música.",
+      "resumen": "Ideó en los sesenta la grabación digital de música leída con luz y nunca se le reconoció como inventor del CD. Ha muerto a los 95 años.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.nytimes.com/2026/12/06/science/james-russell-dead.html",
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTFBrTThucmpTaGVkZWYzOUVSMlJaUGYtOTJXRzEySGluRWRya2c1cEI2OHhoa1hRVHk0WGptdjhPa1MtTWMyRVFEa0ZGUVZZRHFlanVrN2xueTdiV0tsaDdIZGloTS1ORlVySGw1cWFyM0NqYk8w?oc=5",
+        "https://www.theverge.com/tech/1051076/the-uncredited-father-of-the-cd-has-died"
+      ]
+    },
+    {
+      "titulo": "Anthropic entrará en el Nasdaq 100",
+      "motivo": "Sigue pendiente desde el 4 de diciembre. Bloomberg y CNBC no se pueden leer. The Next Web podría recogerlo (ver la candidata de Tallinn). Entra cerca del 21 de diciembre, sin hacer publicidad.",
+      "resumen": "Anthropic se incorporará al índice gracias a las reglas que aceleran la entrada de las empresas recién salidas a bolsa.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Tesla y SpaceX todavía no han cerrado su fusión",
+      "motivo": "Entra el día que se anuncie o se descarte. Según CNBC (no legible), quieren anunciarlo antes de Navidad. TechCrunch sí es legible.",
+      "resumen": "En la junta de Tesla, Robyn Denholm dijo que no hay acuerdo de fusión con SpaceX y que no pueden garantizar que lo haya.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Apple y OpenAI endurecen su guerra judicial por secretos de hardware",
+      "motivo": "Sigue pendiente. Exige mucho cuidado con las acusaciones contra personas con nombre y apellidos: entra un día con hueco, con «presuntamente» y las dos versiones.",
+      "resumen": "Apple y OpenAI se acusan mutuamente de robo de secretos comerciales.",
+      "anunciar": false
+    },
+    {
+      "titulo": "DoorDash sufre un hackeo en el que se usaron herramientas de IA",
+      "motivo": "Solo se puede leer Android Authority y no afecta a España. Puede entrar en una pieza sobre ataques con ayuda de IA (Canadá, ARTEX) si aparece más cobertura legible.",
+      "resumen": "Unos atacantes usaron IA para acceder a direcciones y datos de contacto de usuarios de EEUU, Canadá, Australia y Nueva Zelanda.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Ganadores de los App Store Awards 2026",
+      "motivo": "Es un tema ligero con fuentes legibles (9to5Mac, MacRumors y Hipertextual). Puede servir de recomendación de cierre otro día.",
+      "resumen": "(Not Boring) Camera, una cámara que rehúye la IA, es la app del año para iPhone. El juego del año no está optimizado para el iPhone Duo.",
+      "anunciar": false
+    },
+    {
+      "titulo": "La subasta de recuerdos de videojuegos de GameStop llega a los 100 millones",
+      "motivo": "Es curiosa y tiene fuentes legibles (Tom's Hardware y CBS). Va bien para un día flojo o como dato de cierre.",
+      "resumen": "GameStop subasta en eBay la colección Game Informer Vault, de 14.000 objetos, y los antiguos redactores de la revista están enfadados.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-07T05:24",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

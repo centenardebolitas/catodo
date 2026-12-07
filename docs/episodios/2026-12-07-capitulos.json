@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 24.26,
+      "title": "La NSA quiere ver primero los hallazgos sobre cifrado"
+    },
+    {
+      "startTime": 187.06,
+      "title": "Nvidia: Justicia habla tras las comparecencias"
+    },
+    {
+      "startTime": 286.94,
+      "title": "Las cuentas de OpenAI no terminan de cuadrar"
+    },
+    {
+      "startTime": 366.06,
+      "title": "YouTube deja sin suscripciones a la música hecha solo con IA"
+    },
+    {
+      "startTime": 449.46,
+      "title": "Chrome pone fecha a millones de certificados"
+    },
+    {
+      "startTime": 538.1,
+      "title": "Apple estudia una tienda de agentes de IA"
+    },
+    {
+      "startTime": 613.42,
+      "title": "Cierre"
+    }
+  ]
+}
