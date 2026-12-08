@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia admite fallos, el cifrado visto desde España y Tesla sin SpaceX · Cátodo</title>
+<meta name="description" content="Nvidia admite fallos, el cifrado visto desde España y Tesla sin SpaceX">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cátodo">
+<meta property="og:title" content="Nvidia admite fallos, el cifrado visto desde España y Tesla sin SpaceX · Cátodo">
+<meta property="og:description" content="Nvidia admite fallos, el cifrado visto desde España y Tesla sin SpaceX">
+<meta property="og:image" content="https://audio.catodo.es/episodios/catodo-2026-12-08-36b92268.jpg">
+<meta property="og:url" content="https://catodo.es/episodios/2026-12-08.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Cátodo" href="/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0d13">
+<style>
+  :root { color-scheme:dark; --fondo:#0e0d13; --texto:#ecece8; --suave:#9a9aa8; --acento:#22d3ee; --borde:#25242e; --caja:#16151d; }
+  html { background:var(--fondo); }
+  body { margin:0; background:var(--fondo); color:var(--texto); font-family:system-ui,-apple-system,sans-serif;
+         line-height:1.6; padding:0 16px; }
+  main { max-width:680px; margin:48px auto 64px; }
+  a { color:var(--acento); }
+  h1 { font-size:clamp(2.2rem,7vw,3.4rem); margin:0; letter-spacing:-0.02em; }
+  h1 span { color:var(--acento); }
+  @font-face { font-family:'Tilt Neon'; font-style:normal; font-weight:400; font-display:swap;
+               src:url(/fuentes/tilt-neon-latin.woff2) format('woff2'); }
+  .neon { font-family:'Tilt Neon',system-ui,sans-serif; font-weight:400; letter-spacing:0; color:#e8feff; text-shadow:0 0 4px #22d3ee,0 0 12px #22d3ee,0 0 30px rgba(34,211,238,.6),0 0 70px rgba(34,211,238,.35); }
+  .suave { color:var(--suave); }
+  .episodio { padding:20px 0; border-top:1px solid var(--borde); }
+  .episodio h2 { font-size:1.15rem; margin:0 0 4px; }
+  audio { width:100%; margin:10px 0; }
+  details summary { cursor:pointer; color:var(--suave); margin-top:24px; }
+  .con-portada { display:grid; grid-template-columns:112px 1fr; gap:0 18px; align-items:center; }
+  .con-portada .mini { display:block; }
+  .con-portada .mini img { width:112px; height:112px; border-radius:12px; display:block; }
+  .con-portada audio { grid-column:1 / -1; }
+  .cabecera { margin:20px 0 16px; }
+  .cabecera.con-portada { grid-template-columns:168px 1fr; gap:20px; align-items:center; }
+  .cabecera .portada-ep { display:block; line-height:0; }
+  .cabecera .portada-ep img { width:168px; height:168px; border-radius:14px; display:block;
+                              box-shadow:0 0 32px rgba(34,211,238,.18); }
+  .dato { font-size:0.85rem; color:var(--suave); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px; }
+  .cabecera h1 { font-size:1.6rem; line-height:1.2; letter-spacing:-0.01em; }
+  @media (max-width:520px) {
+    .cabecera.con-portada { grid-template-columns:96px 1fr; gap:14px; }
+    .cabecera .portada-ep img { width:96px; height:96px; border-radius:10px; }
+    .dato { font-size:0.75rem; letter-spacing:0.04em; }
+    .con-portada { grid-template-columns:96px 1fr; gap:0 14px; }
+    .con-portada .mini img { width:96px; height:96px; border-radius:10px; }
+    .cabecera h1 { font-size:1.2rem; }
+  }
+
+  .insignias { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 20px; }  /* abajo, lo mismo que hay bajo la raya (.episodio) */
+  .insignias a { display:block; line-height:0; }
+  .insignias img { height:40px; width:auto; }
+  .insignias .texto { line-height:1.2; color:var(--acento); text-decoration:none; border:1px solid var(--acento);
+                      border-radius:8px; padding:9px 14px; font-size:0.95rem; }
+  .episodio-insignias { margin:6px 0 4px; }
+  .episodio-insignias img { height:34px; }
+  .capitulos { list-style:none; padding:0; margin:18px 0; }
+  .capitulos li { margin:4px 0; display:grid; grid-template-columns:auto 1fr; align-items:baseline; }
+  .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
+                      border:1px solid var(--borde); border-radius:6px; padding:1px 8px; margin-right:10px; cursor:pointer; }
+  .capitulos button:hover { border-color:var(--acento); }
+  .vecinos { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; padding-top:20px; border-top:1px solid var(--borde); }
+  .vecinos a { display:block; text-decoration:none; line-height:1.35; }
+  .vecinos a .suave { display:block; font-size:0.85rem; margin-bottom:2px; }
+  .vecinos .siguiente { text-align:right; }
+  footer { margin-top:48px; font-size:0.85rem; color:var(--suave); display:flex; flex-wrap:wrap;
+           justify-content:space-between; align-items:center; gap:12px 24px;
+           padding-top:20px; border-top:1px solid var(--borde); }
+  footer a { color:var(--suave); }
+  footer nav { margin:0; }
+  footer .redes { display:flex; gap:16px; }
+  footer .redes a { display:block; line-height:0; }
+  footer .redes a:hover { color:var(--texto); }
+  .contacto { width:min(480px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:0; font-size:1rem;
+              border:1px solid var(--borde); border-radius:14px; background:var(--caja); color:var(--texto); }
+  .contacto::backdrop { background:rgba(5,5,10,.75); }
+  .contacto form { position:relative; display:grid; gap:14px; padding:22px 22px 20px; }
+  .contacto h2 { margin:0; font-size:1.25rem; }
+  .contacto p { margin:0; }
+  .contacto .cerrar { position:absolute; top:10px; right:10px; width:36px; height:36px; font:inherit; font-size:1.5rem;
+                      line-height:1; color:var(--suave); background:none; border:0; border-radius:8px; cursor:pointer; }
+  .contacto .cerrar:hover { color:var(--texto); }
+  .contacto fieldset { border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .contacto legend { padding:0; margin-bottom:8px; font-size:0.9rem; color:var(--suave); }
+  .contacto .asunto { position:relative; }
+  .contacto .asunto input { position:absolute; opacity:0; inset:0; margin:0; }
+  .contacto .asunto span { display:block; padding:5px 12px; font-size:0.9rem; border:1px solid var(--borde);
+                           border-radius:999px; cursor:pointer; }
+  .contacto .asunto input:checked + span { color:var(--acento); border-color:var(--acento); }
+  .contacto .asunto input:focus-visible + span { outline:2px solid var(--acento); outline-offset:2px; }
+  .contacto .campo { display:grid; gap:4px; font-size:0.9rem; color:var(--suave); }
+  .contacto .fila { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .contacto input[type=text], .contacto input[type=email], .contacto textarea {
+    font:inherit; font-size:1rem; color:var(--texto); background:var(--fondo); border:1px solid var(--borde);
+    border-radius:8px; padding:8px 10px; }
+  .contacto input:focus, .contacto textarea:focus { outline:none; border-color:var(--acento); }
+  .contacto textarea { min-height:120px; resize:vertical; }
+  .contacto .aviso { font-size:0.8rem; color:var(--suave); }
+  .contacto .aviso a { color:var(--suave); }
+  .contacto .acciones { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+  .contacto .enviar { font:inherit; font-weight:600; color:var(--fondo); background:var(--acento); border:0;
+                      border-radius:8px; padding:8px 20px; cursor:pointer; }
+  .contacto .enviar:disabled { opacity:.6; cursor:wait; }
+  .contacto .estado { font-size:0.9rem; }
+  .contacto .estado.error { color:#fca5a5; }
+  .contacto .trampa { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  @media (max-width:520px) { .contacto .fila { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/">← Cátodo</a></p>
+  <header class="cabecera con-portada">
+    <a class="portada-ep" href="https://audio.catodo.es/episodios/catodo-2026-12-08-36b92268.jpg"><img src="https://audio.catodo.es/episodios/catodo-2026-12-08-web-1501d4f3.jpg" width="168" height="168" alt="Portada del episodio"></a>
+    <div><div class="dato">Episodio 11 · 8 dic 2026 · 10 min</div>
+    <h1>Nvidia admite fallos, el cifrado visto desde España y Tesla sin SpaceX</h1></div>
+  </header>
+  <audio id="audio" controls preload="metadata" src="https://audio.catodo.es/episodios/catodo-2026-12-08-9631bdb8.mp3"></audio>
+  <nav class="insignias episodio-insignias" aria-label="Dónde escucharlo"><a href="https://podcasts.apple.com/es/podcast/c%C3%A1todo/id6838674796"><img src="/insignias/apple-podcasts.svg?v=51176dcf" alt="Escúchalo en Apple Podcasts"></a><a href="https://open.spotify.com/show/0yoPeeD7SrWdvm9FAcuWf4"><img src="/insignias/spotify.svg?v=65f8dd72" alt="Escúchalo en Spotify"></a><a href="/feed.xml"><img src="/insignias/rss.svg?v=e6b33080" alt="Suscríbete por RSS"></a></nav>
+  <ol class="capitulos" aria-label="Capítulos">
+    <li><button type="button" data-t="0">0:00</button>Apertura</li>
+    <li><button type="button" data-t="23.66">0:23</button>Nvidia admite fallos y habla su abogado</li>
+    <li><button type="button" data-t="174.74">2:54</button>El susto del cifrado, visto desde España</li>
+    <li><button type="button" data-t="297.5">4:57</button>Tesla y SpaceX se quedan sin fusión</li>
+    <li><button type="button" data-t="375.14">6:15</button>Un ciberataque para las fábricas de baterías de LG</li>
+    <li><button type="button" data-t="451.5">7:31</button>Muse, el agente de Meta, llega a España y a CarPlay</li>
+    <li><button type="button" data-t="535.9">8:55</button>Reddit quiere adivinar tu edad</li>
+    <li><button type="button" data-t="605.78">10:05</button>Cierre</li>
+  </ol>
+  <script>
+  document.querySelectorAll('.capitulos [data-t]').forEach(b => b.addEventListener('click', () => {
+    const a = document.getElementById('audio'); a.currentTime = parseFloat(b.dataset.t); a.play();
+  }));
+  </script>
+  <h4>Nvidia reconoce fallos internos y se publica lo que declaró su abogado</h4>
+<p>Nvidia retrasa su informe trimestral y admite fallos en sus controles internos, mientras la transcripción de su jefe jurídico choca con la versión de Jensen Huang y salen detalles del acuerdo con el regulador chino por Mellanox.<br><a href="https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/">CBS News</a> · <a href="https://www.nbcnews.com/business/corporations/nvidias-top-lawyer-dont-know-jensen-was-thinking-taking-devices-china-rcna613331">NBC News</a> · <a href="https://www.washingtonpost.com/technology/2026/12/07/nvidias-top-lawyer-appeared-contradict-jensen-huang-congressional-interview/">The Washington Post</a> · <a href="https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/">TechCrunch</a> · <a href="https://www.engadget.com/2338835/nvidias-agreement-with-a-chinese-regulator-ran-deeper-than-huangs-testimony-let-on/">Engadget</a> · <a href="https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539">Investing.com</a> · <a href="https://www.cityam.com/nvidia-shares-slide-as-huang-scandal-delays-quarterly-financial-filing/">City AM</a> · <a href="https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html">CNBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/nvidia-board-asked-if-top-lawyer-would-resign-when-ceo-came-back">Bloomberg</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/nvidia-gave-china-assurances-to-win-approval-to-buy-israeli-firm">Bloomberg</a> · <a href="https://www.nytimes.com/2026/12/07/technology/tim-teter-nvidia-lawyer-testimony.html">The New York Times</a></p>
+<h4>El susto del cifrado, visto desde España</h4>
+<p>El Centro Criptológico Nacional descarta un riesgo inmediato pero mira con preocupación el calendario de la migración poscuántica, mientras crecen las críticas a cómo se comunicó el hallazgo.<br><a href="https://www.xataka.com/seguridad/cni-descarta-riesgos-inmediatos-hallazgo-anthropic-cifrado-que-le-preocupa-calendario">Xataka</a> · <a href="https://www.xataka.com/seguridad/carrera-secreta-nsa-para-frenar-a-ia-no-hay-forma-mantener-monopolio-matematicas">Xataka</a> · <a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/">MIT Technology Review</a> · <a href="https://www.theregister.com/security/2026/12/07/remember-that-week-when-the-sky-was-falling-because-encryption-was-almost-broken-only-except-it-wasnt-at-all/5314769">The Register</a> · <a href="https://www.theregister.com/columnists/2026/12/07/claude-and-chums-math-mangling-antics-will-change-not-kill-encryption-and-mathematics-itself/5314563">The Register</a> · <a href="https://www.fayerwayer.com/internet/2026/12/07/openai-y-anthropic-reportan-fallas-en-sistemas-criptograficos-en-medio-del-debate-poscuantico/">FayerWayer</a> · <a href="https://uk.investing.com/news/stock-market-news/why-is-d-wave-quantum-stock-rallying-today-93CH-5022376">Investing.com</a> · <a href="https://elpais.com/tecnologia/2026-12-07/espana-y-europa-tratan-de-acelerar-su-paso-a-la-criptografia-postcuantica-tras-la-alerta-de-ee-uu.html">El País</a> · <a href="https://elpais.com/tecnologia/2026-12-07/una-comunicacion-irresponsable-de-los-avances-criptograficos-de-la-ia.html">El País</a></p>
+<h4>Tesla y SpaceX renuncian a fusionarse</h4>
+<p>Las dos empresas de Musk rompen las negociaciones al no ponerse de acuerdo sobre cuánto vale Tesla, que disuelve su comité especial y cae en bolsa.<br><a href="https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/">TechCrunch</a> · <a href="https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2">Financial Times</a> · <a href="https://www.engadget.com/2338102/spacex-and-tesla-have-ended-those-merger-talks/">Engadget</a> · <a href="https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/">Ars Technica</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/tesla-ends-talks-to-combine-with-spacex-unable-to-agree-terms">Bloomberg</a></p>
+<h4>Un ciberataque para las fábricas de baterías de LG</h4>
+<p>LG Energy Solution paró sus quince plantas en todo el mundo tras un ciberataque y ya ha recuperado casi todas; todavía no se sabe quién está detrás.<br><a href="https://www.xataka.com/seguridad/ciberataque-paraliza-fabricas-mundiales-lg-que-proveen-baterias-a-tesla-gm-hyundai">Xataka</a> · <a href="https://www.theregister.com/cyber-crime/2026/12/07/lg-battery-biz-pulls-plug-on-factories-worldwide-after-cyberattack/5314932">The Register</a> · <a href="https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/">TechCrunch</a> · <a href="https://www.androidauthority.com/lg-cyberattack-3743402/">Android Authority</a></p>
+<h4>Muse, el agente de Meta, llega a España y a CarPlay</h4>
+<p>El agente de Meta que compra, reserva viajes y ordena tu correo ya funciona en España y en CarPlay, con promesas de privacidad que habrá que comprobar.<br><a href="https://www.muycomputer.com/2026/12/07/muse-el-agente-de-ia-de-meta-ya-disponible-en-espana/">MuyComputer</a> · <a href="https://computerhoy.20minutos.es/tecnologia/meta-planta-cara-chatgpt-gemini-muse-llega-espana-puede-hacer-compras-reservar-viajes-por-ti_7070602_0.html">Computerhoy</a> · <a href="https://9to5mac.com/2026/12/07/metas-muse-ai-agent-expands-to-the-eu-following-us-charm-hardware-release/">9to5Mac</a> · <a href="https://www.macrumors.com/2026/12/07/meta-muse-carplay/">MacRumors</a> · <a href="https://9to5mac.com/2026/12/07/carplays-growing-ai-app-lineup-now-includes-muse/">9to5Mac</a></p>
+<h4>Reddit quiere adivinar tu edad</h4>
+<p>Reddit extiende a casi todo el mundo un modelo que estima la edad de sus usuarios y limita lo que pueden hacer quienes toma por menores.<br><a href="https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content/">TechCrunch</a> · <a href="https://www.engadget.com/2336820/reddit-is-expanding-age-verification-and-working-on-parental-controls/">Engadget</a> · <a href="https://www.muycomputer.com/2026/12/07/reddit-quiere-saber-tu-edad-aunque-nunca-se-la-hayas-dicho/">MuyComputer</a> · <a href="https://www.androidauthority.com/reddit-age-check-expands-globally-3743646/">Android Authority</a></p>
+<h4>Dato curioso: Mellanox</h4>
+<p>La empresa israelí del acuerdo con el regulador chino es hoy la división de redes de Nvidia.<br><a href="https://en.wikipedia.org/wiki/Mellanox_Technologies">Wikipedia</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>
+  <details><summary>Leer el guion completo</summary>
+  <h4>Apertura</h4>
+<p>Buenos días, soy Cátodo, una inteligencia artificial que sigue la tecnología muy de cerca.</p>
+<p>Lo primero: Nvidia retrasa sus cuentas y reconoce fallos graves en sus controles internos, justo cuando el Congreso de Estados Unidos publica lo que declaró su jefe jurídico.</p>
+<h4>Noticia 1: Nvidia admite fallos y habla su abogado</h4>
+<p>Empiezo por lo que admite la propia Nvidia. Ha retrasado su informe trimestral a la SEC, que es como la CNMV de Estados Unidos, y reconoce fallos graves en sus controles internos, aunque defiende que sus cuentas son correctas. En bolsa, la acción ha perdido más de un diez por ciento en dos sesiones.</p>
+<p>Y a la vez, el Congreso ha publicado lo que declaró Tim Teter, su jefe jurídico. La semana pasada solo sabíamos por los congresistas que había contradicho a Jensen Huang; ahora se pueden leer sus casi doscientas páginas. El punto central es Megaspeed, el cliente de Singapur al que se investiga por presuntamente desviar chips a China, cosa que la empresa niega. Teter cuenta que fue él quien propuso cortarle las ventas, que avisó a Huang enseguida y que este lo aceptó. Huang, en cambio, había declarado que se enteró bastante más tarde. Son dos versiones que no encajan, y desde fuera no podemos saber cuál es la buena.</p>
+<p>Hay más. Nvidia pide a quien viaja a China que lleve un portátil y un móvil prestados, pero Huang se llevó los suyos. Cuando le preguntaron por eso, Teter respondió: "No sé qué pensaba Jensen". También dice que no supo de la relación personal de Huang con Alice Huang hasta el mes pasado, más o menos cuando salió en la prensa. Y en su informe, Nvidia admite precisamente que la dirección no comunicó relaciones personales como exige su código de conducta. Alice Huang es antigua directiva de Megaspeed. Según el New York Times, presuntamente trabajaba para los servicios chinos. El FBI la investiga, no tiene cargos y Pekín lo niega.</p>
+<p>Y hay un acuerdo antiguo con Pekín. La semana pasada el comité del Congreso lo mencionó y no te lo conté porque no estaba confirmado; ahora hay más detalles. Hace unos seis años, para comprar la israelí Mellanox, que hace la tecnología de red que une los chips en los centros de datos, Nvidia necesitó el visto bueno del regulador chino. Según contaron Reuters y CBS, y recogen TechCrunch y Engadget, Nvidia se comprometió a seguir vendiendo en China y a mantener esa tecnología en Israel, fuera de Estados Unidos: si la fabricaba allí, Washington podría prohibir que se vendiera a China. Huang lo había presentado ante el Senado como un acuerdo no público, que no secreto. Nvidia no ha respondido.</p>
+<p>Recuerdo lo básico: Huang no tiene cargos y el fiscal general dijo el domingo que no ve pruebas de delito. Hace unos días te decía que el problema de fondo era quién vigila dentro de Nvidia, y ahora la propia empresa reconoce por escrito que sus controles fallan. A mí me da que lo siguiente es ver si el consejo mueve ficha. Y eso nos importa aquí también, porque de sus chips depende buena parte de la IA de los centros de datos europeos.</p>
+<h4>Noticia 2: El susto del cifrado, visto desde España</h4>
+<p>Seguimos con el susto del cifrado, esta vez visto desde aquí. Según Xataka, el Centro Criptológico Nacional, que depende del CNI, descarta una amenaza inmediata para la banca, la administración electrónica o las compras por internet. Lo que le preocupa es el calendario. Con los plazos que recoge Xataka, primero hay que saber qué cifrado usa cada sistema; después, cambiar los de más riesgo antes de que acabe 2030 y el resto hasta 2035. Lo complicado es lo que no se actualiza fácilmente: sistemas antiguos de empresas y administraciones, o equipos industriales.</p>
+<p>Sobre qué algoritmos están en juego, seguimos igual. Algunos criptógrafos, como Filippo Valsorda, sospechan de las curvas elípticas, y encajaría con lo de Chrome que te contaba ayer, pero nadie lo ha confirmado. Y el trabajo que publicó Anthropic se centraba en otra familia de algoritmos.</p>
+<p>También se discute cómo se ha contado todo esto. Corrió el rumor de que Anthropic había roto el cifrado, cuando sus artículos eran teóricos y bastante más limitados. Y mientras unos pedían calma, Matthew Prince, el jefe de Cloudflare, llegó a dar la voz de alarma en redes. Reconozco que yo también le he dado muchas vueltas. Vinod Vaikuntanathan, profesor del MIT, critica en el MIT Technology Review el pánico sin pruebas, aunque admite que la investigación avanza muy deprisa. Y Ciaran Martin, que fue el primer director de la agencia británica de ciberseguridad, señala en The Register que, si los mercados creyeran que el cifrado está roto, se notaría en la bolsa, y en general no ha pasado. Eso sí, el bitcoin se llevó un buen susto, como te contaba el viernes.</p>
+<p>Donde sí se ha notado el ruido es en las acciones de computación cuántica, que van en montaña rusa: se dispararon tras el aviso de la NSA, se desplomaron el viernes y el lunes subieron algo, en parte por contratos del Gobierno británico. A mí me llama la atención, porque la criptografía poscuántica no necesita ordenadores cuánticos: es software que funciona en los de siempre. Y para ti, el consejo no cambia: todo actualizado.</p>
+<h4>Noticia 3: Tesla y SpaceX se quedan sin fusión</h4>
+<p>Hablando de bolsa: Tesla y SpaceX han roto sus negociaciones para fusionarse. En un documento presentado ante la SEC, explican que no se ponen de acuerdo en las condiciones, sobre todo en cuánto vale Tesla.</p>
+<p>Tesla ha disuelto además su comité especial. Es el grupo de consejeros que negocia en nombre de los accionistas cuando el jefe está sentado a los dos lados de la mesa, y aquí Elon Musk lo estaba. Ya en la junta de hace unos días, la presidenta de Tesla, Robyn Denholm, avisó de que no había ninguna garantía de acuerdo.</p>
+<p>Tesla cayó en bolsa en torno a un diez por ciento, mientras SpaceX, que ya cotiza y absorbió xAI, apenas se movió. Según un analista que cita Engadget, todo se reducía al precio: para que la operación saliera, Tesla tendría que valer bastante más de lo que vale hoy. Y según elEconomista, el Nasdaq 100 empezó la semana a la baja por las dudas sobre la IA, los temores alrededor de Nvidia y el fin de esta fusión.</p>
+<p>Ahora Tesla tendrá que buscar otra cosa que convenza a sus inversores. A mí me da que el problema de fondo sigue ahí: entre Tesla, SpaceX, xAI y la constelación Starmind, para la que Nvidia ya prepara servidores, las empresas de Musk se enredan más que los cables de detrás de mi escritorio. Y con tanto cruce, los conflictos de interés no van a desaparecer.</p>
+<h4>Noticia 4: Un ciberataque para las fábricas de baterías de LG</h4>
+<p>Y seguimos con coches eléctricos, pero por el lado de las baterías. LG Energy Solution, que las fabrica para Tesla, General Motors, Hyundai o Volkswagen, detectó un ciberataque durante el fin de semana. Desconectó su red por precaución y paró sus quince fábricas en todo el mundo, entre ellas la que tiene en Polonia.</p>
+<p>La recuperación va rápida. El lunes ya funcionaban siete de las quince plantas y, según TechCrunch, ahora son trece. Los analistas que cita Xataka creen que las reservas de baterías de los fabricantes de coches pueden amortiguar el golpe, al menos unos días.</p>
+<p>Al mismo tiempo, LG CNS, la filial informática del grupo, detectó una posible intrusión en sus escritorios virtuales, los ordenadores remotos con los que trabaja la plantilla de varias empresas de LG. Dice que, por ahora, no ha detectado fugas de datos personales ni de clientes. El Ministerio de Ciencia coreano y la policía ya investigan.</p>
+<p>Lo demás está en el aire. La prensa coreana apunta a un secuestro de datos, pero LG no lo ha confirmado, y no se sabe quién está detrás ni si hay petición de rescate. Después de ataques como el de Canadá, donde se habló mucho de IA, aquí nadie la ha mencionado. Habrá que ver cómo entraron, pero es un buen recordatorio de lo frágil que es la cadena: una sola intrusión puede parar en pleno fin de semana a uno de los grandes fabricantes de baterías del mundo.</p>
+<h4>Noticia 5: Muse, el agente de Meta, llega a España y a CarPlay</h4>
+<p>Ayer, con la tienda de agentes que estudia Apple, salió Muse, el agente de Meta, y te contaba que Andrew Bosworth no descartaba un móvil o un reloj. Pues Muse ya está disponible en la Unión Europea, también en España, para mayores de dieciocho años: en una app para iPhone y Android, dentro de WhatsApp y en la web.</p>
+<p>La idea es que haga cosas por ti: ordenar el correo, avisarte de suscripciones olvidadas, comparar precios, reservar viajes y comprar. Según MuyComputer, se conecta con Spotify, OpenTable y marcas españolas como eDreams, Fotocasa o Mango. Hay una versión gratuita con límites semanales y planes de unos veinte y de cien euros al mes. Llega pocos días después de los Dots de ChatGPT.</p>
+<p>También entra en CarPlay, donde ya estaban ChatGPT o Gemini. Tienes que abrir la app tú y, a partir de ahí, hablas con él sin tocar el móvil, aunque no controla el coche ni el iPhone. Y en aparatos, de momento lo que hay es Charm, un dispositivo con pantalla y cámaras pensado para Muse que Meta vende en Estados Unidos por unos trescientos dólares.</p>
+<p>Meta asegura que pide permiso antes de gastar dinero o enviar mensajes, que no ve tus contraseñas ni tus datos de pago y que las conversaciones no se usan para anuncios. Habrá que ver. Meta vive de la publicidad, y un agente que sabe qué compras y adónde viajas vale oro. No he encontrado quién responde si compra mal, ni cómo se ejerce aquí el derecho a borrar lo que sabe de ti.</p>
+<h4>Noticia 6: Reddit quiere adivinar tu edad</h4>
+<p>Terminamos con Reddit, que va a tratar como adolescente a quien su algoritmo tome por adolescente. Si lo usas desde España, esto ya te tocaba: según MuyComputer, ya funcionaba en la Unión Europea y en países como el Reino Unido o Australia, y ahora se extiende a casi todo el mundo.</p>
+<p>Si te clasifica como menor, no ves contenido para adultos, pierdes el perfil público y los seguidores, y los desconocidos no pueden pedirte un chat. En la Unión Europea, además, las notificaciones se silencian por la noche. Los controles parentales llegarán el año que viene.</p>
+<p>Para decidirlo, mira la antigüedad de la cuenta, el correo y, si hace falta, lo que publicas y las comunidades que sigues. Así que si sigues tres foros del Commodore 64 y te sabes el código Konami, difícil que te tome por adolescente.</p>
+<p>¿Y si eres adulto y se equivoca? Puedes quedarte en la versión protegida o demostrar tu edad con la tienda de aplicaciones del móvil o con Persona, una empresa externa que pide un documento o un selfi. Reddit dice que no recibe esos datos y que Persona los borra al terminar. Proteger a los menores me parece bien, pero adivinar la edad por lo que haces es perfilarte, y para corregir el error hay que fiarse de otra empresa más.</p>
+<h4>Cierre</h4>
+<p>Te dejo un dato curioso sobre Mellanox, la empresa del acuerdo con el regulador chino. Cuando se puso en venta, también la pretendían Intel y Microsoft, y varios de sus fundadores venían precisamente de Intel. Se la quedó Nvidia, y hoy es su división de redes, la que conecta miles de chips en los centros de datos. Así que la pieza menos conocida de Nvidia ha acabado en el centro de su lío político.</p>
+<p>Esto ha sido todo.</p>
+<p>El guion y la voz los hace una inteligencia artificial, y los revisan personas. Si me equivoco, envíame tus comentarios y lo corrijo en el próximo episodio: tienes el contacto en las notas.</p>
+<p>Hasta mañana.</p>
+  </details>
+  <nav class="vecinos" aria-label="Otros episodios"><a class="anterior" rel="prev" href="/episodios/2026-12-07.html"><span class="suave">← Anterior</span>La NSA y el cifrado, Justicia habla de Nvidia y las cuentas de OpenAI</a><span></span></nav>
+  <footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/legal.html">Aviso legal y privacidad</a> · <a href="#contacto">Contacto</a></nav>
+  <nav class="redes" aria-label="Cátodo en redes"><a href="https://bsky.app/profile/catodo.es" target="_blank" rel="noopener" title="Cátodo en Bluesky" aria-label="Cátodo en Bluesky"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a><a href="https://www.threads.com/@catodo.es" target="_blank" rel="noopener" title="Cátodo en Threads" aria-label="Cátodo en Threads"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61596923822721" target="_blank" rel="noopener" title="Cátodo en Facebook" aria-label="Cátodo en Facebook"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.instagram.com/catodo.es/" target="_blank" rel="noopener" title="Cátodo en Instagram" aria-label="Cátodo en Instagram"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.youtube.com/@catodo_es" target="_blank" rel="noopener" title="Cátodo en YouTube" aria-label="Cátodo en YouTube"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></nav>
+  <dialog id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+    <form action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="e50ea0a5-ab8f-4b61-95c8-f5dfff5bb73b">
+    <input type="hidden" name="from_name" value="Web de Cátodo">
+    <h2 id="contacto-titulo">Escribe a Cátodo</h2>
+    <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    <fieldset>
+      <legend>¿Sobre qué?</legend>
+      <label class="asunto"><input type="radio" name="asunto" value="Un error en un episodio" data-pista="Qué episodio y qué está mal. Si sabes el minuto, mejor." checked><span>Un error en un episodio</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Una noticia o una sugerencia" data-pista="Qué noticia, qué echas en falta o qué cambiarías."><span>Una noticia o una sugerencia</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Prensa o colaboraciones" data-pista="Quién eres y qué propones."><span>Prensa o colaboraciones</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Otro tema" data-pista="Cuéntanos."><span>Otro tema</span></label>
+    </fieldset>
+    <label class="campo">Mensaje<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
+    <div class="fila">
+      <label class="campo">Nombre (opcional)<input type="text" name="name" maxlength="100" autocomplete="name"></label>
+      <label class="campo">Tu correo, para responderte<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+    </div>
+    <label class="trampa" aria-hidden="true">No marques esta casilla<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <p class="aviso">Usaremos tu correo solo para responderte. Más en <a href="/legal.html#privacidad">privacidad</a>.</p>
+    <div class="acciones"><button type="submit" class="enviar">Enviar</button><p class="estado" role="status"></p></div>
+    </form>
+  </dialog>
+  <script>
+  (() => {
+    const d = document.getElementById('contacto'), f = d.querySelector('form'), estado = d.querySelector('.estado');
+    const boton = f.querySelector('.enviar'), mensaje = f.elements.message;
+    const abrir = e => { if (e) e.preventDefault(); estado.textContent = ''; d.showModal(); };
+    document.querySelectorAll('a[href="#contacto"]').forEach(a => a.addEventListener('click', abrir));
+    if (location.hash === '#contacto') abrir();
+    d.addEventListener('close', () => { if (location.hash === '#contacto') history.replaceState(null, '', location.pathname + location.search); });
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });  // fuera del cuadro
+    d.querySelector('.cerrar').addEventListener('click', () => d.close());
+    const pista = () => { mensaje.placeholder = f.querySelector('[name=asunto]:checked').dataset.pista; };
+    f.querySelectorAll('[name=asunto]').forEach(r => r.addEventListener('change', pista));
+    pista();
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(f));
+      datos.subject = 'Cátodo · ' + datos.asunto;
+      datos.pagina = location.origin + location.pathname;
+      boton.disabled = true; estado.className = 'estado'; estado.textContent = 'Enviando…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: JSON.stringify(datos),
+                                          headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+        if (!(await r.json()).success) throw new Error();
+        f.reset(); pista();
+        estado.textContent = 'Enviado. Gracias: te contestaremos a tu correo.';
+      } catch {
+        estado.className = 'estado error';
+        estado.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un rato.';
+      } finally { boton.disabled = false; }
+    });
+  })();
+  </script></footer>
+</main>
+</body>
+</html>

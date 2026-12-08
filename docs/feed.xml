@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Mon, 07 Dec 2026 05:24:22 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 05:26:36 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -22,6 +22,45 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Nvidia admite fallos, el cifrado visto desde España y Tesla sin SpaceX</title>
+      <link>https://catodo.es/episodios/2026-12-08.html</link>
+      <guid isPermaLink="false">catodo-2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 05:26:36 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:23 Nvidia admite fallos y habla su abogado<br>2:54 El susto del cifrado, visto desde España<br>4:57 Tesla y SpaceX se quedan sin fusión<br>6:15 Un ciberataque para las fábricas de baterías de LG<br>7:31 Muse, el agente de Meta, llega a España y a CarPlay<br>8:55 Reddit quiere adivinar tu edad<br>10:05 Cierre</p>
+<h4>Nvidia reconoce fallos internos y se publica lo que declaró su abogado</h4>
+<p>Nvidia retrasa su informe trimestral y admite fallos en sus controles internos, mientras la transcripción de su jefe jurídico choca con la versión de Jensen Huang y salen detalles del acuerdo con el regulador chino por Mellanox.<br><a href="https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/">CBS News</a> · <a href="https://www.nbcnews.com/business/corporations/nvidias-top-lawyer-dont-know-jensen-was-thinking-taking-devices-china-rcna613331">NBC News</a> · <a href="https://www.washingtonpost.com/technology/2026/12/07/nvidias-top-lawyer-appeared-contradict-jensen-huang-congressional-interview/">The Washington Post</a> · <a href="https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/">TechCrunch</a> · <a href="https://www.engadget.com/2338835/nvidias-agreement-with-a-chinese-regulator-ran-deeper-than-huangs-testimony-let-on/">Engadget</a> · <a href="https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539">Investing.com</a> · <a href="https://www.cityam.com/nvidia-shares-slide-as-huang-scandal-delays-quarterly-financial-filing/">City AM</a> · <a href="https://www.cnbc.com/2026/12/07/nvidia-tim-teter-congress-jensen-huang.html">CNBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/nvidia-board-asked-if-top-lawyer-would-resign-when-ceo-came-back">Bloomberg</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/nvidia-gave-china-assurances-to-win-approval-to-buy-israeli-firm">Bloomberg</a> · <a href="https://www.nytimes.com/2026/12/07/technology/tim-teter-nvidia-lawyer-testimony.html">The New York Times</a></p>
+<h4>El susto del cifrado, visto desde España</h4>
+<p>El Centro Criptológico Nacional descarta un riesgo inmediato pero mira con preocupación el calendario de la migración poscuántica, mientras crecen las críticas a cómo se comunicó el hallazgo.<br><a href="https://www.xataka.com/seguridad/cni-descarta-riesgos-inmediatos-hallazgo-anthropic-cifrado-que-le-preocupa-calendario">Xataka</a> · <a href="https://www.xataka.com/seguridad/carrera-secreta-nsa-para-frenar-a-ia-no-hay-forma-mantener-monopolio-matematicas">Xataka</a> · <a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/">MIT Technology Review</a> · <a href="https://www.theregister.com/security/2026/12/07/remember-that-week-when-the-sky-was-falling-because-encryption-was-almost-broken-only-except-it-wasnt-at-all/5314769">The Register</a> · <a href="https://www.theregister.com/columnists/2026/12/07/claude-and-chums-math-mangling-antics-will-change-not-kill-encryption-and-mathematics-itself/5314563">The Register</a> · <a href="https://www.fayerwayer.com/internet/2026/12/07/openai-y-anthropic-reportan-fallas-en-sistemas-criptograficos-en-medio-del-debate-poscuantico/">FayerWayer</a> · <a href="https://uk.investing.com/news/stock-market-news/why-is-d-wave-quantum-stock-rallying-today-93CH-5022376">Investing.com</a> · <a href="https://elpais.com/tecnologia/2026-12-07/espana-y-europa-tratan-de-acelerar-su-paso-a-la-criptografia-postcuantica-tras-la-alerta-de-ee-uu.html">El País</a> · <a href="https://elpais.com/tecnologia/2026-12-07/una-comunicacion-irresponsable-de-los-avances-criptograficos-de-la-ia.html">El País</a></p>
+<h4>Tesla y SpaceX renuncian a fusionarse</h4>
+<p>Las dos empresas de Musk rompen las negociaciones al no ponerse de acuerdo sobre cuánto vale Tesla, que disuelve su comité especial y cae en bolsa.<br><a href="https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/">TechCrunch</a> · <a href="https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2">Financial Times</a> · <a href="https://www.engadget.com/2338102/spacex-and-tesla-have-ended-those-merger-talks/">Engadget</a> · <a href="https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/">Ars Technica</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-07/tesla-ends-talks-to-combine-with-spacex-unable-to-agree-terms">Bloomberg</a></p>
+<h4>Un ciberataque para las fábricas de baterías de LG</h4>
+<p>LG Energy Solution paró sus quince plantas en todo el mundo tras un ciberataque y ya ha recuperado casi todas; todavía no se sabe quién está detrás.<br><a href="https://www.xataka.com/seguridad/ciberataque-paraliza-fabricas-mundiales-lg-que-proveen-baterias-a-tesla-gm-hyundai">Xataka</a> · <a href="https://www.theregister.com/cyber-crime/2026/12/07/lg-battery-biz-pulls-plug-on-factories-worldwide-after-cyberattack/5314932">The Register</a> · <a href="https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/">TechCrunch</a> · <a href="https://www.androidauthority.com/lg-cyberattack-3743402/">Android Authority</a></p>
+<h4>Muse, el agente de Meta, llega a España y a CarPlay</h4>
+<p>El agente de Meta que compra, reserva viajes y ordena tu correo ya funciona en España y en CarPlay, con promesas de privacidad que habrá que comprobar.<br><a href="https://www.muycomputer.com/2026/12/07/muse-el-agente-de-ia-de-meta-ya-disponible-en-espana/">MuyComputer</a> · <a href="https://computerhoy.20minutos.es/tecnologia/meta-planta-cara-chatgpt-gemini-muse-llega-espana-puede-hacer-compras-reservar-viajes-por-ti_7070602_0.html">Computerhoy</a> · <a href="https://9to5mac.com/2026/12/07/metas-muse-ai-agent-expands-to-the-eu-following-us-charm-hardware-release/">9to5Mac</a> · <a href="https://www.macrumors.com/2026/12/07/meta-muse-carplay/">MacRumors</a> · <a href="https://9to5mac.com/2026/12/07/carplays-growing-ai-app-lineup-now-includes-muse/">9to5Mac</a></p>
+<h4>Reddit quiere adivinar tu edad</h4>
+<p>Reddit extiende a casi todo el mundo un modelo que estima la edad de sus usuarios y limita lo que pueden hacer quienes toma por menores.<br><a href="https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content/">TechCrunch</a> · <a href="https://www.engadget.com/2336820/reddit-is-expanding-age-verification-and-working-on-parental-controls/">Engadget</a> · <a href="https://www.muycomputer.com/2026/12/07/reddit-quiere-saber-tu-edad-aunque-nunca-se-la-hayas-dicho/">MuyComputer</a> · <a href="https://www.androidauthority.com/reddit-age-check-expands-globally-3743646/">Android Authority</a></p>
+<h4>Dato curioso: Mellanox</h4>
+<p>La empresa israelí del acuerdo con el regulador chino es hoy la división de redes de Nvidia.<br><a href="https://en.wikipedia.org/wiki/Mellanox_Technologies">Wikipedia</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2026-12-08-9631bdb8.mp3" length="7828912" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2026-12-08-36b92268.jpg"/>
+      <podcast:chapters url="https://catodo.es/episodios/2026-12-08-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Apertura"/>
+        <psc:chapter start="00:00:23.660" title="Nvidia admite fallos y habla su abogado"/>
+        <psc:chapter start="00:02:54.740" title="El susto del cifrado, visto desde España"/>
+        <psc:chapter start="00:04:57.500" title="Tesla y SpaceX se quedan sin fusión"/>
+        <psc:chapter start="00:06:15.140" title="Un ciberataque para las fábricas de baterías de LG"/>
+        <psc:chapter start="00:07:31.500" title="Muse, el agente de Meta, llega a España y a CarPlay"/>
+        <psc:chapter start="00:08:55.900" title="Reddit quiere adivinar tu edad"/>
+        <psc:chapter start="00:10:05.780" title="Cierre"/>
+      </psc:chapters>
+      <itunes:duration>00:10:52</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>La NSA y el cifrado, Justicia habla de Nvidia y las cuentas de OpenAI</title>
       <link>https://catodo.es/episodios/2026-12-07.html</link>

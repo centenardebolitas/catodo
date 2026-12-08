@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 23.66,
+      "title": "Nvidia admite fallos y habla su abogado"
+    },
+    {
+      "startTime": 174.74,
+      "title": "El susto del cifrado, visto desde España"
+    },
+    {
+      "startTime": 297.5,
+      "title": "Tesla y SpaceX se quedan sin fusión"
+    },
+    {
+      "startTime": 375.14,
+      "title": "Un ciberataque para las fábricas de baterías de LG"
+    },
+    {
+      "startTime": 451.5,
+      "title": "Muse, el agente de Meta, llega a España y a CarPlay"
+    },
+    {
+      "startTime": 535.9,
+      "title": "Reddit quiere adivinar tu edad"
+    },
+    {
+      "startTime": 605.78,
+      "title": "Cierre"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "fecha": "2026-12-08",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Nvidia admite fallos internos y se publica la declaración de su abogado",
+      "resumen": "Nvidia retrasó su informe trimestral a la SEC y reconoció fallos graves en sus controles internos, entre ellos que la dirección no comunicó relaciones personales como exige su código de conducta. La acción perdió más de un diez por ciento en dos sesiones. El Congreso publicó la transcripción de casi doscientas páginas de Tim Teter: dice que propuso cortar las ventas a Megaspeed, avisó enseguida a Huang y este lo aceptó, mientras Huang declaró que se enteró mucho más tarde. Teter dijo no saber qué pensaba Huang al llevarse sus dispositivos a China y que supo de su relación con Alice Huang el mes pasado. Según Reuters y CBS, recogidos por TechCrunch y Engadget, para que China aprobara la compra de Mellanox, Nvidia se comprometió a seguir vendiendo allí y a mantener esa tecnología en Israel; Huang lo había descrito como un acuerdo no público. Se reconoció que el presunto acuerdo mencionado por el comité no se contó la semana anterior por falta de confirmación. Huang no tiene cargos y el fiscal general no ve delito.",
+      "asuntos_abiertos": [
+        "Si el consejo de Nvidia toma medidas sobre Huang",
+        "Cuándo presenta Nvidia el informe trimestral retrasado",
+        "Respuesta de Nvidia sobre el acuerdo de Mellanox",
+        "Comparecencia de Lutnick en el Senado la semana que viene",
+        "Investigación del FBI sobre Alice Huang y caso Megaspeed"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Tim Teter",
+        "Megaspeed",
+        "Mellanox",
+        "Alice Huang"
+      ]
+    },
+    {
+      "titulo": "El susto del cifrado, visto desde España",
+      "resumen": "Según Xataka, el Centro Criptológico Nacional descarta una amenaza inmediata y le preocupa el calendario: inventariar el cifrado, migrar lo de más riesgo antes de 2030 y el resto hasta 2035. Sigue sin confirmarse qué algoritmos están en juego (Valsorda sospecha de las curvas elípticas). Críticas a la comunicación: el rumor de que Anthropic había roto el cifrado, la alarma de Matthew Prince, Vaikuntanathan en el MIT Technology Review y Ciaran Martin en The Register. Las acciones cuánticas, en montaña rusa. Cátodo reconoció que también le ha dado muchas vueltas al tema.",
+      "asuntos_abiertos": [
+        "Confirmación de si la debilidad afecta a las curvas elípticas",
+        "Plan español y europeo para acelerar la migración poscuántica",
+        "Papel de la NSA en el acceso a los hallazgos"
+      ],
+      "temas": [
+        "criptografía poscuántica",
+        "Centro Criptológico Nacional",
+        "curvas elípticas",
+        "Anthropic",
+        "Filippo Valsorda",
+        "Ciaran Martin"
+      ]
+    },
+    {
+      "titulo": "Tesla y SpaceX renuncian a fusionarse",
+      "resumen": "Tesla y SpaceX rompieron las negociaciones por no ponerse de acuerdo en las condiciones, sobre todo en cuánto vale Tesla, según un documento ante la SEC. Tesla disolvió su comité especial; Robyn Denholm ya había avisado de que no había garantías. Tesla cayó alrededor de un diez por ciento y SpaceX apenas se movió. Según elEconomista, el Nasdaq 100 bajó por las dudas sobre la IA, Nvidia y esta fusión. Opinión: las empresas de Musk se cruzan tanto que los conflictos de interés siguen.",
+      "asuntos_abiertos": [
+        "Si Musk vuelve a intentar la fusión",
+        "Qué nueva estrategia presenta Tesla a sus inversores",
+        "Relaciones entre Tesla, SpaceX, xAI y Starmind"
+      ],
+      "temas": [
+        "Tesla",
+        "SpaceX",
+        "Elon Musk",
+        "Robyn Denholm",
+        "xAI",
+        "Starmind"
+      ]
+    },
+    {
+      "titulo": "Ciberataque contra las fábricas de baterías de LG",
+      "resumen": "LG Energy Solution, proveedora de Tesla, GM, Hyundai y Volkswagen, paró sus quince fábricas, incluida la de Polonia, tras un ciberataque el fin de semana. El lunes funcionaban siete y, según TechCrunch, luego trece. Según los analistas que cita Xataka, las reservas de baterías pueden amortiguar el golpe. LG CNS detectó una posible intrusión en sus escritorios virtuales y dice que no ha detectado fugas de datos. Investigan el Ministerio de Ciencia coreano y la policía. No se sabe quién está detrás ni si hubo rescate; la prensa coreana apunta a secuestro de datos sin confirmar. Nadie ha hablado de IA.",
+      "asuntos_abiertos": [
+        "Autoría del ataque y si fue un secuestro de datos",
+        "Si hubo robo de datos en LG CNS",
+        "Impacto en las entregas a fabricantes de coches, también en Europa"
+      ],
+      "temas": [
+        "LG Energy Solution",
+        "LG CNS",
+        "ciberataque",
+        "baterías de coches eléctricos",
+        "planta de LG en Polonia"
+      ]
+    },
+    {
+      "titulo": "Muse, el agente de Meta, llega a España y a CarPlay",
+      "resumen": "Muse ya está en la UE y en España para mayores de 18 años, en una app, en WhatsApp y en la web. Hace compras, reservas y otras tareas; según MuyComputer se conecta con Spotify, OpenTable, eDreams, Fotocasa o Mango. Tiene versión gratuita con límites y planes de unos 20 y 100 euros al mes. Entra en CarPlay, aunque hay que abrir la app a mano. En Estados Unidos Meta vende Charm, un aparato con pantalla y cámaras por unos 300 dólares. Se recordó que Bosworth no descartaba un móvil o un reloj. Meta promete privacidad; quedan dudas sobre quién responde de una compra errónea y sobre el derecho a borrar datos.",
+      "asuntos_abiertos": [
+        "Si Charm llega a España",
+        "Quién responde si Muse compra mal",
+        "Cómo se ejerce el derecho de supresión con Muse",
+        "Tienda de agentes de Apple"
+      ],
+      "temas": [
+        "Meta",
+        "Muse",
+        "Charm",
+        "CarPlay",
+        "Andrew Bosworth"
+      ]
+    },
+    {
+      "titulo": "Reddit quiere adivinar tu edad",
+      "resumen": "Reddit extiende a casi todo el mundo un modelo que estima la edad (ya funcionaba en la UE, el Reino Unido o Australia). Si te toma por menor, no ves contenido adulto, pierdes perfil público y seguidores y los desconocidos no pueden pedirte un chat. En la UE, notificaciones silenciadas de noche. Controles parentales el año que viene. Los adultos confundidos pueden verificarse con la tienda de apps o con Persona (documento o selfi); Reddit dice que no recibe esos datos. Opinión: es perfilado y obliga a fiarse de otra empresa.",
+      "asuntos_abiertos": [
+        "Llegada de los controles parentales",
+        "Falsos positivos y reclamaciones de adultos",
+        "Uso de datos por parte de Persona"
+      ],
+      "temas": [
+        "Reddit",
+        "verificación de edad",
+        "Persona",
+        "protección de menores en internet"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Nvidia retrasa su informe trimestral y cae en bolsa",
+      "candidata": 10,
+      "resumen": "Nvidia retrasa su informe trimestral por debilidades materiales en sus controles internos, relacionadas con el caso de Huang. Sus acciones caen un seis por ciento y arrastran al sector. Según Semafor, el equipo financiero espera presentarlo el 9 de diciembre y parte del consejo se plantea retrasarlo más.",
+      "motivo": "Ninguna fuente se puede leer (BBC, WSJ y Semafor). Hoy solo entra dentro de la noticia 1 si lo recoge una fuente legible. Mañana probablemente haya novedad, porque el plazo vence el 9 de diciembre.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
+        "https://www.wsj.com/finance/stocks/u-s-stocks-fall-as-flight-from-tech-continues-46639942",
+        "https://www.semafor.com/article/12/07/2026/nvidia-races-to-meet-earnings-report-deadline-as-directors-mull-further-delay"
+      ]
+    },
+    {
+      "titulo": "Fiscales estatales investigan la escucha permanente del Apple Watch",
+      "candidata": 14,
+      "resumen": "Fiscales generales de varios estados, entre ellos New Hampshire, revisan las funciones de IA del Apple Watch que escuchan sin parar, por dudas sobre el consentimiento para grabar.",
+      "motivo": "Es buena noticia de privacidad, con fuentes legibles (404 Media y 9to5Mac), pero hoy no cabe. Puede entrar mañana con el ángulo de si esas funciones llegan a Europa y qué diría el RGPD.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.404media.co/state-attorneys-general-are-looking-into-apple-watchs-always-listening-ai-features/",
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbG41TWwxWHZUQk5YTjR3ajFDUHVKMV9PaDJTUWlRUXZ6X3ZJdVloSVd3bTJJYzl2RmlYRFhzeVdVWTNhQmk3VnJoVlNZVy1RbWViWmZrYjZnM25oWkkwbTB4MDJCSGVCMlp6dXhlWmR2OUtTcEE3NXhTVFlYNEVwYXc1X2h2UG1jMDJjTmtEcE9lbTlyYUtJdjM4VjRHY0RDd3VqTGZhSmt0UFU?oc=5",
+        "https://www.404media.co/do-you-hear-what-i-hear/",
+        "https://gizmodo.com/state-ags-have-some-questions-about-the-always-listening-apple-watch-2000849753",
+        "https://9to5mac.com/2026/12/07/new-hampshire-reviews-apple-watch-ai-features-over-recording-consent-concerns/"
+      ]
+    },
+    {
+      "titulo": "La filtración de DoorDash afecta a más de 273 millones de usuarios",
+      "candidata": 13,
+      "resumen": "Have I Been Pwned ha recibido una copia de los datos: nombres, direcciones y teléfonos. Algunos clientes se enteraron por ese servicio antes que por DoorDash. Ya estaba pendiente el 7 de diciembre por el uso de IA en el ataque.",
+      "motivo": "Ahora hay fuentes legibles (TechCrunch, The Register y Engadget), pero afecta sobre todo a Estados Unidos, Canadá, Australia y Nueva Zelanda. Puede entrar en una pieza sobre ataques con IA o con el consejo práctico de mirar Have I Been Pwned.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
+        "https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992",
+        "https://www.engadget.com/2338477/last-weeks-doordash-data-breach-reportedly-impacted-more-than-273-million-people/"
+      ]
+    },
+    {
+      "titulo": "Blue Origin capta 10.000 millones en su primera ronda externa",
+      "candidata": 17,
+      "resumen": "Entran Coatue, Nvidia, OpenAI y grandes bancos, con una valoración de unos 140.000 millones de dólares.",
+      "motivo": "Hoy no cabe. Puede entrar junto a otra noticia espacial o de SpaceX. Se puede leer TechCrunch y El País por Google News.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNMV83MzRuQ3JwU09VN2VZcTllMVVRQ2tvUmNMcVdkNkU3Y1FpZ0R3VmlFMzRneWtLdTJCbUZ0SWlhcHpTVzZuSHdyWU5xZFlHTVNFbC1Md29wb1JuWTNXVndfXzNXeU5rVUVuV2M5Z2NrNl9BZnJLUWZFY0pJNnVyRk1EMDlfUC1OdzlleGtjT1F5YTFhTXBubkM5Um5kYW5mRHFHSE80OUhmRVNvcW91V3FYeGxKY2hhaDU2Qnl1akJqZmpWTTdRRXRHeUZkRVNETXBWSnczTUl1cXlsRWfSAfIBQVVfeXFMTXZDSFd1bkVDUndXOVdDZGJIQ250QUtYdGdfS2RrYVJoMWRkMEdpSDRtdjNnUFhEd3VWZ2hQc3A3cFZXb2hYWDRqNFFkNUVMSm5La21IZ01lbUx3MkF0RXRIVi13QnB6T1A2ZkV3MmhPSTBzNnU5QkFxelNNWGFma1hZY3BPLU8ya2RDNlJWQUZ1cVlOelRJV3VRaThwWDMtUmlkNUdBb2x1bC1BSm9TcGM5eC1ZY3NSaGhJSFFKa2N1TjFTQVJYUDFyZWIwcHI1WFhoczEyb3ZVRzVlb1VuZ2FqOUlsclVGdlhzZWJTZVozUWc?oc=5",
+        "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
+        "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/"
+      ]
+    },
+    {
+      "titulo": "The New York Times compra Letterboxd por 330 millones de dólares",
+      "candidata": 12,
+      "resumen": "La red social de cine, con 35 millones de usuarios, seguirá siendo gratis y tendrá opciones de pago.",
+      "motivo": "Es ligera, con fuentes legibles (TechCrunch, 9to5Mac y Computerhoy). Sirve para un día con hueco.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m/",
+        "https://computerhoy.20minutos.es/tendencias/letterboxd-cambia-dueno-the-new-york-times-compra-popular-red-social-los-amantes-cine_7070618_0.html",
+        "http://twitter.com/home?status=Letterboxd+To+Remain+Free+After+New+York+Times'+%24330+Million+Purchase%3A+https%3A%2F%2Fslashdot.org%2Fstory%2F26%2F12%2F07%2F2011254%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://9to5mac.com/2026/12/07/the-new-york-times-is-buying-letterboxd-for-330-million/"
+      ]
+    },
+    {
+      "titulo": "Primeras imágenes del telescopio Roman",
+      "candidata": 3,
+      "resumen": "El telescopio Nancy Grace Roman, lanzado en agosto, publica sus primeras panorámicas de galaxias, con un campo de visión cien veces mayor que el del Hubble, y antes de lo previsto.",
+      "motivo": "La propongo como dato de cierre de hoy (ver el comentario). Si no se usa, queda para otro cierre.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.larazon.es/tecnologia-consumo/ciencia/primeras-imagenes-telescopio-roman-se-ve-ampliar-panoramicas-nasa_202612076b16849bcbdd9a279d93f539.html",
+        "https://gizmodo.com/nasas-new-4-billion-telescope-just-dropped-its-first-images-and-theyre-making-us-emotional-2000849643",
+        "https://www.elconfidencial.com/tecnologia/2026-12-07/nasa-presenta-imagenes-telescopio-roman-1tps_4480069/",
+        "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
+        "https://www.engadget.com/2338864/the-first-images-from-the-nancy-grace-roman-space-telescope-are-incredible/"
+      ]
+    },
+    {
+      "titulo": "Muere Charles O'Rear, autor del fondo de pantalla de Windows XP",
+      "candidata": 19,
+      "resumen": "El fotógrafo de «Bliss» ha muerto a los 84 años.",
+      "motivo": "Es la alternativa de dato de cierre. Fuentes legibles: The Register y Computerhoy.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMnlvYUY4VUpidElVX1J5U252dmhYR2FRaTQ5R3FTUVBIa3pudmNEenpiNXVuUkFLWU0zR1VqQ2laZWNjUVh6Qy1XOUlvQTFMeWFMZHhXQ1YxM0loUndobUpUcmJiODNlQXViLXhZZEFObUVfNmg4d1RMN19zWVlUSVJBYWdQODBrTXVXa0dDN3FIUXF2dWJ6Y3hERTIyNGZIQS1fLW5HVFNPYjdZZnhXVUc3a29XcU1MWm9CWWZ2cTNobVFmNk9UVHVLRFROaHFIUjRJQmln?oc=5",
+        "https://www.theregister.com/offbeat/2026/12/07/windows-xp-desktop-photog-passes-on-to-greener-pastures/5315097",
+        "https://www.nytimes.com/2026/12/07/us/charles-o-rear-dead-microsoft-windows-xp-wallpaper.html"
+      ]
+    },
+    {
+      "titulo": "Un directivo despedido usó Claude para copiar el código de la startup danesa Float",
+      "resumen": "Según Bloomberg, el antiguo director técnico presuntamente usó un agente de Anthropic para copiar y ocultar el código fuente.",
+      "motivo": "Sigue sin una segunda fuente independiente que se pueda leer, y hay acusaciones contra una persona identificable. Entra si aparece más cobertura, siempre con «presuntamente».",
+      "anunciar": false
+    },
+    {
+      "titulo": "Apple y OpenAI endurecen su guerra judicial por secretos de hardware",
+      "resumen": "Apple y OpenAI se acusan mutuamente de presunto robo de secretos comerciales.",
+      "motivo": "Sigue pendiente. Entra un día con hueco, con «presuntamente» y las dos versiones.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Anthropic entrará en el Nasdaq 100 y Jaan Tallinn pide parar el entrenamiento",
+      "resumen": "Anthropic entra en el índice hacia el 21 de diciembre. Tallinn, inversor de Anthropic, pidió en la BBC detener el entrenamiento de IA.",
+      "motivo": "Encaja en una pieza sobre la seguridad de la IA y el negocio de Anthropic cerca del 21 de diciembre, sin hacerle publicidad.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Muere James T. Russell, el inventor no reconocido del CD",
+      "resumen": "Ideó en los años sesenta la grabación digital leída con luz. Ha muerto a los 95 años.",
+      "motivo": "Las fuentes (NYT y The Verge) siguen sin poder leerse. Si lo recoge un medio legible, es un buen dato de cierre.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-08T05:26",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
