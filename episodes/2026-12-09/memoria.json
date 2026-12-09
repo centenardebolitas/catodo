@@ -1,0 +1,219 @@
+{
+  "fecha": "2026-12-09",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "La debilidad del cifrado apunta a las curvas elípticas y Anthropic veta a Claude",
+      "resumen": "Según el New York Times (a través de TechCrunch y Futurism), la debilidad que hallaron los modelos de Anthropic y OpenAI está en la criptografía de curva elíptica, aunque una fuente dice que solo afecta a una versión más débil del estándar. Ninguna de las dos empresas lo ha confirmado y no se sabe qué curva es. Encaja con la sospecha de Valsorda. Una comisión del Congreso ya avisó de que grupos chinos acumulan datos cifrados para abrirlos con ordenadores cuánticos, y esto podría adelantar ese día. Anthropic prohíbe en su política de uso usar Claude para desarrollar formas nuevas o mejores de romper la criptografía de uso común. Afecta a todos los usuarios y deja permitido estudiar lo publicado, poner cifrado en aplicaciones y auditar código. Según Anthropic, afectará a menos de seis de cada cien mil sesiones de Opus. Críticas: Paul Grubbs (atacar y construir son la misma tarea) y Matthew Green (Gemini sí responde). Opinión: está por ver si es iniciativa propia o respuesta a la presión de la NSA. Se avisó de que el guion lo escribe un modelo de Anthropic.",
+      "asuntos_abiertos": [
+        "Qué curva o versión concreta está afectada y si se publica el detalle técnico",
+        "Si Anthropic u OpenAI confirman lo de las curvas elípticas",
+        "Si OpenAI u otros laboratorios adoptan restricciones parecidas",
+        "Si la NSA o el Gobierno de EEUU formalizan límites a la investigación criptográfica con IA",
+        "Reacción de la comunidad académica y de investigadores europeos"
+      ],
+      "temas": [
+        "Anthropic",
+        "criptografía de curva elíptica",
+        "política de uso de Claude",
+        "NSA",
+        "Paul Grubbs",
+        "Filippo Valsorda"
+      ]
+    },
+    {
+      "titulo": "Nueva acusación por el desvío de chips de Nvidia y la ruta europea",
+      "resumen": "El Departamento de Justicia amplió la acusación de marzo e incluyó a Shuwei Shao, empresario chino, por presuntamente comprar servidores con chips de Nvidia para desviarlos a China, entre otros por cuenta de Megaspeed. Es la primera acusación que vincula directamente a Megaspeed, que no está acusada y defiende que su negocio es legal. Del caso original: el cofundador de Supermicro está a la espera de juicio y se declaró no culpable; el antiguo responsable de Taiwán y Shao están prófugos y se cree que en China. Supermicro no está acusada y dice que nunca fue objetivo de la investigación. Se enlazó con lo que dijo Blanche (el problema son los intermediarios) y se recordó que Nvidia admite fallos en sus controles. Según el FT, el contrabando ahora pasa por Reino Unido, Francia, Alemania o Dinamarca hacia Hong Kong y China; España no aparece. TechCrunch: Nvidia se entera por la prensa y prepara un equipo de antiguos analistas de inteligencia.",
+      "asuntos_abiertos": [
+        "Juicio del cofundador de Supermicro",
+        "Si Shao o el otro prófugo son detenidos o responden",
+        "Si EEUU endurece el control de envíos de chips a Europa",
+        "Si el equipo de inteligencia de Nvidia llega a funcionar",
+        "Si Megaspeed acaba acusada"
+      ],
+      "temas": [
+        "Megaspeed",
+        "Nvidia",
+        "Supermicro",
+        "Shuwei Shao",
+        "controles de exportación de chips",
+        "contrabando de chips por Europa"
+      ]
+    },
+    {
+      "titulo": "Microsoft pide leyes para la IA",
+      "resumen": "Brad Smith pidió al Congreso de EEUU leyes de seguridad de la IA en la primera mitad de 2027: prohibir capacidades peligrosas, como las aplicaciones para romper la criptografía (lo mismo que Anthropic acaba de poner en sus normas), vetar la automejora sin control humano, pruebas estatales antes del lanzamiento con poder para frenar los modelos y que las nubes identifiquen a quien alquila los modelos. Según The Register, plantea que la IA más puntera quede en manos públicas. Lo respalda Bill Gates. Microsoft habla de IA que se escapa, miente y de agentes que se comunican de forma incomprensible, sin ejemplos verificables. Escepticismo: Microsoft vende IA, es socia de OpenAI y ya aplica controles en su nube, así que la norma pillaría a sus rivales.",
+      "asuntos_abiertos": [
+        "Si el Congreso tramita alguna ley en 2027",
+        "Si Microsoft publica ejemplos concretos de agentes que esquivan a las personas",
+        "Reacción de OpenAI, Google y otros laboratorios",
+        "Posible efecto en empresas europeas que usan nubes estadounidenses"
+      ],
+      "temas": [
+        "Microsoft",
+        "Brad Smith",
+        "Bill Gates",
+        "regulación de la IA en EEUU",
+        "ley europea de IA"
+      ]
+    },
+    {
+      "titulo": "El Reino Unido cierra las redes a los menores de 16",
+      "resumen": "Las plataformas tienen hasta el 26 de mayo de 2027 para dejar fuera a los menores de 16 en el Reino Unido, con multas de hasta el 10 por ciento de la facturación mundial y posible bloqueo. Ofcom hará la lista; entrarían YouTube, TikTok, Instagram o Snapchat, y se libran la mensajería, los videojuegos y la música. Métodos de verificación: selfi con documento, banco, identidad digital o estimación facial. Se enlazó con el sistema de Reddit y Persona. Dudas: un tercio de los niños ya se salta los controles (Internet Matters), quién guarda los datos y el uso de VPN.",
+      "asuntos_abiertos": [
+        "Lista definitiva de servicios de Ofcom",
+        "Cumplimiento real el 26 de mayo de 2027",
+        "Debate parecido en España y en la UE",
+        "Problemas de privacidad con la verificación de edad"
+      ],
+      "temas": [
+        "Ofcom",
+        "prohibición de redes sociales a menores en Reino Unido",
+        "verificación de edad",
+        "Reddit",
+        "Persona"
+      ]
+    },
+    {
+      "titulo": "El último parche del año de Microsoft",
+      "resumen": "El Patch Tuesday de diciembre corrige más de mil trescientas vulnerabilidades. Hay dos días cero que ya se aprovechan, uno en Exchange Server (suplantación, solo con mitigación de emergencia) y otro en un servicio de Azure (escalada a administrador), y un fallo crítico de ejecución remota en .NET Framework que Searchlight Cyber encontró con ayuda de modelos de OpenAI, según Cyberscoop. Consejo: en empresas, revisar Exchange ya; en casa, no aplazar Windows Update. En el cierre se dijo que Microsoft ha parcheado este año unas cinco veces más fallos que en su récord de 2020.",
+      "asuntos_abiertos": [
+        "Parche definitivo para el día cero de Exchange",
+        "Más fallos encontrados con IA y si los fabricantes pueden parchear a ese ritmo"
+      ],
+      "temas": [
+        "Microsoft Patch Tuesday",
+        "Exchange Server",
+        ".NET Framework",
+        "Searchlight Cyber",
+        "Azure"
+      ]
+    },
+    {
+      "titulo": "Nano Banana 3: la IA de imágenes de Google por capas",
+      "resumen": "Google lanzó Nano Banana 3 en Gemini: separa las imágenes en capas para editar objetos sin tocar el resto, crea fondos transparentes y amplía hasta 8K. El editor nuevo de la app aún no ha llegado a todos. Es gratis en Gemini para mayores de edad y en el buscador, con más funciones de pago. Adobe y Figma lo integran. Todas las imágenes llevan SynthID y credenciales de edición, enlazado con las normas de Meta para detectar contenido de IA. Riesgo: cuanto más fácil es retocar, menos te puedes fiar de una foto.",
+      "asuntos_abiertos": [
+        "Llegada completa del editor nuevo de Gemini",
+        "Si SynthID y las credenciales se mantienen al compartir las imágenes"
+      ],
+      "temas": [
+        "Google Gemini",
+        "Nano Banana 3",
+        "SynthID",
+        "Adobe",
+        "Figma"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "The New York Times demanda a la filial de IA de SpaceX por entrenar a Grok con sus artículos",
+      "candidata": 4,
+      "motivo": "Hoy no cabe. Tiene fuentes legibles (TechCrunch, Engadget, El País por Google News). Puede entrar en una pieza sobre derechos de autor e IA o junto a una novedad de las empresas de Musk, con «presuntamente» para las acusaciones de infracción y la versión de SpaceX si la hay.",
+      "resumen": "El NYT acusa a Grok de reproducir sus textos palabra por palabra y de reconstruir noticias en tiempo real, y pide destruir los modelos entrenados con ellos. Ya demandó a OpenAI, Microsoft y Perplexity.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.nytimes.com/2026/12/08/business/media/spacex-ai-new-york-times.html",
+        "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTzhoTmNPRVNUYmNhUzdsbWZRWG5MOU5NTjVPNUF6cmlZTG9HNXlFekFhbDl3UEd3dDQwbkpRSUZZTF9maVJvUGt5YUppci1TMmliOXFCWEo4WnJaelo2ZDBCVWc4ODRHbUZxeTlETU9ZRTN4VG84YnA0aFZCTkloNjgxdEJwZmdsVnh0SVlhSGo1RDlHRy1NZ1BDa3pqT040MEF6WkVVakYtaElzRklUYkYwUDBrSDhIU0EzR2t1ci11enVuaHfSAdoBQVVfeXFMUEVhQVdOelVWTXNuaEpjNzNCZXNhRDc5NktpQWtLbHNKTDJMODN6blZJSEFFNS03RGZBaF96NVYtaGtkN0owTTM4aTh2UGVnLUlFNnlYRDJPUk9JWnhwTzYxcVRmN1NEZWd4VXJRRmJZZnVUemFpeXpaMmNzZkFjNWF6X0RJQ1VOeTRVd2xEZ2FadjhoeGRrSEViTHE0NmJtOUlHVThMVmJGc0F4NTdob2F1c2NuWGwtM250OWtsYUR2M05nLWlRRkwwSm9DV0sxSk93WGRRTDFiUmc?oc=5",
+        "https://www.engadget.com/2339649/nyt-sues-spacex-over-copyright-infringement/",
+        "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/"
+      ]
+    },
+    {
+      "titulo": "Fiscales estatales investigan la escucha permanente del Apple Watch",
+      "motivo": "Pendiente desde ayer. Fuentes legibles: 404 Media y 9to5Mac. Puede entrar con el ángulo europeo (si esas funciones llegan aquí y qué diría el RGPD).",
+      "resumen": "Fiscales generales de varios estados de EEUU revisan las funciones de IA del Apple Watch que escuchan sin parar, por dudas sobre el consentimiento para grabar.",
+      "anunciar": false
+    },
+    {
+      "titulo": "La CIA comparte inteligencia secreta sobre la IA china con las grandes empresas de IA",
+      "candidata": 16,
+      "motivo": "Solo una fuente legible (Washington Post). Gizmodo no se puede leer. Encaja en una pieza sobre la cercanía entre el Gobierno de EEUU y los laboratorios, junto a lo de la NSA, si aparece más cobertura.",
+      "resumen": "Según el Washington Post, OpenAI, Anthropic, Google, Meta y xAI han tenido acceso a material clasificado sobre la IA en China.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.washingtonpost.com/national-security/2026/12/08/cia-is-sharing-secret-economic-intelligence-with-top-ai-companies-officials-say/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0IiwibmJmIjoxNzk2NzA2MDAwLCJpc3MiOiJzdWJzY3JpcHRpb25zIiwiZXhwIjoxNzk4MDg4Mzk5LCJpYXQiOjE3OTY3MDYwMDAsImp0aSI6IjI3YzMzNmZhLTcxMjYtNDA3My1iMTU4LWY3YTMzNDA5MjQ5NiIsInVybCI6Imh0dHBzOi8vd3d3Lndhc2hpbmd0b25wb3N0LmNvbS9uYXRpb25hbC1zZWN1cml0eS8yMDI2LzEyLzA4L2NpYS1pcy1zaGFyaW5nLXNlY3JldC1lY29ub21pYy1pbnRlbGxpZ2VuY2Utd2l0aC10b3AtYWktY29tcGFuaWVzLW9mZmljaWFscy1zYXkvIn0.H62EBMKKHCP9v9Zqt5kceNLpFT3ErsWsMW8av49CLe4&amp;itid=gfta",
+        "https://gizmodo.com/trumps-cia-is-sharing-chinese-tech-secrets-with-u-s-ai-companies-report-2000850545"
+      ]
+    },
+    {
+      "titulo": "Apple prepara una versión robótica de HomeView para 2027",
+      "candidata": 5,
+      "motivo": "Es un rumor de Bloomberg. MacRumors, 9to5Mac y Android Authority sí se pueden leer. Sirve para un día con hueco o junto a la tienda de agentes de Apple.",
+      "resumen": "Apple quiere lanzar el año que viene una pantalla inteligente con brazo motorizado que podría costar hasta unos mil dólares.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbXBrVGFfTmRTOWJsWFJtX1ZsQlF6WTFiVGhZVVQzZ1lnSzNIUEJucjk2Zm1wZkJDeXFXTi1kUE5KU2tGbTRhTWp5S3NESDlnelltZmNWeEU2UTA4clVLUVBXeTM3bkNhbTNLYVh2ZVpWZzRyVmNPTTRHdmFMQnBXUHBhbTZYWVN2OFpTMmF3b3BpVndwZ2Z6RGtPelMxUGNUZEMtLTBVTHgtWUwxVWozb1M4NU9odW9mY0k4SlJDQ0NJMnRUTGFBaW9n?oc=5",
+        "https://www.macrumors.com/2026/12/08/robot-homeview-2027-launch/",
+        "https://9to5mac.com/2026/12/08/report-apple-makes-progress-on-robotic-homeview-eyes-2027-launch/",
+        "https://www.theverge.com/tech/1052352/apple-robot-homeview",
+        "https://www.androidauthority.com/apple-robot-arm-smart-display-3744157/"
+      ]
+    },
+    {
+      "titulo": "Los centros de datos de IA encarecerán los coches",
+      "candidata": 10,
+      "motivo": "Solo Tom's Hardware se puede leer. Puede entrar con el seguimiento del ciberataque a LG o en una pieza sobre la escasez de memoria, si hay datos para Europa.",
+      "resumen": "La escasez de memoria que acaparan los centros de datos de IA subirá unos 300 dólares de media el precio de un coche nuevo el año que viene.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.tomshardware.com/tech-industry/data-centers/ai-data-centers-will-add-an-average-of-usd300-to-the-cost-of-new-cars-next-year-automakers-spending-hundreds-of-millions-of-dollars-scrambling-to-source-semiconductors-and-dram",
+        "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/",
+        "https://gizmodo.com/ais-unending-chip-appetite-is-driving-up-the-cost-of-cars-2000850369",
+        "http://twitter.com/home?status=Car+Prices+To+Tick+Up+As+AI+Data+Centers+Gobble+Up+Chips+Needed+By+Automakers%3A+https%3A%2F%2Ftech.slashdot.org%2Fstory%2F26%2F12%2F08%2F239238%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter"
+      ]
+    },
+    {
+      "titulo": "WhatsApp estrena alertas de estafas dentro del propio móvil",
+      "candidata": 11,
+      "motivo": "Todavía no funciona en español. Entra cuando llegue a España, con el consejo práctico.",
+      "resumen": "WhatsApp avisa de posibles estafas en mensajes de desconocidos analizándolos en el propio móvil, sin romper el cifrado. Instagram avisará a los padres de intentos de sextorsión.",
+      "anunciar": false,
+      "enlaces": [
+        "https://9to5mac.com/2026/12/08/whatsapp-adds-scam-alerts-instagram-teen-sextortion-warnings/",
+        "https://www.macrumors.com/2026/12/08/whatsapp-rolls-out-scam-alert-on-device/",
+        "https://wwwhatsnew.com/2026/12/09/whatsapp-alerta-estafas-scam-alert/"
+      ]
+    },
+    {
+      "titulo": "Sony pone fecha límite para encargar discos de juegos de PlayStation",
+      "candidata": 13,
+      "motivo": "Es ligera y tiene fuentes legibles (MuyComputer y gamefile por Google News). Va bien para un día con hueco o como dato de cierre.",
+      "resumen": "Un memorando a los editores fija el 1 de diciembre de 2027 como límite para encargar discos de juegos nuevos, aunque algunos podrán salir en 2028.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.muycomputer.com/2026/12/08/el-1-de-diciembre-de-2027-fecha-limite-para-los-juegos-de-playstation-en-disco/",
+        "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtTmRhZTR5UFR1M0l4anljUnlNZmJOaF9GWXRXNjlYcVo4WUlwUEtrdUNpdUpuRnZaTWlFT25lVE5ydlF0WGlNX0NfUjZLSDNNZEtjOUtUcG8xQmx1cms4S0RnNEdSOWJUZWc?oc=5",
+        "https://www.theverge.com/games/1052315/sony-playstation-disc-games-order-deadline"
+      ]
+    },
+    {
+      "titulo": "Vevo cerrará en 2027",
+      "candidata": 19,
+      "motivo": "Es ligera y solo TechCrunch se puede leer. Puede servir como dato curioso enlazado con la música.",
+      "resumen": "El servicio de videoclips cierra y los vídeos seguirán en los canales oficiales de YouTube de cada artista.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/08/vevo-is-shutting-down-in-2027/",
+        "https://gizmodo.com/now-that-its-shutting-down-what-was-vevo-again-2000850564"
+      ]
+    },
+    {
+      "titulo": "Anthropic entrará en el Nasdaq 100 y Jaan Tallinn pide parar el entrenamiento",
+      "motivo": "Sigue pendiente para cuando se acerque el 21 de diciembre, en una pieza sobre la seguridad de la IA (enlazaría con lo de Microsoft de hoy), sin hacer publicidad. Hoy ya hay noticia de Anthropic con aviso.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Un directivo despedido presuntamente usó Claude para copiar el código de Float",
+      "motivo": "Sigue sin una segunda fuente independiente que se pueda leer. Hay acusaciones contra una persona identificable.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-09T05:29",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 25.9,
+      "title": "La debilidad del cifrado apunta a las curvas elípticas"
+    },
+    {
+      "startTime": 187.7,
+      "title": "Nueva acusación por el desvío de chips de Nvidia, y la ruta europea"
+    },
+    {
+      "startTime": 311.06,
+      "title": "Microsoft pide leyes para la IA"
+    },
+    {
+      "startTime": 425.46,
+      "title": "El Reino Unido cierra las redes a los menores de 16"
+    },
+    {
+      "startTime": 498.66,
+      "title": "El último parche del año de Microsoft"
+    },
+    {
+      "startTime": 563.02,
+      "title": "Nano Banana 3, la IA de imágenes de Google, ahora por capas"
+    },
+    {
+      "startTime": 634.18,
+      "title": "Cierre"
+    }
+  ]
+}

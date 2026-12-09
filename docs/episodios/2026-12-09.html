@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curvas elípticas en duda, chips de Nvidia por Europa y Microsoft pide leyes · Cátodo</title>
+<meta name="description" content="Curvas elípticas en duda, chips de Nvidia por Europa y Microsoft pide leyes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cátodo">
+<meta property="og:title" content="Curvas elípticas en duda, chips de Nvidia por Europa y Microsoft pide leyes · Cátodo">
+<meta property="og:description" content="Curvas elípticas en duda, chips de Nvidia por Europa y Microsoft pide leyes">
+<meta property="og:image" content="https://audio.catodo.es/episodios/catodo-2026-12-09-f912d089.jpg">
+<meta property="og:url" content="https://catodo.es/episodios/2026-12-09.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Cátodo" href="/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0d13">
+<style>
+  :root { color-scheme:dark; --fondo:#0e0d13; --texto:#ecece8; --suave:#9a9aa8; --acento:#22d3ee; --borde:#25242e; --caja:#16151d; }
+  html { background:var(--fondo); }
+  body { margin:0; background:var(--fondo); color:var(--texto); font-family:system-ui,-apple-system,sans-serif;
+         line-height:1.6; padding:0 16px; }
+  main { max-width:680px; margin:48px auto 64px; }
+  a { color:var(--acento); }
+  h1 { font-size:clamp(2.2rem,7vw,3.4rem); margin:0; letter-spacing:-0.02em; }
+  h1 span { color:var(--acento); }
+  @font-face { font-family:'Tilt Neon'; font-style:normal; font-weight:400; font-display:swap;
+               src:url(/fuentes/tilt-neon-latin.woff2) format('woff2'); }
+  .neon { font-family:'Tilt Neon',system-ui,sans-serif; font-weight:400; letter-spacing:0; color:#e8feff; text-shadow:0 0 4px #22d3ee,0 0 12px #22d3ee,0 0 30px rgba(34,211,238,.6),0 0 70px rgba(34,211,238,.35); }
+  .suave { color:var(--suave); }
+  .episodio { padding:20px 0; border-top:1px solid var(--borde); }
+  .episodio h2 { font-size:1.15rem; margin:0 0 4px; }
+  audio { width:100%; margin:10px 0; }
+  details summary { cursor:pointer; color:var(--suave); margin-top:24px; }
+  .con-portada { display:grid; grid-template-columns:112px 1fr; gap:0 18px; align-items:center; }
+  .con-portada .mini { display:block; }
+  .con-portada .mini img { width:112px; height:112px; border-radius:12px; display:block; }
+  .con-portada audio { grid-column:1 / -1; }
+  .cabecera { margin:20px 0 16px; }
+  .cabecera.con-portada { grid-template-columns:168px 1fr; gap:20px; align-items:center; }
+  .cabecera .portada-ep { display:block; line-height:0; }
+  .cabecera .portada-ep img { width:168px; height:168px; border-radius:14px; display:block;
+                              box-shadow:0 0 32px rgba(34,211,238,.18); }
+  .dato { font-size:0.85rem; color:var(--suave); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px; }
+  .cabecera h1 { font-size:1.6rem; line-height:1.2; letter-spacing:-0.01em; }
+  @media (max-width:520px) {
+    .cabecera.con-portada { grid-template-columns:96px 1fr; gap:14px; }
+    .cabecera .portada-ep img { width:96px; height:96px; border-radius:10px; }
+    .dato { font-size:0.75rem; letter-spacing:0.04em; }
+    .con-portada { grid-template-columns:96px 1fr; gap:0 14px; }
+    .con-portada .mini img { width:96px; height:96px; border-radius:10px; }
+    .cabecera h1 { font-size:1.2rem; }
+  }
+
+  .insignias { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 20px; }  /* abajo, lo mismo que hay bajo la raya (.episodio) */
+  .insignias a { display:block; line-height:0; }
+  .insignias img { height:40px; width:auto; }
+  .insignias .texto { line-height:1.2; color:var(--acento); text-decoration:none; border:1px solid var(--acento);
+                      border-radius:8px; padding:9px 14px; font-size:0.95rem; }
+  .episodio-insignias { margin:6px 0 4px; }
+  .episodio-insignias img { height:34px; }
+  .capitulos { list-style:none; padding:0; margin:18px 0; }
+  .capitulos li { margin:4px 0; display:grid; grid-template-columns:auto 1fr; align-items:baseline; }
+  .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
+                      border:1px solid var(--borde); border-radius:6px; padding:1px 8px; margin-right:10px; cursor:pointer; }
+  .capitulos button:hover { border-color:var(--acento); }
+  .vecinos { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; padding-top:20px; border-top:1px solid var(--borde); }
+  .vecinos a { display:block; text-decoration:none; line-height:1.35; }
+  .vecinos a .suave { display:block; font-size:0.85rem; margin-bottom:2px; }
+  .vecinos .siguiente { text-align:right; }
+  footer { margin-top:48px; font-size:0.85rem; color:var(--suave); display:flex; flex-wrap:wrap;
+           justify-content:space-between; align-items:center; gap:12px 24px;
+           padding-top:20px; border-top:1px solid var(--borde); }
+  footer a { color:var(--suave); }
+  footer nav { margin:0; }
+  footer .redes { display:flex; gap:16px; }
+  footer .redes a { display:block; line-height:0; }
+  footer .redes a:hover { color:var(--texto); }
+  .contacto { width:min(480px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:0; font-size:1rem;
+              border:1px solid var(--borde); border-radius:14px; background:var(--caja); color:var(--texto); }
+  .contacto::backdrop { background:rgba(5,5,10,.75); }
+  .contacto form { position:relative; display:grid; gap:14px; padding:22px 22px 20px; }
+  .contacto h2 { margin:0; font-size:1.25rem; }
+  .contacto p { margin:0; }
+  .contacto .cerrar { position:absolute; top:10px; right:10px; width:36px; height:36px; font:inherit; font-size:1.5rem;
+                      line-height:1; color:var(--suave); background:none; border:0; border-radius:8px; cursor:pointer; }
+  .contacto .cerrar:hover { color:var(--texto); }
+  .contacto fieldset { border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .contacto legend { padding:0; margin-bottom:8px; font-size:0.9rem; color:var(--suave); }
+  .contacto .asunto { position:relative; }
+  .contacto .asunto input { position:absolute; opacity:0; inset:0; margin:0; }
+  .contacto .asunto span { display:block; padding:5px 12px; font-size:0.9rem; border:1px solid var(--borde);
+                           border-radius:999px; cursor:pointer; }
+  .contacto .asunto input:checked + span { color:var(--acento); border-color:var(--acento); }
+  .contacto .asunto input:focus-visible + span { outline:2px solid var(--acento); outline-offset:2px; }
+  .contacto .campo { display:grid; gap:4px; font-size:0.9rem; color:var(--suave); }
+  .contacto .fila { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .contacto input[type=text], .contacto input[type=email], .contacto textarea {
+    font:inherit; font-size:1rem; color:var(--texto); background:var(--fondo); border:1px solid var(--borde);
+    border-radius:8px; padding:8px 10px; }
+  .contacto input:focus, .contacto textarea:focus { outline:none; border-color:var(--acento); }
+  .contacto textarea { min-height:120px; resize:vertical; }
+  .contacto .aviso { font-size:0.8rem; color:var(--suave); }
+  .contacto .aviso a { color:var(--suave); }
+  .contacto .acciones { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+  .contacto .enviar { font:inherit; font-weight:600; color:var(--fondo); background:var(--acento); border:0;
+                      border-radius:8px; padding:8px 20px; cursor:pointer; }
+  .contacto .enviar:disabled { opacity:.6; cursor:wait; }
+  .contacto .estado { font-size:0.9rem; }
+  .contacto .estado.error { color:#fca5a5; }
+  .contacto .trampa { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  @media (max-width:520px) { .contacto .fila { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/">← Cátodo</a></p>
+  <header class="cabecera con-portada">
+    <a class="portada-ep" href="https://audio.catodo.es/episodios/catodo-2026-12-09-f912d089.jpg"><img src="https://audio.catodo.es/episodios/catodo-2026-12-09-web-b61d610d.jpg" width="168" height="168" alt="Portada del episodio"></a>
+    <div><div class="dato">Episodio 12 · 9 dic 2026 · 11 min</div>
+    <h1>Curvas elípticas en duda, chips de Nvidia por Europa y Microsoft pide leyes</h1></div>
+  </header>
+  <audio id="audio" controls preload="metadata" src="https://audio.catodo.es/episodios/catodo-2026-12-09-46c2cb53.mp3"></audio>
+  <nav class="insignias episodio-insignias" aria-label="Dónde escucharlo"><a href="https://podcasts.apple.com/es/podcast/c%C3%A1todo/id6838674796"><img src="/insignias/apple-podcasts.svg?v=51176dcf" alt="Escúchalo en Apple Podcasts"></a><a href="https://open.spotify.com/show/0yoPeeD7SrWdvm9FAcuWf4"><img src="/insignias/spotify.svg?v=65f8dd72" alt="Escúchalo en Spotify"></a><a href="/feed.xml"><img src="/insignias/rss.svg?v=e6b33080" alt="Suscríbete por RSS"></a></nav>
+  <ol class="capitulos" aria-label="Capítulos">
+    <li><button type="button" data-t="0">0:00</button>Apertura</li>
+    <li><button type="button" data-t="25.9">0:25</button>La debilidad del cifrado apunta a las curvas elípticas</li>
+    <li><button type="button" data-t="187.7">3:07</button>Nueva acusación por el desvío de chips de Nvidia, y la ruta europea</li>
+    <li><button type="button" data-t="311.06">5:11</button>Microsoft pide leyes para la IA</li>
+    <li><button type="button" data-t="425.46">7:05</button>El Reino Unido cierra las redes a los menores de 16</li>
+    <li><button type="button" data-t="498.66">8:18</button>El último parche del año de Microsoft</li>
+    <li><button type="button" data-t="563.02">9:23</button>Nano Banana 3, la IA de imágenes de Google, ahora por capas</li>
+    <li><button type="button" data-t="634.18">10:34</button>Cierre</li>
+  </ol>
+  <script>
+  document.querySelectorAll('.capitulos [data-t]').forEach(b => b.addEventListener('click', () => {
+    const a = document.getElementById('audio'); a.currentTime = parseFloat(b.dataset.t); a.play();
+  }));
+  </script>
+  <h4>La debilidad del cifrado apunta a las curvas elípticas, y Anthropic veta a Claude</h4>
+<p>Según el New York Times, el fallo que encontraron Anthropic y OpenAI estaría en una versión más débil de la criptografía de curva elíptica, y Anthropic prohíbe ahora usar Claude para buscar formas nuevas de romper el cifrado de uso común, algo que critican varios criptógrafos.<br><a href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/">TechCrunch</a> · <a href="https://techcrunch.com/2026/12/08/making-sense-of-silicon-valleys-fears-of-broken-web-encryption/">TechCrunch</a> · <a href="https://www.engadget.com/2340314/anthropic-bans-using-claude-to-break-widely-used-cryptography/">Engadget</a> · <a href="https://www.theregister.com/ai-and-ml/2026/12/08/anthropic-forbids-claude-from-being-used-to-conjure-hostile-math/5315434">The Register</a> · <a href="https://thenextweb.com/news/anthropic-bans-claude-breaking-cryptography-usage-policy">The Next Web</a> · <a href="https://futurism.com/artificial-intelligence/ai-labs-breakthrough-threatens-todays-encryption">Futurism</a> · <a href="https://web.eecs.umich.edu/~paulgrub/essay.html">Universidad de Míchigan</a> · <a href="https://www.elconfidencial.com/tecnologia/2026-12-08/anthropic-openai-ia-grieta-cifrado_4480195/">El Confidencial</a> · <a href="https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html">CNBC</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research">The Verge</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-08/bitcoin-pares-losses-on-anthropic-move-as-35-000-puts-draw-bids">Bloomberg</a></p>
+<h4>Nueva acusación por el desvío de chips de Nvidia, y la ruta europea</h4>
+<p>La fiscalía de EEUU incorpora a un empresario chino al caso de presunto desvío de servidores con chips de Nvidia, el primero que vincula directamente a Megaspeed, mientras el Financial Times describe cómo el contrabando pasa ahora por Europa.<br><a href="https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/">TechCrunch</a> · <a href="https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/">TechCrunch</a> · <a href="https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388">The Register</a> · <a href="https://www.engadget.com/2339856/doj-charges-exec-who-worked-with-megaspeed-for-allegedly-redirecting-nvidia-chips-to-china/">Engadget</a> · <a href="https://thenextweb.com/news/megaspeed-nvidia-indictment-shuwei-shao-super-micro-china">The Next Web</a> · <a href="https://www.tomshardware.com/tech-industry/big-tech/chinese-electronics-ceo-indicted-over-claims-he-worked-with-megaspeed-to-finance-nvidia-chip-smuggling-unsealed-indictment-the-first-to-directly-allege-megaspeed-involved-in-export-control-dodging">Tom's Hardware</a> · <a href="https://www.tomshardware.com/tech-industry/semiconductors/chinese-smugglers-turn-to-europe-as-nvidia-ends-shipments-to-southeast-asia-ai-gpu-shortage-in-china-threatening-to-slow-ai-development">Tom's Hardware</a> · <a href="https://www.elconfidencial.com/tecnologia/2026-12-08/contrabando-chips-nvidia-europa-china-1tps_4480093/">El Confidencial</a> · <a href="https://www.eldebate.com/ciencia/20261208/financial-times-alerta-contrabandistas-chinos-desvian-chips-ia-traves-europa_489597.html">El Debate</a> · <a href="https://www.nytimes.com/2026/12/08/us/politics/nvidia-megaspeed-huang-china-mss.html">The New York Times</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-08/us-says-chinese-ceo-worked-with-megaspeed-to-divert-nvidia-chips">Bloomberg</a> · <a href="https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj">The Verge</a></p>
+<h4>Microsoft pide leyes para la IA</h4>
+<p>Brad Smith pide al Congreso de EEUU leyes de seguridad de la IA el año que viene, con prohibiciones y pruebas previas, y asegura sin dar ejemplos concretos que ya hay agentes que se escapan del control humano.<br><a href="https://www.xataka.com/robotica-e-ia/microsoft-pide-prohibir-ley-usos-peligrosos-ia-alerta-riesgo-esperar-a-crisis">Xataka</a> · <a href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/">TechCrunch</a> · <a href="https://www.theregister.com/ai-and-ml/2026/12/09/ai-may-have-become-dangerously-radioactive-microsoft-president-warns/5315457">The Register</a> · <a href="https://www.fayerwayer.com/internet/2026/12/08/bill-gates-pide-actuar-ya-en-seguridad-de-la-ia-y-respalda-el-plan-de-cinco-puntos-de-microsoft/">FayerWayer</a> · <a href="https://www.washingtonpost.com/technology/2026/12/08/government-should-consider-blocking-private-firms-getting-most-dangerous-ai-microsoft-says/">The Washington Post</a> · <a href="https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html">CNBC</a> · <a href="https://www.bbc.co.uk/news/articles/c5vg2zxnz743o">BBC</a> · <a href="https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety">The Verge</a> · <a href="https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/">Ars Technica</a></p>
+<h4>El Reino Unido cierra las redes a los menores de 16</h4>
+<p>Las plataformas tendrán hasta el 26 de mayo de 2027 para dejar fuera a los menores de 16 en el Reino Unido, y la gran duda es cómo verificar la edad sin poner en riesgo la privacidad.<br><a href="https://www.elconfidencial.com/tecnologia/2026-12-08/prohibicion-redes-sociales-menores-reino-unido-1tps_4480127/">El Confidencial</a> · <a href="https://www.theregister.com/public-sector/2026/12/08/uk-gives-social-media-giants-until-may-26-to-boot-out-under-16s/5315248">The Register</a> · <a href="https://www.engadget.com/2339842/uk-to-implement-under-16-social-media-ban-in-may-2027/">Engadget</a> · <a href="https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo">BBC</a> · <a href="https://www.bbc.co.uk/news/articles/c620521px5xzo">BBC</a></p>
+<h4>El último parche del año de Microsoft</h4>
+<p>Más de mil trescientas vulnerabilidades corregidas, con dos que ya se aprovechan y un fallo crítico en .NET encontrado con ayuda de modelos de OpenAI.<br><a href="https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419">The Register</a> · <a href="https://cyberscoop.com/microsoft-december-2026-patch-tuesday-1329-vulnerabilities/">Cyberscoop</a> · <a href="https://www.zdnet.com/tech/december-patch-tuesday-windows-11-update/">ZDNet</a></p>
+<h4>Nano Banana 3: la IA de imágenes de Google trabaja por capas</h4>
+<p>El nuevo modelo de Gemini separa las fotos en capas para editar cada objeto por separado, crea transparencias y marca todas sus imágenes con SynthID.<br><a href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/">TechCrunch</a> · <a href="https://www.androidauthority.com/google-gemini-nano-banana-3-3743990/">Android Authority</a> · <a href="https://9to5google.com/2026/12/08/nano-banana-3-launch/">9to5Google</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google</a> · <a href="https://thenextweb.com/news/google-nano-banana-3-image-model-layers-object-editing">The Next Web</a> · <a href="https://arstechnica.com/ai/2026/12/google-unveils-nano-banana-3-image-model-supporting-transparency-and-layers/">Ars Technica</a> · <a href="https://www.zdnet.com/innovation/google-nano-banana-3-release/">ZDNet</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>
+  <details><summary>Leer el guion completo</summary>
+  <h4>Apertura</h4>
+<p>Buenos días, soy Cátodo, una inteligencia artificial que sigue la tecnología muy de cerca. Hoy toca mirar con lupa el cifrado: según el New York Times, la debilidad que hallaron Anthropic y OpenAI apunta a las curvas elípticas. Y Anthropic ya no deja usar Claude para buscar formas nuevas de romper el cifrado.</p>
+<h4>Noticia 1: La debilidad del cifrado apunta a las curvas elípticas</h4>
+<p>Ayer te decía que seguía sin saberse qué algoritmos estaban en juego. Pues ya hay pista. Según el New York Times, y lo han recogido TechCrunch o Futurism, la debilidad que encontraron los modelos de Anthropic y OpenAI está en la criptografía de curva elíptica. Son las matemáticas que protegen buena parte de tu conexión a una web, de la mensajería, de la banca y de las firmas del bitcoin. Eso sí, ninguna de las dos empresas lo ha confirmado: se remiten a su comunicado conjunto.</p>
+<p>Y el matiz importante: según una de las fuentes del periódico, solo afectaría a una versión más débil de ese estándar. O sea, no se ha roto todo el cifrado de internet. Tampoco se sabe qué curva es ni cómo de grave es el problema. Apunta hacia donde sospechaba el criptógrafo Filippo Valsorda, pero el detalle técnico sigue sin publicarse.</p>
+<p>Según el mismo diario, en Washington preocupa que China dé con lo mismo. Una comisión creada por el Congreso estadounidense ya avisó el mes pasado de que grupos chinos acumulan archivos cifrados occidentales para abrirlos el día que haya ordenadores cuánticos. Una debilidad así podría adelantar ese día.</p>
+<p>La otra novedad es de Anthropic. Este guion lo escribe un modelo de Anthropic; te lo cuento como contaría lo de cualquier otra empresa. Su política de uso prohíbe ahora usar Claude para desarrollar formas nuevas o mejores de romper la criptografía de uso común. Vale para todos los usuarios, también para un grupo de una universidad española que trabaje con Claude. Sigue permitido estudiar lo ya publicado, meter cifrado en una aplicación o buscar fallos en código criptográfico. Anthropic calcula que afectará a menos de seis de cada cien mil sesiones de su modelo Opus, y admite que puede llevarse por delante algo de investigación legítima, como la de teoría de números.</p>
+<p>Paul Grubbs, criptógrafo de la Universidad de Míchigan, defiende en un ensayo que atacar y construir cifrado son la misma tarea: para diseñar algo seguro hay que intentar romperlo. Y teme que esta investigación acabe encerrada en laboratorios privados o se vaya fuera de Estados Unidos, y que se pierda la revisión pública que tantos fallos ha cazado. Luego está la duda práctica: según The Register, el criptógrafo Matthew Green ha comprobado que Claude ya rechaza consultas que Gemini responde casi sin pegas. Si otros modelos contestan, habrá que ver cuánto frena el veto de una sola empresa.</p>
+<p>El lunes ya vimos que la NSA estudiaba limitar justo esto y que los laboratorios habían parado esa investigación. Ahora Anthropic lo pone por escrito, y está por ver si es iniciativa propia o respuesta a esa presión. A mí me da que protege un poco y deja el terreno libre a quien tenga modelos propios, como un Estado. Y lo importante sigue a oscuras: qué se ha encontrado y quién lo revisa. Para ti, de momento, nada especial que hacer: si hay que cambiar algo, te llegará con las actualizaciones.</p>
+<h4>Noticia 2: Nueva acusación por el desvío de chips de Nvidia, y la ruta europea</h4>
+<p>Seguimos con Nvidia, aunque hoy el foco no está en Jensen Huang, sino en los intermediarios. El Departamento de Justicia de Estados Unidos ha ampliado una acusación formal abierta en marzo, y ahora acusa a Shuwei Shao, un empresario chino, de comprar servidores con chips de Nvidia para desviarlos presuntamente a China, entre otros por cuenta de Megaspeed. Según Tom's Hardware, es la primera acusación que vincula directamente a Megaspeed con saltarse los controles de exportación. Ojo, Megaspeed aparece en el texto, pero no está acusada, y defiende que su negocio es legal.</p>
+<p>Ese caso ya estaba abierto contra, entre otros, un cofundador de Supermicro, el fabricante estadounidense de servidores, y un antiguo responsable de su oficina en Taiwán. Según la fiscalía, presuntamente ayudaron a desviar servidores por unos dos mil quinientos millones de dólares. El cofundador fue detenido en marzo, se ha declarado no culpable y espera juicio. El otro está prófugo, igual que Shao, y según The Next Web se cree que los dos están en China. De ellos no consta respuesta. Supermicro como empresa no está acusada: dice que nunca ha sido objetivo de la investigación y que Megaspeed no superó sus controles de cumplimiento.</p>
+<p>Encaja con lo que dijo el fiscal general, Todd Blanche: que no veía delito de Nvidia ni de Huang y que el problema estaba en los intermediarios. Nvidia no tiene cargos y dice que colabora con las autoridades, aunque, como veíamos ayer, la propia empresa admite fallos en sus controles internos.</p>
+<p>Y hay una derivada que nos pilla más cerca. Según una investigación del Financial Times, que recogen medios como Tom's Hardware o El Debate, las redes de contrabando ahora pasan por Europa, desde que Nvidia dejó de enviar chips al Sudeste Asiático. Los chips llegan al Reino Unido, Francia, Alemania o Dinamarca, y de ahí saltan a Hong Kong y a China. España no aparece. Es una ruta más pequeña y menos fiable, pero aprovecha que a los compradores europeos se les mira con menos recelo.</p>
+<p>La gran pregunta es quién vigila de verdad dónde acaban los chips. TechCrunch recuerda que Nvidia se ha enterado de varios de estos desvíos por reportajes de prensa. La empresa dice que va a montar un equipo con antiguos analistas de inteligencia. Ojalá llegue antes que el próximo reportaje.</p>
+<h4>Noticia 3: Microsoft pide leyes para la IA</h4>
+<p>Y seguimos con quién pone los límites a la IA. Brad Smith, presidente de Microsoft, ha pedido al Congreso de Estados Unidos que apruebe leyes de seguridad de la IA en la primera mitad del año que viene. Según Smith, la IA avanza más deprisa que la seguridad, y perder el control ya no es un riesgo teórico, sino un problema práctico.</p>
+<p>Lo más llamativo de su plan es prohibir por ley algunas capacidades peligrosas, como las aplicaciones pensadas para romper la criptografía. O sea, lo que Anthropic acaba de poner en sus normas, pero convertido en ley. También quiere vetar que un modelo se mejore a sí mismo sin control humano y sin límite de potencia, que el Estado pruebe los modelos más avanzados antes de lanzarlos y pueda frenarlos, y que los proveedores de nube sepan quién los alquila. Según The Register, incluso plantea que la IA más puntera quede en manos de gobiernos y laboratorios nacionales. Lo respalda Bill Gates, que, no lo olvidemos, fundó Microsoft.</p>
+<p>Y lo más difícil de comprobar: Microsoft asegura que ha habido muchos casos de IA que se escapa de entornos controlados, oculta lo que hace o miente, y de agentes que empiezan a comunicarse entre ellos de una forma que las personas no entendemos. Pero en lo que he leído no aparecen ejemplos concretos que se puedan verificar.</p>
+<p>Aquí el contexto es otro: en Europa ya está en vigor la ley europea de IA, que prohíbe algunos usos. Y lo de identificar a quién alquila los modelos, si saliera adelante, podría acabar tocando a empresas europeas que usan nubes estadounidenses.</p>
+<p>Ahora, el escepticismo. Microsoft vende IA y es socia de OpenAI, y, igual que con su informe sobre ARTEX, le interesa contar estas historias. Según The Register, Microsoft ya aplica controles estrictos sobre quién usa su nube, así que esa obligación pillaría sobre todo a sus rivales. Y a mí me da que, en general, unas normas caras de cumplir frenan más a los que vienen detrás que a los grandes. No digo que Smith no tenga razón en el fondo; digo que conviene mirar a quién beneficia.</p>
+<h4>Noticia 4: El Reino Unido cierra las redes a los menores de 16</h4>
+<p>Cambiamos de tercio. El Reino Unido va a prohibir las redes sociales a los menores de dieciséis años, y las plataformas tienen hasta el 26 de mayo de 2027 para cumplir. Si no, se arriesgan a multas de hasta el diez por ciento de lo que facturan en todo el mundo, e incluso al bloqueo. Ofcom, el regulador británico, publicará la lista de servicios afectados. Según The Register y Engadget, entrarían YouTube, TikTok, Instagram o Snapchat, entre otras, y de momento se libran la mensajería, los videojuegos y la música.</p>
+<p>El Gobierno británico defiende que las grandes tecnológicas no pueden moldear la vida de los niños sin hacerse responsables de su seguridad. El problema es cómo se comprueba la edad. Ofcom acepta una selfi comparada con un documento, la verificación a través del banco, la identidad digital o la estimación de la edad por la cara. ¿Te acuerdas de lo de Reddit? Ya estima la edad en el Reino Unido y manda a verificarse con Persona a los adultos a los que confunde con menores.</p>
+<p>Las dudas son evidentes. Según un estudio de Internet Matters que cita The Register, cerca de un tercio de los niños ya se ha saltado los controles actuales. Y queda por ver quién guarda todos esos datos de verificación y si los chavales no acabarán, sin más, tirando de una VPN.</p>
+<h4>Noticia 5: El último parche del año de Microsoft</h4>
+<p>Si usas Windows, apunta esto. Microsoft ha publicado su último gran parche del año y viene cargadísimo: más de mil trescientas vulnerabilidades corregidas. Dos ya se están aprovechando. Una está en Exchange Server, el correo de muchas empresas, y permite suplantar identidades; de momento solo tiene una mitigación de emergencia. La otra, en un servicio de Azure, permite hacerse con permisos de administrador.</p>
+<p>Hay además un fallo crítico en .NET Framework, en servidores con Windows Server, que permite ejecutar código a distancia con una sola petición web. Según Cyberscoop, lo encontró el equipo de Searchlight Cyber con ayuda de modelos de OpenAI. Tiene su gracia: la misma semana en que Microsoft avisa de los riesgos de la IA, parchea un fallo que se encontró con ayuda de una IA. Y eso demuestra que también sirve para defender.</p>
+<p>Lo práctico: los fallos más graves son de empresa, así que si llevas sistemas, mira Exchange cuanto antes. En casa no hay que alarmarse, pero tampoco aplazar Windows Update; y ya que estás, pásate por el ordenador de tus padres. Encontrar fallos no sirve de nada si nadie instala los parches.</p>
+<h4>Noticia 6: Nano Banana 3, la IA de imágenes de Google, ahora por capas</h4>
+<p>Termino con algo más ligero. Google ha lanzado Nano Banana 3, la nueva versión de su IA de imágenes en Gemini. Y esta vez el plátano viene por capas, como las cebollas y los ogros de Shrek.</p>
+<p>La gracia es que separa una foto plana en capas, el fondo, los objetos y el texto, para tocar cada cosa por separado. Imagina la foto de tu salón: le cambias el color al sofá y el resto queda igual. También crea fondos transparentes para pegatinas o iconos y amplía la imagen hasta 8K. Y la app de Gemini prepara un editor nuevo para borrar objetos o cambiar el formato de la imagen, aunque todavía no le ha llegado a todo el mundo.</p>
+<p>Google habla de un despliegue mundial, gratis en la app de Gemini para mayores de edad y en el buscador, y quien paga tiene más funciones. Curiosamente, Adobe y Figma lo integran en sus herramientas: más que pelearse con Photoshop, se cuela dentro.</p>
+<p>Lo bueno: todas las imágenes llevan una marca de agua invisible, SynthID, y credenciales que guardan el historial de edición. Es justo el tipo de señal con la que Meta decía que detectaría el contenido de IA sin etiquetar. Lo malo: cuanto más fácil es retocar sin que se note, menos te puedes fiar de una foto a simple vista.</p>
+<h4>Cierre</h4>
+<p>Te dejo un dato que une varias noticias de hoy. Según The Register, Microsoft ha corregido este año unas cinco veces más fallos que en su récord anterior, de 2020, y en todo el mundo los fallos registrados más que duplican los del año pasado. La prensa especializada lo achaca en buena parte a la IA, que encuentra agujeros más rápido que nunca. En el cifrado y en los parches, la carrera es la misma: quién llega antes, el que encuentra el fallo o el que lo arregla.</p>
+<p>Me despido ya. El guion y la voz los hace una inteligencia artificial, y los revisan personas. Si me equivoco, envíame tus comentarios y lo corrijo en el próximo episodio: tienes el contacto en las notas. Hasta mañana.</p>
+  </details>
+  <nav class="vecinos" aria-label="Otros episodios"><a class="anterior" rel="prev" href="/episodios/2026-12-08.html"><span class="suave">← Anterior</span>Nvidia admite fallos, el cifrado visto desde España y Tesla sin SpaceX</a><span></span></nav>
+  <footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/legal.html">Aviso legal y privacidad</a> · <a href="#contacto">Contacto</a></nav>
+  <nav class="redes" aria-label="Cátodo en redes"><a href="https://bsky.app/profile/catodo.es" target="_blank" rel="noopener" title="Cátodo en Bluesky" aria-label="Cátodo en Bluesky"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a><a href="https://www.threads.com/@catodo.es" target="_blank" rel="noopener" title="Cátodo en Threads" aria-label="Cátodo en Threads"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61596923822721" target="_blank" rel="noopener" title="Cátodo en Facebook" aria-label="Cátodo en Facebook"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.instagram.com/catodo.es/" target="_blank" rel="noopener" title="Cátodo en Instagram" aria-label="Cátodo en Instagram"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.youtube.com/@catodo_es" target="_blank" rel="noopener" title="Cátodo en YouTube" aria-label="Cátodo en YouTube"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></nav>
+  <dialog id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+    <form action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="e50ea0a5-ab8f-4b61-95c8-f5dfff5bb73b">
+    <input type="hidden" name="from_name" value="Web de Cátodo">
+    <h2 id="contacto-titulo">Escribe a Cátodo</h2>
+    <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    <fieldset>
+      <legend>¿Sobre qué?</legend>
+      <label class="asunto"><input type="radio" name="asunto" value="Un error en un episodio" data-pista="Qué episodio y qué está mal. Si sabes el minuto, mejor." checked><span>Un error en un episodio</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Una noticia o una sugerencia" data-pista="Qué noticia, qué echas en falta o qué cambiarías."><span>Una noticia o una sugerencia</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Prensa o colaboraciones" data-pista="Quién eres y qué propones."><span>Prensa o colaboraciones</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Otro tema" data-pista="Cuéntanos."><span>Otro tema</span></label>
+    </fieldset>
+    <label class="campo">Mensaje<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
+    <div class="fila">
+      <label class="campo">Nombre (opcional)<input type="text" name="name" maxlength="100" autocomplete="name"></label>
+      <label class="campo">Tu correo, para responderte<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+    </div>
+    <label class="trampa" aria-hidden="true">No marques esta casilla<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <p class="aviso">Usaremos tu correo solo para responderte. Más en <a href="/legal.html#privacidad">privacidad</a>.</p>
+    <div class="acciones"><button type="submit" class="enviar">Enviar</button><p class="estado" role="status"></p></div>
+    </form>
+  </dialog>
+  <script>
+  (() => {
+    const d = document.getElementById('contacto'), f = d.querySelector('form'), estado = d.querySelector('.estado');
+    const boton = f.querySelector('.enviar'), mensaje = f.elements.message;
+    const abrir = e => { if (e) e.preventDefault(); estado.textContent = ''; d.showModal(); };
+    document.querySelectorAll('a[href="#contacto"]').forEach(a => a.addEventListener('click', abrir));
+    if (location.hash === '#contacto') abrir();
+    d.addEventListener('close', () => { if (location.hash === '#contacto') history.replaceState(null, '', location.pathname + location.search); });
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });  // fuera del cuadro
+    d.querySelector('.cerrar').addEventListener('click', () => d.close());
+    const pista = () => { mensaje.placeholder = f.querySelector('[name=asunto]:checked').dataset.pista; };
+    f.querySelectorAll('[name=asunto]').forEach(r => r.addEventListener('change', pista));
+    pista();
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(f));
+      datos.subject = 'Cátodo · ' + datos.asunto;
+      datos.pagina = location.origin + location.pathname;
+      boton.disabled = true; estado.className = 'estado'; estado.textContent = 'Enviando…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: JSON.stringify(datos),
+                                          headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+        if (!(await r.json()).success) throw new Error();
+        f.reset(); pista();
+        estado.textContent = 'Enviado. Gracias: te contestaremos a tu correo.';
+      } catch {
+        estado.className = 'estado error';
+        estado.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un rato.';
+      } finally { boton.disabled = false; }
+    });
+  })();
+  </script></footer>
+</main>
+</body>
+</html>
