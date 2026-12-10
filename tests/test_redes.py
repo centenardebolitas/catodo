@@ -191,6 +191,61 @@ class Meta(unittest.TestCase):
         self.assertEqual(hecho["id"], "v1")
         self.assertIn("403", hecho["comentario_error"])
 
+    def threads_con(self, estados):
+        """Llama a redes.threads con un Threads falso: `estados`, lo que devuelve cada contenedor."""
+        llamadas, creados = [], []
+
+        def pedir(metodo, url, **kw):
+            llamadas.append((metodo, url, kw))
+            if url.endswith("/me/threads"):
+                creados.append(kw["data"]["media_type"])
+                return {"id": f"c{len(creados)}"}
+            if url.endswith("/threads_publish"):
+                return {"id": "p1"}
+            if url.endswith("/p1"):
+                return {"permalink": "https://www.threads.com/@catodo.es/post/x"}
+            return estados[int(url.rsplit("/c", 1)[1]) - 1]
+
+        with mock.patch.object(redes, "pedir", side_effect=pedir), \
+                mock.patch.object(redes, "token_threads", return_value="t"), mock.patch.object(redes.time, "sleep"):
+            hecho = redes.threads(DATOS, {"THREADS_TOKEN": "t"}, {"url_clip": "https://audio.catodo.es/c.mp4"})
+        return hecho, llamadas, creados
+
+    def test_threads_publica_el_clip(self):
+        hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}])
+        self.assertEqual(creados, ["VIDEO"])
+        self.assertEqual(hecho, {"id": "p1", "url": "https://www.threads.com/@catodo.es/post/x"})
+        self.assertIn("error_message", next(kw["params"]["fields"] for m, u, kw in llamadas if u.endswith("/c1")))
+
+    def test_si_threads_no_procesa_el_video_publica_la_portada(self):
+        hecho, llamadas, creados = self.threads_con([{"status": "ERROR", "error_message": "UNKNOWN"},
+                                                     {"status": "FINISHED"}])
+        self.assertEqual(creados, ["VIDEO", "IMAGE"])
+        imagen = [kw["data"] for m, u, kw in llamadas if u.endswith("/me/threads")][1]
+        self.assertEqual(imagen["image_url"], "https://audio.catodo.es/p.jpg")
+        self.assertIn("https://catodo.es/episodios/2026-11-25.html", imagen["text"])
+        publicar = next(kw["data"] for m, u, kw in llamadas if u.endswith("/threads_publish"))
+        self.assertEqual(publicar["creation_id"], "c2")
+        self.assertTrue(hecho["sin_video"])
+        self.assertIn("ERROR: UNKNOWN", hecho["video_error"])
+        self.assertIn("contenedor c1", hecho["video_error"])
+
+    def test_si_threads_tampoco_procesa_la_imagen_falla(self):
+        with self.assertRaises(redes.ErrorProcesado):
+            self.threads_con([{"status": "ERROR", "error_message": "UNKNOWN"},
+                              {"status": "ERROR", "error_message": "FAILED_DOWNLOADING_IMAGE"}])
+
+    def test_instagram_dice_el_motivo_del_error(self):
+        def pedir(metodo, url, **kw):
+            if metodo == "POST":
+                return {"id": "c1"}
+            return {"status_code": "ERROR", "status": "Error: 2207026"}
+
+        with mock.patch.object(redes, "pedir", side_effect=pedir), mock.patch.object(redes.time, "sleep"), \
+                mock.patch.object(redes, "AJUSTES", {"instagram_id": "17"}):
+            with self.assertRaisesRegex(redes.ErrorProcesado, "2207026"):
+                redes.instagram(DATOS, {"META_TOKEN": "suat"}, {"url_clip": "x"})
+
     def test_sin_id_de_instagram_falla_con_un_error_de_red(self):
         with mock.patch.object(redes, "AJUSTES", {}):
             with self.assertRaises(redes.ErrorRed):
@@ -226,6 +281,12 @@ class AvisoDeOps(unittest.TestCase):
         self.assertEqual(difundir.call_args.args[0], "2026-11-26")
         self.assertEqual(difundir.call_args.kwargs["esperar"], ops.ESPERA_WEB_S)
         self.assertIn("- Bluesky: https://bsky.app/x", nota)
+
+    def test_responder_difundir_cuenta_si_threads_salio_sin_video(self):
+        _, nota = self.responder("difundir", return_value={"threads": {
+            "url": "https://www.threads.com/@catodo.es/post/x", "sin_video": True,
+            "video_error": "Threads (contenedor c1): el vídeo no se ha podido procesar (ERROR: UNKNOWN)"}})
+        self.assertIn("- Threads: https://www.threads.com/@catodo.es/post/x (con la portada en vez del vídeo:", nota)
 
     def test_responder_difundir_falla_sin_nota_para_que_ops_lo_reintente(self):
         with self.assertRaises(SystemExit):

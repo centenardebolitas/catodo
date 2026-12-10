@@ -579,6 +579,7 @@ def responder():
         resultados = difundir(fecha)
         lineas = [(f"- {nombre_red(r)}: {v['url']}" if v.get("url") else f"- {nombre_red(r)}: publicado")
                   + (f" (sin el comentario con el enlace: {v['comentario_error']})" if v.get("comentario_error") else "")
+                  + (f" (con la portada en vez del vídeo: {v['video_error']})" if v.get("sin_video") else "")
                   for r, v in resultados.items()]
         nota(f"Episodio del {fecha} difundido en redes.\n\n" + "\n".join(lineas) if lineas
              else f"El episodio del {fecha} ya estaba en todas las redes activas: no he publicado nada.")

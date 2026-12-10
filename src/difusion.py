@@ -281,7 +281,8 @@ def hacer_clip(datos, mp3, portada, salida, tmp):
         filtros.append(f"[v{i}][{i + 2}:v]overlay=0:1560:enable='between(t,{a},{b})'[v{i + 1}]")
     ffmpeg(*entradas, "-filter_complex", ";".join(filtros), "-map", f"[v{len(plan)}]", "-map", "[a]",
            "-t", f"{duracion:.3f}", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(salida))
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-map_chapters", "-1", "-dn",
+           "-movflags", "+faststart", str(salida))
     return {"noticia": capitulos[n]["title"], "inicio": inicio, "duracion": round(duracion, 2),
             "subtitulos": len(plan)}
 
