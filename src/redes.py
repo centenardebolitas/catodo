@@ -60,6 +60,10 @@ class ErrorRed(Exception):
     pass
 
 
+class ErrorProcesado(ErrorRed):
+    """Meta ha recibido el vídeo, pero no lo ha podido procesar (contenedor en ERROR o EXPIRED)."""
+
+
 def pedir(metodo, url, **kwargs):
     """Una petición HTTP que, si falla, dice por qué (sin mostrar tokens)."""
     kwargs.setdefault("timeout", 120)
@@ -206,14 +210,16 @@ def bluesky(datos, env, medios):
 
 
 def esperar(comprobar, nombre, espera=10, limite=ESPERA_MAX_S):
-    """Espera a que Meta termine de procesar un vídeo."""
+    """Espera a que Meta termine de procesar un vídeo. `comprobar` devuelve (estado, detalle):
+    el detalle es lo que Meta dice del fallo (error_message en Threads, status en Instagram)."""
     inicio = time.monotonic()
     while True:
-        estado = comprobar()
+        estado, detalle = comprobar()
         if estado in ("FINISHED", "PUBLISHED"):
             return
         if estado in ("ERROR", "EXPIRED"):
-            raise ErrorRed(f"{nombre}: el vídeo no se ha podido procesar ({estado})")
+            motivo = f"{estado}: {detalle}" if detalle else estado
+            raise ErrorProcesado(f"{nombre}: el vídeo no se ha podido procesar ({motivo})")
         if time.monotonic() - inicio > limite:
             raise ErrorRed(f"{nombre}: el vídeo sigue procesándose tras {limite} s")
         time.sleep(espera)
@@ -232,8 +238,10 @@ def instagram(datos, env, medios):
     contenedor = pedir("POST", f"{GRAPH}/{usuario}/media", data={
         "media_type": "REELS", "video_url": medios["url_clip"], "caption": texto_instagram(datos),
         "share_to_feed": "true", "access_token": token})["id"]
-    esperar(lambda: pedir("GET", f"{GRAPH}/{contenedor}", params={
-        "fields": "status_code", "access_token": token}).get("status_code"), "Instagram")
+    def comprobar():
+        r = pedir("GET", f"{GRAPH}/{contenedor}", params={"fields": "status_code,status", "access_token": token})
+        return r.get("status_code"), r.get("status")
+    esperar(comprobar, "Instagram")
     publicado = pedir("POST", f"{GRAPH}/{usuario}/media_publish",
                       data={"creation_id": contenedor, "access_token": token})["id"]
     enlace = pedir("GET", f"{GRAPH}/{publicado}", params={"fields": "permalink", "access_token": token})
@@ -312,17 +320,37 @@ def token_renovable(env, red):
 
 
 def threads(datos, env, medios):
+    """El clip con el texto. Si Threads no procesa el vídeo, la portada del episodio como imagen
+    con el mismo texto: el post sale igual y queda apuntado (sin_video, video_error). Desde que
+    @catodo.es se separó de Instagram (9 de diciembre de 2026) todo vídeo da ERROR/UNKNOWN por la API."""
     falta(env, "THREADS_TOKEN")
     token, usuario = token_threads(env), env.get("THREADS_USER_ID") or "me"
-    contenedor = pedir("POST", f"{THREADS}/{usuario}/threads", data={
-        "media_type": "VIDEO", "video_url": medios["url_clip"], "text": texto_threads(datos),
-        "access_token": token})["id"]
-    esperar(lambda: pedir("GET", f"{THREADS}/{contenedor}", params={
-        "fields": "status", "access_token": token}).get("status"), "Threads")
+    texto = texto_threads(datos)
+
+    def contenedor(**medio):
+        id_ = pedir("POST", f"{THREADS}/{usuario}/threads", data={
+            **medio, "text": texto, "access_token": token})["id"]
+
+        def comprobar():
+            r = pedir("GET", f"{THREADS}/{id_}", params={"fields": "status,error_message", "access_token": token})
+            return r.get("status"), r.get("error_message")
+        esperar(comprobar, f"Threads (contenedor {id_})")
+        return id_
+
+    resultado = {}
+    try:
+        listo = contenedor(media_type="VIDEO", video_url=medios["url_clip"])
+    except ErrorProcesado as e:
+        portada = datos["publicacion"].get("url_portada_web")
+        if not portada:
+            raise
+        print(f"  {e}: publico la portada como imagen.", file=sys.stderr)
+        resultado.update(sin_video=True, video_error=str(e))
+        listo = contenedor(media_type="IMAGE", image_url=portada)
     publicado = pedir("POST", f"{THREADS}/{usuario}/threads_publish",
-                      data={"creation_id": contenedor, "access_token": token})["id"]
+                      data={"creation_id": listo, "access_token": token})["id"]
     enlace = pedir("GET", f"{THREADS}/{publicado}", params={"fields": "permalink", "access_token": token})
-    return {"id": publicado, "url": enlace.get("permalink")}
+    return {"id": publicado, "url": enlace.get("permalink"), **resultado}
 
 
 def token_google(env):
