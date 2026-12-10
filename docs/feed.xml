@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Wed, 09 Dec 2026 05:29:13 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:28:55 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -22,6 +22,43 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Nvidia enseña sus cuentas, Huang a un dólar y el fallo de .NET ya se explota</title>
+      <link>https://catodo.es/episodios/2026-12-10.html</link>
+      <guid isPermaLink="false">catodo-2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 05:28:55 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:28 Nvidia presenta sus cuentas y Huang cobra un dólar<br>3:11 El fallo de .NET ya se aprovecha<br>4:30 Un modelo chino abierto ataca como Claude Mythos 5<br>6:19 Google lanza los minis de Gemini<br>7:37 Australia, un año sin redes para menores<br>9:02 Un senador republicano quiere congelar los centros de datos<br>10:01 Cierre</p>
+<h4>Nvidia presenta por fin su informe trimestral</h4>
+<p>El informe que Nvidia retrasó llega con investigaciones de varios organismos estadounidenses, demandas de accionistas, posibles multas por envíos en Taiwán, un sueldo de un dólar para Jensen Huang y la respuesta de Megaspeed a las acusaciones.<br><a href="https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/">TechCrunch</a> · <a href="https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/">TechCrunch</a> · <a href="https://kesq.com/kunamundo/noticias-cnn/cnn-spanish/2026/12/09/nvidia-reduce-el-salario-de-jensen-huang-a-us-1-y-presenta-con-retraso-su-informe-financiero-ante-la-sec/">CNN</a> · <a href="https://www.nbcnews.com/business/corporations/megaspeed-denies-working-chinese-national-charged-chip-smuggling-rcna613664">NBC News</a> · <a href="https://newrepublic.com/post/218765/us-intelligence-megaspeed-contact-china-spy-agency-nvidia">The New Republic</a> · <a href="https://www.washingtonpost.com/technology/2026/12/09/nvidia-says-it-may-owe-large-fines-it-reviews-chip-shipments-taiwan/">Washington Post</a> · <a href="https://www.washingtonpost.com/technology/2026/12/09/megaspeed-denies-it-directed-man-smuggle-nvidia-chips-china/">Washington Post</a> · <a href="https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html">CNBC</a> · <a href="https://www.cnbc.com/2026/12/10/nvidia-huang-pay-cut.html">CNBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-09/nvidia-files-latest-quarterly-report-before-final-sec-deadline">Bloomberg</a></p>
+<h4>NemesIIS: el fallo de .NET ya está en manos de los atacantes</h4>
+<p>El fallo crítico de .NET Framework e IIS del último parche de Microsoft se aprovecha a gran escala desde las primeras horas, y el NCSC británico pide parchear de inmediato.<br><a href="https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704">The Register</a> · <a href="https://thenextweb.com/news/microsoft-net-flaw-exploited-exchange-zero-day-patch-tuesday">The Next Web</a> · <a href="https://www.bbc.co.uk/news/articles/c6j9mpxz8e7go">BBC</a></p>
+<h4>Kimi K3.1 Pro frente a Claude Mythos 5 en ataques simulados</h4>
+<p>El instituto británico de seguridad de la IA ha comprobado que un modelo chino de pesos abiertos rinde como uno cerrado de Anthropic en sus redes de prueba, con matices importantes sobre el método.<br><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">AISI</a> · <a href="https://thenextweb.com/news/kimi-k3-1-pro-aisi-claude-mythos-5-cyber-ranges">The Next Web</a> · <a href="https://gizmodo.com/remember-that-anthropic-ai-thats-too-dangerous-to-release-china-has-an-open-weight-rival-anyone-can-download-2000850813">Gizmodo</a></p>
+<h4>Los minis, los agentes de Gemini para Workspace</h4>
+<p>Google entra en la carrera de los agentes de trabajo con unos asistentes personales y de equipo, que de momento están en pruebas y solo llegan a los planes de empresa.<br><a href="https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/">TechCrunch</a> · <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google</a> · <a href="https://www.androidauthority.com/gemini-agents-minis-google-workspace-3744493/">Android Authority</a> · <a href="https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html">CNBC</a></p>
+<h4>Australia cumple un año sin redes para menores</h4>
+<p>Los datos del regulador australiano muestran que el uso de redes entre menores de dieciséis apenas ha cambiado, aunque ahora hay menos cuentas.<br><a href="https://www.xataka.com/medicina-y-salud/australia-ha-fracasado-su-intento-prohibir-moviles-menores-16-anos-reino-unido-quiere-intentarlo-a-su-manera">Xataka</a> · <a href="https://elpais.com/tecnologia/2026-12-09/australia-cumple-un-ano-con-las-redes-prohibidas-a-menores-de-16-anos-nuestra-hija-nos-conto-lo-facil-que-fue-falsear-su-edad.html">El País</a> · <a href="https://www.bbc.co.uk/news/articles/c64gn0jqnp09o">BBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-10/more-australian-kids-on-instagram-tiktok-after-social-media-ban">Bloomberg</a></p>
+<h4>Josh Hawley propone parar un año los centros de datos</h4>
+<p>Por primera vez, un senador republicano presenta una moratoria a los centros de datos de IA en Estados Unidos, centrada en las facturas de la luz.<br><a href="https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/">TechCrunch</a> · <a href="https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/">Engadget</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2026-12-10-399a6fc6.mp3" length="7740439" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2026-12-10-ce01f343.jpg"/>
+      <podcast:chapters url="https://catodo.es/episodios/2026-12-10-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Apertura"/>
+        <psc:chapter start="00:00:28.580" title="Nvidia presenta sus cuentas y Huang cobra un dólar"/>
+        <psc:chapter start="00:03:11.820" title="El fallo de .NET ya se aprovecha"/>
+        <psc:chapter start="00:04:30.460" title="Un modelo chino abierto ataca como Claude Mythos 5"/>
+        <psc:chapter start="00:06:19.780" title="Google lanza los minis de Gemini"/>
+        <psc:chapter start="00:07:37.460" title="Australia, un año sin redes para menores"/>
+        <psc:chapter start="00:09:02.940" title="Un senador republicano quiere congelar los centros de datos"/>
+        <psc:chapter start="00:10:01.620" title="Cierre"/>
+      </psc:chapters>
+      <itunes:duration>00:10:45</itunes:duration>
+      <itunes:episode>13</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Curvas elípticas en duda, chips de Nvidia por Europa y Microsoft pide leyes</title>
       <link>https://catodo.es/episodios/2026-12-09.html</link>

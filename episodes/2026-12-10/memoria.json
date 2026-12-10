@@ -1,0 +1,197 @@
+{
+  "fecha": "2026-12-10",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Nvidia presenta su informe trimestral: investigaciones, posibles multas y Huang a un dólar",
+      "resumen": "Nvidia presentó a la SEC su informe trimestral retrasado el último día del plazo. Según TechCrunch, sus factores de riesgo pasaron de tres a once. Según CNN y NBC, la SEC, Justicia, Comercio y autoridades estatales investigan asuntos ligados a Megaspeed y a los controles de exportación. Nvidia no descarta multas importantes por entregas en Taiwán de chips con exportación controlada a un cliente sin identificar (todavía no hay multa), afronta demandas colectivas y reconoce fallos graves en sus controles internos, aunque dice que sus cuentas no tenían errores. Se contó como antecedente que Huang dimitió a mediados de noviembre y volvió en menos de dos semanas, renunciando a hasta unos 190 millones en acciones según CNN. Ahora cobra un dólar hasta el año fiscal 2028. Cuatro directivos reciben unos 15 millones en acciones cada uno, y Colette Kress, consejera delegada en funciones durante esos días, 20 millones más. Megaspeed niega que Shuwei Shao trabajara para ella. Según el NYT, que cita a funcionarios estadounidenses, varios directivos de Megaspeed presuntamente estaban en contacto con la inteligencia china; la embajada china lo rechaza, Megaspeed dice colaborar y no hay cargos. Opinión: el dólar es un gesto y la pregunta de fondo es quién vigila dentro de Nvidia.",
+      "asuntos_abiertos": [
+        "Si se imponen multas por las entregas en Taiwán y de qué cuantía",
+        "Avance de las investigaciones de la SEC, Justicia y Comercio",
+        "Demandas colectivas de accionistas",
+        "Si hay cargos relacionados con Megaspeed o sus directivos",
+        "Proceso contra Shuwei Shao",
+        "Cómo corrige Nvidia sus controles internos y si el consejo toma más medidas"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Megaspeed",
+        "Colette Kress",
+        "controles de exportación de chips",
+        "SEC"
+      ]
+    },
+    {
+      "titulo": "NemesIIS: el fallo de .NET ya se aprovecha a gran escala",
+      "resumen": "El fallo crítico de ejecución remota en .NET Framework e IIS del parche de diciembre, que se encontró con ayuda de modelos de OpenAI, se empezó a aprovechar a las pocas horas de hacerse público. Además, se publicó el código para explotarlo. Según Huntress, que recoge The Register, en día y medio había más de 1.500 servidores comprometidos, con minado de criptomonedas, robo de claves y puertas traseras. El NCSC británico pide actuar de inmediato. Consejo: parchear hoy, revisar intrusiones y cambiar claves. Exchange sigue solo con una mitigación. Se planteó el debate sobre publicar enseguida el código de ataque.",
+      "asuntos_abiertos": [
+        "Parche definitivo para el día cero de Exchange",
+        "Alcance de los ataques de NemesIIS y si hay víctimas en España",
+        "Más fallos encontrados con IA y si los equipos de sistemas parchean a ese ritmo"
+      ],
+      "temas": [
+        "NemesIIS",
+        ".NET Framework",
+        "IIS",
+        "Microsoft Patch Tuesday",
+        "NCSC",
+        "Huntress"
+      ]
+    },
+    {
+      "titulo": "Kimi K3.1 Pro rinde como Claude Mythos 5 en ataques simulados del AISI",
+      "resumen": "El AISI británico enfrentó a Kimi K3.1 Pro (Moonshot AI, de pesos abiertos) con Claude Mythos 5 en redes corporativas simuladas. En el escenario básico, Kimi completó el ataque 3 de cada 10 veces y Mythos 2. En uno más difícil, Kimi lo logró una vez y Mythos se quedó cerca. En el más duro no lo consiguió ninguno de los dos, aunque según The Next Web un modelo de OpenAI sí. Kimi no se negó a nada, y Mythos se probó sin salvaguardas. El AISI calcula que los modelos abiertos alcanzan a los cerrados en cuatro a siete meses. Matices: sin defensores, camino de ataque preparado en los dos primeros escenarios y pocas pruebas. Se enlazó con el veto de Anthropic al cifrado y las leyes que pide Microsoft, y se dieron las distintas lecturas (límites inútiles, argumento contra la regulación, uso defensivo). No se repitió el aviso sobre Anthropic.",
+      "asuntos_abiertos": [
+        "Respuesta de Moonshot AI",
+        "Nuevas evaluaciones del AISI de modelos abiertos",
+        "Si los reguladores cambian su enfoque ante los modelos abiertos con capacidades ofensivas"
+      ],
+      "temas": [
+        "Kimi K3.1 Pro",
+        "Moonshot AI",
+        "Claude Mythos 5",
+        "AISI",
+        "modelos de pesos abiertos",
+        "ciberseguridad ofensiva con IA"
+      ]
+    },
+    {
+      "titulo": "Google lanza los minis, agentes de Gemini para Workspace",
+      "resumen": "Google presentó los minis, agentes de Gemini de dos tipos. Los personales hacen de especialistas en una parte del trabajo (por ejemplo, el tono de marca). Los de equipo tienen cuenta y correo propios y se les menciona en Chat. Funcionan con Workspace y, según TechCrunch y Google, con Slack o Microsoft 365. Están en pruebas, por oleadas, en los planes de empresa y empezando por los clientes nuevos. Las cuentas personales y de educación quedan fuera. No hay fechas por países ni precio. Se comparó con los Dots de OpenAI y Muse de Meta, y se señaló el riesgo de que un correo con instrucciones escondidas engañe al agente.",
+      "asuntos_abiertos": [
+        "Llegada a España y precio",
+        "Disponibilidad para cuentas personales",
+        "Problemas de seguridad o privacidad con agentes que leen el correo",
+        "Respuesta de Microsoft con sus propios agentes"
+      ],
+      "temas": [
+        "Gemini minis",
+        "Google Workspace",
+        "agentes de IA",
+        "Dots de OpenAI",
+        "Muse de Meta"
+      ]
+    },
+    {
+      "titulo": "Australia: un año de veto a las redes para menores sin bajar el uso",
+      "resumen": "A un año del veto australiano a las redes para menores de 16, una encuesta de eSafety (más de 1.400 chavales de 10 a 15 años, a los seis meses), recogida por Bloomberg entre otros, muestra que unos ocho de cada diez siguen usando alguna red vetada, casi como antes. En la mayoría de las redes, entre ellas Instagram y TikTok, hay más usuarios menores que antes, y el motivo más habitual es que nadie les pidió la edad. Sí bajó la proporción con cuenta (de la mitad a cuatro de cada diez a los tres meses), y Meta dice haber cerrado 1,5 millones de cuentas. El Gobierno australiano defiende la medida. Según Xataka, el Reino Unido también se fija en el diseño de las apps. Opinión: sin una verificación fiable, la prohibición se queda en el papel, y verificar tiene un coste en privacidad.",
+      "asuntos_abiertos": [
+        "Aplicación del veto británico antes de mayo de 2027",
+        "Debate parecido en España y en la UE",
+        "Verificación de edad y privacidad",
+        "Si Australia endurece la aplicación a las plataformas"
+      ],
+      "temas": [
+        "veto australiano a redes para menores",
+        "eSafety",
+        "verificación de edad",
+        "Instagram",
+        "TikTok",
+        "Online Safety Act británica"
+      ]
+    },
+    {
+      "titulo": "Josh Hawley propone una moratoria de un año a los centros de datos de IA",
+      "resumen": "El senador republicano Josh Hawley presentó un proyecto de ley para parar un año la construcción y la ampliación de centros de datos de IA en Estados Unidos. Según TechCrunch y Engadget, es la primera propuesta así de un republicano. Engadget recuerda propuestas parecidas de Ocasio-Cortez y Sanders que no avanzaron. Solo se librarían los proyectos que paguen la luz que gastan, cuenten con los vecinos y renuncien a los acuerdos de confidencialidad. Hawley lo justifica por las facturas de la luz. Según una encuesta citada por TechCrunch, solo uno de cada nueve estadounidenses quiere un centro de datos cerca. Valoración: lo tiene difícil. Se mencionó que en España también hay debate sobre el agua y la luz de estos centros.",
+      "asuntos_abiertos": [
+        "Si el proyecto de Hawley avanza en el Senado",
+        "Respuesta de la industria y de la Casa Blanca",
+        "Si el Congreso tramita alguna ley de IA en 2027",
+        "Debate sobre centros de datos en España"
+      ],
+      "temas": [
+        "Josh Hawley",
+        "moratoria de centros de datos",
+        "centros de datos de IA",
+        "Senado de Estados Unidos",
+        "consumo eléctrico de la IA"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Rumores virales de que Cloudflare ha sido hackeada tras el aviso de Matthew Prince",
+      "candidata": 13,
+      "motivo": "Sigue la saga del cifrado, pero es sobre todo ruido en X. Cloudflare dice que funciona con normalidad. Fuentes legibles: 404 Media y Android Authority. Puede entrar como seguimiento si hay novedades sobre las curvas elípticas o sobre el bitcoin.",
+      "resumen": "Las alusiones vagas de Prince a fallos de seguridad en Bitcoin desataron rumores de hackeo. Cloudflare asegura que opera con normalidad.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidauthority.com/cloudflare-hacked-viral-claims-3744377/",
+        "https://www.404media.co/cloudflare-hacked-crypto-bitcoin/",
+        "https://www.theverge.com/tech/1052926/matthew-prince-x-crypto-vs-cloudflare"
+      ]
+    },
+    {
+      "titulo": "Apple recurre la multa de la UE por el caso Spotify",
+      "candidata": 17,
+      "motivo": "Es relevante para Europa y tiene fuentes legibles (MacRumors, 9to5Mac, Engadget), pero hoy no cabe. Entra un día con hueco o junto a otra noticia de la Ley de Mercados Digitales o de la tienda de agentes de Apple.",
+      "resumen": "Apple impugna ante el Tribunal General la multa de unos dos mil millones y dice que Bruselas llevó la ley de competencia más allá de su límite.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.macrumors.com/2026/12/09/apple-fights-eu-antitrust-fine-spotify/",
+        "https://9to5mac.com/2026/12/09/apple-says-eu-stretched-antitrust-law-beyond-breaking-point-in-2b-spotify-case/",
+        "https://www.engadget.com/2341609/apple-takes-its-2-billion-eu-fine-to-court/"
+      ]
+    },
+    {
+      "titulo": "ChatGPT y Gemini, las apps más descargadas del iPhone en 2026",
+      "candidata": 4,
+      "motivo": "Es ligera y tiene fuentes legibles (TechCrunch, 9to5Mac, MacRumors, Android Authority, Hipertextual, que parece incluir España). Sirve como dato de cierre o para un día flojo, enlazada con los agentes.",
+      "anunciar": false,
+      "enlaces": [
+        "https://9to5mac.com/2026/12/09/apple-reveals-this-years-most-downloaded-apps-for-iphone-and-ipad/",
+        "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/",
+        "https://www.macrumors.com/2026/12/09/most-downloaded-iphone-apps-2026/",
+        "https://www.androidauthority.com/gemini-top-free-iphone-apps-3744784/",
+        "https://hipertextual.com/apple/chatgpt-gemini-apps-mas-descargadas-iphone-2026-espana/"
+      ],
+      "resumen": "Apple publica sus listas anuales en EE. UU., encabezadas por ChatGPT y con Gemini en segundo lugar."
+    },
+    {
+      "titulo": "Lo más buscado en Google en España en 2026",
+      "candidata": 5,
+      "motivo": "Es ligera, con fuentes españolas legibles (Hipertextual, El Confidencial, El Español, La Razón). Va bien como dato de cierre otro día de esta semana o la que viene.",
+      "anunciar": false,
+      "enlaces": [
+        "https://hipertextual.com/internet/esto-ha-sido-lo-mas-buscado-en-google-espana-en-2026/",
+        "https://www.elconfidencial.com/tecnologia/2026-12-09/busquedas-google-espana-2026-mundial_4480388/",
+        "https://www.androidauthority.com/google-year-in-search-2026-3742812/",
+        "https://www.elespanol.com/omicrono/el-androide-libre/20261209/google-desvela-buscado-ano-espana-mundial-futbol-preocupacion-vivienda/1003744487427_0.html",
+        "https://www.larazon.es/tecnologia-consumo/google/es-farmear-aura-francisco-es-paco-como-jugar-padel-solo-casa-surrealista-real-2026-espana-google_202612096b1983a11a01822aa0b9fa0a.html"
+      ],
+      "resumen": "El Mundial, la vivienda, Ceuta o «farmear aura» lideran las búsquedas en España según el resumen anual de Google."
+    },
+    {
+      "titulo": "Ciberataques con IA contra las webs de desempleo de 17 estados de EEUU",
+      "candidata": 11,
+      "motivo": "Ninguna fuente se puede leer (AP, Bloomberg, Gizmodo). Entra si lo recoge un medio legible, en una pieza sobre ataques con ayuda de IA (con DoorDash y el fallo de .NET).",
+      "anunciar": false,
+      "enlaces": [
+        "https://gizmodo.com/17-states-unemployment-sites-hacked-7-taken-down-2000851134",
+        "https://www.bloomberg.com/news/articles/2026-12-10/cyberattacks-disrupt-17-state-unemployment-portals-ap-says",
+        "https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e"
+      ],
+      "resumen": "Más de 17 estados han sufrido ataques apoyados en IA contra sus portales de prestaciones por desempleo desde el 4 de diciembre, y al menos siete los han desconectado."
+    },
+    {
+      "titulo": "Anthropic lanza Explore para compartir artefactos de Claude",
+      "candidata": 10,
+      "motivo": "Es una novedad de producto menor. Solo entraría junto a otra noticia de Anthropic y sin hacerle publicidad.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+        "https://www.zdnet.com/business/claude-artifacts-hub-share-coworkers/",
+        "https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/",
+        "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/"
+      ],
+      "resumen": "Anthropic estrena Explore, una página para descubrir y adaptar artefactos creados con Claude, con una galería pública para todos y páginas internas para clientes Team y Enterprise."
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-10T05:28",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

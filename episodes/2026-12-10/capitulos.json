@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 28.58,
+      "title": "Nvidia presenta sus cuentas y Huang cobra un dólar"
+    },
+    {
+      "startTime": 191.82,
+      "title": "El fallo de .NET ya se aprovecha"
+    },
+    {
+      "startTime": 270.46,
+      "title": "Un modelo chino abierto ataca como Claude Mythos 5"
+    },
+    {
+      "startTime": 379.78,
+      "title": "Google lanza los minis de Gemini"
+    },
+    {
+      "startTime": 457.46,
+      "title": "Australia, un año sin redes para menores"
+    },
+    {
+      "startTime": 542.94,
+      "title": "Un senador republicano quiere congelar los centros de datos"
+    },
+    {
+      "startTime": 601.62,
+      "title": "Cierre"
+    }
+  ]
+}
