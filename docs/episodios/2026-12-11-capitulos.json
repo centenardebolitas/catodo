@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 29.54,
+      "title": "El plan de Nvidia contra el contrabando de chips"
+    },
+    {
+      "startTime": 193.74,
+      "title": "Europa no quiere que un algoritmo firme tu despido"
+    },
+    {
+      "startTime": 325.7,
+      "title": "Amazon quiere llevar a Alexa en el bolsillo"
+    },
+    {
+      "startTime": 419.5,
+      "title": "Dario Amodei, persona del año de Time"
+    },
+    {
+      "startTime": 499.74,
+      "title": "Kodak resucita el microfilm"
+    },
+    {
+      "startTime": 566.42,
+      "title": "The Game Awards: el año de GTA VI"
+    },
+    {
+      "startTime": 605.22,
+      "title": "Cierre"
+    }
+  ]
+}

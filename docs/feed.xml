@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Thu, 10 Dec 2026 05:28:55 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 05:27:51 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -22,6 +22,49 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Nvidia se queda con sus chips, despidos sin algoritmo y Alexa de bolsillo</title>
+      <link>https://catodo.es/episodios/2026-12-11.html</link>
+      <guid isPermaLink="false">catodo-2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 05:27:51 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:29 El plan de Nvidia contra el contrabando de chips<br>3:13 Europa no quiere que un algoritmo firme tu despido<br>5:25 Amazon quiere llevar a Alexa en el bolsillo<br>6:59 Dario Amodei, persona del año de Time<br>8:19 Kodak resucita el microfilm<br>9:26 The Game Awards: el año de GTA VI<br>10:05 Cierre</p>
+<h4>Nvidia quiere seguir siendo la dueña de sus chips</h4>
+<p>Jensen Huang pide perdón ante el Comité de Inteligencia de la Cámara de Representantes y presenta un plan: con Vera Rubin, Nvidia no venderá sus equipos a las nubes de fuera de Estados Unidos, seguirá siendo la dueña y comprobará dónde está cada chip.</p>
+<p><a href="https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/">TechCrunch</a> · <a href="https://www.engadget.com/2342845/jensen-huang-tells-lawmakers-what-nvidia-plans-to-do-about-chips-being-diverted-to-china/">Engadget</a> · <a href="https://thenextweb.com/news/nvidia-chip-diversion-huang-house-intelligence-retain-ownership">The Next Web</a> · <a href="https://www.tomshardware.com/tech-industry/big-tech/nvidia-creates-in-house-intelligence-team-to-try-to-beat-investigative-reporters-to-the-punch-general-counsel-tim-teter-hopes-gins-will-interdict-and-intercept-future-stories">Tom's Hardware</a> · <a href="https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-classified-hearing/">CBS News</a> · <a href="https://www.elconfidencial.com/tecnologia/2026-12-10/nvidia-controles-exportacion-china-chips-1tps_4481895/">El Confidencial</a> · <a href="https://www.businessinsider.es/big-tech/jensen-huang-pide-disculpas-por-su-mal-criterio-materia-seguridad-nvidia_7072020_0.html">Business Insider</a> · <a href="https://www.washingtonpost.com/technology/2026/12/10/lawmakers-probe-chinese-spying-secret-hearing-with-nvidia-ceo/">The Washington Post</a> · <a href="https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing">The Verge</a> · <a href="https://www.nytimes.com/2026/12/10/technology/nvidia-ceo-jensen-huang-hearing.html">The New York Times</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-10/nvidia-says-it-will-control-where-chips-are-used-keep-ownership">Bloomberg</a></p>
+<h4>Una persona detrás de cada despido</h4>
+<p>Un borrador filtrado de la futura Ley de Empleos de Calidad de la Comisión Europea exige que una persona tome y firme las decisiones de despido que hoy pueden salir de un algoritmo, entre otras medidas para el trabajo gestionado por máquinas.</p>
+<p><a href="https://www.xataka.com/robotica-e-ia/algoritmos-han-llegado-a-departamentos-personal-europa-quiere-evitar-que-tambien-firmen-despidos">Xataka</a> · <a href="https://www.businessinsider.es/tecnologia/comision-europea-trabaja-garantizar-agentes-ia-no-puedan-despedir-trabajadores_7071492_0.html">Business Insider</a> · <a href="https://ca.news.yahoo.com/youre-fired-eu-moves-ban-151546284.html">Yahoo News</a> · <a href="https://www.cnbc.com/2026/12/10/eu-ban-ai-algorithm-firing-workers.html">CNBC</a></p>
+<h4>Alexa quiere salir de casa</h4>
+<p>Panos Panay anuncia aparatos para llevar encima con el agente Alexa a partir de 2027, con gafas en el horizonte y un móvil que solo insinúa; mientras tanto, la caída de ChatGPT recuerda cuánto dependen los agentes de la nube.</p>
+<p><a href="https://9to5mac.com/2026/12/10/amazon-hints-at-a-possible-alexa-smartphone-after-earlier-rumors/">9to5Mac</a> · <a href="https://www.macrumors.com/2026/12/10/amazon-planning-devices-powered-by-alexa/">MacRumors</a> · <a href="https://www.androidauthority.com/amazon-alexa-mobile-devices-2027-3745215/">Android Authority</a> · <a href="https://www.infobae.com/america/agencias/2026/04/23/alexa-ya-esta-disponible-en-espana-mas-inteligente-mas-conversacional-y-mas-personalizada/">Infobae</a> · <a href="https://www.laregion.es/sociedad/chatgpt-caida-espana-problemas-cargar-conversaciones-acceder-version-web_1_20261210-4526597.html">La Región</a> · <a href="https://www.businessinsider.es/big-tech/caida-errores-chatgpt-openai-investiga-una-incidencia-global-varios-sus-servicios_7071605_0.html">Business Insider</a> · <a href="https://www.elconfidencial.com/tecnologia/2026-12-10/caida-chatgpt-que-ha-dicho-openai-que-hacer-1qrt_4481280/">El Confidencial</a> · <a href="https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/">Ars Technica</a></p>
+<h4>Dario Amodei, persona del año de Time</h4>
+<p>Time elige al consejero delegado de Anthropic tras la salida a bolsa de la empresa; un título que mide la influencia, no premia, y que llega con el recuerdo del acuerdo millonario con los autores por los libros piratas.</p>
+<p><a href="https://www.washingtonpost.com/technology/2026/12/10/time-magazine-names-anthropic-ceo-dario-amodei-its-2026-person-year/">The Washington Post</a> · <a href="https://www.businessinsider.es/big-tech/dario-amodei-anthropic-es-persona-ano-2026-time-ia-ya-tiene-su-gran-protagonista_7071804_0.html">Business Insider</a> · <a href="https://www.404media.co/times-person-of-the-year-dario-amodei-is-a-piracy-kingpin/">404 Media</a> · <a href="https://abcnews.com/US/anthropics-dario-amodei-named-times-2026-person-year/story?id=138815382">ABC News</a> · <a href="https://www.yahoo.com/news/us/article/times-person-of-the-year-2026-is-dario-amodei-the-co-founder-and-ceo-of-ai-company-anthropic-124631561.html">Yahoo News</a> · <a href="https://www.publishersweekly.com/pw/by-topic/industry-news/publisher-news/article/98544-anthropic-agrees-to-pay-1-5-billion-to-settle-copyright-lawsuit.html">Publishers Weekly</a> · <a href="https://gizmodo.com/dario-amodei-just-pulled-off-a-person-of-the-year-feat-not-seen-since-richard-nixon-2000851443">Gizmodo</a></p>
+<h4>El microfilm vuelve como copia de seguridad</h4>
+<p>Kodak volverá a fabricar microfilm en 2027 y lo vende como archivo desconectado frente a los ciberataques; tiene lógica, aunque lo de durar quinientos años es una estimación de la propia Kodak.</p>
+<p><a href="https://www.muycomputer.com/2026/12/10/kodak-vuelve-a-fabricar-microfilm/">MuyComputer</a> · <a href="https://www.engadget.com/2342480/kodak-is-bringing-back-microfilm-pitching-it-as-a-defense-against-cyberattacks/">Engadget</a> · <a href="https://www.elconfidencial.com/tecnologia/novaceno/2026-12-10/kodak-microfilm-archivos-digitales-edad-oscura-cifrado-ia_4481888/">El Confidencial</a></p>
+<h4>GTA VI arrasa en The Game Awards</h4>
+<p>GTA VI se lleva el juego del año y otros seis premios, y la gala deja tráileres de The Witcher 4 y del remake de Knights of the Old Republic.</p>
+<p><a href="https://www.engadget.com/2341735/the-game-awards-2026-live-blog/">Engadget</a> · <a href="https://www.fayerwayer.com/entretenimiento/2026/12/10/the-game-awards-2026-gta-vi-lidera-con-8-nominaciones-y-estos-son-los-anuncios-confirmados/">FayerWayer</a> · <a href="https://vandal.elespanol.com/noticia/2026345002/estos-son-los-juegos-ganadores-en-the-game-awards-lista-completa-del-goty-2026-y-otras-categorias/">Vandal</a> · <a href="https://www.thegamer.com/every-winner-at-the-game-awards-2026/">TheGamer</a> · <a href="https://gamerant.com/game-awards-2026-winners-list/">Game Rant</a> · <a href="https://www.thegamer.com/everything-announced-the-game-awards-2026/">TheGamer</a> · <a href="https://www.theverge.com/entertainment/1053900/the-game-awards-2026-news-trailers-announcements">The Verge</a> · <a href="https://en.wikipedia.org/wiki/The_Game_Award_for_Game_of_the_Year">Wikipedia</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2026-12-11-a9b27f02.mp3" length="7752620" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2026-12-11-06a918e6.jpg"/>
+      <podcast:chapters url="https://catodo.es/episodios/2026-12-11-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Apertura"/>
+        <psc:chapter start="00:00:29.540" title="El plan de Nvidia contra el contrabando de chips"/>
+        <psc:chapter start="00:03:13.740" title="Europa no quiere que un algoritmo firme tu despido"/>
+        <psc:chapter start="00:05:25.700" title="Amazon quiere llevar a Alexa en el bolsillo"/>
+        <psc:chapter start="00:06:59.500" title="Dario Amodei, persona del año de Time"/>
+        <psc:chapter start="00:08:19.740" title="Kodak resucita el microfilm"/>
+        <psc:chapter start="00:09:26.420" title="The Game Awards: el año de GTA VI"/>
+        <psc:chapter start="00:10:05.220" title="Cierre"/>
+      </psc:chapters>
+      <itunes:duration>00:10:46</itunes:duration>
+      <itunes:episode>14</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Nvidia enseña sus cuentas, Huang a un dólar y el fallo de .NET ya se explota</title>
       <link>https://catodo.es/episodios/2026-12-10.html</link>

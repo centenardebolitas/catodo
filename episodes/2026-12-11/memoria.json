@@ -1,0 +1,172 @@
+{
+  "fecha": "2026-12-11",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Huang lleva al Congreso su plan contra el contrabando de chips",
+      "resumen": "Tercera comparecencia de Jensen Huang este mes, ahora ante el Comité de Inteligencia de la Cámara en sesión secreta. En su declaración escrita, que publicaron varios medios, pide perdón por su mal criterio en seguridad y admite que chips de Nvidia acabaron en China. Huang no tiene cargos: las investigaciones son sobre la empresa. El plan: con Vera Rubin, Nvidia no venderá los equipos a las nubes de fuera de EEUU y seguirá siendo la dueña. Las nubes tendrán que comunicar quién usa la capacidad y conseguir la licencia de Comercio cuando la ley lo exija. Fleet Intelligence comprobará la ubicación de cada chip, con inspecciones en persona. El equipo de antiguos analistas de inteligencia (contado el 9 de diciembre) se hace oficial y compartirá lo que encuentre con el Gobierno; según Tom's Hardware, Tim Teter espera que se adelante a las exclusivas de la prensa. Según CBS, Crawford y Crenshaw salieron decepcionados, y Himes habló de catástrofe de contraespionaje, aunque culpó sobre todo al Gobierno. Opinión: Nvidia se convierte en la casera de la computación; habrá que ver si frena el contrabando o solo calma a Washington.",
+      "asuntos_abiertos": [
+        "Si el Congreso legisla o exige más que el plan de Nvidia",
+        "Cómo cobrará Nvidia en el nuevo modelo (alquiler u otra fórmula) y cómo afecta a las nubes europeas",
+        "Resultados del equipo de inteligencia y de Fleet Intelligence",
+        "Avances de las investigaciones de la SEC, Justicia y Comercio sobre Nvidia",
+        "Rutas de contrabando por Europa (FT)"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "controles de exportación de chips",
+        "Vera Rubin",
+        "Fleet Intelligence",
+        "Comité de Inteligencia de la Cámara de Representantes"
+      ]
+    },
+    {
+      "titulo": "Europa no quiere que un algoritmo firme tu despido",
+      "resumen": "Un borrador filtrado a Euronews de la Ley de Empleos de Calidad, que la Comisión Europea tiene previsto presentar el 15 de diciembre, exige que una persona tome y firme las decisiones de despido. Según Xataka, la supervisión humana llegaría también a contrataciones, evaluaciones y sanciones. Incluye el derecho a impugnar, la revisión de algoritmos a petición de sindicatos o comités, indemnizaciones por daños de sistemas defectuosos (sin concretar cómo), la prohibición de analizar emociones y un derecho a la desconexión en toda la UE. Lo de los datos cerebrales sigue sin decidirse. Cita de Mînzatu al FT: al final siempre debe haber una persona. Se enlazó con la ley rider y con la directiva de plataformas, que España aún no había incorporado a finales de noviembre. La Comisión niega que sea burocracia; la CES pide retrasarla; Aloisi (en CNBC) advierte de que la persona necesita autoridad, tiempo e información.",
+      "asuntos_abiertos": [
+        "Presentación oficial de la propuesta y si cambia respecto al borrador",
+        "Decisión sobre la prohibición de datos cerebrales",
+        "Reacción de la patronal europea y de la CEOE",
+        "Incorporación de la directiva de plataformas en España"
+      ],
+      "temas": [
+        "Ley de Empleos de Calidad",
+        "Comisión Europea",
+        "Roxana Mînzatu",
+        "despidos por algoritmo",
+        "ley rider",
+        "directiva de trabajo en plataformas"
+      ]
+    },
+    {
+      "titulo": "Amazon quiere llevar a Alexa en el bolsillo",
+      "resumen": "Panos Panay contó en un podcast de Bloomberg que Amazon prepara varios aparatos para llevar encima, para el agente Alexa, desde 2027. Habla de posibles gafas y deja caer un móvil sin prometerlo. Chiste: el Fire Phone es su especial de Navidad de Star Wars. La Alexa nueva se puede probar en España desde abril, gratis con Prime y unos 23 euros al mes sin él; de los aparatos nuevos no se ha dicho nada por países. Se comparó con Meta (Charm/Muse) y los minis de Google. Preguntas: dónde compra el agente y qué hace Amazon con lo que sabe de ti. Aviso: el jueves ChatGPT falló más de una hora en España, y con él los Dots y Codex.",
+      "asuntos_abiertos": [
+        "Anuncio concreto de los aparatos de Amazon y si llegan a España",
+        "Si Amazon lanza un móvil",
+        "Privacidad de los aparatos con agente",
+        "Fiabilidad de los agentes en la nube tras la caída de ChatGPT"
+      ],
+      "temas": [
+        "Amazon",
+        "Alexa",
+        "Panos Panay",
+        "Fire Phone",
+        "caída de ChatGPT",
+        "aparatos para agentes"
+      ]
+    },
+    {
+      "titulo": "Time elige a Dario Amodei como persona del año",
+      "resumen": "Time nombra persona del año 2026 a Dario Amodei, pocas semanas después de la salida a bolsa récord de Anthropic. Time lo justifica por liderar la carrera de la IA y hablar de promesas y riesgos. Matiz: no es un premio, mide la influencia; es el segundo año seguido para la IA. Crítica: 404 Media recuerda la demanda de los autores por las descargas presuntamente piratas. El juez consideró uso legítimo entrenar con libros, pero dejó seguir la demanda por las copias; Anthropic pactó unos 1.500 millones de dólares y destruir las copias, sin sentencia. Contexto: el veto a usar Claude para romper el cifrado, las pruebas del AISI con Claude Mythos 5 sin salvaguardas y la pausa en la investigación criptográfica pedida por la NSA a los laboratorios (Reuters). Hoy no se repitió el aviso de Anthropic (se dio el 9 de diciembre).",
+      "asuntos_abiertos": [
+        "Nuevas demandas de derechos de autor contra Anthropic",
+        "Consecuencias del veto al uso de Claude en criptografía",
+        "Evolución de Anthropic en bolsa"
+      ],
+      "temas": [
+        "Dario Amodei",
+        "Anthropic",
+        "persona del año de Time",
+        "demanda de autores contra Anthropic",
+        "Claude Mythos 5"
+      ]
+    },
+    {
+      "titulo": "Kodak resucita el microfilm contra los ciberataques",
+      "resumen": "Kodak volverá a fabricar microfilm desde 2027 para administraciones, universidades y bibliotecas, y lo vende como defensa frente a ciberataques. Según Engadget, el último gran proveedor se retiró hace un par de años. Kodak afirma que dura 500 años y que no se puede alterar a distancia; se dijo que es una estimación sin comprobar, que tiene pegas (lector, lentitud) y que a Kodak le viene bien el nicho. Se enlazó con el ataque a las fábricas de LG y con NemesIIS. Consejo: una copia en un disco desconectado.",
+      "asuntos_abiertos": [
+        "Precios y primeros clientes del microfilm de Kodak",
+        "Si llega a archivos públicos españoles"
+      ],
+      "temas": [
+        "Kodak",
+        "microfilm",
+        "copias de seguridad desconectadas",
+        "secuestro de datos"
+      ]
+    },
+    {
+      "titulo": "The Game Awards: GTA VI juego del año",
+      "resumen": "GTA VI ganó el juego del año y siete premios en total, entre ellos dirección, narrativa, música e interpretación (Manni L. Perez por Lucia). La dirección de arte fue para el remake de Zelda: Ocarina of Time. Tráileres: The Witcher 4 con Lady Gaga y el remake de Knights of the Old Republic. En el cierre, el dato de que Rockstar nunca había ganado el juego del año en The Game Awards (desde 2014); con Red Dead Redemption 2 perdió frente a God of War.",
+      "asuntos_abiertos": [
+        "Fechas de The Witcher 4 y del remake de KOTOR",
+        "Posible versión de GTA VI para PC"
+      ],
+      "temas": [
+        "The Game Awards",
+        "GTA VI",
+        "Rockstar",
+        "The Witcher 4",
+        "Knights of the Old Republic"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "La NASA da por terminada la misión Mars Odyssey tras 25 años",
+      "candidata": 11,
+      "resumen": "El orbitador que cartografió Marte, encontró hielo y retransmitió los datos de los rovers se retira por una rueda de reacción dañada y la falta de combustible.",
+      "motivo": "Hoy no cabe y el cierre ya tiene dato. Es un buen dato de cierre para la semana que viene, con un posible guiño a «2001: Una odisea del espacio», que habría que verificar. Fuentes legibles: Xataka, MuyComputer y FayerWayer.",
+      "anunciar": false,
+      "enlaces": [
+        "http://twitter.com/home?status=NASA's+Mars+Odyssey+Orbiter+Ends+25-Year+Mission%3A+https%3A%2F%2Fscience.slashdot.org%2Fstory%2F26%2F12%2F10%2F0449202%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://www.muycomputer.com/2026/12/10/la-sonda-mars-odyssey-finaliza-su-mision-despues-de-25-anos/",
+        "https://www.xataka.com/espacio/adios-mars-odyssey-veterana-que-mapeo-marte-encontro-hielo-retransmitio-a-todos-rovers-se-jubila-a-fuerza",
+        "https://www.fayerwayer.com/espacio/2026/12/10/la-nasa-da-por-terminada-la-mision-de-mars-odyssey-el-orbitador-que-llevaba-25-anos-en-marte/"
+      ]
+    },
+    {
+      "titulo": "Apple recurre la multa de la UE por el caso Spotify",
+      "resumen": "Apple impugna ante el Tribunal General la multa de unos dos mil millones y dice que Bruselas forzó la ley de competencia.",
+      "motivo": "Sigue pendiente desde el día 10. Es relevante para Europa y tiene fuentes legibles (MacRumors, 9to5Mac y Engadget). Entra un día con hueco o junto a una noticia de la Ley de Mercados Digitales.",
+      "anunciar": false
+    },
+    {
+      "titulo": "HomeView 27.3 admite ChatGPT, Claude y Gemini",
+      "candidata": 8,
+      "resumen": "La actualización de la pantalla doméstica de Apple admite apps conversacionales de terceros, estrena Soundscapes, añade idiomas y corrige un fallo con las cerraduras.",
+      "motivo": "Es menor y las fuentes son sobre todo especializadas en Apple (9to5Mac y MacRumors). Puede entrar junto a la tienda de agentes de Apple o al HomeView robótico, comprobando si hay variantes de español entre los idiomas nuevos.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.macrumors.com/2026/12/10/apple-releases-27-3-homeview-software/",
+        "https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/",
+        "https://9to5mac.com/2026/12/10/homeview-adds-chatgpt-claude-gemini-more-with-new-update/",
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcC04akVUdnZrWmd6UDZYMXJ2ck1lVVVnWko3WjRMOHktUGM0NnlVeEUyZnFIT0NlZ1Jrdi1BOFpYUUNEaldhd05qeTVBVEEzOGx6Q0cxVHpfLVBNWmJBR3RrNzhjRnBPQWZobUFFTHhNNk9CdmhXV3NPY0N3eEVHUkVLeXBVakJiNjdHWTdaM3dGdw?oc=5",
+        "https://www.macrumors.com/2026/12/10/homeview-27-3-features/"
+      ]
+    },
+    {
+      "titulo": "Gemini Notebook promete un 93 por ciento menos de alucinaciones",
+      "candidata": 10,
+      "resumen": "Google pasa Gemini Notebook a Gemini 4, con respuestas más rápidas y una opción para desactivar la búsqueda web.",
+      "motivo": "Es un anuncio de producto con una cifra de la propia empresa que habría que mirar con escepticismo. Puede entrar en una pieza sobre la fiabilidad de las IA. Fuentes legibles: Android Authority y MuyComputer.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidauthority.com/gemini-notebook-gemini-4-upgrade-3744972/",
+        "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+        "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZkNsanVZclZfZGkzRmFfb2RGMFpiaHZZd2FZNV9iU0M2UkE2RGlZRHhVQW93Z1ZkUlUyWXZlMV9YV3FVN2p0YUZVeFRyVUduMkVGTzhUanpITDBQbkpyZlktazlCYUJXdF9yOHNIUGJkTWk1LXF2aDBydDV1LTNqTzd4dU5ybjNsRlQ1ZkJUYW1EVEgtNVI4?oc=5",
+        "https://www.muycomputer.com/2026/12/10/gemini-notebook-gana-en-inteligencia-precision-y-fiabilidad/"
+      ]
+    },
+    {
+      "titulo": "Adobe y HubSpot se integran en Muse, el agente de Meta",
+      "candidata": 16,
+      "resumen": "Un conector lleva Photoshop, Lightroom, Express y Acrobat a Muse, que suma más plataformas de empresa.",
+      "motivo": "Puede entrar como seguimiento de Muse, que se contó el 8 de diciembre, si hay más novedades del agente en España. Fuentes: TechCrunch, 9to5Mac y Engadget.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
+        "https://9to5mac.com/2026/12/10/adobe-just-gave-metas-muse-a-useful-new-set-of-skills/",
+        "https://www.engadget.com/2342602/adobe-announces-integration-with-metas-muse-ai-agent/"
+      ]
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-11T05:27",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
