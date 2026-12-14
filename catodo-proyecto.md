@@ -92,7 +92,7 @@ Basado en un análisis informativo hecho con IA (`investigacion/analisis-legal.m
 - **Notas:** el texto de cada enlace es el nombre del medio, nunca su titular copiado. Nunca se enlazan copias que saltan muros de pago.
 - **Revisión humana documentada:** hasta el 25 de noviembre de 2026, `make aprobar` dejaba constancia en el episodio y no se publicaba sin aprobación. Desde el 26, por decisión del editor (de momento no hay más oyentes que él), cada episodio se publica solo a las 5:00 tras las comprobaciones automáticas y lo revisan personas después, al escucharlo; la memoria lo deja como «publicación automática» y la descripción, las notas, Sobre y el aviso legal lo cuentan así.
 - **Correcciones:** `make corregir` las añade a las notas del episodio afectado y el siguiente episodio las menciona.
-- **Web:** página `docs/legal.html` con responsable editorial ("el editor de Cátodo"), contacto, privacidad y uso de IA. Sin cookies ni analítica.
+- **Web:** página `docs/legal.html` con responsable editorial ("el editor de Cátodo"), contacto, privacidad y uso de IA. Sin cookies; desde el 14 de diciembre de 2026, con Cloudflare Web Analytics, que cuenta visitas sin cookies ni datos personales (sección «Buscadores e IA»).
 
 ## Arquitectura
 
@@ -344,9 +344,9 @@ Lo que la web dice a Google, Bing y los asistentes de IA (ChatGPT busca con Bing
 
 Pasos de Ulises con sus cuentas (Claude no crea cuentas):
 
-1. **Google Search Console:** añadir la propiedad de dominio `catodo.es` (registro TXT en Cloudflare) y enviar `https://catodo.es/sitemap.xml`.
+1. **Google Search Console:** hecho. La propiedad de dominio `catodo.es` existe y `https://catodo.es/sitemap.xml` está enviado desde el 26 de noviembre de 2026 (comprobado el 14 de diciembre: estado «Correcto», 16 páginas descubiertas).
 2. **Bing Webmaster Tools:** importar el sitio desde Search Console (un clic) o añadirlo a mano, y enviar el mismo sitemap. Es lo que usa ChatGPT para buscar.
-3. **Cloudflare Web Analytics:** sin cookies ni datos personales, así que no hace falta aviso de cookies. Hay que pegar su fragmento en la plantilla (`plantilla` de `src/feed.py`, y en `sobre.html` y `legal.html`) y cambiar «Sin cookies ni analítica» en `legal.html`. Pásame el token y lo hago yo.
+3. **Cloudflare Web Analytics:** hecho el 14 de diciembre de 2026. El sitio `catodo.es` está en el panel de Cloudflare (Web Analytics, instalación con fragmento JS, porque la web no pasa por su proxy) y el token va en `analitica_cloudflare` de `config/podcast.yaml`. `feed.py` pone el fragmento en todas las páginas, también en `sobre.html` y `legal.html`, y el apartado de privacidad de `legal.html` ya lo cuenta.
 4. **Directorios**, con el feed `https://catodo.es/feed.xml` (cada alta es un enlace y otra puerta de entrada): iVoox (en marcha), Amazon Music (Amazon Music for Podcasters), YouTube como podcast (YouTube Studio › Contenido › Podcasts: crear un podcast con los vídeos del canal o por RSS), Pocket Casts, Podcast Index, Listen Notes, Podchaser y Goodpods. Cuando estén, su URL va a `escuchar`.
 
 ## Decisiones pendientes
