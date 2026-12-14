@@ -26,6 +26,12 @@ web: https://catodo.es
 imagen: https://catodo.es/portada.jpg      # 3000x3000 px, pendiente
 copyright: Cátodo
 
+# Cloudflare Web Analytics: cuenta visitas sin cookies ni datos personales (por eso no hace falta
+# aviso de cookies). El token es público por diseño: va en el fragmento JS de cada página.
+# catodo.es no pasa por el proxy de Cloudflare (lo sirve GitHub Pages), así que el fragmento lo
+# pone feed.py. Sin token, no se pone nada. Panel: dash.cloudflare.com › Web Analytics › catodo.es.
+analitica_cloudflare: b047a776884c4415905340bf03ed3bc9
+
 # IndexNow: avisa a Bing (y a los demás buscadores que lo usan) de las páginas nuevas en cuanto
 # GitHub Pages las publica (src/indexnow.py, .github/workflows/indexnow.yml). La clave no es
 # secreta: está en docs/<clave>.txt para demostrar que el sitio es nuestro.
