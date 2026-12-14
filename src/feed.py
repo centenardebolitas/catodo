@@ -36,9 +36,18 @@ def _en_linea(texto):
     return t
 
 
-def md_a_html(texto, nivel_titulos=2):
-    """Convierte el Markdown sencillo de notas y guiones a HTML."""
-    bloques, parrafo = [], []
+def ancla_noticia(titulo, n):
+    """El id de un título de segundo nivel de las notas: noticia-1, noticia-2…
+    (correcciones, si un día las hay como sección propia)."""
+    return "correcciones" if titulo.lower().startswith("correcci") else f"noticia-{n}"
+
+
+def md_a_html(texto, nivel_titulos=2, anclas=False):
+    """Convierte el Markdown sencillo de notas y guiones a HTML.
+
+    Con anclas, cada título de segundo nivel (## de las notas, una noticia) lleva su id
+    (ancla_noticia), para enlazar y citar cada noticia: /episodios/FECHA.html#noticia-2."""
+    bloques, parrafo, noticias = [], [], 0
 
     def cerrar():
         if parrafo:
@@ -53,7 +62,12 @@ def md_a_html(texto, nivel_titulos=2):
         elif cabecera:
             cerrar()
             n = min(6, len(cabecera.group(1)) + nivel_titulos - 1)
-            bloques.append(f"<h{n}>{_en_linea(cabecera.group(2))}</h{n}>")
+            atributo = ""
+            if anclas and len(cabecera.group(1)) == 2:
+                ancla = ancla_noticia(cabecera.group(2), noticias + 1)
+                noticias += ancla != "correcciones"
+                atributo = f' id="{ancla}"'
+            bloques.append(f"<h{n}{atributo}>{_en_linea(cabecera.group(2))}</h{n}>")
         elif s in ("---", "***"):
             cerrar()
             bloques.append("<hr>")
@@ -107,6 +121,39 @@ def hms(segundos):
     return f"{ms // 3600000:02d}:{ms % 3600000 // 60000:02d}:{ms % 60000 // 1000:02d}.{ms % 1000:03d}"
 
 
+def duracion_iso(segundos):
+    """PT10M44S, la duración de schema.org (ISO 8601)."""
+    s = int(round(segundos))
+    h, m, s = s // 3600, s % 3600 // 60, s % 60
+    return "PT" + (f"{h}H" if h else "") + (f"{m}M" if m or h else "") + f"{s}S"
+
+
+def recortar(texto, limite=155):
+    """El texto entero si cabe; si no, cortado en un límite de palabra y con «…»."""
+    texto = " ".join(texto.split())
+    if len(texto) <= limite:
+        return texto
+    corte = texto[:limite].rsplit(" ", 1)[0].rstrip(" ,;:·-–—")
+    return corte + "…"
+
+
+def noticias_de_notas(notas_md):
+    """[(titular, resumen)] de cada noticia de las notas (## titular y su primer párrafo de texto)."""
+    noticias = []
+    for bloque in re.split(r"(?m)^##\s+", notas_md)[1:]:
+        titular, _, resto = bloque.partition("\n")
+        resumen = next((l.strip() for l in resto.splitlines()
+                        if l.strip() and not l.strip().startswith(("[", "#", "---"))), "")
+        noticias.append((titular.strip(), resumen))
+    return noticias
+
+
+def resumen_episodio(ep, limite=155):
+    """La descripción de la página del episodio (buscadores y redes): sus titulares, uno tras otro."""
+    titulares = [t for t, _ in noticias_de_notas(ep["notas_md"]) if not t.lower().startswith("correcci")]
+    return recortar("; ".join(titulares) or ep["titulo"], limite)
+
+
 def capitulos_texto(ep):
     """Los capítulos en las notas del feed: Apple los hace pulsables y Spotify los usa si no hay otros."""
     if not ep.get("capitulos"):
@@ -115,8 +162,9 @@ def capitulos_texto(ep):
     return f"<p><strong>Capítulos</strong><br>{lineas}</p>"
 
 
-def descripcion_episodio(ep, cfg, capitulos=True):
-    cuerpo = (capitulos_texto(ep) + "\n" if capitulos and ep.get("capitulos") else "") + md_a_html(ep["notas_md"], nivel_titulos=3)
+def descripcion_episodio(ep, cfg, capitulos=True, anclas=False):
+    cuerpo = ((capitulos_texto(ep) + "\n" if capitulos and ep.get("capitulos") else "")
+              + md_a_html(ep["notas_md"], nivel_titulos=3, anclas=anclas))
     if "inteligencia artificial" not in ep["notas_md"].lower():
         cuerpo += f"\n<p>{html.escape(cfg['aviso_ia'])}</p>"
     return cuerpo
@@ -298,6 +346,8 @@ ESTILO = """
   .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
                       border:1px solid var(--borde); border-radius:6px; padding:1px 8px; margin-right:10px; cursor:pointer; }
   .capitulos button:hover { border-color:var(--acento); }
+  .capitulos span a { color:inherit; text-decoration:none; }
+  .capitulos span a:hover { color:var(--acento); text-decoration:underline; }
   .vecinos { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; padding-top:20px; border-top:1px solid var(--borde); }
   .vecinos a { display:block; text-decoration:none; line-height:1.35; }
   .vecinos a .suave { display:block; font-size:0.85rem; margin-bottom:2px; }
@@ -326,7 +376,9 @@ def insignias(cfg, ep=None, clase="insignias"):
     Con un episodio, Apple enlaza al episodio si ya sabemos su enlace (url_apple)."""
     enlaces = []
     for p in cfg.get("escuchar") or []:
-        url = p["url"]
+        url = p.get("url")
+        if not url:  # un directorio aún sin dar de alta: hueco preparado, sin enlace
+            continue
         if ep and p["nombre"] == "Apple Podcasts" and ep.get("url_apple"):
             url = ep["url_apple"]
         if ep and p["nombre"] == "Spotify" and ep.get("url_spotify"):
@@ -457,8 +509,29 @@ def actualizar_pie(fichero, cfg):
         fichero.write_text(nuevo, encoding="utf-8")
 
 
-def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None):
+def json_ld(datos):
+    """<script type="application/ld+json"> con los datos estructurados de schema.org."""
+    texto = json.dumps({"@context": "https://schema.org", **datos}, ensure_ascii=False, indent=1)
+    texto = texto.replace("</", "<\\/")  # que ningún texto cierre el <script>
+    return f'<script type="application/ld+json">\n{texto}\n</script>\n'
+
+
+def enlaces_externos(cfg):
+    """Dónde más está Cátodo (directorios y redes): el sameAs de los datos estructurados."""
+    return [e["url"] for e in (cfg.get("escuchar") or []) + (cfg.get("redes") or [])
+            if (e.get("url") or "").startswith("http")]
+
+
+def serie_ld(cfg):
     web = cfg["web"].rstrip("/")
+    return {"@type": "PodcastSeries", "name": cfg["titulo"], "url": f"{web}/"}
+
+
+def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, tipo="website",
+              publicado=None, datos=None):
+    web = cfg["web"].rstrip("/")
+    articulo = (f'<meta property="article:published_time" content="{html.escape(publicado)}">\n'
+                if publicado else "")
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -466,16 +539,17 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(descripcion)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{tipo}">
 <meta property="og:site_name" content="{html.escape(cfg['titulo'])}">
 <meta property="og:title" content="{html.escape(titulo)}">
 <meta property="og:description" content="{html.escape(descripcion)}">
 <meta property="og:image" content="{html.escape(imagen or cfg['imagen'])}">
 <meta property="og:url" content="{html.escape(url or web + '/')}">
-<meta name="twitter:card" content="summary_large_image">
+{articulo}<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{html.escape(url or web + '/')}">
 <link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['titulo'])}" href="/feed.xml">
 {ICONOS}
-<style>{ESTILO}</style>
+{json_ld(datos) if datos else ""}<style>{ESTILO}</style>
 </head>
 <body>
 <main>
@@ -502,7 +576,13 @@ def generar_portada(episodios, cfg):
   <p class="suave">{html.escape(cfg['subtitulo'])}. {html.escape(cfg['descripcion'])}</p>
   {insignias(cfg)}
 {chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
-    return plantilla(cfg["titulo"], cfg["descripcion"], cuerpo, cfg)
+    web = cfg["web"].rstrip("/")
+    datos = {**serie_ld(cfg), "description": cfg["descripcion"], "image": cfg["imagen"],
+             "inLanguage": "es", "webFeed": f"{web}/feed.xml",
+             "author": {"@type": "Organization", "name": cfg["autor"], "url": f"{web}/"},
+             "sameAs": enlaces_externos(cfg)}
+    return plantilla(cfg.get("titulo_web") or cfg["titulo"], cfg.get("descripcion_corta") or cfg["descripcion"],
+                     cuerpo, cfg, datos=datos)
 
 
 def navegacion_episodios(anterior, siguiente):
@@ -523,21 +603,48 @@ def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None):
   {cabecera_episodio(ep)}
   <audio id="audio" controls preload="metadata" src="{html.escape(ep['url_audio'])}"></audio>
   {insignias(cfg, ep, "insignias episodio-insignias")}
-  {capitulos_html(ep)}{descripcion_episodio(ep, cfg, capitulos=False)}
-  <details><summary>Leer el guion completo</summary>
+  {capitulos_html(ep)}{descripcion_episodio(ep, cfg, capitulos=False, anclas=True)}
+  <details id="guion"><summary>Leer el guion completo</summary>
   {transcripcion}
   </details>
   {navegacion_episodios(anterior, siguiente)}"""
-    return plantilla(f"{ep['titulo']} · Cátodo", ep["titulo"], cuerpo, cfg, imagen=ep.get("url_portada"),
-                     url=f"{cfg['web'].rstrip('/')}/episodios/{ep['fecha']}.html")
+    url = f"{cfg['web'].rstrip('/')}/episodios/{ep['fecha']}.html"
+    return plantilla(f"{ep['titulo']} · Cátodo", resumen_episodio(ep), cuerpo, cfg, imagen=ep.get("url_portada"),
+                     url=url, tipo="article", publicado=ep.get("publicado_en"), datos=episodio_ld(ep, cfg, url))
+
+
+def episodio_ld(ep, cfg, url):
+    """PodcastEpisode de schema.org: el episodio, su audio y la serie a la que pertenece."""
+    datos = {"@type": "PodcastEpisode", "name": ep["titulo"], "url": url,
+             "datePublished": ep.get("publicado_en") or ep["fecha"],
+             "description": resumen_episodio(ep, limite=500), "inLanguage": "es",
+             "partOfSeries": serie_ld(cfg),
+             "associatedMedia": {"@type": "AudioObject", "contentUrl": ep["url_audio"],
+                                 "encodingFormat": "audio/mpeg"}}
+    if ep.get("numero"):
+        datos["episodeNumber"] = ep["numero"]
+    if ep.get("duracion_s"):
+        datos["duration"] = datos["associatedMedia"]["duration"] = duracion_iso(ep["duracion_s"])
+    if ep.get("url_portada"):
+        datos["image"] = ep["url_portada"]
+    return datos
 
 
 def capitulos_html(ep):
     """Los capítulos en la web: cada marca salta a ese punto del audio."""
     if not ep.get("capitulos"):
         return ""
-    filas = "\n".join(f'    <li><button type="button" data-t="{c["startTime"]}">{marca(c["startTime"])}</button>'
-                      f'{html.escape(c["title"])}</li>' for c in ep["capitulos"])
+    noticias = len([t for t, _ in noticias_de_notas(ep.get("notas_md", "")) if not t.lower().startswith("correcci")])
+    filas, n = [], 0
+    for c in ep["capitulos"]:
+        titulo = html.escape(c["title"])
+        # Los capítulos de noticias van en el mismo orden que las noticias de las notas.
+        if c["title"] not in ("Apertura", "Cierre") and n < noticias:
+            n += 1
+            titulo = f'<a href="#noticia-{n}">{titulo}</a>'
+        filas.append(f'    <li><button type="button" data-t="{c["startTime"]}">{marca(c["startTime"])}</button>'
+                     f'<span>{titulo}</span></li>')
+    filas = "\n".join(filas)
     return f"""<ol class="capitulos" aria-label="Capítulos">
 {filas}
   </ol>
