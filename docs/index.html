@@ -3,20 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cátodo</title>
-<meta name="description" content="Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.">
+<title>Cátodo: podcast diario de noticias de tecnología en español</title>
+<meta name="description" content="Noticias de tecnología en español cada mañana, de lunes a viernes, en unos diez minutos. Con las fuentes enlazadas; guion y voz con IA, revisados por personas.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cátodo">
-<meta property="og:title" content="Cátodo">
-<meta property="og:description" content="Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.">
+<meta property="og:title" content="Cátodo: podcast diario de noticias de tecnología en español">
+<meta property="og:description" content="Noticias de tecnología en español cada mañana, de lunes a viernes, en unos diez minutos. Con las fuentes enlazadas; guion y voz con IA, revisados por personas.">
 <meta property="og:image" content="https://catodo.es/portada.jpg">
 <meta property="og:url" content="https://catodo.es/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://catodo.es/">
 <link rel="alternate" type="application/rss+xml" title="Cátodo" href="/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0e0d13">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "PodcastSeries",
+ "name": "Cátodo",
+ "url": "https://catodo.es/",
+ "description": "Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.",
+ "image": "https://catodo.es/portada.jpg",
+ "inLanguage": "es",
+ "webFeed": "https://catodo.es/feed.xml",
+ "author": {
+  "@type": "Organization",
+  "name": "Cátodo",
+  "url": "https://catodo.es/"
+ },
+ "sameAs": [
+  "https://podcasts.apple.com/es/podcast/c%C3%A1todo/id6838674796",
+  "https://open.spotify.com/show/0yoPeeD7SrWdvm9FAcuWf4",
+  "https://bsky.app/profile/catodo.es",
+  "https://www.threads.com/@catodo.es",
+  "https://www.facebook.com/profile.php?id=61596923822721",
+  "https://www.instagram.com/catodo.es/",
+  "https://www.youtube.com/@catodo_es"
+ ]
+}
+</script>
 <style>
   :root { color-scheme:dark; --fondo:#0e0d13; --texto:#ecece8; --suave:#9a9aa8; --acento:#22d3ee; --borde:#25242e; --caja:#16151d; }
   html { background:var(--fondo); }
@@ -66,6 +93,8 @@
   .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
                       border:1px solid var(--borde); border-radius:6px; padding:1px 8px; margin-right:10px; cursor:pointer; }
   .capitulos button:hover { border-color:var(--acento); }
+  .capitulos span a { color:inherit; text-decoration:none; }
+  .capitulos span a:hover { color:var(--acento); text-decoration:underline; }
   .vecinos { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; padding-top:20px; border-top:1px solid var(--borde); }
   .vecinos a { display:block; text-decoration:none; line-height:1.35; }
   .vecinos a .suave { display:block; font-size:0.85rem; margin-bottom:2px; }

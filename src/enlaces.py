@@ -26,7 +26,7 @@ LOOKUP = "https://itunes.apple.com/lookup"
 def id_apple(cfg):
     """El id del programa en Apple, sacado de su enlace en config/podcast.yaml."""
     for p in cfg.get("escuchar") or []:
-        if p["nombre"] == "Apple Podcasts" and "/id" in p["url"]:
+        if p["nombre"] == "Apple Podcasts" and "/id" in (p.get("url") or ""):
             return p["url"].rsplit("/id", 1)[1].split("?")[0]
     return None
 

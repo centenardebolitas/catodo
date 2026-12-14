@@ -1,0 +1,37 @@
+# Avisa a los buscadores (IndexNow: Bing y los demás que lo usan) de las páginas nuevas de
+# catodo.es en cuanto GitHub Pages termina de publicarlas (src/indexnow.py).
+#
+# Va aparte de la publicación a propósito: si el aviso falla, el episodio ya está en la web
+# y no se toca nada; queda un aviso en el resumen de la ejecución.
+
+name: Avisar a los buscadores
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Avisar de las páginas que han cambiado
+        run: |
+          pip install --quiet pyyaml requests
+          python src/indexnow.py --desde HEAD~1 --hasta HEAD

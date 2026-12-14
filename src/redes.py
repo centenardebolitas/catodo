@@ -201,7 +201,7 @@ def descripcion_youtube(datos):
     from feed import marca
     podcast = cargar_yaml("podcast.yaml")
     capitulos = "\n".join(f"{marca(c['startTime'])} {c['title']}" for c in datos["capitulos"])
-    escuchar = "\n".join(f"{e['nombre']}: {e['url']}" for e in podcast.get("escuchar", []) if e["url"].startswith("http"))
+    escuchar = "\n".join(f"{e['nombre']}: {e['url']}" for e in podcast.get("escuchar", []) if (e.get("url") or "").startswith("http"))
     texto = (f"Episodio {datos['publicacion']['numero']} de Cátodo, el pódcast diario de noticias de tecnología "
              f"en español ({datos['fecha']}).\n\n{capitulos}\n\n"
              f"Fuentes y notas del episodio: {url_pagina(datos['fecha'])}\n\n{escuchar}\n\n{podcast['aviso_ia']}")
