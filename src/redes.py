@@ -99,18 +99,83 @@ def con_lista(cabecera, lista, pie, limite, medir=len):
     return cabecera[:limite]
 
 
+# ---------------------------------------------------------------- etiquetas
+
+ETIQUETAS_FIJAS = ["tecnología", "podcast"]
+MAX_ETIQUETA = 20
+
+
+def _comparable(texto):
+    import unicodedata
+    sin = unicodedata.normalize("NFKD", texto.lower())
+    return "".join(c for c in sin if not unicodedata.combining(c))
+
+
+def etiqueta(tema):
+    """Un tema de la memoria como etiqueta (sin #), o None si no vale: hasta dos palabras de
+    solo letras y cifras, unidas sin espacio y con la inicial en mayúscula si van en minúsculas
+    («Dario Amodei» → DarioAmodei, «iPhone Duo» → iPhoneDuo; «.NET Framework», no)."""
+    palabras = tema.split()
+    if not 1 <= len(palabras) <= 2 or not all(re.fullmatch(r"[^\W_]+", p) for p in palabras):
+        return None
+    if len(palabras) > 1:
+        palabras = [p[0].upper() + p[1:] if p.islower() else p for p in palabras]
+    resultado = "".join(palabras)
+    return resultado if len(resultado) <= MAX_ETIQUETA else None
+
+
+def etiquetas_dia(datos, n):
+    """Hasta `n` etiquetas del episodio: de cada noticia, en orden, el primer tema que valga
+    (suele ser la empresa o la persona principal), sin repetir ni pisar las fijas."""
+    vistas, elegidas = {_comparable(e) for e in ETIQUETAS_FIJAS}, []
+    for temas in datos.get("temas") or []:
+        for tema in temas:
+            candidata = etiqueta(tema)
+            if candidata and _comparable(candidata) not in vistas:
+                vistas.add(_comparable(candidata))
+                elegidas.append(candidata)
+                break
+        if len(elegidas) >= n:
+            break
+    return elegidas
+
+
+def almohadillas(etiquetas):
+    return " ".join(f"#{e}" for e in etiquetas)
+
+
+def facetas_bluesky(texto):
+    """Las #etiquetas del texto como facetas de Bluesky (posiciones en bytes UTF-8): sin
+    ellas, Bluesky no las trata como etiquetas ni las buscan sus feeds."""
+    facetas = []
+    for m in re.finditer(r"(?<![\w#])#([^\W_][\w]*)", texto):
+        inicio = len(texto[:m.start()].encode())
+        facetas.append({"index": {"byteStart": inicio, "byteEnd": inicio + len(m.group(0).encode())},
+                        "features": [{"$type": "app.bsky.richtext.facet#tag", "tag": m.group(1)}]})
+    return facetas
+
+
+def tema_threads(datos):
+    """El tema del post en Threads (solo admite uno): la etiqueta de la primera noticia."""
+    dia = etiquetas_dia(datos, 1)
+    return dia[0] if dia else None
+
+
+# ---------------------------------------------------------------- textos
+
 def texto_bluesky(datos):
     cabecera = f"{datos['titulo']}\n\nEpisodio {datos['publicacion']['numero']} de Cátodo 🎧"
-    return con_lista(cabecera, titulares(datos["capitulos"]), "", 300, graphemes)
+    return con_lista(cabecera, titulares(datos["capitulos"]), almohadillas(etiquetas_dia(datos, 2)), 300, graphemes)
 
 
 AVISO_IA_CORTO = "Guion y voz generados con IA y revisados por personas."
-ETIQUETAS = "#tecnología #noticias #podcast #IA"
 
 
 def texto_instagram(datos):
+    # Instagram admite como mucho 5 etiquetas por publicación.
+    etiquetas = almohadillas(etiquetas_dia(datos, 5 - len(ETIQUETAS_FIJAS)) + ETIQUETAS_FIJAS)
     pie = (f"🎧 El episodio completo, en catodo.es (enlace en el perfil), Spotify y Apple Podcasts.\n\n"
-           f"{AVISO_IA_CORTO}\n\n{ETIQUETAS}")
+           f"{AVISO_IA_CORTO}\n\n{etiquetas}")
     return con_lista(f"{datos['titulo']}\n\nHoy en Cátodo:", titulares(datos["capitulos"]), pie, 2200)
 
 
@@ -140,12 +205,30 @@ def descripcion_youtube(datos):
     texto = (f"Episodio {datos['publicacion']['numero']} de Cátodo, el pódcast diario de noticias de tecnología "
              f"en español ({datos['fecha']}).\n\n{capitulos}\n\n"
              f"Fuentes y notas del episodio: {url_pagina(datos['fecha'])}\n\n{escuchar}\n\n{podcast['aviso_ia']}")
-    return re.sub(r"[<>]", "", texto)[:4900]
+    # YouTube enseña las tres primeras etiquetas de la descripción encima del título.
+    etiquetas = almohadillas(etiquetas_dia(datos, 3) or ETIQUETAS_FIJAS)
+    return re.sub(r"[<>]", "", texto)[:4800] + f"\n\n{etiquetas}"
 
 
 def descripcion_short(datos, url_video):
     completo = f"Episodio completo: {url_video}\n\n" if url_video else ""
-    return f"{completo}Fuentes: {url_pagina(datos['fecha'])}\n\n{AVISO_IA_CORTO}\n\n#Shorts {ETIQUETAS}"
+    etiquetas = almohadillas(["Shorts"] + etiquetas_dia(datos, 2) + ETIQUETAS_FIJAS[:1])
+    return f"{completo}Fuentes: {url_pagina(datos['fecha'])}\n\n{AVISO_IA_CORTO}\n\n{etiquetas}"
+
+
+def etiquetas_youtube(datos):
+    """Las etiquetas del vídeo (campo tags): las fijas y el tema principal de cada noticia.
+    YouTube las cuenta juntas, con comas, hasta 500 caracteres."""
+    lista = ["tecnología", "noticias", "podcast", "Cátodo"]
+    vistas = {_comparable(e) for e in lista}
+    for temas in datos.get("temas") or []:
+        for tema in temas[:2]:
+            if _comparable(tema) not in vistas and not re.search(r"[<>,]", tema):
+                vistas.add(_comparable(tema))
+                lista.append(tema)
+    while len(",".join(lista)) > 450:
+        lista.pop()
+    return lista
 
 
 # ---------------------------------------------------------------- estado en R2
@@ -200,9 +283,13 @@ def bluesky(datos, env, medios):
             blob = pedir("POST", f"{BLUESKY}/com.atproto.repo.uploadBlob", data=imagen.content,
                          headers={**cabeceras, "Content-Type": "image/jpeg"})
             tarjeta["thumb"] = blob["blob"]
-    registro = {"$type": "app.bsky.feed.post", "text": texto_bluesky(datos), "langs": ["es"],
+    texto = texto_bluesky(datos)
+    registro = {"$type": "app.bsky.feed.post", "text": texto, "langs": ["es"],
                 "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "embed": {"$type": "app.bsky.embed.external", "external": tarjeta}}
+    facetas = facetas_bluesky(texto)
+    if facetas:
+        registro["facets"] = facetas
     hecho = pedir("POST", f"{BLUESKY}/com.atproto.repo.createRecord", headers=cabeceras,
                   json={"repo": sesion["did"], "collection": "app.bsky.feed.post", "record": registro})
     clave = hecho["uri"].rsplit("/", 1)[-1]
@@ -325,11 +412,25 @@ def threads(datos, env, medios):
     @catodo.es se separó de Instagram (9 de diciembre de 2026) todo vídeo da ERROR/UNKNOWN por la API."""
     falta(env, "THREADS_TOKEN")
     token, usuario = token_threads(env), env.get("THREADS_USER_ID") or "me"
-    texto = texto_threads(datos)
+    texto, tema = texto_threads(datos), tema_threads(datos)
+    resultado = {}
+
+    def crear(medio):
+        """El contenedor con el tema del post. Si Threads rechaza el tema, se crea sin él: el post
+        sale igual y queda apuntado (sin_tema)."""
+        nonlocal tema
+        datos_post = {**medio, "text": texto, "access_token": token}
+        if tema:
+            try:
+                return pedir("POST", f"{THREADS}/{usuario}/threads", data={**datos_post, "topic_tag": tema})["id"]
+            except ErrorRed as e:
+                print(f"  Threads no acepta el tema «{tema}» ({e}): publico sin él.", file=sys.stderr)
+                resultado.update(sin_tema=True, tema_error=str(e))
+                tema = None
+        return pedir("POST", f"{THREADS}/{usuario}/threads", data=datos_post)["id"]
 
     def contenedor(**medio):
-        id_ = pedir("POST", f"{THREADS}/{usuario}/threads", data={
-            **medio, "text": texto, "access_token": token})["id"]
+        id_ = crear(medio)
 
         def comprobar():
             r = pedir("GET", f"{THREADS}/{id_}", params={"fields": "status,error_message", "access_token": token})
@@ -337,7 +438,6 @@ def threads(datos, env, medios):
         esperar(comprobar, f"Threads (contenedor {id_})")
         return id_
 
-    resultado = {}
     try:
         listo = contenedor(media_type="VIDEO", video_url=medios["url_clip"])
     except ErrorProcesado as e:
@@ -350,7 +450,7 @@ def threads(datos, env, medios):
     publicado = pedir("POST", f"{THREADS}/{usuario}/threads_publish",
                       data={"creation_id": listo, "access_token": token})["id"]
     enlace = pedir("GET", f"{THREADS}/{publicado}", params={"fields": "permalink", "access_token": token})
-    return {"id": publicado, "url": enlace.get("permalink"), **resultado}
+    return {"id": publicado, "url": enlace.get("permalink"), **({"tema": tema} if tema else {}), **resultado}
 
 
 def token_google(env):
@@ -360,12 +460,12 @@ def token_google(env):
         "refresh_token": env["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"})["access_token"]
 
 
-def subir_youtube(token, fichero, titulo, descripcion):
+def subir_youtube(token, fichero, titulo, descripcion, etiquetas=None):
     """Subida reanudable a YouTube: público, en español, declarado como contenido sintético."""
     metadatos = {
         "snippet": {"title": titulo, "description": descripcion, "categoryId": "28",
                     "defaultLanguage": "es", "defaultAudioLanguage": "es",
-                    "tags": ["tecnología", "noticias", "podcast", "Cátodo"]},
+                    "tags": etiquetas or ["tecnología", "noticias", "podcast", "Cátodo"]},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
     }
     tam = fichero.stat().st_size
@@ -392,12 +492,13 @@ def youtube(datos, env, medios):
     token = token_google(env)
     hecho = {}
     if medios.get("video"):
-        video = subir_youtube(token, medios["video"], titulo_youtube(datos), descripcion_youtube(datos))
+        video = subir_youtube(token, medios["video"], titulo_youtube(datos), descripcion_youtube(datos),
+                              etiquetas_youtube(datos))
         hecho.update(id=video, url=f"https://youtu.be/{video}")
     if medios.get("clip"):
         noticia = medios.get("noticia") or datos["titulo"]
         short = subir_youtube(token, medios["clip"], f"{noticia[:90]} #Shorts",
-                              descripcion_short(datos, hecho.get("url")))
+                              descripcion_short(datos, hecho.get("url")), etiquetas_youtube(datos))
         hecho.update(short=short, url_short=f"https://youtube.com/shorts/{short}")
     return hecho
 
@@ -500,8 +601,9 @@ def textos_de(red, datos, medios):
     if red == "facebook":
         return texto_facebook(datos)
     if red == "threads":
-        return texto_threads(datos)
-    return f"{titulo_youtube(datos)}\n\n{descripcion_youtube(datos)}\n\n-- Short --\n{descripcion_short(datos, None)}"
+        return f"{texto_threads(datos)}\n\n-- Tema: {tema_threads(datos) or '(ninguno)'}"
+    return (f"{titulo_youtube(datos)}\n\n{descripcion_youtube(datos)}\n\n-- Short --\n{descripcion_short(datos, None)}"
+            f"\n\n-- Etiquetas: {', '.join(etiquetas_youtube(datos))}")
 
 
 # ---------------------------------------------------------------- autorizaciones (una vez, a mano)

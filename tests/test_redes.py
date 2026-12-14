@@ -24,6 +24,12 @@ DATOS = {"fecha": "2026-11-25", "titulo": "Huang pide perdón, Tidal veta la mú
          "capitulos": CAPITULOS,
          "publicacion": {"numero": 2, "url_audio": "https://audio.catodo.es/e.mp3",
                          "url_portada_web": "https://audio.catodo.es/p.jpg"}}
+TEMAS = [["Jensen Huang", "Nvidia", "controles de exportación de chips"],
+         [".NET Framework", "Kimi K3.1 Pro", "Huawei"],
+         ["Tidal", "música generada con IA"],
+         ["ciberataque a Canadá", "cifrado poscuántico"],
+         ["Nvidia", "Megaspeed"]]
+CON_TEMAS = {**DATOS, "temas": TEMAS}
 
 
 class Subtitulos(unittest.TestCase):
@@ -71,6 +77,66 @@ class Textos(unittest.TestCase):
         self.assertLessEqual(len(redes.texto_threads(DATOS)), 500)
         self.assertIn("IA", redes.texto_instagram(DATOS))
         self.assertIn("• Tidal echa la música hecha solo con IA", redes.texto_facebook(DATOS))
+
+    def test_etiqueta_de_un_tema(self):
+        self.assertEqual(redes.etiqueta("Nvidia"), "Nvidia")
+        self.assertEqual(redes.etiqueta("Dario Amodei"), "DarioAmodei")
+        self.assertEqual(redes.etiqueta("iPhone Duo"), "iPhoneDuo")
+        self.assertEqual(redes.etiqueta("cifrado poscuántico"), "CifradoPoscuántico")
+        self.assertEqual(redes.etiqueta("bitcoin"), "bitcoin")
+        for malo in (".NET Framework", "Kimi K3.1 Pro", "controles de exportación de chips",
+                     "Apple Pencil y la norma", "Comité Internacionalizador", "Sixty-Minutes", ""):
+            self.assertIsNone(redes.etiqueta(malo), malo)
+
+    def test_etiquetas_del_dia_una_por_noticia_sin_repetir(self):
+        self.assertEqual(redes.etiquetas_dia(CON_TEMAS, 5), ["JensenHuang", "Huawei", "Tidal", "CifradoPoscuántico",
+                                                            "Nvidia"])
+        self.assertEqual(redes.etiquetas_dia(CON_TEMAS, 2), ["JensenHuang", "Huawei"])
+        repetidas = {**DATOS, "temas": [["Apple"], ["apple", "Siri"], ["Tecnología", "Podcast"]]}
+        self.assertEqual(redes.etiquetas_dia(repetidas, 5), ["Apple", "Siri"])
+        self.assertEqual(redes.etiquetas_dia(DATOS, 3), [])
+        self.assertEqual(redes.tema_threads(CON_TEMAS), "JensenHuang")
+        self.assertIsNone(redes.tema_threads(DATOS))
+
+    def test_instagram_como_mucho_cinco_etiquetas(self):
+        texto = redes.texto_instagram(CON_TEMAS)
+        self.assertTrue(texto.endswith("#JensenHuang #Huawei #Tidal #tecnología #podcast"))
+        self.assertEqual(texto.count("#"), 5)
+        self.assertTrue(redes.texto_instagram(DATOS).endswith("\n\n#tecnología #podcast"))
+
+    def test_bluesky_con_etiquetas_que_cuentan(self):
+        datos = {**CON_TEMAS, "capitulos": CAPITULOS + [{"startTime": 600 + i, "title": "x" * 80} for i in range(5)]}
+        texto = redes.texto_bluesky(datos)
+        self.assertLessEqual(redes.graphemes(texto), 300)
+        self.assertTrue(texto.endswith("#JensenHuang #Huawei"))
+        facetas = redes.facetas_bluesky(texto)
+        self.assertEqual([f["features"][0]["tag"] for f in facetas], ["JensenHuang", "Huawei"])
+        crudo = texto.encode()
+        for f in facetas:
+            trozo = crudo[f["index"]["byteStart"]:f["index"]["byteEnd"]].decode()
+            self.assertEqual(trozo, "#" + f["features"][0]["tag"])
+        # Las tildes y el emoji ocupan más de un byte: las posiciones no son las de los caracteres.
+        texto = "Cátodo 🎧 y más\n\n#tecnología #CifradoPoscuántico"
+        for f in redes.facetas_bluesky(texto):
+            trozo = texto.encode()[f["index"]["byteStart"]:f["index"]["byteEnd"]].decode()
+            self.assertEqual(trozo, "#" + f["features"][0]["tag"])
+        self.assertEqual(redes.facetas_bluesky("Episodio 3 de Cátodo, sin etiquetas"), [])
+
+    def test_youtube_con_etiquetas(self):
+        descripcion = redes.descripcion_youtube(CON_TEMAS)
+        self.assertTrue(descripcion.endswith("\n\n#JensenHuang #Huawei #Tidal"))
+        self.assertLessEqual(len(descripcion), 5000)
+        self.assertTrue(redes.descripcion_youtube(DATOS).endswith("#tecnología #podcast"))
+        self.assertTrue(redes.descripcion_short(CON_TEMAS, None).endswith("#Shorts #JensenHuang #Huawei #tecnología"))
+        etiquetas = redes.etiquetas_youtube(CON_TEMAS)
+        self.assertEqual(etiquetas[:4], ["tecnología", "noticias", "podcast", "Cátodo"])
+        self.assertIn("Jensen Huang", etiquetas)
+        self.assertEqual(etiquetas.count("Nvidia"), 1)
+        muchas = {**DATOS, "temas": [[f"Tema número {i} bastante largo", f"Otro tema {i}"] for i in range(40)]}
+        self.assertLessEqual(len(",".join(redes.etiquetas_youtube(muchas))), 450)
+
+    def test_facebook_sin_etiquetas(self):
+        self.assertNotIn("#", redes.texto_facebook(CON_TEMAS))
 
     def test_youtube_titulo_corto_y_capitulos(self):
         datos = {**DATOS, "titulo": "Un titular <muy> largo " * 10}
@@ -191,13 +257,15 @@ class Meta(unittest.TestCase):
         self.assertEqual(hecho["id"], "v1")
         self.assertIn("403", hecho["comentario_error"])
 
-    def threads_con(self, estados):
+    def threads_con(self, estados, datos=DATOS, rechaza_tema=False):
         """Llama a redes.threads con un Threads falso: `estados`, lo que devuelve cada contenedor."""
         llamadas, creados = [], []
 
         def pedir(metodo, url, **kw):
             llamadas.append((metodo, url, kw))
             if url.endswith("/me/threads"):
+                if rechaza_tema and "topic_tag" in kw["data"]:
+                    raise redes.ErrorRed("POST /me/threads: HTTP 400: Invalid parameter topic_tag")
                 creados.append(kw["data"]["media_type"])
                 return {"id": f"c{len(creados)}"}
             if url.endswith("/threads_publish"):
@@ -208,7 +276,7 @@ class Meta(unittest.TestCase):
 
         with mock.patch.object(redes, "pedir", side_effect=pedir), \
                 mock.patch.object(redes, "token_threads", return_value="t"), mock.patch.object(redes.time, "sleep"):
-            hecho = redes.threads(DATOS, {"THREADS_TOKEN": "t"}, {"url_clip": "https://audio.catodo.es/c.mp4"})
+            hecho = redes.threads(datos, {"THREADS_TOKEN": "t"}, {"url_clip": "https://audio.catodo.es/c.mp4"})
         return hecho, llamadas, creados
 
     def test_threads_publica_el_clip(self):
@@ -216,6 +284,23 @@ class Meta(unittest.TestCase):
         self.assertEqual(creados, ["VIDEO"])
         self.assertEqual(hecho, {"id": "p1", "url": "https://www.threads.com/@catodo.es/post/x"})
         self.assertIn("error_message", next(kw["params"]["fields"] for m, u, kw in llamadas if u.endswith("/c1")))
+
+    def test_threads_con_el_tema_de_la_primera_noticia(self):
+        hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}], datos=CON_TEMAS)
+        crear = next(kw["data"] for m, u, kw in llamadas if u.endswith("/me/threads"))
+        self.assertEqual(crear["topic_tag"], "JensenHuang")
+        self.assertEqual(hecho["tema"], "JensenHuang")
+        self.assertNotIn("sin_tema", hecho)
+
+    def test_si_threads_rechaza_el_tema_publica_sin_el(self):
+        hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}], datos=CON_TEMAS, rechaza_tema=True)
+        intentos = [kw["data"] for m, u, kw in llamadas if u.endswith("/me/threads")]
+        self.assertEqual(len(intentos), 2)
+        self.assertNotIn("topic_tag", intentos[1])
+        self.assertEqual(creados, ["VIDEO"])
+        self.assertTrue(hecho["sin_tema"])
+        self.assertIn("topic_tag", hecho["tema_error"])
+        self.assertNotIn("tema", hecho)
 
     def test_si_threads_no_procesa_el_video_publica_la_portada(self):
         hecho, llamadas, creados = self.threads_con([{"status": "ERROR", "error_message": "UNKNOWN"},
