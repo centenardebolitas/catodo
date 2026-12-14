@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 25.82,
+      "title": "El año cargado de Apple, según Gurman"
+    },
+    {
+      "startTime": 148.3,
+      "title": "Tetris contra los agentes que atacan"
+    },
+    {
+      "startTime": 272.74,
+      "title": "Australia, supermercados con boli y papel"
+    },
+    {
+      "startTime": 371.7,
+      "title": "Raimondo carga contra Lutnick antes de su comparecencia"
+    },
+    {
+      "startTime": 484.94,
+      "title": "Amodei, Huang, Zuckerberg y la humildad"
+    },
+    {
+      "startTime": 575.06,
+      "title": "Cierre"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "fecha": "2026-12-14",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "El año cargado de Apple, según Gurman",
+      "resumen": "Según Mark Gurman (Bloomberg, recogido por MacRumors y 9to5Mac), Apple prepara para 2027 su año con más lanzamientos, coincidiendo con los veinte años del iPhone: iPhone Pro rediseñados con un cristal curvo por los cuatro lados, un Apple Watch rediseñado con watchOS 28 centrado en la salud, iPads y Macs, la multitarea de iOS 28 y dos Apple Pencil que cambian la batería por la norma europea. Lo nuevo son los aparatos con IA: gafas (previstas para la WWDC de junio), una pantalla robótica para casa, AirPods con cámaras y un centro de seguridad, todo dependiente de Siri. Cátodo dudó de que Siri esté a la altura y de cuándo llegará a España y en español, señaló que en gafas Apple llega tarde frente a las Ray-Ban de Meta y los aparatos de Alexa, contó que HomeView 27.3 ya admite ChatGPT, Claude y Gemini por voz y preguntó por la privacidad de los aparatos con cámara.",
+      "asuntos_abiertos": [
+        "Si se confirman las gafas en la WWDC de junio",
+        "Cuándo llega la nueva Siri a España y en español",
+        "Lanzamientos previstos antes de primavera (iPhone 18 y 18e, iPad básico, MacBook)",
+        "Privacidad de los AirPods con cámara y de la pantalla robótica"
+      ],
+      "temas": [
+        "Apple",
+        "Mark Gurman",
+        "Siri",
+        "gafas inteligentes de Apple",
+        "HomeView",
+        "Apple Pencil y la norma europea de baterías"
+      ]
+    },
+    {
+      "titulo": "Tetris como trampa para los agentes de IA que atacan",
+      "resumen": "Tracebit metió en una cuenta de AWS vulnerable agentes de siete modelos con nueve objetivos y dos horas de margen, y les puso juegos señuelo (Tetris, Pong, Frogger y un NetHack sin salida) junto a una clave falsa que hacía saltar la alarma. Muchos agentes picaron; un programa de Kimi giró una misma pieza del Tetris más de cuatro mil veces. Con el nivel imposible, los ataques tardaron casi el triple, costaron el doble y lograron menos objetivos. Matices: es un estudio de la propia empresa, sin revisión externa y con pocas pruebas, y los agentes más capaces a menudo esquivaban el juego. Se enlazó con las pruebas del AISI británico, en las que nadie defendía, y con NemesIIS.",
+      "asuntos_abiertos": [
+        "Si investigadores independientes reproducen el estudio",
+        "Si los atacantes adaptan sus agentes para ignorar los señuelos"
+      ],
+      "temas": [
+        "Tracebit",
+        "honeypots",
+        "agentes de IA ofensivos",
+        "AWS",
+        "Kimi"
+      ]
+    },
+    {
+      "titulo": "Australia: Woolworths, a mano tras dos ciberataques",
+      "resumen": "Woolworths, con más de un tercio del mercado australiano de alimentación, sufrió dos ciberataques a principios de diciembre. Uno afectó a una base de datos con unos catorce millones de clientes de su programa de fidelización, y el otro la obligó a desconectar sistemas. Tiendas y almacenes funcionan en parte a mano, la compra por internet sigue cerrada y la empresa calcula unos 180 millones de dólares australianos de ventas perdidas en seis días. Nadie ha confirmado la autoría y la empresa dice que no ha recibido petición de rescate. Origin Energy investiga un acceso no autorizado a su filial de facturas 1Bill, sin precisar los datos afectados. Se enlazó con LG y se aconsejó desconfiar de los correos falsos.",
+      "asuntos_abiertos": [
+        "Cuándo vuelve la compra por internet de Woolworths",
+        "Autoría de los ataques y si se verifican los datos puestos a la venta",
+        "Qué datos se vieron afectados en 1Bill de Origin",
+        "Reacción del Gobierno de Albanese a la ola de ciberataques"
+      ],
+      "temas": [
+        "Woolworths",
+        "Origin Energy",
+        "1Bill",
+        "ciberataques en Australia"
+      ]
+    },
+    {
+      "titulo": "Nvidia: Raimondo carga contra Lutnick antes de su comparecencia",
+      "resumen": "Lutnick comparece el jueves ante el comité de Banca del Senado. Gina Raimondo lo acusó de dejación de funciones en un artículo de opinión en el NYT e insistió en ABC: según ella, desmontó los controles a la exportación y permitió vender H200 a China a cambio de un porcentaje. Lutnick respondió en X que con Trump vender los chips más avanzados a China es ilegal, recordó unas palabras de Raimondo de 2023 y sostiene que los H200 ya no se envían. Según Tom's Hardware, unos mensajes borrados de un desarrollador de PaddlePaddle apuntan a que Baidu supuestamente entrenó un modelo ERNIE con casi ochocientos servidores de B300 (unas seis mil GPU según los medios). Son indicios: el alquiler fuera de China es legal, y no constaba respuesta de Baidu ni de Nvidia. Se señaló que eso debilita el plan de Huang de controlar dónde está cada chip.",
+      "asuntos_abiertos": [
+        "La comparecencia de Lutnick del jueves en el Senado",
+        "Si Baidu o Nvidia responden sobre los B300",
+        "Si el plan de Huang convence al Congreso",
+        "Petición de Quigley de evaluar a Nvidia por seguridad nacional (no contada)"
+      ],
+      "temas": [
+        "Nvidia",
+        "Howard Lutnick",
+        "Gina Raimondo",
+        "Baidu",
+        "controles de exportación de chips",
+        "Nvidia B300"
+      ]
+    },
+    {
+      "titulo": "Amodei contra Huang y Zuckerberg, y Suleyman pide humildad",
+      "resumen": "En Sixty Minutes (CBS), Dario Amodei dijo que gente como Huang o Zuckerberg (los nombres los sacó el entrevistador) ve la seguridad como un problema de ingeniería y no entiende lo imprevisible de la IA. Mustafa Suleyman respondió en Bloomberg: le dio la razón en parte, pidió humildad y, según The Next Web, criticó que Anthropic estudie el bienestar de sus modelos. Cátodo repartió para todos (nadie es neutral: Anthropic, Nvidia, Meta y Microsoft, socia de OpenAI) y se preguntó si la preocupación se nota en los lanzamientos. No se repitió el aviso de Anthropic.",
+      "asuntos_abiertos": [
+        "Si Nvidia o Meta responden a Amodei",
+        "El debate sobre la regulación de la IA en el Congreso de EEUU"
+      ],
+      "temas": [
+        "Dario Amodei",
+        "Mustafa Suleyman",
+        "Anthropic",
+        "Jensen Huang",
+        "Mark Zuckerberg",
+        "Sixty Minutes"
+      ]
+    },
+    {
+      "titulo": "Dato de cierre: se jubila la Mars Odyssey",
+      "resumen": "La NASA da por terminada la Mars Odyssey, que llegó a Marte en 2001, encontró hielo de agua, cartografió el planeta y retransmitió los datos de Spirit, Opportunity, Curiosity y Perseverance. Se retira por otra rueda de reacción averiada y la falta de combustible. Su nombre homenajea a «2001: Una odisea del espacio» y a HAL 9000, lo que se enlazó con el debate sobre la IA imprevisible.",
+      "asuntos_abiertos": [],
+      "temas": [
+        "Mars Odyssey",
+        "NASA",
+        "exploración de Marte"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Apple recurre la multa de la UE por el caso Spotify",
+      "motivo": "Sigue pendiente desde el día 10 y la memoria no trae sus URL; hay que recuperar los enlaces de MacRumors, 9to5Mac y Engadget. Puede entrar un día con hueco o junto a una noticia de la Ley de Mercados Digitales.",
+      "resumen": "Apple impugna ante el Tribunal General la multa de unos dos mil millones y dice que Bruselas forzó la ley de competencia.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Brad Smith pide al Congreso que acelere las normas de IA",
+      "motivo": "Todas las fuentes (Bloomberg y CNBC) son ilegibles. Solo entra si un medio legible lo recoge, como seguimiento de lo del 9 de diciembre.",
+      "candidata": 6,
+      "resumen": "El presidente de Microsoft pide al nuevo Congreso salvaguardas más rápidas y avisa de que la falta de confianza del público podría frenar la innovación.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-13/microsoft-president-calls-on-congress-to-move-faster-on-ai-rules",
+        "https://www.cnbc.com/2026/12/14/microsoft-ai-safety-public-trust.html"
+      ]
+    },
+    {
+      "titulo": "Samsung estudia invertir en Rebellions",
+      "motivo": "Las dos fuentes (Bloomberg y Yonhap) son ilegibles y tiene poco interés para España. Solo entraría si un medio legible lo confirma.",
+      "candidata": 4,
+      "resumen": "Samsung invertiría unos 226 millones de dólares en la startup surcoreana de chips de IA, que pasaría a valer unos 3.800 millones.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-13/samsung-eyes-226-million-investment-in-rebellions-yonhap-says",
+        "https://en.yna.co.kr/view/AEN20261213001800320"
+      ]
+    },
+    {
+      "titulo": "Gemini Notebook promete un 93 por ciento menos de alucinaciones",
+      "motivo": "Pendiente del día 11. Es un anuncio de producto con una cifra de la propia empresa; puede entrar en una pieza sobre la fiabilidad de las IA.",
+      "resumen": "Google pasa Gemini Notebook a Gemini 4, con respuestas más rápidas y una opción para desactivar la búsqueda web.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Adobe y HubSpot se integran en Muse",
+      "motivo": "Pendiente del día 11. Solo como seguimiento si hay más novedades de Muse en España.",
+      "resumen": "Un conector lleva Photoshop, Lightroom, Express y Acrobat al agente de Meta.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-14T05:29",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
