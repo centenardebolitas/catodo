@@ -310,7 +310,17 @@ def datos_episodio(fecha):
     return {"fecha": fecha, "carpeta": carpeta, "publicacion": publicacion,
             "capitulos": leer_json(carpeta / "capitulos.json")["chapters"],
             "bloques": bloques_guion(carpeta), "titulo": titulo_episodio(carpeta),
-            "duracion": publicacion.get("duracion_s", 0)}
+            "duracion": publicacion.get("duracion_s", 0), "temas": temas_episodio(carpeta)}
+
+
+def temas_episodio(carpeta):
+    """Los temas de cada noticia contada, en el orden del episodio (memoria.json), para las
+    etiquetas de las redes. Sin memoria, ninguno."""
+    import memoria
+    fichero = carpeta / "memoria.json"
+    if not fichero.exists():
+        return []
+    return [memoria.temas(c) for c in leer_json(fichero).get("contadas", [])]
 
 
 def generar(fecha, salida=None, mp3=None, video=True):
