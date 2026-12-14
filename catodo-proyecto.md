@@ -347,7 +347,15 @@ Pasos de Ulises con sus cuentas (Claude no crea cuentas):
 1. **Google Search Console:** hecho. La propiedad de dominio `catodo.es` existe y `https://catodo.es/sitemap.xml` está enviado desde el 26 de noviembre de 2026 (comprobado el 14 de diciembre: estado «Correcto», 16 páginas descubiertas).
 2. **Bing Webmaster Tools:** importar el sitio desde Search Console (un clic) o añadirlo a mano, y enviar el mismo sitemap. Es lo que usa ChatGPT para buscar.
 3. **Cloudflare Web Analytics:** hecho el 14 de diciembre de 2026. El sitio `catodo.es` está en el panel de Cloudflare (Web Analytics, instalación con fragmento JS, porque la web no pasa por su proxy) y el token va en `analitica_cloudflare` de `config/podcast.yaml`. `feed.py` pone el fragmento en todas las páginas, también en `sobre.html` y `legal.html`, y el apartado de privacidad de `legal.html` ya lo cuenta.
-4. **Directorios**, con el feed `https://catodo.es/feed.xml` (cada alta es un enlace y otra puerta de entrada): iVoox (en marcha), Amazon Music (Amazon Music for Podcasters), YouTube como podcast (YouTube Studio › Contenido › Podcasts: crear un podcast con los vídeos del canal o por RSS), Pocket Casts, Podcast Index, Listen Notes, Podchaser y Goodpods. Cuando estén, su URL va a `escuchar`.
+4. **Directorios** (feed `https://catodo.es/feed.xml`; cada alta es un enlace y otra puerta de entrada). Estado a 14 de diciembre de 2026:
+   - **Pocket Casts:** dado de alta, público: `https://pca.st/e2i03bzb` (ya en `escuchar`).
+   - **Podchaser:** ya estaba, importado de Apple. Reclamarlo (opcional) pide cuenta.
+   - **Podcast Index:** pendiente de un CAPTCHA en podcastindex.org/add. Goodpods y muchas apps importan de aquí, así que es el que más arrastra.
+   - **Goodpods:** aparecerá solo cuando esté en Podcast Index.
+   - **Amazon Music:** pendiente de iniciar sesión con la cuenta de Amazon en podcasters.amazon.com («Añade o reclama tu podcast»). Amazon manda un código a `hola@catodo.es`, el correo del feed.
+   - **YouTube como podcast:** pendiente de verificar el teléfono del canal en YouTube Studio. Después, Crear › Nuevo pódcast › Crear pódcast, con los episodios completos (no los Shorts). No por RSS: YouTube subiría el audio otra vez y se duplicarían los episodios. Para que los nuevos entren solos hará falta que `redes.youtube` los añada a esa lista.
+   - **Listen Notes:** no. Sus normas exigen audio grabado por personas («No AI-generated audio») y la voz de Cátodo es de IA: no se acepta esa condición.
+   - **iVoox:** en marcha aparte.
 
 ## Decisiones pendientes
 

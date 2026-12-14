@@ -46,6 +46,8 @@ escuchar:
   - nombre: Spotify
     url: https://open.spotify.com/show/0yoPeeD7SrWdvm9FAcuWf4
     insignia: /insignias/spotify.svg          # su icono oficial, con el formato de la de Apple (assets/insignias/generar.py)
+  - nombre: Pocket Casts
+    url: https://pca.st/e2i03bzb               # alta del 14 de diciembre de 2026 (pocketcasts.com/submit)
   # Más directorios: sin insignia salen como botón de texto («Escúchalo en iVoox»); sin url,
   # no salen (hueco preparado hasta tener el alta). El orden de la lista es el de la web.
   - nombre: iVoox
