@@ -1,4 +1,4 @@
-"""Insignias de Spotify y del feed RSS con el mismo formato que la oficial de Apple.
+"""Insignias de Spotify, iVoox y del feed RSS con el mismo formato que la oficial de Apple.
 
 Uso:
     python assets/insignias/generar.py
@@ -6,14 +6,17 @@ Uso:
 La de Apple (docs/insignias/apple-podcasts.svg) es la oficial, tal cual la da Apple
 (toolbox.marketingtools.apple.com). Spotify ya no da insignia descargable, así que la
 suya se compone como era su insignia oficial: su icono (el oficial, del kit de prensa
-de newsroom.spotify.com, sin modificar) y el texto «Escúchalo en / Spotify». La del RSS
-lleva el icono de feed de siempre. Las tres miden 40 de alto, con el mismo marco, la
+de newsroom.spotify.com, sin modificar) y el texto «Escúchalo en / Spotify». iVoox no
+publica insignia, así que la suya se compone igual, con su icono oficial (el de su web,
+static-nweb.ivoox.com, sin modificar). La del RSS lleva el icono de feed de siempre.
+Las cuatro miden 40 de alto, con el mismo marco, la
 misma posición del icono y los mismos tamaños de letra que la de Apple.
 
 Las demás de docs/insignias/ son las oficiales, sin tocar, y no salen de aquí:
-  - pocket-casts.svg: kit de prensa de Pocket Casts (blog.pocketcasts.com/press,
-    Badges/pocketcasts_medium_dark.svg). Solo la hay en inglés; sus normas no dejan
-    rehacer el logotipo, así que no se compone una en español.
+  - pocket-casts.png: kit de prensa de Pocket Casts (blog.pocketcasts.com/press,
+    Badges/pocketcasts_medium_dark@2x.png). La PNG y no la SVG: la SVG escribe «Listen on»
+    con su fuente (Retina), que nadie tiene, y sale con otra. Solo la hay en inglés; sus
+    normas no dejan rehacer el logotipo, así que no se compone una en español.
   - youtube.svg: «Watch on YouTube», negra (support.google.com/youtube/answer/13379217).
     YouTube pide usar solo sus insignias, sin cambios, y no hay versión en español.
   - amazon-music.png: «Escuchar en amazon music», la española en color carbón
@@ -22,6 +25,7 @@ Las demás de docs/insignias/ son las oficiales, sin tocar, y no salen de aquí:
 
 import base64
 import io
+import re
 from pathlib import Path
 
 import requests
@@ -30,6 +34,7 @@ from PIL import Image, ImageFont
 CARPETA = Path(__file__).resolve().parent
 DOCS = CARPETA.parent.parent / "docs" / "insignias"
 ICONO_SPOTIFY = "https://storage.googleapis.com/pr-newsroom-wp/1/2023/05/Spotify_Primary_Logo_RGB_Green.png"
+ICONO_IVOOX = "https://static-nweb.ivoox.com/r25/img/icons/logo_i_white.svg"
 LETRA = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MEDIR = "/System/Library/Fonts/Helvetica.ttc"  # para calcular el ancho (en la web sale la del sistema)
 
@@ -65,6 +70,16 @@ def icono_spotify():
             f'xlink:href="data:image/png;base64,{datos}"/>')
 
 
+def icono_ivoox():
+    """El icono de la app de iVoox (cuadrado naranja con la figura blanca), su SVG tal cual,
+    metido en el hueco del icono."""
+    svg = requests.get(ICONO_IVOOX, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).text
+    caja = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    dentro = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", svg.strip(), flags=re.S)
+    return (f'<!-- Icono oficial de iVoox (static-nweb.ivoox.com), sin modificar -->\n  '
+            f'<svg x="{ICONO_X}" y="{ICONO_Y}" width="{ICONO_LADO}" height="{ICONO_LADO}" viewBox="{caja}">{dentro}</svg>')
+
+
 def icono_rss():
     """El icono de feed de siempre (el de Mozilla, de uso libre): cuadrado naranja con
     degradado, punto y dos arcos, en su proporción original (lienzo de 256)."""
@@ -82,9 +97,11 @@ def main():
     DOCS.mkdir(parents=True, exist_ok=True)
     (DOCS / "spotify.svg").write_text(insignia(icono_spotify(), "Escúchalo en", "Spotify", "Escúchalo en Spotify"),
                                       encoding="utf-8")
+    (DOCS / "ivoox.svg").write_text(insignia(icono_ivoox(), "Escúchalo en", "iVoox", "Escúchalo en iVoox"),
+                                    encoding="utf-8")
     (DOCS / "rss.svg").write_text(insignia(icono_rss(), "Suscríbete por", "RSS", "Suscríbete por RSS"),
                                   encoding="utf-8")
-    print("Insignias en docs/insignias/: spotify.svg, rss.svg")
+    print("Insignias en docs/insignias/: spotify.svg, ivoox.svg, rss.svg")
 
 
 if __name__ == "__main__":
