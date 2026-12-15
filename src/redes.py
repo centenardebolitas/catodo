@@ -13,7 +13,8 @@ que tengan sus credenciales. Para cada episodio:
   - Bluesky: un mensaje con el titular y una tarjeta con el enlace a la página del episodio.
   - Instagram (Reel), Facebook (vídeo de la página) y Threads: el clip vertical de la
     primera noticia (src/difusion.py), que antes se sube a R2 para que Meta lo descargue.
-  - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short.
+  - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short. El vídeo
+    entero entra además en la lista del pódcast del canal (`redes.youtube_podcast`).
 
 Toda red lleva etiquetas, en la forma y el número que admita (ETIQUETAS_RED): las del día,
 sacadas de los temas de cada noticia, y si no hay, las fijas. Una red nueva entra en
@@ -524,6 +525,24 @@ def subir_youtube(token, fichero, titulo, descripcion, etiquetas=None):
     return video["id"]
 
 
+def al_podcast(token, video, lista):
+    """Mete el vídeo en la lista del pódcast de YouTube (playlistItems.insert, 50 unidades de
+    cuota). Devuelve None si ha ido bien, o el problema: nunca lanza, porque el vídeo ya está
+    subido y un reintento lo subiría otra vez. Pide el permiso `youtube` además del de subida:
+    con un refresh token antiguo (solo `youtube.upload`) Google contesta 403."""
+    try:
+        r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet"},
+                          headers={"Authorization": f"Bearer {token}"}, timeout=60,
+                          json={"snippet": {"playlistId": lista,
+                                            "resourceId": {"kind": "youtube#video", "videoId": video}}})
+    except requests.RequestException as e:
+        return f"no se ha podido añadir al pódcast: {e}"
+    if r.status_code >= 400:
+        pista = " (falta el permiso: repite scripts/autorizar-youtube.sh)" if r.status_code == 403 else ""
+        return f"no se ha podido añadir al pódcast: HTTP {r.status_code}{pista}: {r.text[:300]}"
+    return None
+
+
 def youtube(datos, env, medios):
     token = token_google(env)
     hecho = {}
@@ -531,6 +550,14 @@ def youtube(datos, env, medios):
         video = subir_youtube(token, medios["video"], titulo_youtube(datos), descripcion_youtube(datos),
                               etiquetas_youtube(datos))
         hecho.update(id=video, url=f"https://youtu.be/{video}")
+        lista = AJUSTES.get("youtube_podcast")
+        if lista:
+            problema = al_podcast(token, video, lista)
+            if problema:
+                hecho["podcast_error"] = problema
+                print(f"  YouTube: {problema}", file=sys.stderr)
+            else:
+                hecho["podcast"] = lista
     if medios.get("clip"):
         noticia = medios.get("noticia") or datos["titulo"]
         short = subir_youtube(token, medios["clip"], f"{noticia[:90]} #Shorts",
@@ -650,8 +677,12 @@ def textos_de(red, datos, medios):
 
 # ---------------------------------------------------------------- autorizaciones (una vez, a mano)
 
+# Subir vídeos y meterlos en la lista del pódcast (playlistItems.insert pide `youtube`).
+ALCANCES_YOUTUBE = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"]
+
+
 def autorizar_youtube():
-    """Abre el navegador para dar permiso de subida a YouTube y escribe el refresh token en
+    """Abre el navegador para dar permiso a YouTube (subir y gestionar las listas) y escribe el refresh token en
     la salida estándar (para pasarlo directo a ops). Los mensajes van a stderr."""
     import http.server
     import secrets
@@ -678,7 +709,7 @@ def autorizar_youtube():
     estado = secrets.token_urlsafe(16)
     url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
         "client_id": env["YOUTUBE_CLIENT_ID"], "redirect_uri": redirige, "response_type": "code",
-        "scope": "https://www.googleapis.com/auth/youtube.upload", "access_type": "offline",
+        "scope": " ".join(ALCANCES_YOUTUBE), "access_type": "offline",
         "prompt": "consent", "state": estado})
     print(f"Abre esto si no se abre solo:\n{url}", file=sys.stderr)
     webbrowser.open(url)
