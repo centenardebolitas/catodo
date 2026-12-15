@@ -88,7 +88,7 @@ semana: ## (Re)escribe el resumen de la semana con Claude y regenera la web (SEM
 	$(PYTHON) src/feed.py
 
 redes-semana: ## Textos del resumen de la semana para las redes, sin publicar nada (SEMANA=AAAA-Www)
-	$(PYTHON) src/redes.py --semana $(SEMANA) --simulacro --solo bluesky,threads,facebook
+	$(PYTHON) src/redes.py --semana $(SEMANA) --simulacro --solo bluesky,threads,facebook,telegram
 
 feed: ## Regenera docs/feed.xml y la web a partir de los episodios publicados
 	$(PYTHON) src/feed.py

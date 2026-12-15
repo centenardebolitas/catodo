@@ -341,6 +341,8 @@ Alta de cuentas (las crea Ulises, con hola@catodo.es; los secretos se guardan en
    3. En el canal: Administradores › Añadir administrador › el bot, solo con «Publicar mensajes».
    4. El secreto, a `catodo.preparar` en el manifiesto de ops, y `telegram` a `redes.activas`.
 
+   El canal sale en el pie de la web y en los `sameAs` (`redes` de `config/podcast.yaml`, icono de Simple Icons).
+
    Límites que importan: 4.096 caracteres por mensaje (el nuestro ronda los 600) y como mucho un mensaje por segundo en un mismo chat (https://core.telegram.org/bots/faq).
 5. **WhatsApp:** no hay forma oficial de publicar en un canal. La Cloud API tiene mensajes, llamadas y grupos, pero no canales (https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform.md). Los servicios que dicen hacerlo (Whapi.Cloud y parecidos) se conectan como si fueran un móvil vinculado, y las condiciones de WhatsApp prohíben los mensajes automáticos: descartados, porque Meta puede bloquear la cuenta. El canal se crea desde la app o WhatsApp Web (Canales › ＋ › Crear canal; https://faq.whatsapp.com/794229125227200), admite hasta 16 administradores más (https://faq.whatsapp.com/360977646301595) y no enseña el número a los seguidores. Lo único oficial y automático serían mensajes uno a uno por la Cloud API:
    - **Grupos:** como mucho 8 participantes, y exigen cuenta oficial de empresa (https://developers.facebook.com/documentation/business-messaging/whatsapp/groups.md).
