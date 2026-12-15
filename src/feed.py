@@ -336,11 +336,10 @@ ESTILO = """
 
   .insignias { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 20px; }  /* abajo, lo mismo que hay bajo la raya (.episodio) */
   .insignias a { display:block; line-height:0; }
-  .insignias img { height:40px; width:auto; }
+  .insignias img { height:34px; width:auto; }  /* el mismo tamaño en la portada y en cada episodio */
   .insignias .texto { line-height:1.2; color:var(--acento); text-decoration:none; border:1px solid var(--acento);
                       border-radius:8px; padding:9px 14px; font-size:0.95rem; }
   .episodio-insignias { margin:6px 0 4px; }
-  .episodio-insignias img { height:34px; }
   .capitulos { list-style:none; padding:0; margin:18px 0; }
   .capitulos li { margin:4px 0; display:grid; grid-template-columns:auto 1fr; align-items:baseline; }
   .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
