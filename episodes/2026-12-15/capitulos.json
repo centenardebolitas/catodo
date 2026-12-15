@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 25.9,
+      "title": "NemesIIS llega a la NASA"
+    },
+    {
+      "startTime": 161.22,
+      "title": "Skydive, ChatGPT toma el Mac"
+    },
+    {
+      "startTime": 244.5,
+      "title": "Google regala su agente y Meta cierra WhatsApp"
+    },
+    {
+      "startTime": 335.66,
+      "title": "Lunes de caídas"
+    },
+    {
+      "startTime": 406.18,
+      "title": "Apple frena el reloj que escucha"
+    },
+    {
+      "startTime": 499.3,
+      "title": "Project Vellum, Meta y los libros"
+    },
+    {
+      "startTime": 593.14,
+      "title": "Cierre"
+    }
+  ]
+}

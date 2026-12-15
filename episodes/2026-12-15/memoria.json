@@ -1,0 +1,164 @@
+{
+  "fecha": "2026-12-15",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "NemesIIS llega a la NASA y a decenas de organismos de EEUU",
+      "resumen": "Se contó que el fallo de .NET e IIS del parche de diciembre se ha usado contra unos ochenta sistemas públicos de EEUU: la NASA, el Departamento de Energía, la Oficina de Patentes, tribunales federales y ayuntamientos. Según The Register, en menos de trece horas. Los investigadores (SOCRadar, Infrawatch) encontraron el kit ARTEX, de código abierto y pensado para agentes de IA, aunque no está claro cuánto hizo la IA. Infrawatch habla de atacantes de habla china, sin atribución oficial. Según Reuters, se llevaron credenciales y correo de la NASA. La Oficina de Patentes no ve indicios de datos sensibles afectados, Kentucky aisló un servidor y Energía dice que ha protegido sus sistemas. Unit 42 ve ransomware que se cuela por el fallo. Consejo: además de parchear, cambiar las claves de máquina de ASP.NET y revisar intrusiones. No hay víctimas españolas confirmadas.",
+      "asuntos_abiertos": [
+        "Atribución oficial de los ataques y si se confirma el uso real de agentes de IA",
+        "Qué datos se robaron de verdad en la NASA y en otros organismos",
+        "Víctimas en España o en Europa",
+        "Evolución de los ataques de ransomware que aprovechan el fallo"
+      ],
+      "temas": [
+        "NemesIIS",
+        "Microsoft IIS",
+        "ARTEX",
+        "NASA",
+        "Unit 42",
+        "ASP.NET"
+      ]
+    },
+    {
+      "titulo": "Skydive: ChatGPT toma los mandos del Mac",
+      "resumen": "OpenAI presentó Skydive: ChatGPT maneja el Mac por voz o texto mirando la pantalla en vídeo en directo, y la empresa dice que es diecisiete veces más rápido que su herramienta anterior. Se comparó con los Dots, que trabajan en la nube. Es para los planes Pro (desde unos cien dólares) y Business Premium. Según 9to5Mac y The Deep View, los usuarios Pro del Espacio Económico Europeo, Reino Unido y Suiza se quedan fuera; en Europa, solo las empresas. OpenAI dice que no guarda el vídeo ni lo usa para entrenar, aunque puede quedarse con un resumen en texto. Dudas: errores del agente, instrucciones escondidas y cuota de unas cinco horas semanales en el plan de cien dólares.",
+      "asuntos_abiertos": [
+        "Llegada a los usuarios Pro europeos y el motivo de su exclusión",
+        "Versión para Windows",
+        "Incidentes de seguridad o de instrucciones escondidas con agentes que usan el ordenador"
+      ],
+      "temas": [
+        "OpenAI",
+        "Skydive",
+        "ChatGPT",
+        "Dots",
+        "GPT-6.1 Terra"
+      ]
+    },
+    {
+      "titulo": "Google regala su agente y Meta cierra WhatsApp a los de fuera",
+      "resumen": "Google presentó Gemini Agent, gratuito: una conversación continua que te escribe por iniciativa propia, lee el correo y el calendario y, en EEUU, compra con límite de gasto y llama a negocios. Llega primero a EEUU, Canadá, Australia y Corea del Sur, no a España. Se comparó con Muse (versión gratuita limitada y planes de unos 20 y 100 euros) y se preguntó quién paga lo gratis. Meta empezó a echar de WhatsApp a los asistentes de IA de terceros en la mayoría de países. La CMA británica le ordenó de forma cautelar mantener el acceso; Meta no está de acuerdo. La UE se libra por una orden de la Comisión de junio, y Brasil y Turquía por sus normas, así que en España no cambia nada.",
+      "asuntos_abiertos": [
+        "Fecha de Gemini Agent en España",
+        "Resultado de la investigación de la CMA sobre Meta y WhatsApp",
+        "Cumplimiento de la orden de la Comisión Europea",
+        "Modelo de negocio del agente gratuito de Google"
+      ],
+      "temas": [
+        "Gemini Agent",
+        "Google",
+        "Meta Muse",
+        "WhatsApp",
+        "CMA",
+        "Comisión Europea"
+      ]
+    },
+    {
+      "titulo": "Lunes de caídas: Meta y Microsoft 365",
+      "resumen": "WhatsApp, Instagram, Facebook y Muse fallaron de madrugada en casi cien países, España incluida. Meta lo restableció a primera hora, pidió disculpas y, según El Español, habló de un problema en un sistema interno. Por la tarde, Microsoft 365 (Teams, OneDrive, SharePoint, Office en la web) cayó sobre todo en Europa por un problema de red de Azure en Europa occidental; Microsoft dice que no fue un ataque. Es la segunda gran caída en un mes, tras la de noviembre. Se dijo que nada indica que las dos estén relacionadas. Se enlazó con la caída de ChatGPT del viercoles y se recomendó tener un plan B.",
+      "asuntos_abiertos": [
+        "Causa detallada de la caída de Meta",
+        "Informe de Microsoft sobre la caída de Azure",
+        "Nuevas caídas de servicios con agentes en la nube"
+      ],
+      "temas": [
+        "Meta",
+        "WhatsApp",
+        "Microsoft 365",
+        "Azure",
+        "Teams"
+      ]
+    },
+    {
+      "titulo": "Apple frena el reloj que escucha",
+      "resumen": "Apple aplazó sin fecha Siri Recap (escucha en segundo plano y resume las conversaciones) y Live Rewind (muestra por escrito los últimos quince segundos) en el Apple Watch Series 12 y el Ultra 4, para pulirlas y atender los comentarios. Antes, un periodista de 404 Media había acabado con conversaciones de desconocidos en el reloj. La fiscalía de New Hampshire dice que se toma en serio el problema e Illinois anima a presentar quejas. Apple dice que hay que activarlas y que no guarda el audio. Se planteó como pregunta cómo encajaría con la protección de datos europea. iOS 27.3: muchos parches de seguridad (actualizar) y límites de uso de Siri AI, con más margen con iCloud+.",
+      "asuntos_abiertos": [
+        "Nueva fecha de Siri Recap y Live Rewind y si llegan a la UE",
+        "Actuaciones de fiscales de EEUU",
+        "Límites y precio de Siri AI; disponibilidad en España y en español"
+      ],
+      "temas": [
+        "Apple Watch",
+        "Siri Recap",
+        "Live Rewind",
+        "iOS 27.3",
+        "Siri AI",
+        "404 Media"
+      ]
+    },
+    {
+      "titulo": "Project Vellum: Meta y los libros que se comen las máquinas",
+      "resumen": "Unos documentos judiciales de una demanda por derechos de autor contra Meta (según The Register, la de autores de 2023; Engadget habla de editoriales) describen Project Vellum. En sus presentaciones internas, Meta se planteaba comprar cadenas de librerías o bibliotecas privadas, contratar a un «ejército» de subcontratados (palabra de los documentos) y desencuadernar y escanear millones de libros. Engadget habla de hasta 80 millones de dólares por un millón de libros en dos semanas. Según las presentaciones, Meta usaba antes libros presuntamente de webs piratas. Se recordó el precedente de Anthropic (uso legítimo con libros comprados, demanda que siguió por las copias descargadas y pacto). Meta defiende el uso legítimo. No está claro si el plan se completó. Dato de cierre: vellum es vitela.",
+      "asuntos_abiertos": [
+        "Si Project Vellum llegó a ejecutarse y a qué escala",
+        "Avance de la demanda de autores contra Meta",
+        "Reacción de autores y editoriales"
+      ],
+      "temas": [
+        "Project Vellum",
+        "Meta",
+        "derechos de autor",
+        "demanda de autores contra Meta",
+        "uso legítimo",
+        "escaneo de libros"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Huang, la Casa Blanca y la cena del G20",
+      "motivo": "Las fuentes principales (NYT y Bloomberg) no se pueden leer y se contradicen sobre si Huang fue a la cena. Encaja mejor el jueves junto a la comparecencia de Lutnick en el Senado, si The Next Web u otro medio legible confirma lo del NYT.",
+      "candidata": 9,
+      "resumen": "Según el NYT, el director de Inteligencia Nacional puso en contacto al abogado de Nvidia con el asesor de seguridad de Vance, que aseguró que Huang no era una amenaza para la seguridad nacional. Huang, invitado a la cena de Trump en el G20, canceló en el último momento.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-14/nvidia-s-huang-plans-to-attend-dinner-with-trump-at-g20-summit",
+        "https://www.washingtonexaminer.com/news/business/4833595/jensen-huang-excluded-mar-a-lago-g20-dinner-guest-list/",
+        "https://thenextweb.com/news/jensen-huang-pulls-out-trump-g20-dinner",
+        "https://www.nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html",
+        "https://www.nytimes.com/2026/12/14/technology/jensen-huang-nvidia-trump-jay-clayton.html"
+      ]
+    },
+    {
+      "titulo": "Oracle dispara los ingresos de su nube",
+      "motivo": "Resultados con interés para el debate sobre la burbuja de la IA y la dependencia de OpenAI, pero hoy no hay hueco. Puede entrar en una pieza sobre las cuentas de la IA.",
+      "candidata": 8,
+      "resumen": "Oracle ingresa unos 22.100 millones de dólares en el trimestre, con la nube creciendo un 80 por ciento. Dice tener financiada su expansión en IA hasta 2030 y haber revendido al momento las GPU que dejó Microsoft.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.businessinsider.es/mercados/oracle-debe-contar-algo-mas-que-sus-cuentas-2026-es-su-peor-ano-bolsa-un-cuarto-siglo-openai-es-parte-problema_7073433_0.html",
+        "https://www.bloomberg.com/news/articles/2026-12-14/oracle-reports-revenue-that-tops-estimates-on-cloud-demand",
+        "https://www.businessinsider.es/mercados/oracle-se-dispara-tras-sus-resultados-oraculo-ia-ve-buenos-augurios-mas-alla-openai_7073451_0.html",
+        "https://www.bloomberg.com/news/videos/2026-12-14/oracle-posts-revenue-that-tops-estimates-on-cloud-demand-video",
+        "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+      ]
+    },
+    {
+      "titulo": "Cloudflare firma 8.600 millones con un laboratorio de IA sin nombre",
+      "motivo": "Hay poca información porque el cliente no se identifica y Bloomberg no se puede leer. Podría acompañar a Oracle en una pieza sobre infraestructura para agentes.",
+      "candidata": 12,
+      "resumen": "Contrato a siete años, sobre todo en CPU, y la primera vez que Cloudflare dedica hardware a un solo cliente. Según The Register, Cloudflare cree que faltan CPU para los agentes.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab",
+        "https://thenextweb.com/news/cloudflare-8-6b-cpu-deal-unnamed-ai-company",
+        "https://www.bloomberg.com/news/articles/2026-12-14/cloudflare-signs-8-6-billion-computing-deal-with-major-ai-lab",
+        "http://twitter.com/home?status=Cloudflare+Signs+%248.6+Billion+AI+Deal%2C+Raises+Revenue+Forecasts%3A+https%3A%2F%2Ftech.slashdot.org%2Fstory%2F26%2F12%2F14%2F2239230%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://www.theregister.com/systems/2026/12/15/cloudflare-says-the-world-doesnt-have-enough-cpus-to-run-agents-so-it-wants-to-use-yours/5316603"
+      ]
+    },
+    {
+      "titulo": "Apple recurre la multa de la UE por el caso Spotify",
+      "motivo": "Sigue pendiente desde el día 10. Entra un día con hueco o junto a una noticia de la Ley de Mercados Digitales; hay que recuperar los enlaces de MacRumors, 9to5Mac y Engadget.",
+      "resumen": "Apple impugna ante el Tribunal General la multa de unos dos mil millones y dice que Bruselas forzó la ley de competencia.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-15T05:24",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
