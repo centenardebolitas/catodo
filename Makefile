@@ -6,7 +6,7 @@ FECHA  ?= $(shell if [ $$(date +%H) -ge 15 ]; then date -v+1d +%Y-%m-%d; else da
 PLIST  := $(HOME)/Library/LaunchAgents/es.catodo.noche.plist
 
 .DEFAULT_GOAL := ayuda
-.PHONY: redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed probar-voces
+.PHONY: semana redes-semana redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed probar-voces
 
 ayuda: ## Muestra esta ayuda
 	@echo "Cátodo: comandos disponibles"
@@ -82,6 +82,13 @@ redes: ## Vídeos y textos para las redes del episodio de FECHA, sin publicar na
 
 simulacro: ## Prueba la publicación sin subir nada (feed y web en una carpeta temporal)
 	$(PYTHON) src/publish.py --fecha $(FECHA) --simulacro
+
+semana: ## (Re)escribe el resumen de la semana con Claude y regenera la web (SEMANA=AAAA-Www; por defecto, la última)
+	$(PYTHON) src/semana.py $(if $(SEMANA),--semana $(SEMANA))
+	$(PYTHON) src/feed.py
+
+redes-semana: ## Textos del resumen de la semana para las redes, sin publicar nada (SEMANA=AAAA-Www)
+	$(PYTHON) src/redes.py --semana $(SEMANA) --simulacro --solo bluesky,threads,facebook
 
 feed: ## Regenera docs/feed.xml y la web a partir de los episodios publicados
 	$(PYTHON) src/feed.py

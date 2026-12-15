@@ -2,6 +2,7 @@
 
 Uso:
     python src/redes.py --fecha AAAA-MM-DD [--simulacro] [--solo red,red]
+    python src/redes.py --semana AAAA-Www [--simulacro] [--solo red,red]   # el resumen del sábado
     python src/redes.py autorizar-youtube     # una vez, en el Mac: saca el refresh token
     python src/redes.py autorizar-threads     # una vez: token largo de Threads
 
@@ -16,6 +17,9 @@ que tengan sus credenciales. Para cada episodio:
     Instagram va hoy por Buffer (BUFFER_API_KEY): se le sube el clip y lo publica al momento.
   - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short. El vídeo
     entero entra además en la lista del pódcast del canal (`redes.youtube_podcast`).
+
+El sábado, el resumen de la semana (src/semana.py) sale en Bluesky, Threads y Facebook
+(REDES_SEMANA): el titular, los temas y el enlace a su página, con las mismas etiquetas.
 
 Toda red lleva etiquetas, en la forma y el número que admita (ETIQUETAS_RED): las del día,
 sacadas de los temas de cada noticia, y si no hay, las fijas. Una red nueva entra en
@@ -746,6 +750,186 @@ def difundir(fecha, simulacro=False, solo=None, salida=None, esperar=0):
     return resultados
 
 
+# ---------------------------------------------------------------- el resumen de la semana
+
+# Las redes en las que sale el resumen del sábado: un texto con el enlace a la página. Instagram
+# no publica sin imagen ni vídeo (y el enlace no se puede pulsar) y la API de YouTube no publica
+# posts de comunidad: se quedan fuera hasta que haya una imagen del resumen.
+REDES_SEMANA = ["bluesky", "threads", "facebook"]
+
+
+def datos_semana(nombre):
+    """Lo que necesitan los textos del resumen de una semana (semanas/AAAA-Www.json)."""
+    import memoria
+    import semana
+
+    ruta = semana.SEMANAS / f"{nombre}.json"
+    if not ruta.exists():
+        raise SystemExit(f"No hay resumen de la semana {nombre} (falta {ruta.relative_to(RAIZ)}).")
+    resumen = json.loads(ruta.read_text(encoding="utf-8"))
+    lista, _ = semana.noticias(nombre)
+    por_id = {n["id"]: n for n in lista}
+    # Las etiquetas (etiquetas_dia: la primera que valga de cada grupo) salen una por tema de la
+    # página, con los temas de todas sus noticias juntos, y después una por cada breve.
+    grupos = [t["noticias"] for t in resumen["temas"]] + [[b["noticia"]] for b in resumen["breves"]]
+    return {"semana": nombre, "titulo": resumen["titulo"], "entradilla": resumen["entradilla"],
+            "nombres": [t["nombre"] for t in resumen["temas"]],
+            "url": semana.url(cargar_yaml("podcast.yaml"), nombre),
+            "temas": [[tema for i in grupo if i in por_id for tema in memoria.temas(por_id[i])] for grupo in grupos]}
+
+
+CABECERA_SEMANA = "Resumen de la semana en Cátodo 🗞️"
+AVISO_IA_SEMANA = "Escrito con IA a partir de los episodios de la semana, revisados por personas."
+
+
+def texto_bluesky_semana(datos):
+    """Como el del episodio: los temas antes que las etiquetas, en 300 caracteres."""
+    cabecera = f"{CABECERA_SEMANA}\n\n{datos['titulo']}"
+    etiquetas = etiquetas_bluesky(datos)
+    for n in range(len(etiquetas), 1, -1):
+        texto = con_lista(cabecera, datos["nombres"], almohadillas(etiquetas[:n]), 300, graphemes)
+        if texto.count("\n• ") + texto.startswith("• ") == len(datos["nombres"]):
+            return texto
+    return con_lista(cabecera, datos["nombres"], almohadillas(etiquetas[:1]), 300, graphemes)
+
+
+def texto_threads_semana(datos):
+    return con_lista(f"{CABECERA_SEMANA}\n\n{datos['titulo']}", datos["nombres"], f"👉 {datos['url']}", 500)
+
+
+def texto_facebook_semana(datos):
+    pie = (f"👉 Cómo evolucionó cada historia, día a día: {datos['url']}\n\n"
+           f"{AVISO_IA_SEMANA}\n\n{almohadillas(etiquetas_meta(datos))}")
+    return con_lista(f"{CABECERA_SEMANA}\n\n{datos['titulo']}\n\n{datos['entradilla']}", datos["nombres"], pie, 5000)
+
+
+def bluesky_semana(datos, env):
+    env = {"BLUESKY_HANDLE": AJUSTES.get("bluesky"), **{k: v for k, v in env.items() if v}}
+    falta(env, "BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD")
+    sesion = pedir("POST", f"{BLUESKY}/com.atproto.server.createSession",
+                   json={"identifier": env["BLUESKY_HANDLE"], "password": env["BLUESKY_APP_PASSWORD"]})
+    cabeceras = {"Authorization": f"Bearer {sesion['accessJwt']}"}
+    tarjeta = {"uri": datos["url"], "title": datos["titulo"], "description": datos["entradilla"][:300]}
+    imagen = requests.get(cargar_yaml("podcast.yaml")["imagen"], timeout=60)
+    if imagen.ok and len(imagen.content) < 1_000_000:
+        blob = pedir("POST", f"{BLUESKY}/com.atproto.repo.uploadBlob", data=imagen.content,
+                     headers={**cabeceras, "Content-Type": "image/jpeg"})
+        tarjeta["thumb"] = blob["blob"]
+    texto = texto_bluesky_semana(datos)
+    registro = {"$type": "app.bsky.feed.post", "text": texto, "langs": ["es"],
+                "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "embed": {"$type": "app.bsky.embed.external", "external": tarjeta}}
+    facetas = facetas_bluesky(texto)
+    if facetas:
+        registro["facets"] = facetas
+    hecho = pedir("POST", f"{BLUESKY}/com.atproto.repo.createRecord", headers=cabeceras,
+                  json={"repo": sesion["did"], "collection": "app.bsky.feed.post", "record": registro})
+    clave = hecho["uri"].rsplit("/", 1)[-1]
+    return {"id": hecho["uri"], "url": f"https://bsky.app/profile/{env['BLUESKY_HANDLE']}/post/{clave}"}
+
+
+def threads_semana(datos, env):
+    """Un post de texto con la vista previa del enlace (link_attachment) y el tema del post; si
+    Threads rechaza el tema, sale sin él (sin_tema), como el del episodio."""
+    falta(env, "THREADS_TOKEN")
+    token, usuario = token_threads(env), env.get("THREADS_USER_ID") or "me"
+    tema, resultado = tema_threads(datos), {}
+    post = {"media_type": "TEXT", "text": texto_threads_semana(datos), "link_attachment": datos["url"],
+            "access_token": token}
+    try:
+        if not tema:
+            raise ErrorRed("sin tema")
+        id_ = pedir("POST", f"{THREADS}/{usuario}/threads", data={**post, "topic_tag": tema})["id"]
+    except ErrorRed as e:
+        if tema:
+            print(f"  Threads no acepta el tema «{tema}» ({e}): publico sin él.", file=sys.stderr)
+            resultado.update(sin_tema=True, tema_error=str(e))
+            tema = None
+        id_ = pedir("POST", f"{THREADS}/{usuario}/threads", data=post)["id"]
+
+    def comprobar():
+        r = pedir("GET", f"{THREADS}/{id_}", params={"fields": "status,error_message", "access_token": token})
+        return r.get("status"), r.get("error_message")
+    esperar(comprobar, f"Threads (contenedor {id_})", espera=3)
+    publicado = pedir("POST", f"{THREADS}/{usuario}/threads_publish",
+                      data={"creation_id": id_, "access_token": token})["id"]
+    enlace = pedir("GET", f"{THREADS}/{publicado}", params={"fields": "permalink", "access_token": token})
+    return {"id": publicado, "url": enlace.get("permalink"), **({"tema": tema} if tema else {}), **resultado}
+
+
+def facebook_semana(datos, env):
+    """Una publicación de la página con el enlace (Facebook pone la vista previa de la página)."""
+    falta(env, "META_TOKEN")
+    pagina = id_meta(env, "META_PAGE_ID", "facebook_pagina")
+    token = pedir("GET", f"{GRAPH}/{pagina}", params={
+        "fields": "access_token", "access_token": env["META_TOKEN"]})["access_token"]
+    hecho = pedir("POST", f"{GRAPH}/{pagina}/feed", data={
+        "message": texto_facebook_semana(datos), "link": datos["url"], "access_token": token})
+    return {"id": hecho["id"], "url": f"https://www.facebook.com/{hecho['id']}"}
+
+
+PUBLICAR_SEMANA = {"bluesky": bluesky_semana, "threads": threads_semana, "facebook": facebook_semana}
+TEXTOS_SEMANA = {"bluesky": texto_bluesky_semana, "threads": texto_threads_semana, "facebook": texto_facebook_semana}
+
+
+def activas_semana(solo=None):
+    return [r for r in activas(solo) if r in REDES_SEMANA]
+
+
+def esperar_web(url, segundos, cada=30):
+    """Espera hasta `segundos` a que `url` responda 200. Devuelve el problema si no, o None."""
+    limite = time.monotonic() + segundos
+    while True:
+        try:
+            r = requests.head(url, timeout=30, allow_redirects=True)
+            problema = None if r.status_code == 200 else f"{url} da HTTP {r.status_code}"
+        except requests.RequestException as e:
+            problema = str(e)
+        if not problema or time.monotonic() + cada > limite:
+            return problema
+        print(f"Aún no está en la web ({problema}): espero {cada} s.", flush=True)
+        time.sleep(cada)
+
+
+def difundir_semana(nombre, simulacro=False, solo=None, esperar=0):
+    """Publica el resumen de la semana en las redes activas que lo admiten (REDES_SEMANA).
+    Como el del episodio: lo publicado se apunta en R2 (difusion/semana-AAAA-Www.json) red a red,
+    y si una falla las demás salen igual. Devuelve {red: resultado o error}."""
+    redes = [r for r in solo if r in REDES_SEMANA] if simulacro and solo else activas_semana(solo)
+    if not redes:
+        print("No hay redes activas para el resumen de la semana: nada que hacer.")
+        return {}
+    datos = datos_semana(nombre)
+    if simulacro:
+        for red in redes:
+            extra = f"\n\n-- Tema: {tema_threads(datos) or '(ninguno)'}" if red == "threads" else ""
+            print(f"\n== {red} (simulacro)\n{TEXTOS_SEMANA[red](datos)}{extra}")
+        return {r: {"simulacro": True} for r in redes}
+    env = cargar_env()
+    problema = esperar_web(datos["url"], esperar)
+    if problema:
+        raise SystemExit(f"El resumen de la semana {nombre} aún no está en la web: {problema}.")
+    cliente, bucket = cliente_r2(env), env.get("R2_BUCKET", "catodo-audio")
+    clave = f"semana-{nombre}"
+    estado = leer_estado(cliente, bucket, clave)
+    resultados = {}
+    for red in redes:
+        if red in estado.get("redes", {}):
+            print(f"  {red}: ya publicado ({estado['redes'][red].get('url')})")
+            continue
+        try:
+            resultado = PUBLICAR_SEMANA[red](datos, env)
+            resultado["cuando"] = datetime.now().isoformat(timespec="seconds")
+            estado.setdefault("redes", {})[red] = resultado
+            guardar_estado(cliente, bucket, clave, estado)
+            resultados[red] = resultado
+            print(f"  {red}: {resultado.get('url')}")
+        except (ErrorRed, requests.RequestException, KeyError) as e:
+            resultados[red] = {"error": str(e)}
+            print(f"  {red}: ha fallado: {e}", file=sys.stderr)
+    return resultados
+
+
 def textos_de(red, datos, medios):
     if red == "bluesky":
         return texto_bluesky(datos)
@@ -840,12 +1024,19 @@ def main():
         {"autorizar-youtube": autorizar_youtube, "autorizar-threads": autorizar_threads}.get(sys.argv[1], lambda: sys.exit("¿Qué red?"))()
         return
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--fecha", required=True)
+    cual = p.add_mutually_exclusive_group(required=True)
+    cual.add_argument("--fecha", help="el episodio de ese día")
+    cual.add_argument("--semana", nargs="?", const="", help="el resumen de esa semana (AAAA-Www; sin valor, la última)")
     p.add_argument("--simulacro", action="store_true", help="hace los vídeos y enseña los textos; no publica")
     p.add_argument("--solo", help="solo estas redes (separadas por comas)")
     p.add_argument("--salida", help="carpeta para los vídeos (por defecto episodes/FECHA/difusion)")
     args = p.parse_args()
-    resultados = difundir(args.fecha, args.simulacro, args.solo.split(",") if args.solo else None, args.salida)
+    solo = args.solo.split(",") if args.solo else None
+    if args.semana is not None:
+        import semana
+        resultados = difundir_semana(args.semana or semana.semana_terminada(), args.simulacro, solo)
+    else:
+        resultados = difundir(args.fecha, args.simulacro, solo, args.salida)
     fallos = {r: v["error"] for r, v in resultados.items() if "error" in v}
     if fallos:
         sys.exit(f"Han fallado: {', '.join(fallos)}.")

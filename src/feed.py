@@ -8,7 +8,8 @@ que escribe publish.py) y regenera:
   - docs/feed.xml: RSS de podcast válido para Apple Podcasts y Spotify;
   - docs/sitemap.xml: las páginas que debe indexar Google (sin legal.html);
   - docs/index.html: portada con la lista de episodios;
-  - docs/episodios/AAAA-MM-DD.html: una página por episodio con notas y el guion completo.
+  - docs/episodios/AAAA-MM-DD.html: una página por episodio con notas y el guion completo;
+  - docs/semana/AAAA-Www.html: el resumen de cada semana (semanas/AAAA-Www.json, src/semana.py).
 """
 
 import hashlib
@@ -19,6 +20,7 @@ from datetime import datetime
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
+import semana
 from comun import EPISODIOS, RAIZ, cargar_yaml
 
 DOCS = RAIZ / "docs"
@@ -233,13 +235,14 @@ def generar_feed(episodios, cfg):
 """
 
 
-def generar_sitemap(episodios, cfg):
-    """docs/sitemap.xml para Search Console: portada, sobre.html y cada episodio.
-    legal.html se queda fuera a propósito (además lleva noindex)."""
+def generar_sitemap(episodios, cfg, resumenes=()):
+    """docs/sitemap.xml para Search Console: portada, sobre.html, cada episodio y cada resumen
+    de la semana. legal.html se queda fuera a propósito (además lleva noindex)."""
     web = cfg["web"].rstrip("/")
     urls = [(f"{web}/", episodios[0]["publicado_en"][:10] if episodios else None),
             (f"{web}/sobre.html", None)]
     urls += [(f"{web}/episodios/{ep['fecha']}.html", ep["publicado_en"][:10]) for ep in episodios]
+    urls += [(semana.url(cfg, r["semana"]), r.get("escrito")) for r in resumenes]
     entradas = "\n".join(
         f"  <url><loc>{escape(loc)}</loc>{f'<lastmod>{fecha}</lastmod>' if fecha else ''}</url>"
         for loc, fecha in urls)
@@ -351,7 +354,7 @@ ESTILO = """
   .vecinos a { display:block; text-decoration:none; line-height:1.35; }
   .vecinos a .suave { display:block; font-size:0.85rem; margin-bottom:2px; }
   .vecinos .siguiente { text-align:right; }
-""" + ESTILO_PIE
+""" + semana.ESTILO + ESTILO_PIE
 
 
 # Favicon e iconos (assets/favicon/generar.py). Copiados tal cual en docs/sobre.html y docs/legal.html.
@@ -576,7 +579,7 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 """
 
 
-def generar_portada(episodios, cfg):
+def generar_portada(episodios, cfg, resumenes=()):
     lista = []
     for ep in episodios:
         pagina = f"/episodios/{ep['fecha']}.html"
@@ -590,7 +593,7 @@ def generar_portada(episodios, cfg):
     cuerpo = f"""  <h1 class="neon">Cátodo.</h1>
   <p class="suave">{html.escape(cfg['subtitulo'])}. {html.escape(cfg['descripcion'])}</p>
   {insignias(cfg)}
-{chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
+{semana.bloque_portada(resumenes)}{chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
     web = cfg["web"].rstrip("/")
     datos = {**serie_ld(cfg), "description": cfg["descripcion"], "image": cfg["imagen"],
              "inLanguage": "es", "webFeed": f"{web}/feed.xml",
@@ -705,10 +708,11 @@ def cabecera_episodio(ep):
 def generar_todo(destino=DOCS):
     cfg = cargar_yaml("podcast.yaml")
     episodios = episodios_publicados()
+    resumenes = semana.generar_paginas(destino, cfg)
     (destino / "episodios").mkdir(parents=True, exist_ok=True)
     (destino / "feed.xml").write_text(generar_feed(episodios, cfg), encoding="utf-8")
-    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg), encoding="utf-8")
-    (destino / "index.html").write_text(generar_portada(episodios, cfg), encoding="utf-8")
+    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg, resumenes), encoding="utf-8")
+    (destino / "index.html").write_text(generar_portada(episodios, cfg, resumenes), encoding="utf-8")
     for estatica in ("sobre.html", "legal.html"):
         actualizar_pie(destino / estatica, cfg)
     for i, ep in enumerate(episodios):  # de más reciente a más antiguo
