@@ -6,6 +6,13 @@ Uso (lo lanzan scripts/ops/preparar.sh y scripts/ops/responder.sh):
     python src/ops.py decision --fecha AAAA-MM-DD
     python src/ops.py responder
     python src/ops.py difundir --fecha AAAA-MM-DD
+    python src/ops.py semana [--semana AAAA-Www]
+
+semana: lo del sábado (trabajo catodo.semana, scripts/ops/semana.sh). Escribe el resumen de
+la semana que termina (src/semana.py, una pasada de Claude), regenera la web con su página y
+deja el commit, que ops empuja a main. Abre un aviso con el enlace y, con redes activas que
+lo admitan (Bluesky, Threads y Facebook), «Difundir en redes» y «No difundir». La respuesta
+la atiende responder, como la del episodio: el título del aviso lleva la semana.
 
 publicar: lo de cada mañana desde el 26 de noviembre de 2026. Prepara el episodio
 del día como preparar y lo publica solo, sin revisión previa: lo deja como
@@ -72,6 +79,7 @@ OPCIONES = [
 # Lo que admite ops en el cuerpo de una decisión.
 MAX_CUERPO = 10_000
 FECHA = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+SEMANA_TITULO = re.compile(r"\bsemana (\d{4}-W\d{2})\b")
 # Lo que espera «Difundir en redes» a que el episodio esté en catodo.es (GitHub Pages tarda
 # unos minutos tras el push): si se elige nada más llegar el aviso, no falla por eso.
 ESPERA_WEB_S = 900
@@ -80,6 +88,12 @@ ESPERA_WEB_S = 900
 def titulo(fecha):
     """Lo que sale en el push del móvil. Lleva la fecha ISO: la respuesta la saca de aquí."""
     return f"Cátodo {fecha}: revisar y aprobar"
+
+
+def semana_de_titulo(texto):
+    """«2026-W50» del título del aviso del resumen de la semana, o None."""
+    encontrada = SEMANA_TITULO.search(texto or "")
+    return encontrada.group(1) if encontrada else None
 
 
 def fecha_de_titulo(texto):
@@ -279,6 +293,126 @@ def difundir(fecha, esperar=ESPERA_WEB_S):
     if fallos:
         sys.exit("Han fallado: " + "; ".join(f"{r}: {e}" for r, e in fallos.items()))
     return resultados
+
+
+def resumen_semana(nombre):
+    """Escribe el resumen de la semana, regenera la web y deja el commit (sin push: lo empuja ops).
+
+    Si una ejecución anterior escribió el resumen y luego falló, se usa ese (está en
+    CATODO_ESTADO, fuera del clon que ops limpia): no se gasta otra pasada de Claude."""
+    import feed
+    import semana
+
+    claude_cli.token_ops()  # lo primero: luego ya no se puede leer
+    ruta = semana.SEMANAS / f"{nombre}.json"
+    guardado = Path(ESTADO) / f"semana-{nombre}.json" if ESTADO else None
+    if ruta.exists():
+        print(f"El resumen de {nombre} ya está escrito: solo regenero la web.", flush=True)
+    elif guardado and guardado.exists():
+        print(f"Retomo el resumen de {nombre} de una ejecución anterior.", flush=True)
+        semana.SEMANAS.mkdir(exist_ok=True)
+        shutil.copy(guardado, ruta)
+    else:
+        print(f"== src/semana.py ({nombre})", flush=True)
+        semana.escribir(nombre)
+        if guardado:
+            guardado.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ruta, guardado)
+    print("== src/feed.py", flush=True)
+    feed.generar_todo()
+    subprocess.run(["git", "add", "docs", str(ruta.relative_to(RAIZ))], cwd=RAIZ, check=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode:
+        subprocess.run(["git", "commit", "-q", "-m", f"Resumen de la semana {nombre}"], cwd=RAIZ, check=True)
+    aviso_semana(nombre)
+    if guardado:
+        guardado.unlink(missing_ok=True)
+
+
+def redes_semana():
+    try:  # el resumen ya está publicado: nada de aquí puede tumbar el aviso
+        import redes
+        return redes.activas_semana()
+    except Exception as e:  # noqa: BLE001
+        print(f"Aviso: no se han podido leer las redes activas ({e}).")
+        return []
+
+
+def cuerpo_aviso_semana(nombre, resumen, url, redes_activas=()):
+    temas = "\n".join(f"- {t['nombre']} ({len(t['noticias'])} noticias)" for t in resumen["temas"])
+    lineas = [
+        f"Resumen de la semana **{nombre}**: «{resumen['titulo']}». Publicado solo: ops lo empuja a "
+        f"`{os.environ.get('OPS_GIT_PUSH', 'main')}` y en unos minutos está en catodo.es.",
+        "",
+        f"- [Leer el resumen]({url})",
+        "",
+        resumen["entradilla"],
+        "",
+        "## Temas",
+        "",
+        temas,
+        "",
+        f"Y {len(resumen['breves'])} breves.",
+        "",
+        *([f"«Difundir en redes» lo publica en {', '.join(nombre_red(r) for r in redes_activas)}; "
+           "«No difundir» no hace nada.", ""] if redes_activas else []),
+        "Si algo no cuadra, corrige el episodio de ese día con `make corregir` y vuelve a escribir el "
+        f"resumen con `make semana SEMANA={nombre}`.",
+    ]
+    return "\n".join(lineas).strip()[:MAX_CUERPO]
+
+
+def aviso_semana(nombre):
+    """Deja en OPS_DECISION_FILE el aviso del resumen publicado (opciones como el del episodio)."""
+    import semana
+    destino = os.environ.get("OPS_DECISION_FILE")
+    if not destino:
+        print("Sin OPS_DECISION_FILE: no dejo aviso (fuera de ops).")
+        return
+    from comun import cargar_yaml
+    resumen = json.loads((semana.SEMANAS / f"{nombre}.json").read_text(encoding="utf-8"))
+    activas = redes_semana()
+    datos = {
+        "message": cuerpo_aviso_semana(nombre, resumen, semana.url(cargar_yaml("podcast.yaml"), nombre), activas),
+        "decision": {"title": titulo_semana(nombre), "options": opciones_aviso(activas),
+                     "defaultOption": OPCION_VISTO, "allowFreeText": False},
+    }
+    Path(destino).write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+    print(f"Aviso listo para ops: {titulo_semana(nombre)}")
+
+
+def titulo_semana(nombre):
+    """Lo que sale en el push del móvil. Lleva la semana: la respuesta la saca de aquí."""
+    return f"Cátodo semana {nombre}: publicado"
+
+
+def difundir_semana(nombre, esperar=ESPERA_WEB_S):
+    """El resumen de la semana en las redes activas que lo admiten. Falla si alguna red falla."""
+    import redes
+    resultados = redes.difundir_semana(nombre, esperar=esperar)
+    fallos = {r: v["error"] for r, v in resultados.items() if "error" in v}
+    if fallos:
+        sys.exit("Han fallado: " + "; ".join(f"{r}: {e}" for r, e in fallos.items()))
+    return resultados
+
+
+def lineas_difusion(resultados):
+    return [(f"- {nombre_red(r)}: {v['url']}" if v.get("url") else f"- {nombre_red(r)}: publicado")
+            + (f" (sin el comentario con el enlace: {v['comentario_error']})" if v.get("comentario_error") else "")
+            + (f" (con la portada en vez del vídeo: {v['video_error']})" if v.get("sin_video") else "")
+            + (" (lo publica Buffer, pero aún no había salido: compruébalo en publish.buffer.com)" if v.get("pendiente") else "")
+            + (f" (sin entrar en el pódcast: {v['podcast_error']})" if v.get("podcast_error") else "")
+            for r, v in resultados.items()]
+
+
+def responder_semana(nombre, opcion, nota):
+    if opcion == OPCION_DIFUNDIR:
+        lineas = lineas_difusion(difundir_semana(nombre))
+        nota(f"Resumen de la semana {nombre} difundido en redes.\n\n" + "\n".join(lineas) if lineas
+             else f"El resumen de la semana {nombre} ya estaba en todas las redes activas: no he publicado nada.")
+    elif opcion in (OPCION_VISTO, OPCION_NO_DIFUNDIR):
+        nota(f"Visto el resumen de la semana {nombre}.")
+    else:
+        nota(f"Opción «{opcion}» para el resumen de la semana {nombre}: no he hecho nada.")
 
 
 def cuerpo_aviso(fecha, revision_md, publicacion, rama, redes_activas=()):
@@ -561,6 +695,10 @@ def responder():
         Path(nota_ruta).write_text(texto, encoding="utf-8")
         print(texto)
 
+    semana = semana_de_titulo(hilo.get("title"))
+    if semana:
+        responder_semana(semana, opcion, nota)
+        return
     fecha = fecha_de_titulo(hilo.get("title"))
     if not fecha:
         nota(f"No sé de qué episodio es «{hilo.get('title')}»: no he hecho nada.")
@@ -576,13 +714,7 @@ def responder():
         return
     if opcion == OPCION_DIFUNDIR:
         # Si alguna red falla, sale con error: ops lo reintenta y solo se repiten las que faltan.
-        resultados = difundir(fecha)
-        lineas = [(f"- {nombre_red(r)}: {v['url']}" if v.get("url") else f"- {nombre_red(r)}: publicado")
-                  + (f" (sin el comentario con el enlace: {v['comentario_error']})" if v.get("comentario_error") else "")
-                  + (f" (con la portada en vez del vídeo: {v['video_error']})" if v.get("sin_video") else "")
-                  + (" (lo publica Buffer, pero aún no había salido: compruébalo en publish.buffer.com)" if v.get("pendiente") else "")
-                  + (f" (sin entrar en el pódcast: {v['podcast_error']})" if v.get("podcast_error") else "")
-                  for r, v in resultados.items()]
+        lineas = lineas_difusion(difundir(fecha))
         nota(f"Episodio del {fecha} difundido en redes.\n\n" + "\n".join(lineas) if lineas
              else f"El episodio del {fecha} ya estaba en todas las redes activas: no he publicado nada.")
         return
@@ -629,6 +761,8 @@ def main():
     ordenes.add_parser("responder", help="aplica la opción que ha elegido Ulises")
     redes_ = ordenes.add_parser("difundir", help="publica el episodio del día en las redes activas")
     redes_.add_argument("--fecha", required=True)
+    resumen = ordenes.add_parser("semana", help="escribe y publica el resumen de la semana (lo empuja ops)")
+    resumen.add_argument("--semana", help="AAAA-Www (por defecto, la que termina el viernes más reciente)")
     args = parser.parse_args()
     if args.orden == "publicar":
         publicar(args.fecha)
@@ -638,6 +772,9 @@ def main():
         decision(args.fecha)
     elif args.orden == "difundir":
         difundir(args.fecha)
+    elif args.orden == "semana":
+        import semana
+        resumen_semana(args.semana or semana.semana_terminada())
     else:
         responder()
 

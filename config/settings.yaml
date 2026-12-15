@@ -39,6 +39,8 @@ claude:                            # llamadas a `claude -p` con la suscripción 
   esfuerzo_agrupar: medium
   modelo_guion: opus               # editor, redacción, verificación, crítica y versión final
   esfuerzo_guion: high
+  modelo_semana: opus              # el resumen de la semana del sábado (src/semana.py)
+  esfuerzo_semana: high
   tiempo_max_pasada_s: 1800
 
 memoria:
