@@ -46,6 +46,9 @@ escuchar:
   - nombre: Spotify
     url: https://open.spotify.com/show/0yoPeeD7SrWdvm9FAcuWf4
     insignia: /insignias/spotify.svg          # su icono oficial, con el formato de la de Apple (assets/insignias/generar.py)
+  - nombre: iVoox
+    url: https://www.ivoox.com/podcast-catodo_sq_f13263756_1.html   # alta del 15 de diciembre de 2026 (importado del feed)
+    insignia: /insignias/ivoox.svg            # no la publican: compuesta como la de Spotify, con su icono oficial (assets/insignias/generar.py)
   - nombre: Pocket Casts
     url: https://pca.st/e2i03bzb               # alta del 14 de diciembre de 2026 (pocketcasts.com/submit)
     insignia: /insignias/pocket-casts.png     # oficial, sin tocar (kit de prensa de blog.pocketcasts.com/press; solo en inglés; PNG porque la SVG pide una fuente que no hay)
@@ -57,9 +60,6 @@ escuchar:
   - nombre: Amazon Music
     url: https://music.amazon.es/podcasts/b6877ba5-a2ef-4008-88e9-0b366f7557e0/ctodo   # alta del 15 de diciembre de 2026 (podcasters.amazon.com); también sale en Audible
     insignia: /insignias/amazon-music.png     # oficial en español, sin tocar (podcasters.amazon.com › Herramientas de promoción), reducida a 160 px de alto
-  - nombre: iVoox
-    url: https://www.ivoox.com/podcast-catodo_sq_f13263756_1.html   # alta del 15 de diciembre de 2026 (importado del feed)
-    insignia: /insignias/ivoox.svg            # no la publican: compuesta como la de Spotify, con su icono oficial (assets/insignias/generar.py)
   - nombre: Feed RSS
     url: /feed.xml
     insignia: /insignias/rss.svg
