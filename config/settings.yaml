@@ -85,3 +85,12 @@ redes:                             # difusión en redes del episodio publicado (
   facebook_pagina: "1473516159180136"  # ID (Graph) de la página de Facebook «Cátodo» (no es secreto; el token, META_TOKEN)
   telegram_canal: "@catodo_es"     # canal de Telegram (público, como @usuario); publica el bot de TELEGRAM_BOT_TOKEN, su administrador
   # buffer_instagram: catodo.es    # canal de Instagram en Buffer (nombre o ID); si no, el único conectado (BUFFER_API_KEY)
+
+audiencia:                         # informe semanal de audiencia (src/audiencia.py; el lunes, en el aviso de catodo.preparar)
+  dataset: catodo_descargas        # el de Analytics Engine donde apunta el contador (cloudflare/contador/wrangler.toml)
+  web_sitio: ""                    # «site tag» de Cloudflare Web Analytics (no es el token del fragmento); vacío = lo busca la API
+  # Redes de centros de datos y VPN (número de AS) cuyas descargas no cuentan (IAB v2.3: no son oyentes):
+  # Amazon, Google, Microsoft, Cloudflare (WARP), DigitalOcean, OVH, Hetzner, Akamai/Linode, Oracle,
+  # Vultr, Scaleway, Contabo, Alibaba y Tencent.
+  asn_centros_datos: [16509, 14618, 15169, 396982, 8075, 13335, 14061, 16276, 24940, 63949, 31898,
+                      20473, 12876, 51167, 45102, 132203]

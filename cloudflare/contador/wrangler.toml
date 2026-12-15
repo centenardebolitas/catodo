@@ -1,0 +1,24 @@
+# El contador de descargas de Cátodo (worker.js). Se instala desde el Mac con
+# `make contador` (npx wrangler deploy, con la sesión de `npx wrangler login`).
+# Pasos y vuelta atrás: catodo-proyecto.md, «Audiencia».
+name = "catodo-contador"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# También en catodo-contador.<subdominio>.workers.dev, para probarlo sin tocar audio.catodo.es.
+workers_dev = true
+# En audio.catodo.es va como ruta, delante del dominio propio del bucket, que sigue puesto
+# (desde el 15 de diciembre de 2026): sin la ruta, el bucket vuelve a servir el audio directamente.
+# Vuelta atrás: borrar esta línea y `make contador` (o quitar la ruta en el panel de Workers).
+routes = [{ pattern = "audio.catodo.es/*", zone_name = "catodo.es" }]
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "catodo-audio"
+
+[[analytics_engine_datasets]]
+binding = "DESCARGAS"
+dataset = "catodo_descargas"
+
+# SECRETO_HUELLA (la sal de las huellas) es un secreto del Worker: `make contador-secreto`
+# lo genera al azar y se lo pasa a wrangler sin mostrarlo. No hace falta guardarlo en
+# ningún otro sitio: si se pierde, se genera otro (las huellas de ese día no casarían).

@@ -6,7 +6,7 @@ FECHA  ?= $(shell if [ $$(date +%H) -ge 15 ]; then date -v+1d +%Y-%m-%d; else da
 PLIST  := $(HOME)/Library/LaunchAgents/es.catodo.noche.plist
 
 .DEFAULT_GOAL := ayuda
-.PHONY: semana redes-semana redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed entradillas probar-voces
+.PHONY: audiencia contador contador-probar contador-secreto semana redes-semana redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed entradillas probar-voces
 
 ayuda: ## Muestra esta ayuda
 	@echo "Cátodo: comandos disponibles"
@@ -99,3 +99,15 @@ entradillas: ## Redacta con Claude las entradillas de los temas que no la tienen
 
 probar-voces: ## Prueba a ciegas de voces (pruebas/voces.toml)
 	python3 pruebas/prueba_voces.py
+
+audiencia: ## Informe de audiencia de la semana pasada, sin guardarlo (SEMANA=AAAA-Www para otra)
+	$(PYTHON) src/audiencia.py --sin-guardar $(if $(SEMANA),--semana $(SEMANA))
+
+contador-probar: ## Pruebas del contador de descargas (cloudflare/contador)
+	node --test cloudflare/contador/worker.test.mjs
+
+contador-secreto: ## Da al contador una sal nueva para las huellas (al azar y sin mostrarla)
+	cd cloudflare/contador && openssl rand -hex 32 | npx --yes wrangler secret put SECRETO_HUELLA
+
+contador: contador-probar ## Instala el contador de descargas en Cloudflare (la primera vez: npx wrangler login)
+	cd cloudflare/contador && npx --yes wrangler deploy

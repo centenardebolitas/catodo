@@ -92,7 +92,7 @@ Basado en un análisis informativo hecho con IA (`investigacion/analisis-legal.m
 - **Notas:** el texto de cada enlace es el nombre del medio, nunca su titular copiado. Nunca se enlazan copias que saltan muros de pago.
 - **Revisión humana documentada:** hasta el 25 de noviembre de 2026, `make aprobar` dejaba constancia en el episodio y no se publicaba sin aprobación. Desde el 26, por decisión del editor (de momento no hay más oyentes que él), cada episodio se publica solo a las 5:00 tras las comprobaciones automáticas y lo revisan personas después, al escucharlo; la memoria lo deja como «publicación automática» y la descripción, las notas, Sobre y el aviso legal lo cuentan así.
 - **Correcciones:** `make corregir` las añade a las notas del episodio afectado y el siguiente episodio las menciona.
-- **Web:** página `docs/legal.html` con responsable editorial ("el editor de Cátodo"), contacto, privacidad y uso de IA. Sin cookies; desde el 14 de diciembre de 2026, con Cloudflare Web Analytics, que cuenta visitas sin cookies ni datos personales (sección «Buscadores e IA»).
+- **Web:** página `docs/legal.html` con responsable editorial ("el editor de Cátodo"), contacto, privacidad y uso de IA. Sin cookies; desde el 14 de diciembre de 2026, con Cloudflare Web Analytics, que cuenta visitas sin cookies ni datos personales (sección «Buscadores e IA»), y con el contador de descargas propio, que no guarda IP (sección «Audiencia»; lo cuenta desde el 15 de diciembre de 2026).
 
 ## Arquitectura
 
@@ -391,6 +391,58 @@ Los sábados no hay episodio, pero sale un resumen escrito de la semana: conteni
 - **Cuándo:** los sábados a las 5:00, en el mismo trabajo `catodo.preparar` de ops (cron de lunes a sábado): `scripts/ops/preparar.sh` lanza `src/ops.py semana` si es sábado. Va en el mismo trabajo y no en uno aparte porque cada trabajo de ops tiene su `HOME`, y ahí vive el token de Threads renovado cada semana; también comparte los secretos. Para otra semana, a mano: `CATODO_SEMANA=AAAA-Www`. Escribe el resumen de la semana que termina, regenera la web y deja el commit, que ops empuja a main. Si falla después de escribirlo, el resumen queda en `CATODO_ESTADO` y el reintento no gasta otra pasada de Claude. Abre un aviso con el enlace y los temas; con redes activas, «Difundir en redes» o «No difundir» (la de por defecto), como el del episodio. La respuesta la atiende el mismo `scripts/ops/responder.sh`: el título del aviso lleva la semana («Cátodo semana 2026-W50: publicado»).
 - **Redes:** Bluesky (con la tarjeta del enlace), Threads (texto con la vista previa del enlace y el tema fijo), Facebook (publicación de la página con el enlace) y Telegram (como el del episodio, con la vista previa de la página del resumen): el titular, los temas y el enlace (`redes.REDES_SEMANA`, `python src/redes.py --semana AAAA-Www`, `make redes-semana` para ver los textos). Etiquetas como las del episodio, pero una por tema de la semana. Lo publicado se apunta en R2 (`difusion/semana-AAAA-Www.json`). Instagram se queda fuera hasta tener una imagen del resumen (no publica sin imagen ni vídeo y el enlace no se puede pulsar), y YouTube porque su API no publica posts de comunidad.
 - **Audio:** de momento no. Un episodio corto de 5-8 minutos costaría poco en voz (unos 0,10-0,20 $), pero necesita otra pasada para el guion hablado, verificación, portada y número de episodio, y saldría sin revisión previa. Se valora cuando el resumen escrito lleve unas semanas.
+
+## Audiencia (decidido el 15 de diciembre de 2026)
+
+Para algún día poder ofrecer un patrocinio con cifras creíbles. La propuesta y el inventario canal a canal, con sus fuentes, se debatieron con Ulises el 15 de diciembre de 2026. Lo decidido: **un contador de descargas propio** (en vez del prefijo de OP3, para no depender de un tercero ni sacar las IP de los oyentes de Cloudflare) y un informe semanal en el aviso de ops.
+
+**Qué se mide y de dónde sale:**
+
+- **Descargas del MP3:** el contador propio (`cloudflare/contador`). Es un Worker de Cloudflare, un programa pequeño que va en `audio.catodo.es` como ruta, delante del dominio propio de R2. Entrega los MP3 desde el almacén (mismas cabeceras, rangos 206, HEAD y peticiones condicionales) y apunta cada petición de un MP3 en Analytics Engine (dataset `catodo_descargas`; se borra solo a los tres meses). De cada petición apunta:
+  - el episodio;
+  - la app (User-Agent);
+  - el país;
+  - el número de AS;
+  - el rango entregado;
+  - una huella: SHA-256 de una sal secreta, la fecha UTC, la IP (las IPv6, recortadas a /64) y la app.
+
+  La huella cambia cada día y no permite volver a la IP, que no se guarda. Si apuntar falla, el episodio se entrega igual.
+  - **Cómo se cuenta** (`src/audiencia.py`, guía IAB v2.3):
+    - solo GET con 200 o 206;
+    - fuera los robots y los servicios (listas de OPAWG, las mismas que usa OP3), el Apple Watch (duplica al móvil) y los centros de datos y VPN (`audiencia.asn_centros_datos`);
+    - una descarga por huella, episodio y día UTC;
+    - solo cuenta si, entre todos sus rangos, se ha bajado la etiqueta ID3 más un minuto de audio.
+  - **Spotify no pasa por el contador:** copia el audio a sus servidores (su `Spotify/1.0` es un robot para OPAWG). Apple, Pocket Casts, Overcast, iVoox y el reproductor de la web sí.
+  - **Qué se puede decir:** «descargas medidas según la metodología IAB v2.3». No «certificadas por IAB»: eso exige una auditoría externa de pago.
+- **Spotify, Apple y Amazon:** solo tienen panel, sin API para programas que no alojan ellos. El aviso del primer lunes de mes deja contestar con los oyentes del mes anterior («Spotify 120, Apple 80, Amazon 4», con texto suelto o junto a una opción). Se guardan en R2 (`metricas/plataformas.json`). También: `python src/audiencia.py --cifras "…" --mes AAAA-MM`. Apple no da cifras con menos de 5 oyentes.
+- **YouTube:** Analytics API. Vistas, vistas comprometidas y minutos de los episodios enteros, aparte de los Shorts, y suscriptores. Según la documentación vale el permiso `youtube` que ya tiene el refresh token. Si un día da 403, se añade `https://www.googleapis.com/auth/yt-analytics.readonly` a `ALCANCES_YOUTUBE` y se repite `scripts/autorizar-youtube.sh`. Tarda de 2 a 3 días: los últimos días de la semana pueden salir cortos.
+- **Instagram:** las métricas de Buffer (`aggregatedPostMetrics`), con la misma clave. Buffer las actualiza a diario y deja de actualizar cada post a los 30 días.
+- **Bluesky:** me gusta, reposts y respuestas de lo publicado (`difusion/FECHA.json`) y los seguidores. Son datos públicos. No hay visualizaciones.
+- **Web:** Cloudflare Web Analytics por GraphQL: visitas, páginas más vistas y referentes. Necesita el «site tag» del sitio, que no es el token del fragmento. Si `audiencia.web_sitio` está vacío, lo busca la API, para lo que el token necesita además «Account Settings: Read». No puede contar los clics en «Escúchalo en» (no tiene eventos).
+- **Threads y Facebook:** aún no. Hace falta regenerar sus tokens con `threads_manage_insights` y `read_insights`.
+
+**El informe.** Los lunes, el aviso del episodio publicado (`src/ops.py`, `aviso_publicado`) lleva «La semana en cifras» de la semana anterior, de lunes a domingo:
+- descargas totales, con su tendencia frente a la semana anterior;
+- descargas de cada episodio en sus 7 primeros días;
+- apps y países;
+- YouTube, Instagram, Bluesky y web.
+
+Si una fuente falla, sale sin ella y lo dice; si falla todo el informe, el aviso sale igual. Cada semana queda en R2 (`metricas/AAAA-Www.json`), porque varias fuentes guardan muy poco tiempo. En el Mac: `make audiencia` (no guarda nada; `SEMANA=AAAA-Www` para otra semana).
+
+**Qué enseñar a un patrocinador:**
+- **La cifra principal:** las descargas de cada episodio en sus 7 y 30 primeros días. Siempre «descargas», no «escuchas».
+- **Aparte:** los oyentes de Spotify, Apple y Amazon, con captura del panel. No se suman a las descargas, porque una escucha en Apple también es una descarga.
+- **Aparte:** las vistas de YouTube.
+- **Solo como alcance:** redes y web.
+
+**Puesta en marcha (hecha el 15 de diciembre de 2026):**
+
+1. **El contador.** Se instaló desde el Mac con `make contador` y la sesión de `npx wrangler login`. Antes hubo que activar Analytics Engine en el panel creando el dataset `catodo_descargas`. Después, `make contador-secreto`: la sal se genera al azar y no se muestra ni se guarda en otro sitio. También queda en `catodo-contador.administracion-c49.workers.dev`, para probar.
+2. **Ruta en `audio.catodo.es`.** El contador va como ruta de Workers (`audio.catodo.es/*`, en `wrangler.toml`), delante del dominio propio del bucket, que sigue puesto. No hizo falta quitar nada ni hubo corte. Comprobado ese día: mismo fichero byte a byte, mismas cabeceras, rangos, HEAD y peticiones condicionales, y cada descarga apuntada en Analytics Engine.
+3. **Token de lectura** `catodo-informe`: Account Analytics y Account Settings, solo lectura, sin caducidad. En ops es `catodo-cloudflare-analytics-token` y en el Mac va en `.env` como `CLOUDFLARE_ANALYTICS_TOKEN`. Falta pasárselo a `catodo.preparar` con ese nombre en el manifiesto del repo de ops, como en ops#151.
+4. **Vuelta atrás:** borrar la línea `routes` de `wrangler.toml` y repetir `make contador`, o quitar la ruta en Workers › `catodo-contador` › Settings › Domains & Routes. El bucket vuelve a servir el audio directamente. Ninguna dirección cambia.
+
+Las subidas a R2 (`publish.py`, `redes.py`) van por la API S3 y no pasan por el contador. Meta descarga los clips de `audio.catodo.es` y el contador se los entrega igual, sin apuntarlos, porque solo apunta los MP3. Coste: nada (plan gratuito: 100.000 peticiones al día en Workers, 100.000 puntos al día en Analytics Engine). El apartado «Privacidad» de `legal.html` lo explica.
 
 ## Decisiones pendientes
 
