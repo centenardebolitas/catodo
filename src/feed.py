@@ -359,6 +359,7 @@ ESTILO = """
   .vecinos .siguiente { text-align:right; }
   .temas-episodio { margin-top:28px; line-height:1.9; }
   .temas-episodio a { white-space:nowrap; }
+  .entradilla { font-size:1.1rem; margin:0 0 12px; }
   .entrada { padding:18px 0; border-top:1px solid var(--borde); }
   .entrada h2 { font-size:1.15rem; line-height:1.35; margin:0 0 6px; }
   .entrada h2 a { color:var(--texto); text-decoration:none; }
@@ -775,10 +776,12 @@ def noticias_por_tema(episodios, cfg_temas):
     Cada noticia: fecha, número de episodio, titular, resumen, url (con su ancla si se ha podido
     casar con las notas) y orden dentro del episodio. Titular y resumen son los de las notas (lo
     que se publica); si no se casa, los de la memoria."""
-    fijos, alias = {}, {}
+    fijos, alias, entradillas = {}, {}, {}
     for clave, t in (cfg_temas.get("temas") or {}).items():
         t = t or {}
         fijos[clave] = t.get("nombre") or clave
+        if t.get("entradilla"):
+            entradillas[clave] = " ".join(t["entradilla"].split())
         for nombre in [t.get("nombre") or clave] + list(t.get("alias") or []):
             alias[memoria._normal(nombre)] = clave
     excluidos = {memoria._normal(t) for t in cfg_temas.get("excluir") or []}
@@ -817,6 +820,7 @@ def noticias_por_tema(episodios, cfg_temas):
         entradas.sort(key=lambda e: (e["fecha"], -e["orden"]), reverse=True)
         nombre = fijos.get(clave) or max(grafias[clave].items(), key=lambda x: (x[1], x[0]))[0]
         resultado[clave] = {"slug": clave, "nombre": nombre, "noticias": entradas,
+                            "entradilla": entradillas.get(clave),
                             "episodios": len({e["fecha"] for e in entradas})}
     return resultado
 
@@ -844,6 +848,16 @@ def en_frase(nombre):
 
 
 def descripcion_tema(tema):
+    """La meta description: la entradilla, si la hay; si no, una frase con las cifras y lo último."""
+    if tema.get("entradilla"):
+        # Frases enteras mientras quepan; si se queda corta (o ni la primera cabe), recortada
+        # en una palabra.
+        texto = ""
+        for frase in re.split(r"(?<=[.!?])\s+", tema["entradilla"]):
+            if len(f"{texto} {frase}".strip()) > 155:
+                break
+            texto = f"{texto} {frase}".strip()
+        return texto if len(texto) >= 100 else recortar(tema["entradilla"])
     n = len(tema["noticias"])
     return recortar(f"Lo que ha contado Cátodo sobre {en_frase(tema['nombre'])}, de lo más reciente a lo más antiguo: "
                     f"{_cuantas(n, 'noticia', 'noticias')} desde el {fecha_corta(tema['noticias'][-1]['fecha'])}. "
@@ -863,13 +877,15 @@ def generar_pagina_tema(tema, cfg):
     <p>{_en_linea(e['resumen'])}</p>
   </article>""")
     n, eps = len(tema["noticias"]), tema["episodios"]
+    entradilla = f'<p class="entradilla">{_en_linea(tema["entradilla"])}</p>\n  ' if tema.get("entradilla") else ""
+    nota_ia = " La entradilla está escrita con IA (Claude) a partir de esas noticias." if entradilla else ""
     cuerpo = f"""  <p><a href="/">← Cátodo</a> · <a href="/temas/">Temas</a></p>
   <header class="cabecera">
     <div class="dato">Tema</div>
     <h1>{html.escape(tema['nombre'])}</h1>
   </header>
-  <p class="suave">Lo que ha contado Cátodo sobre {html.escape(en_frase(tema['nombre']))}, de lo más reciente a lo más antiguo:
-  {_cuantas(n, 'noticia', 'noticias')} en {_cuantas(eps, 'episodio', 'episodios')}. Cada titular lleva a la noticia en su episodio, con las fuentes.</p>
+  {entradilla}<p class="suave">Lo que ha contado Cátodo sobre {html.escape(en_frase(tema['nombre']))}, de lo más reciente a lo más antiguo:
+  {_cuantas(n, 'noticia', 'noticias')} en {_cuantas(eps, 'episodio', 'episodios')}. Cada titular lleva a la noticia en su episodio, con las fuentes.{nota_ia}</p>
 {chr(10).join(entradas)}"""
     datos = {"@type": "CollectionPage", "name": f"{tema['nombre']} en Cátodo", "url": url,
              "description": descripcion_tema(tema), "inLanguage": "es",

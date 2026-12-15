@@ -10,69 +10,232 @@ minimo_episodios: 3
 # Temas fijados: el slug es la clave (la URL: no debe cambiar una vez publicada), con el nombre
 # que se ve en la web y los alias que cuentan como el mismo tema. Un tema que no esté aquí y
 # llegue al mínimo también tiene página, con el slug sacado de su nombre.
+#
+# entradilla (opcional): dos o tres frases bajo el título que dicen qué es el tema y qué ha
+# contado Cátodo de él. También es la meta description de la página. Las escribe Claude solo
+# con lo que se contó en los episodios (memoria y notas), y la página avisa de que están
+# escritas con IA. No se rehacen solas: envejecen con el tema, así que se revisan y se
+# reescriben cuando haga falta. Las primeras son del 15 de diciembre de 2026, con lo publicado
+# hasta el episodio 16.
 temas:
   nvidia:
     nombre: Nvidia
-  jensen-huang:          # ¿mejor como alias de Nvidia? De momento, página propia
-    nombre: Jensen Huang
+    alias: [Jensen Huang]  # decidido por Ulises el 15 de diciembre de 2026: sin página propia
+    entradilla: >-
+      El gigante de los chips de IA es el tema al que más ha vuelto Cátodo desde su primer
+      episodio. Hemos seguido la vuelta de Jensen Huang al frente de la empresa, menos de dos
+      semanas después de dimitir y tras la presión pública de Trump; sus comparecencias ante el
+      Congreso y el Senado de Estados Unidos, y las investigaciones sobre cómo llegaron chips de
+      Nvidia a China a través de intermediarios como Megaspeed. Huang no tiene cargos: las
+      investigaciones se centran en la empresa y en esos intermediarios.
   megaspeed:
     nombre: Megaspeed
+    entradilla: >-
+      Empresa de Singapur, cliente de Nvidia, a la que congresistas de Estados Unidos señalan por
+      presuntamente desviar a China servidores con chips de Nvidia. Comercio la metió en su lista
+      negra a finales de noviembre de 2026, y una acusación de la fiscalía estadounidense contra
+      un empresario chino ya la vincula con el caso. Megaspeed no está acusada y defiende que su
+      negocio es legal.
   controles-de-exportacion-de-chips:
     nombre: Controles de exportación de chips
     alias: [contrabando de chips a China, contrabando de chips por Europa]
+    entradilla: >-
+      Las normas con las que Estados Unidos limita la venta de chips avanzados de IA a China, y
+      las rendijas por las que se escapan. En Cátodo han salido sobre todo por Nvidia: el
+      contrabando de servidores a través de intermediarios del Sudeste Asiático y, según el
+      Financial Times, ahora también de Europa; la norma de Comercio que frenó los envíos a esa
+      región, y la acusación de la exsecretaria Gina Raimondo de que Howard Lutnick ha desmontado
+      esos controles, algo que él rechaza.
   anthropic:
     nombre: Anthropic
+    entradilla: >-
+      La empresa que hace Claude, el modelo de IA que escribe el guion de Cátodo: por eso, cuando
+      sale, lo avisamos. Hemos contado sus agentes para revisar y aprobar código (Claude Ship), el
+      retraso de su próximo modelo para reforzar la seguridad, el algoritmo con el que una versión
+      interna de Claude debilitó sobre el papel el cifrado poscuántico y su papel en el susto del
+      cifrado de diciembre de 2026, tras el que prohibió usar Claude para buscar formas nuevas de
+      romper el cifrado de uso común.
   openai:
     nombre: OpenAI
+    entradilla: >-
+      La empresa de ChatGPT. Hemos contado sus agentes, de los Dots, que ya llegan al plan Plus
+      en España, a Skydive, el modo en el que ChatGPT maneja el Mac; las filtraciones sobre unas
+      cuentas que no terminan de cuadrar antes de su salida a bolsa, y su papel, junto a
+      Anthropic, en el susto del cifrado de diciembre de 2026.
   google:
     nombre: Google
+    entradilla: >-
+      En Cátodo, Google sale sobre todo por cómo mete su IA en todo: el Modo IA del buscador, que
+      quiere usar tu cartera y tus documentos, y sus agentes de Gemini, del gratuito Gemini Agent
+      a los minis para empresas. También hemos contado sus dos rectificaciones, para que tu
+      historial no entrene su IA y para recuperar cuentas bloqueadas por error, y que, según
+      Reuters, paró su investigación criptográfica con IA a petición de la NSA.
   microsoft:
     nombre: Microsoft
+    entradilla: >-
+      La empresa de Windows y Microsoft 365 sale en Cátodo por sus caídas (la de Outlook, Teams y
+      Copilot que la llevó a declarar un código rojo, y la de Microsoft 365 en Europa por un fallo
+      de red de Azure), por su informe sobre ARTEX, una herramienta de ataque con agentes de IA, y
+      por la petición de Brad Smith al Congreso de Estados Unidos de leyes de seguridad para la IA.
+      También, por avisos prácticos, como el controlador antiguo que puede impedir que Windows 11
+      arranque.
   apple:
     nombre: Apple
+    entradilla: >-
+      La empresa del iPhone, en Cátodo sobre todo a través de lo que cuenta Mark Gurman, de
+      Bloomberg: un año que viene cargado de lanzamientos, con las primeras gafas de Apple y una
+      Siri que aún tiene que demostrar lo que vale, y una posible tienda de agentes de IA, que por
+      ahora es un rumor. También hemos contado la falta de piezas para reparar el iPhone Duo y la
+      muerte de Warren Buffett, que acabó haciendo de Apple su gran apuesta.
   meta:
     nombre: Meta
+    entradilla: >-
+      La dueña de Facebook, Instagram y WhatsApp. En Cátodo sale sobre todo por Muse, su agente
+      de IA, que ya funciona en España; por cómo tratará el contenido realista hecho con IA que no
+      se etiquete; por la conclusión preliminar de la Comisión Europea de que no frena los
+      anuncios de estafas, y por Project Vellum, el plan que se planteó para escanear millones de
+      libros y entrenar su IA.
   spacex:
     nombre: SpaceX
+    entradilla: >-
+      La empresa espacial de Elon Musk, que ahora también es dueña de X y de xAI. Hemos contado
+      Starmind, su proyecto de centros de datos en órbita con hasta un millón de satélites; las
+      negociaciones para fusionarse con Tesla, que se rompieron; las demandas de Oregón y Virginia
+      por los deepfakes sexuales de Grok, y la información de que Irán habría usado Starlink, algo
+      que SpaceX niega.
   xai:
     nombre: xAI
+    entradilla: >-
+      La empresa de IA de Elon Musk, que hace Grok y que ahora pertenece a SpaceX. En Cátodo ha
+      salido por las demandas de Oregón y Virginia por las imágenes sexuales no consentidas que
+      genera Grok y por los planes del grupo, de los centros de datos en órbita a la fusión entre
+      Tesla y SpaceX que no salió adelante.
   instagram:
     nombre: Instagram
+    entradilla: >-
+      La red social de fotos y vídeos de Meta. Hemos contado la llegada a sus mensajes directos
+      de Muse, el agente de IA de Meta; que dejará de recomendar el contenido realista hecho con
+      IA que no lleve etiqueta, y el balance del primer año del veto australiano a las redes para
+      menores de 16, en el que su uso apenas ha cambiado.
   nsa:
     nombre: NSA
+    entradilla: >-
+      La agencia de espionaje electrónico de Estados Unidos es protagonista del susto del cifrado
+      de diciembre de 2026. Pidió acelerar el paso a la criptografía poscuántica por unos
+      hallazgos que empresas de IA comunicaron al Gobierno, y según Reuters, Google, OpenAI y
+      Anthropic han parado su investigación criptográfica con IA a petición suya, mientras la
+      agencia estudia ser la primera en conocer lo que descubran.
   criptografia-poscuantica:
     nombre: Criptografía poscuántica
     alias: [cifrado poscuántico]
+    entradilla: >-
+      Los algoritmos de cifrado pensados para resistir a los ordenadores cuánticos, como las
+      normas que ha aprobado el NIST. Desde diciembre de 2026 son noticia por algo más: los
+      hallazgos de modelos de IA de Anthropic y OpenAI sobre debilidades en parte del cifrado
+      actual llevaron a la NSA y a grandes tecnológicas a pedir que se acelere el cambio. La NSA,
+      las empresas y el Centro Criptológico Nacional insisten en que no hay una amenaza
+      inmediata.
   curvas-elipticas:
     nombre: Curvas elípticas
     alias: [criptografía de curva elíptica, curva elíptica P-256]
+    entradilla: >-
+      Un tipo de criptografía que protege buena parte de internet, de los certificados de las
+      webs a las firmas del bitcoin. En diciembre de 2026 pasó al primer plano: según el New York
+      Times, la debilidad que encontraron los modelos de IA de Anthropic y OpenAI estaría en una
+      versión más débil de la criptografía de curva elíptica (ninguna de las dos lo ha
+      confirmado), y Chrome dejará de confiar en las autoridades de certificación con claves P-256
+      a partir del 15 de marzo de 2027.
   filippo-valsorda:
     nombre: Filippo Valsorda
+    entradilla: >-
+      Criptógrafo al que Cátodo ha citado durante el susto del cifrado de diciembre de 2026. Vio
+      puramente teórico el ataque contra el cifrado poscuántico que encontró una versión interna
+      de Claude, y sospechó que la debilidad que habían hallado los modelos de IA estaba en las
+      curvas elípticas, lo que después apuntó el New York Times sin que las empresas lo hayan
+      confirmado.
   gta-vi:
     nombre: GTA VI
+    entradilla: >-
+      El videojuego de Rockstar, con un estreno de récord (3.790 millones de dólares en 24 horas,
+      según Rockstar) y el premio al juego del año en The Game Awards de 2026. En Cátodo también
+      han salido los intentos de llevarlo al PC sin permiso, que Take-Two ha tumbado, y la
+      preocupación de los padres en Estados Unidos; en Europa es PEGI 18.
   take-two:
     nombre: Take-Two
+    entradilla: >-
+      La editora de GTA VI y dueña de Rockstar. En Cátodo sale por cómo vigila su juego estrella:
+      ha tumbado Leonida, el proyecto que logró arrancar GTA VI en PC tras la supuesta filtración
+      de la versión de Xbox, y miles de copias de un port no oficial en GitHub.
   rockstar-games:
     nombre: Rockstar Games
     alias: [Rockstar]
+    entradilla: >-
+      El estudio de GTA VI. Además del estreno de récord del juego y de su premio al juego del
+      año, Cátodo ha contado que su plantilla británica votó en contra de reconocer al sindicato
+      IWGB, que seguirá organizándose.
   starmind:
     nombre: Starmind
+    entradilla: >-
+      El proyecto de SpaceX para montar centros de datos en órbita con hasta un millón de
+      satélites con chips de IA. La FCC lo autorizó con condiciones pese a las quejas de Amazon y
+      de los astrónomos, y Nvidia presentó Kyber Galaxy, servidores de IA preparados para él. Pero
+      autorizar no es lanzar: hay muchas dudas sobre el calor, el coste y el mantenimiento.
   artex:
     nombre: ARTEX
+    entradilla: >-
+      Una herramienta de ataque de código abierto, aparecida en GitHub, en la que varios agentes
+      de IA se reparten las tareas. Según Microsoft, la usan grupos presuntamente vinculados a
+      China y Corea del Norte, y los investigadores la han encontrado en los ataques que
+      aprovechan el fallo de .NET e IIS contra la NASA y decenas de organismos de Estados Unidos.
+      Frente a ella, lo que más importa siguen siendo las defensas básicas.
   dario-amodei:
     nombre: Dario Amodei
+    entradilla: >-
+      El consejero delegado de Anthropic, la empresa que hace Claude, el modelo que escribe el
+      guion de Cátodo. Time lo eligió persona del año 2026, y en Cátodo han salido su ensayo que
+      pide al Congreso de Estados Unidos un límite de velocidad a la automejora de la IA y sus
+      críticas a líderes como Huang o Zuckerberg, a las que Mustafa Suleyman respondió pidiendo
+      humildad.
   howard-lutnick:
     nombre: Howard Lutnick
+    entradilla: >-
+      El secretario de Comercio de Estados Unidos, en Cátodo por los chips de Nvidia. El comité de
+      Banca del Senado aprobó citarle si no acudía a comparecer, y la exsecretaria Gina Raimondo
+      le acusa de haber desmontado los controles a la exportación de chips a China, algo que él
+      rechaza.
   comision-europea:
     nombre: Comisión Europea
+    entradilla: >-
+      El brazo ejecutivo de la Unión Europea, que en Cátodo sale cuando pone reglas a la
+      tecnología. Hemos contado su conclusión preliminar, por la Ley de Servicios Digitales, de
+      que Meta no frena los anuncios de estafas en Facebook e Instagram, y el borrador filtrado
+      de la Ley de Empleos de Calidad, que exige que una persona tome y firme las decisiones de
+      despido.
   verificacion-de-edad:
     nombre: Verificación de edad
+    entradilla: >-
+      Cómo comprobar la edad de quien usa una red social sin poner en riesgo su privacidad: la
+      gran duda de las leyes que dejan fuera a los menores. Hemos contado el veto del Reino Unido
+      a los menores de 16, con plazo hasta el 26 de mayo de 2027; el balance del primer año del
+      veto australiano, en el que el uso apenas ha cambiado, y el modelo con el que Reddit estima
+      la edad de sus usuarios.
   muse:
     nombre: Muse de Meta
     alias: [Muse, Meta Muse]
+    entradilla: >-
+      El agente de IA de Meta, que hace compras, reserva viajes y ordena tu correo. Hemos seguido
+      su llegada a Instagram, al Reino Unido y, desde diciembre de 2026, a España y a CarPlay,
+      junto con las dudas sobre su seguridad y su privacidad, y lo hemos comparado con los
+      agentes de la competencia, como los Dots de OpenAI o los de Google.
   dots-de-chatgpt:
     nombre: Dots de ChatGPT
     alias: [Dots, ChatGPT Dots, Dots de OpenAI]
+    entradilla: >-
+      Los agentes proactivos de OpenAI, que trabajan en segundo plano en un ordenador virtual en
+      la nube. Desde diciembre de 2026 llegan también al plan Plus en España, con un límite de
+      trabajo menor que en Pro, y en Cátodo nos sirven de referencia para comparar los agentes de
+      la competencia, como Muse de Meta, los minis de Google o Skydive, el modo de ChatGPT que
+      maneja el Mac.
   ley-de-servicios-digitales:
     nombre: Ley de Servicios Digitales
     alias: [DSA]

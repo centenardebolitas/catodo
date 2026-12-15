@@ -187,6 +187,30 @@ class Temas(unittest.TestCase):
         self.assertEqual(lista["numberOfItems"], 3)
         self.assertEqual(lista["itemListElement"][0]["url"], "https://catodo.es/episodios/2026-12-10.html#noticia-1")
 
+    def test_entradilla(self):
+        cfg = {**CFG_TEMAS, "temas": {**CFG_TEMAS["temas"], "nvidia": {
+            "nombre": "Nvidia", "entradilla": "El gigante de los chips.\n  Huang no tiene cargos."}}}
+        nvidia = {t["slug"]: t for t in feed.temas_con_pagina(EPISODIOS, cfg)}["nvidia"]
+        self.assertEqual(nvidia["entradilla"], "El gigante de los chips. Huang no tiene cargos.")
+        pagina = feed.generar_pagina_tema(nvidia, self.cfg)
+        self.assertIn('<p class="entradilla">El gigante de los chips. Huang no tiene cargos.</p>', pagina)
+        self.assertIn("escrita con IA", pagina)
+        self.assertIn('<meta name="description" content="El gigante de los chips. Huang no tiene cargos.">', pagina)
+        self.assertEqual(json_ld(pagina)["description"], "El gigante de los chips. Huang no tiene cargos.")
+
+    def test_description_con_frases_enteras(self):
+        primera = "Una primera frase con bastantes palabras, lo justo para pasar de largo los cien caracteres sin ningún problema."
+        larga = primera + " " + "palabra " * 30 + "fin."
+        self.assertEqual(feed.descripcion_tema({"entradilla": larga}), primera)
+        corta = feed.descripcion_tema({"entradilla": "Corta. " + "palabra " * 30})
+        self.assertTrue(corta.startswith("Corta. palabra") and corta.endswith("…"))
+        self.assertTrue(feed.descripcion_tema({"entradilla": "palabra " * 40}).endswith("…"))
+
+    def test_sin_entradilla_no_hay_aviso_de_ia(self):
+        pagina = feed.generar_pagina_tema(self.por_slug["nvidia"], self.cfg)
+        self.assertNotIn('class="entradilla"', pagina)
+        self.assertNotIn("escrita con IA", pagina)
+
     def test_indice(self):
         pagina = feed.generar_indice_temas(self.temas, self.cfg)
         self.assertIn('<link rel="canonical" href="https://catodo.es/temas/">', pagina)
@@ -232,6 +256,10 @@ class Configuracion(unittest.TestCase):
         for clave, t in cfg["temas"].items():
             self.assertEqual(clave, feed.slug(clave), f"slug con caracteres raros: {clave}")
             self.assertTrue(t.get("nombre"), clave)
+        for clave, t in cfg["temas"].items():
+            if t.get("entradilla"):
+                self.assertLessEqual(len(t["entradilla"]), 700, f"entradilla demasiado larga: {clave}")
+                self.assertNotIn("Alice Huang", t["entradilla"], clave)
         # Un alias no puede estar en dos temas.
         alias = [a.lower() for t in cfg["temas"].values() for a in [t["nombre"]] + (t.get("alias") or [])]
         self.assertEqual(len(alias), len(set(alias)))
