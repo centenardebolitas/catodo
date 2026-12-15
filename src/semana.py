@@ -3,7 +3,7 @@
 Uso:
     python src/semana.py [--semana AAAA-Www] [--simulacro]
 
-Cada sábado (trabajo catodo.semana en ops, src/ops.py semana) se escribe el resumen de la
+Cada sábado a las 5:00 (el trabajo catodo.preparar de ops, src/ops.py semana) se escribe el resumen de la
 semana que acaba de terminar a partir de la memoria de sus episodios publicados
 (episodes/FECHA/memoria.json, «contadas»): una pasada de `claude -p` que agrupa las noticias
 por tema y cuenta cómo evolucionó cada historia de un día a otro. Queda en
@@ -24,7 +24,8 @@ import argparse
 import json
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from comun import CONFIG, DIAS, EPISODIOS, RAIZ, cargar_yaml
 
@@ -356,7 +357,8 @@ def pagina(resumen, cfg, anterior=None, siguiente=None):
   {vecinos}"""
     direccion = url(cfg, semana)
     web = cfg["web"].rstrip("/")
-    publicado = f"{date.fromisoformat(resumen['dias'][-1]) + timedelta(days=1)}T09:00:00+01:00"
+    sabado = date.fromisoformat(resumen["dias"][-1]) + timedelta(days=1)
+    publicado = datetime(sabado.year, sabado.month, sabado.day, 5, tzinfo=ZoneInfo("Europe/Madrid")).isoformat()
     datos = {"@type": "Article", "headline": resumen["titulo"], "description": resumen["entradilla"],
              "url": direccion, "inLanguage": "es", "datePublished": publicado,
              "image": cfg["imagen"],

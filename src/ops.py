@@ -8,7 +8,8 @@ Uso (lo lanzan scripts/ops/preparar.sh y scripts/ops/responder.sh):
     python src/ops.py difundir --fecha AAAA-MM-DD
     python src/ops.py semana [--semana AAAA-Www]
 
-semana: lo del sábado (trabajo catodo.semana, scripts/ops/semana.sh). Escribe el resumen de
+semana: lo del sábado a las 5:00 (el mismo trabajo catodo.preparar: scripts/ops/preparar.sh
+lo lanza si es sábado, para compartir credenciales y el token de Threads renovado de su HOME). Escribe el resumen de
 la semana que termina (src/semana.py, una pasada de Claude), regenera la web con su página y
 deja el commit, que ops empuja a main. Abre un aviso con el enlace y, con redes activas que
 lo admitan (Bluesky, Threads y Facebook), «Difundir en redes» y «No difundir». La respuesta
