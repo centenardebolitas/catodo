@@ -337,6 +337,42 @@ class Meta(unittest.TestCase):
                 redes.instagram(DATOS, {"META_TOKEN": "suat"}, {"url_clip": "x"})
 
 
+class PodcastDeYoutube(unittest.TestCase):
+    def publicar(self, ajustes, respuesta=None, error=None):
+        post = mock.Mock(return_value=respuesta, side_effect=error)
+        with mock.patch.object(redes, "AJUSTES", ajustes), \
+                mock.patch.object(redes, "token_google", return_value="tok"), \
+                mock.patch.object(redes, "subir_youtube", return_value="vid1"), \
+                mock.patch.object(redes.requests, "post", post):
+            hecho = redes.youtube(DATOS, {}, {"video": Path("e.mp4")})
+        return hecho, post
+
+    def test_el_episodio_entra_en_la_lista_del_podcast(self):
+        hecho, post = self.publicar({"youtube_podcast": "PLx"}, mock.Mock(status_code=200))
+        self.assertEqual(hecho, {"id": "vid1", "url": "https://youtu.be/vid1", "podcast": "PLx"})
+        self.assertEqual(post.call_args.kwargs["json"]["snippet"],
+                         {"playlistId": "PLx", "resourceId": {"kind": "youtube#video", "videoId": "vid1"}})
+
+    def test_sin_permiso_el_video_queda_publicado_y_lo_avisa(self):
+        hecho, _ = self.publicar({"youtube_podcast": "PLx"}, mock.Mock(status_code=403, text="insufficientPermissions"))
+        self.assertEqual(hecho["url"], "https://youtu.be/vid1")
+        self.assertNotIn("podcast", hecho)
+        self.assertIn("autorizar-youtube.sh", hecho["podcast_error"])
+
+    def test_un_fallo_de_red_tampoco_rompe_la_publicacion(self):
+        hecho, _ = self.publicar({"youtube_podcast": "PLx"}, error=redes.requests.ConnectionError("caído"))
+        self.assertIn("caído", hecho["podcast_error"])
+
+    def test_sin_lista_no_se_toca_nada(self):
+        hecho, post = self.publicar({})
+        post.assert_not_called()
+        self.assertEqual(hecho, {"id": "vid1", "url": "https://youtu.be/vid1"})
+
+    def test_el_permiso_pide_subir_y_gestionar_listas(self):
+        self.assertIn("https://www.googleapis.com/auth/youtube", redes.ALCANCES_YOUTUBE)
+        self.assertIn("https://www.googleapis.com/auth/youtube.upload", redes.ALCANCES_YOUTUBE)
+
+
 class AvisoDeOps(unittest.TestCase):
     def test_difundir_solo_con_redes_activas_y_por_defecto_no(self):
         with mock.patch.object(redes, "AJUSTES", {"activas": []}):
@@ -372,6 +408,11 @@ class AvisoDeOps(unittest.TestCase):
             "url": "https://www.threads.com/@catodo.es/post/x", "sin_video": True,
             "video_error": "Threads (contenedor c1): el vídeo no se ha podido procesar (ERROR: UNKNOWN)"}})
         self.assertIn("- Threads: https://www.threads.com/@catodo.es/post/x (con la portada en vez del vídeo:", nota)
+
+    def test_responder_difundir_cuenta_si_youtube_no_entro_en_el_podcast(self):
+        _, nota = self.responder("difundir", return_value={"youtube": {
+            "url": "https://youtu.be/v", "podcast_error": "no se ha podido añadir al pódcast: HTTP 403"}})
+        self.assertIn("- YouTube: https://youtu.be/v (sin entrar en el pódcast: no se ha podido añadir", nota)
 
     def test_responder_difundir_falla_sin_nota_para_que_ops_lo_reintente(self):
         with self.assertRaises(SystemExit):
