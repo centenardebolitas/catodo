@@ -75,7 +75,7 @@ portada:                           # portada de cada episodio: el guion en emoji
   lado_web_px: 600                 # versión ligera para la web
 
 redes:                             # difusión en redes del episodio publicado (src/redes.py, «Difundir en redes» en el aviso de catodo.preparar)
-  activas: [bluesky, facebook, threads, youtube]             # bluesky, instagram, facebook, threads, youtube; vacío = no se publica nada
+  activas: [bluesky, instagram, facebook, threads, youtube]  # bluesky, instagram, facebook, threads, youtube; vacío = no se publica nada
   version_graph: v24.0             # versión de la Graph API de Meta (Instagram y Facebook)
   threads_tema: Tecnología         # tema fijo de cada post en Threads (admite uno; sin puntos ni «&»); vacío = el de la primera noticia
   youtube_podcast: PLSf5MR0tq5DI   # lista del pódcast «Cátodo» del canal: cada episodio entero entra en ella (vacío = no)
