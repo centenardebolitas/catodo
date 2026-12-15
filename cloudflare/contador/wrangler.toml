@@ -4,10 +4,12 @@
 name = "catodo-contador"
 main = "worker.js"
 compatibility_date = "2026-12-01"
-# Mientras se prueba, en catodo-contador.<subdominio>.workers.dev. Para servir el audio
-# de verdad se añade aquí el dominio (antes hay que quitárselo al bucket en el panel de R2):
-#   routes = [{ pattern = "audio.catodo.es", custom_domain = true }]
+# También en catodo-contador.<subdominio>.workers.dev, para probarlo sin tocar audio.catodo.es.
 workers_dev = true
+# En audio.catodo.es va como ruta, delante del dominio propio del bucket, que sigue puesto
+# (desde el 15 de diciembre de 2026): sin la ruta, el bucket vuelve a servir el audio directamente.
+# Vuelta atrás: borrar esta línea y `make contador` (o quitar la ruta en el panel de Workers).
+routes = [{ pattern = "audio.catodo.es/*", zone_name = "catodo.es" }]
 
 [[r2_buckets]]
 binding = "AUDIO"

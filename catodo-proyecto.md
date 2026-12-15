@@ -377,7 +377,7 @@ Para algún día poder ofrecer un patrocinio con cifras creíbles. La propuesta 
 
 **Qué se mide y de dónde sale:**
 
-- **Descargas del MP3:** el contador propio (`cloudflare/contador`). Es un Worker de Cloudflare, un programa pequeño que se pone en `audio.catodo.es` en lugar del dominio de R2. Entrega los MP3 desde el almacén (mismas cabeceras, rangos 206, HEAD y peticiones condicionales) y apunta cada petición de un MP3 en Analytics Engine (dataset `catodo_descargas`; se borra solo a los tres meses). De cada petición apunta:
+- **Descargas del MP3:** el contador propio (`cloudflare/contador`). Es un Worker de Cloudflare, un programa pequeño que va en `audio.catodo.es` como ruta, delante del dominio propio de R2. Entrega los MP3 desde el almacén (mismas cabeceras, rangos 206, HEAD y peticiones condicionales) y apunta cada petición de un MP3 en Analytics Engine (dataset `catodo_descargas`; se borra solo a los tres meses). De cada petición apunta:
   - el episodio;
   - la app (User-Agent);
   - el país;
@@ -414,17 +414,12 @@ Si una fuente falla, sale sin ella y lo dice; si falla todo el informe, el aviso
 - **Aparte:** las vistas de YouTube.
 - **Solo como alcance:** redes y web.
 
-**Puesta en marcha (la hace Ulises, con guía):**
+**Puesta en marcha (hecha el 15 de diciembre de 2026):**
 
-1. **Instalar el contador.** En el Mac, `npx wrangler login` (abre el navegador; se acepta con la cuenta de Cloudflare de Cátodo), luego `make contador` y enseguida `make contador-secreto`. La sal se genera al azar y no se muestra ni se guarda en otro sitio. Queda en `catodo-contador.<subdominio>.workers.dev`, sin tocar todavía `audio.catodo.es`.
-2. **Probarlo en esa dirección:** un MP3 entero, un rango (`curl -r 0-99`), un HEAD y una portada.
-3. **Token de lectura.** Cloudflare › Mi perfil › Tokens de API › Crear token personalizado `catodo-informe`, con Account › Account Analytics › Read (y Account Settings › Read, si `web_sitio` va vacío). Se guarda con `pbpaste | ssh ops 'sudo ops-jobs secret set catodo-cloudflare-analytics-token'` y llega a `catodo.preparar` como `CLOUDFLARE_ANALYTICS_TOKEN`, que hay que añadir al manifiesto en el repo de ops, como en ops#151. En el Mac, en `.env`.
-4. **Cambio de dominio.** A media mañana, con el episodio ya publicado:
-   - R2 › `catodo-audio` › Settings › Custom Domains: quitar `audio.catodo.es`.
-   - Workers › `catodo-contador` › Settings › Domains & Routes: añadir `audio.catodo.es` como Custom Domain. También se puede descomentar `routes` en `wrangler.toml` y repetir `make contador`.
-
-   El audio deja de servirse un minuto como mucho. Después, comprobar que un episodio se descarga y, al día siguiente, que `make audiencia` cuenta peticiones.
-5. **Vuelta atrás:** quitar el dominio al Worker y volver a ponérselo al bucket en R2. Lo ya publicado no cambia de dirección.
+1. **El contador.** Se instaló desde el Mac con `make contador` y la sesión de `npx wrangler login`. Antes hubo que activar Analytics Engine en el panel creando el dataset `catodo_descargas`. Después, `make contador-secreto`: la sal se genera al azar y no se muestra ni se guarda en otro sitio. También queda en `catodo-contador.administracion-c49.workers.dev`, para probar.
+2. **Ruta en `audio.catodo.es`.** El contador va como ruta de Workers (`audio.catodo.es/*`, en `wrangler.toml`), delante del dominio propio del bucket, que sigue puesto. No hizo falta quitar nada ni hubo corte. Comprobado ese día: mismo fichero byte a byte, mismas cabeceras, rangos, HEAD y peticiones condicionales, y cada descarga apuntada en Analytics Engine.
+3. **Token de lectura** `catodo-informe`: Account Analytics y Account Settings, solo lectura, sin caducidad. En ops es `catodo-cloudflare-analytics-token` y en el Mac va en `.env` como `CLOUDFLARE_ANALYTICS_TOKEN`. Falta pasárselo a `catodo.preparar` con ese nombre en el manifiesto del repo de ops, como en ops#151.
+4. **Vuelta atrás:** borrar la línea `routes` de `wrangler.toml` y repetir `make contador`, o quitar la ruta en Workers › `catodo-contador` › Settings › Domains & Routes. El bucket vuelve a servir el audio directamente. Ninguna dirección cambia.
 
 Las subidas a R2 (`publish.py`, `redes.py`) van por la API S3 y no pasan por el contador. Meta descarga los clips de `audio.catodo.es` y el contador se los entrega igual, sin apuntarlos, porque solo apunta los MP3. Coste: nada (plan gratuito: 100.000 peticiones al día en Workers, 100.000 puntos al día en Analytics Engine). El apartado «Privacidad» de `legal.html` lo explica.
 
