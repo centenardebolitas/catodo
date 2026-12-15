@@ -337,6 +337,45 @@ def opciones_aviso(activas=None):
             {"key": OPCION_VISTO, "label": "No difundir"}]
 
 
+def titulo_publicado(fecha):
+    return f"Cátodo {fecha}: publicado"
+
+
+def informe_audiencia(fecha):
+    """Los lunes, «La semana en cifras» (src/audiencia.py) para el aviso; el primer lunes de
+    mes, además, admite contestar con las cifras de los paneles. El episodio ya está
+    publicado: si el informe falla, el aviso sale sin él y lo dice."""
+    try:
+        import audiencia
+        return audiencia.seccion_aviso(fecha)
+    except Exception as e:  # noqa: BLE001
+        print(f"Aviso: sin informe de audiencia ({e}).")
+        return f"## La semana en cifras\n\nNo ha salido: {str(e)[:300]}", False
+
+
+def con_informe(cuerpo, informe):
+    """El cuerpo del aviso con el informe detrás, sin pasar de MAX_CUERPO (se recorta el informe)."""
+    if not informe:
+        return cuerpo
+    texto = f"{cuerpo}\n\n{informe}"
+    if len(texto) > MAX_CUERPO:
+        aviso = "\n\n(Recortado: el informe entero, con `python src/audiencia.py`.)"
+        texto = texto[:MAX_CUERPO - len(aviso)].rstrip() + aviso
+    return texto
+
+
+def cifras_del_aviso(fecha, texto, env):
+    """Apunta las cifras de los paneles que Ulises contesta al aviso del primer lunes de mes."""
+    import audiencia
+    return audiencia.apuntar_cifras(env, texto, audiencia.mes_anterior(date.fromisoformat(fecha)))
+
+
+def texto_con_opcion(hilo):
+    """Lo último que ha escrito Ulises junto a una opción, si algo."""
+    return next((m.get("body").strip() for m in reversed(hilo.get("messages", []))
+                 if m.get("author") == "user" and m.get("optionKey") and (m.get("body") or "").strip()), None)
+
+
 def aviso_publicado(fecha):
     """Deja en OPS_DECISION_FILE el aviso del episodio publicado (ver opciones_aviso)."""
     destino = os.environ.get("OPS_DECISION_FILE")
@@ -347,11 +386,13 @@ def aviso_publicado(fecha):
     revision = carpeta / "revision.md"
     publicacion = json.loads((carpeta / "publicacion.json").read_text(encoding="utf-8"))
     activas = redes_activas()
+    informe, pide_cifras = informe_audiencia(fecha)
+    cuerpo = cuerpo_aviso(fecha, revision.read_text(encoding="utf-8") if revision.exists() else "",
+                          publicacion, os.environ.get("OPS_GIT_PUSH", "main"), activas)
     datos = {
-        "message": cuerpo_aviso(fecha, revision.read_text(encoding="utf-8") if revision.exists() else "",
-                                publicacion, os.environ.get("OPS_GIT_PUSH", "main"), activas),
-        "decision": {"title": f"Cátodo {fecha}: publicado", "options": opciones_aviso(activas),
-                     "defaultOption": OPCION_VISTO, "allowFreeText": False},
+        "message": con_informe(cuerpo, informe),
+        "decision": {"title": titulo_publicado(fecha), "options": opciones_aviso(activas),
+                     "defaultOption": OPCION_VISTO, "allowFreeText": pide_cifras},
     }
     Path(destino).write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
     print(f"Aviso listo para ops: Cátodo {fecha}: publicado")
@@ -568,8 +609,16 @@ def responder():
     carpeta = EPISODIOS / fecha
     env = cargar_env()
 
+    publicado = hilo.get("title") == titulo_publicado(fecha)
+    extra = ""
+    junto = texto_con_opcion(hilo) if publicado and opcion else None
+    if junto and re.search(r"\d", junto):  # las cifras del mes, escritas junto a una opción
+        try:
+            extra = "\n\n" + cifras_del_aviso(fecha, junto, env)
+        except Exception as e:  # noqa: BLE001  que no estorbe a la opción elegida
+            extra = f"\n\nNo he podido apuntar las cifras: {e}"
     if opcion == OPCION_VISTO:
-        nota(f"Visto el episodio del {fecha}.")
+        nota(f"Visto el episodio del {fecha}.{extra}")
         return
     if opcion == OPCION_NO_DIFUNDIR:  # avisos abiertos antes de que la difusión dependiera de la decisión
         nota(f"No se difunde el episodio del {fecha} en redes.")
@@ -583,8 +632,13 @@ def responder():
                   + (" (lo publica Buffer, pero aún no había salido: compruébalo en publish.buffer.com)" if v.get("pendiente") else "")
                   + (f" (sin entrar en el pódcast: {v['podcast_error']})" if v.get("podcast_error") else "")
                   for r, v in resultados.items()]
-        nota(f"Episodio del {fecha} difundido en redes.\n\n" + "\n".join(lineas) if lineas
-             else f"El episodio del {fecha} ya estaba en todas las redes activas: no he publicado nada.")
+        nota((f"Episodio del {fecha} difundido en redes.\n\n" + "\n".join(lineas) if lineas
+              else f"El episodio del {fecha} ya estaba en todas las redes activas: no he publicado nada.") + extra)
+        return
+    if not opcion and publicado:
+        # Al aviso de un episodio ya publicado solo se contesta con texto el primer lunes de
+        # mes, para dar las cifras de los paneles (src/audiencia.py).
+        nota(cifras_del_aviso(fecha, texto, env))
         return
     if not opcion:
         # Un comentario: el texto no autoriza a publicar, solo a preparar otra versión.
