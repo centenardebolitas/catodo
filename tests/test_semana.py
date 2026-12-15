@@ -216,6 +216,10 @@ class Redes(ConEpisodios):
         facebook = redes.texto_facebook_semana(datos)
         self.assertIn("https://catodo.es/semana/2026-W50.html", facebook)
         self.assertIn("#Nvidia #NSA #Reddit #tecnología #podcast", facebook)
+        telegram = redes.texto_telegram_semana(datos)
+        self.assertIn('<a href="https://catodo.es/semana/2026-W50.html">', telegram)
+        self.assertIn("• Nvidia y los chips", telegram)
+        self.assertTrue(telegram.endswith("#Nvidia #NSA #Reddit #tecnología #podcast"))
 
     def test_las_redes_de_la_semana_llevan_etiquetas(self):
         # La regla de siempre: toda red lleva etiquetas mientras las admita.
