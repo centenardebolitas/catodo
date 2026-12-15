@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Da permiso a Cátodo para subir vídeos al canal de YouTube (@catodo_es) y lo guarda en ops.
+# Da permiso a Cátodo para subir vídeos al canal de YouTube (@catodo_es) y meterlos en la
+# lista del pódcast, y lo guarda en ops.
 # Una vez, en el Mac (src/redes.py autorizar-youtube, catodo-proyecto.md › Redes).
 #
 #   scripts/autorizar-youtube.sh [client_secret_….json]
