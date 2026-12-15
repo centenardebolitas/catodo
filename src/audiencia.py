@@ -163,6 +163,8 @@ def listas_opawg():
         bots = pedir("GET", OPAWG.format("bots"))["entries"]
         libs = [e for e in pedir("GET", OPAWG.format("libraries"))["entries"] if e.get("category") == "bot"]
         apps = pedir("GET", OPAWG.format("apps"))["entries"]
+        # Los navegadores (el reproductor de catodo.es, enlaces abiertos a mano), después de las apps.
+        apps += [{**e, "name": f"Navegador ({e['name']})"} for e in pedir("GET", OPAWG.format("browsers"))["entries"]]
     except (ErrorFuente, requests.RequestException, ValueError, KeyError) as e:
         print(f"Aviso: sin las listas de OPAWG ({e}): filtro de robots básico.", file=sys.stderr)
         return None, []
@@ -235,7 +237,7 @@ def filas_contador(env, desde, hasta):
         SELECT formatDateTime(timestamp, '%Y-%m-%d') AS dia, blob1 AS clave, blob3 AS ua, blob4 AS huella, blob5 AS pais,
                double1 AS inicio, double2 AS fin, double5 AS asn, _sample_interval AS muestra
         FROM {DATASET}
-        WHERE blob2 = 'GET' AND double4 IN (200, 206)
+        WHERE blob2 = 'GET' AND (double4 = 200 OR double4 = 206)
           AND timestamp >= toDateTime('{desde.isoformat()} 00:00:00')
           AND timestamp < toDateTime('{(hasta + timedelta(days=1)).isoformat()} 00:00:00')
         FORMAT JSON"""
@@ -372,8 +374,8 @@ def web(env, lunes, domingo):
     consulta = """query($cuenta: String!, $filtro: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject) {
       viewer { accounts(filter: {accountTag: $cuenta}) {
         total: rumPageloadEventsAdaptiveGroups(filter: $filtro, limit: 1) { count sum { visits } }
-        paginas: rumPageloadEventsAdaptiveGroups(filter: $filtro, limit: 8, orderBy: [sum_visits_DESC]) {
-          count sum { visits } dimensions { requestPath } }
+        paginas: rumPageloadEventsAdaptiveGroups(filter: $filtro, limit: 8, orderBy: [count_DESC]) {
+          count dimensions { requestPath } }
         referentes: rumPageloadEventsAdaptiveGroups(filter: $filtro, limit: 8, orderBy: [sum_visits_DESC]) {
           sum { visits } dimensions { refererHost } } } } }"""
     filtro = {"siteTag": sitio, "date_geq": lunes.isoformat(), "date_leq": domingo.isoformat(), "bot": 0}
@@ -384,7 +386,7 @@ def web(env, lunes, domingo):
     datos = r["data"]["viewer"]["accounts"][0]
     total = (datos["total"] or [{}])[0]
     return {"visitas": total.get("sum", {}).get("visits", 0), "paginas_vistas": total.get("count", 0),
-            "paginas": [{"ruta": p["dimensions"]["requestPath"], "visitas": p["sum"]["visits"]} for p in datos["paginas"]],
+            "paginas": [{"ruta": p["dimensions"]["requestPath"], "vistas": p["count"]} for p in datos["paginas"]],
             "referentes": [{"host": p["dimensions"]["refererHost"] or "(directo)", "visitas": p["sum"]["visits"]}
                            for p in datos["referentes"]]}
 
@@ -521,9 +523,10 @@ def texto_informe(datos, anterior=None):
     if w:
         lineas.append(f"**Web:** {numero(w['visitas'])} visitas y {numero(w['paginas_vistas'])} páginas vistas.")
         if w["paginas"]:
-            lineas.append("- Más visitadas: " + ", ".join(f"{p['ruta']} {numero(p['visitas'])}" for p in w["paginas"][:5]))
+            lineas.append("- Páginas más vistas: " + ", ".join(f"{p['ruta']} {numero(p['vistas'])}" for p in w["paginas"][:5]))
         if w["referentes"]:
-            lineas.append("- Llegan desde: " + ", ".join(f"{r['host']} {numero(r['visitas'])}" for r in w["referentes"][:5]))
+            lineas.append("- Llegan desde: " + ", ".join(f"{r['host']} {numero(r['visitas'])}"
+                                                         for r in w["referentes"][:5] if r["visitas"]))
         lineas.append("")
 
     if errores:
