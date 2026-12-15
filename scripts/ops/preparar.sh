@@ -6,7 +6,20 @@
 # src/ops.py, que es quien lee el token de Claude (solo se puede leer una vez).
 # Si falla, relanzarlo retoma desde el paso que falló (lo hecho se guarda en
 # $CATODO_ESTADO, fuera del clon que ops limpia).
+#
+# Los sábados, a la misma hora, el resumen de la semana que acaba de terminar
+# (src/ops.py semana): la página /semana/AAAA-Www.html y su aviso. Va en el mismo trabajo
+# para compartir credenciales y estado (el token de Threads renovado vive en su HOME).
+# CATODO_SEMANA=AAAA-Www lo lanza a mano para otra semana, cualquier día.
 source "$(dirname "$0")/lib.sh"
+
+if [ -n "${CATODO_SEMANA:-}" ] || [ "$(TZ=Europe/Madrid date +%u)" = "6" ]; then
+  echo "== Resumen de la semana ${CATODO_SEMANA:-(la que acaba de terminar)} ($(date))"
+  if [ -n "${CATODO_SEMANA:-}" ]; then
+    exec "$PY" src/ops.py semana --semana "$CATODO_SEMANA"
+  fi
+  exec "$PY" src/ops.py semana
+fi
 
 FECHA="${CATODO_FECHA:-$(TZ=Europe/Madrid "$PY" -c 'from datetime import date; print(date.today())' 3<&-)}"
 echo "== Episodio del $FECHA ($(date))"

@@ -230,7 +230,7 @@ class Temas(unittest.TestCase):
         self.assertIn('href="/temas/"', feed.pie(self.cfg))
 
     def test_sitemap(self):
-        sitemap = feed.generar_sitemap(EPISODIOS, self.cfg, self.temas)
+        sitemap = feed.generar_sitemap(EPISODIOS, self.cfg, temas=self.temas)
         self.assertIn("<loc>https://catodo.es/temas/</loc><lastmod>2026-12-10</lastmod>", sitemap)
         self.assertIn("<loc>https://catodo.es/temas/jensen-huang.html</loc><lastmod>2026-12-10</lastmod>", sitemap)
 

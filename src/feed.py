@@ -9,7 +9,8 @@ que escribe publish.py) y regenera:
   - docs/sitemap.xml: las páginas que debe indexar Google (sin legal.html);
   - docs/index.html: portada con la lista de episodios;
   - docs/episodios/AAAA-MM-DD.html: una página por episodio con notas y el guion completo;
-  - docs/temas/: una página por tema recurrente (config/temas.yaml) y su índice.
+  - docs/temas/: una página por tema recurrente (config/temas.yaml) y su índice;
+  - docs/semana/AAAA-Www.html: el resumen de cada semana (semanas/AAAA-Www.json, src/semana.py).
 """
 
 import hashlib
@@ -21,6 +22,7 @@ from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
 import memoria
+import semana
 from comun import EPISODIOS, RAIZ, cargar_yaml
 
 DOCS = RAIZ / "docs"
@@ -235,13 +237,14 @@ def generar_feed(episodios, cfg):
 """
 
 
-def generar_sitemap(episodios, cfg, temas=()):
-    """docs/sitemap.xml para Search Console: portada, sobre.html, cada episodio y los temas.
-    legal.html se queda fuera a propósito (además lleva noindex)."""
+def generar_sitemap(episodios, cfg, resumenes=(), temas=()):
+    """docs/sitemap.xml para Search Console: portada, sobre.html, cada episodio, cada resumen
+    de la semana y los temas. legal.html se queda fuera a propósito (además lleva noindex)."""
     web = cfg["web"].rstrip("/")
     urls = [(f"{web}/", episodios[0]["publicado_en"][:10] if episodios else None),
             (f"{web}/sobre.html", None)]
     urls += [(f"{web}/episodios/{ep['fecha']}.html", ep["publicado_en"][:10]) for ep in episodios]
+    urls += [(semana.url(cfg, r["semana"]), r.get("escrito")) for r in resumenes]
     if temas:
         urls.append((f"{web}/temas/", max(t["noticias"][0]["fecha"] for t in temas)))
         urls += [(f"{web}/temas/{t['slug']}.html", t["noticias"][0]["fecha"]) for t in temas]
@@ -341,11 +344,10 @@ ESTILO = """
 
   .insignias { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 20px; }  /* abajo, lo mismo que hay bajo la raya (.episodio) */
   .insignias a { display:block; line-height:0; }
-  .insignias img { height:40px; width:auto; }
+  .insignias img { height:34px; width:auto; }  /* el mismo tamaño en la portada y en cada episodio */
   .insignias .texto { line-height:1.2; color:var(--acento); text-decoration:none; border:1px solid var(--acento);
                       border-radius:8px; padding:9px 14px; font-size:0.95rem; }
   .episodio-insignias { margin:6px 0 4px; }
-  .episodio-insignias img { height:34px; }
   .capitulos { list-style:none; padding:0; margin:18px 0; }
   .capitulos li { margin:4px 0; display:grid; grid-template-columns:auto 1fr; align-items:baseline; }
   .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
@@ -369,7 +371,7 @@ ESTILO = """
   .temas li { padding:10px 0; border-top:1px solid var(--borde); }
   .temas li a { font-weight:600; }
   .temas li .suave { display:block; font-size:0.85rem; }
-""" + ESTILO_PIE
+""" + semana.ESTILO + ESTILO_PIE
 
 
 # Favicon e iconos (assets/favicon/generar.py). Copiados tal cual en docs/sobre.html y docs/legal.html.
@@ -594,7 +596,7 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 """
 
 
-def generar_portada(episodios, cfg):
+def generar_portada(episodios, cfg, resumenes=()):
     lista = []
     for ep in episodios:
         pagina = f"/episodios/{ep['fecha']}.html"
@@ -608,7 +610,7 @@ def generar_portada(episodios, cfg):
     cuerpo = f"""  <h1 class="neon">Cátodo.</h1>
   <p class="suave">{html.escape(cfg['subtitulo'])}. {html.escape(cfg['descripcion'])}</p>
   {insignias(cfg)}
-{chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
+{semana.bloque_portada(resumenes)}{chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
     web = cfg["web"].rstrip("/")
     datos = {**serie_ld(cfg), "description": cfg["descripcion"], "image": cfg["imagen"],
              "inLanguage": "es", "webFeed": f"{web}/feed.xml",
@@ -957,11 +959,12 @@ def generar_todo(destino=DOCS):
     cfg = cargar_yaml("podcast.yaml")
     episodios = episodios_publicados()
     temas = temas_con_pagina(episodios, cargar_temas())
+    resumenes = semana.generar_paginas(destino, cfg)
     (destino / "episodios").mkdir(parents=True, exist_ok=True)
     (destino / "feed.xml").write_text(generar_feed(episodios, cfg), encoding="utf-8")
-    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg, temas), encoding="utf-8")
+    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg, resumenes, temas), encoding="utf-8")
     escribir_temas(temas, cfg, destino)
-    (destino / "index.html").write_text(generar_portada(episodios, cfg), encoding="utf-8")
+    (destino / "index.html").write_text(generar_portada(episodios, cfg, resumenes), encoding="utf-8")
     for estatica in ("sobre.html", "legal.html"):
         actualizar_pie(destino / estatica, cfg)
     for i, ep in enumerate(episodios):  # de más reciente a más antiguo

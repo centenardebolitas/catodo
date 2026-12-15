@@ -240,11 +240,10 @@
 
   .insignias { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 20px; }  /* abajo, lo mismo que hay bajo la raya (.episodio) */
   .insignias a { display:block; line-height:0; }
-  .insignias img { height:40px; width:auto; }
+  .insignias img { height:34px; width:auto; }  /* el mismo tamaño en la portada y en cada episodio */
   .insignias .texto { line-height:1.2; color:var(--acento); text-decoration:none; border:1px solid var(--acento);
                       border-radius:8px; padding:9px 14px; font-size:0.95rem; }
   .episodio-insignias { margin:6px 0 4px; }
-  .episodio-insignias img { height:34px; }
   .capitulos { list-style:none; padding:0; margin:18px 0; }
   .capitulos li { margin:4px 0; display:grid; grid-template-columns:auto 1fr; align-items:baseline; }
   .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
@@ -268,6 +267,24 @@
   .temas li { padding:10px 0; border-top:1px solid var(--borde); }
   .temas li a { font-weight:600; }
   .temas li .suave { display:block; font-size:0.85rem; }
+
+  .entradilla { font-size:1.15rem; line-height:1.5; margin:0 0 12px; }
+  .indice { font-size:0.9rem; color:var(--suave); margin:0 0 8px; }
+  .indice a { color:var(--suave); }
+  .tema { padding:20px 0 4px; border-top:1px solid var(--borde); margin-top:20px; }
+  .tema h2 { font-size:1.3rem; margin:0 0 10px; }
+  .linea, .breves { list-style:none; padding:0; margin:14px 0; }
+  .linea li, .breves li { display:grid; grid-template-columns:3.4em 1fr; gap:0 10px; margin:6px 0; align-items:baseline; }
+  .linea { border-left:2px solid var(--acento); padding-left:12px; }
+  .dia { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--suave);
+         font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .abierto { color:var(--suave); }
+  .abierto strong { color:var(--texto); font-weight:600; }
+  .aviso-semana { font-size:0.9rem; margin-top:32px; }
+  .portada-semana { display:block; margin:8px 0 4px; padding:14px 16px; border:1px solid var(--acento);
+                    border-radius:12px; text-decoration:none; color:var(--texto); }
+  .portada-semana .dato { margin-bottom:2px; }
+  .portada-semana strong { color:var(--acento); }
   footer { margin-top:48px; font-size:0.85rem; color:var(--suave); display:flex; flex-wrap:wrap;
            justify-content:space-between; align-items:center; gap:12px 24px;
            padding-top:20px; border-top:1px solid var(--borde); }
