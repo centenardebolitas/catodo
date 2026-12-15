@@ -6,7 +6,7 @@ FECHA  ?= $(shell if [ $$(date +%H) -ge 15 ]; then date -v+1d +%Y-%m-%d; else da
 PLIST  := $(HOME)/Library/LaunchAgents/es.catodo.noche.plist
 
 .DEFAULT_GOAL := ayuda
-.PHONY: semana redes-semana redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed probar-voces
+.PHONY: semana redes-semana redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed entradillas probar-voces
 
 ayuda: ## Muestra esta ayuda
 	@echo "Cátodo: comandos disponibles"
@@ -92,6 +92,9 @@ redes-semana: ## Textos del resumen de la semana para las redes, sin publicar na
 
 feed: ## Regenera docs/feed.xml y la web a partir de los episodios publicados
 	$(PYTHON) src/feed.py
+
+entradillas: ## Redacta con Claude las entradillas de los temas que no la tienen (TEMA=slug rehace una)
+	$(PYTHON) src/entradillas.py $(if $(TEMA),--tema $(TEMA))
 
 
 probar-voces: ## Prueba a ciegas de voces (pruebas/voces.toml)

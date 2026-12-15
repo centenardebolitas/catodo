@@ -29,11 +29,14 @@ NO_INDEXAR = {"docs/legal.html"}
 
 
 def url_de(fichero, web):
-    """docs/index.html → https://catodo.es/; docs/episodios/X.html → https://catodo.es/episodios/X.html."""
+    """docs/index.html → https://catodo.es/; docs/temas/index.html → https://catodo.es/temas/;
+    docs/episodios/X.html → https://catodo.es/episodios/X.html."""
     if not fichero.startswith("docs/") or not fichero.endswith(".html") or fichero in NO_INDEXAR:
         return None
     ruta = fichero[len("docs/"):]
-    return f"{web}/" if ruta == "index.html" else f"{web}/{ruta}"
+    if ruta == "index.html" or ruta.endswith("/index.html"):
+        ruta = ruta[:-len("index.html")]
+    return f"{web}/{ruta}"
 
 
 def cambiadas(desde, hasta, web):
