@@ -15,6 +15,11 @@ que tengan sus credenciales. Para cada episodio:
     primera noticia (src/difusion.py), que antes se sube a R2 para que Meta lo descargue.
   - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short.
 
+Toda red lleva etiquetas, en la forma y el número que admita (ETIQUETAS_RED): las del día,
+sacadas de los temas de cada noticia, y si no hay, las fijas. Una red nueva entra en
+ETIQUETAS_RED o en SIN_ETIQUETAS (con el motivo, solo si de verdad no las admite): los
+tests fallan si no está en ninguna.
+
 Lo ya publicado se apunta en R2 (difusion/FECHA.json) red a red, en cuanto sale: si se
 repite, no se publica dos veces. Si una red falla, las demás siguen; al final, si alguna
 ha fallado, termina con error: ops avisa y lo reintenta, y solo se repiten las que faltan.
@@ -128,6 +133,8 @@ def etiquetas_dia(datos, n):
     """Hasta `n` etiquetas del episodio: de cada noticia, en orden, el primer tema que valga
     (suele ser la empresa o la persona principal), sin repetir ni pisar las fijas."""
     vistas, elegidas = {_comparable(e) for e in ETIQUETAS_FIJAS}, []
+    if n <= 0:
+        return elegidas
     for temas in datos.get("temas") or []:
         for tema in temas:
             candidata = etiqueta(tema)
@@ -156,31 +163,60 @@ def facetas_bluesky(texto):
 
 
 def tema_threads(datos):
-    """El tema del post en Threads (solo admite uno): la etiqueta de la primera noticia."""
+    """El tema del post en Threads (solo admite uno): el fijo de `redes.threads_tema` en
+    settings.yaml si lo hay (uno general como «Tecnología» lo sigue mucha más gente que el de
+    una noticia) y, si no, la etiqueta de la primera noticia."""
+    fijo = (AJUSTES.get("threads_tema") or "").strip()
+    if fijo:
+        return fijo
     dia = etiquetas_dia(datos, 1)
     return dia[0] if dia else None
+
+
+def etiquetas_bluesky(datos):
+    """Las candidatas, de más a menos importante: primero las fijas (en Bluesky las etiquetas
+    sirven para que te encuentren los feeds por tema y la búsqueda, y #tecnología es la de los
+    que siguen tecnología en español; una de empresa, como #OpenAI, se pierde entre las de
+    inglés) y luego la de la primera noticia. texto_bluesky quita del final las que no quepan."""
+    return ETIQUETAS_FIJAS + etiquetas_dia(datos, 1)
+
+
+def etiquetas_meta(datos):
+    """Instagram y Facebook: 3 del día y las fijas (Instagram admite como mucho 5)."""
+    return etiquetas_dia(datos, 5 - len(ETIQUETAS_FIJAS)) + ETIQUETAS_FIJAS
+
+
+def etiquetas_threads(datos):
+    tema = tema_threads(datos)
+    return [tema] if tema else []
 
 
 # ---------------------------------------------------------------- textos
 
 def texto_bluesky(datos):
+    """Caben 300 caracteres. Los titulares van antes que las etiquetas: se quitan etiquetas del
+    final hasta que quepan todos, pero siempre queda una; si ni así caben, se quitan titulares."""
     cabecera = f"{datos['titulo']}\n\nEpisodio {datos['publicacion']['numero']} de Cátodo 🎧"
-    return con_lista(cabecera, titulares(datos["capitulos"]), almohadillas(etiquetas_dia(datos, 2)), 300, graphemes)
+    lista, etiquetas = titulares(datos["capitulos"]), etiquetas_bluesky(datos)
+    for n in range(len(etiquetas), 1, -1):
+        texto = con_lista(cabecera, lista, almohadillas(etiquetas[:n]), 300, graphemes)
+        if texto.count("\n• ") + texto.startswith("• ") == len(lista):
+            return texto
+    return con_lista(cabecera, lista, almohadillas(etiquetas[:1]), 300, graphemes)
 
 
 AVISO_IA_CORTO = "Guion y voz generados con IA y revisados por personas."
 
 
 def texto_instagram(datos):
-    # Instagram admite como mucho 5 etiquetas por publicación.
-    etiquetas = almohadillas(etiquetas_dia(datos, 5 - len(ETIQUETAS_FIJAS)) + ETIQUETAS_FIJAS)
     pie = (f"🎧 El episodio completo, en catodo.es (enlace en el perfil), Spotify y Apple Podcasts.\n\n"
-           f"{AVISO_IA_CORTO}\n\n{etiquetas}")
+           f"{AVISO_IA_CORTO}\n\n{almohadillas(etiquetas_meta(datos))}")
     return con_lista(f"{datos['titulo']}\n\nHoy en Cátodo:", titulares(datos["capitulos"]), pie, 2200)
 
 
 def texto_facebook(datos):
-    pie = f"🎧 Escúchalo entero: {url_pagina(datos['fecha'])}\n\n{AVISO_IA_CORTO}"
+    pie = (f"🎧 Escúchalo entero: {url_pagina(datos['fecha'])}\n\n{AVISO_IA_CORTO}\n\n"
+           f"{almohadillas(etiquetas_meta(datos))}")
     return con_lista(f"{datos['titulo']}\n\nHoy en Cátodo:", titulares(datos["capitulos"]), pie, 5000)
 
 
@@ -502,6 +538,12 @@ def youtube(datos, env, medios):
         hecho.update(short=short, url_short=f"https://youtube.com/shorts/{short}")
     return hecho
 
+
+# Las etiquetas que lleva cada red (ver el docstring del módulo). Una red que de verdad no
+# las admita va en SIN_ETIQUETAS con el motivo.
+ETIQUETAS_RED = {"bluesky": etiquetas_bluesky, "instagram": etiquetas_meta, "facebook": etiquetas_meta,
+                 "threads": etiquetas_threads, "youtube": etiquetas_youtube}
+SIN_ETIQUETAS = {}
 
 PUBLICAR = {"bluesky": bluesky, "instagram": instagram, "facebook": facebook, "threads": threads,
             "youtube": youtube}
