@@ -95,8 +95,14 @@ class Textos(unittest.TestCase):
         repetidas = {**DATOS, "temas": [["Apple"], ["apple", "Siri"], ["Tecnología", "Podcast"]]}
         self.assertEqual(redes.etiquetas_dia(repetidas, 5), ["Apple", "Siri"])
         self.assertEqual(redes.etiquetas_dia(DATOS, 3), [])
-        self.assertEqual(redes.tema_threads(CON_TEMAS), "JensenHuang")
-        self.assertIsNone(redes.tema_threads(DATOS))
+        with mock.patch.dict(redes.AJUSTES, {"threads_tema": ""}):
+            self.assertEqual(redes.tema_threads(CON_TEMAS), "JensenHuang")
+            self.assertIsNone(redes.tema_threads(DATOS))
+
+    def test_tema_fijo_de_threads(self):
+        with mock.patch.dict(redes.AJUSTES, {"threads_tema": " Tecnología "}):
+            self.assertEqual(redes.tema_threads(CON_TEMAS), "Tecnología")
+            self.assertEqual(redes.tema_threads(DATOS), "Tecnología")
 
     def test_instagram_como_mucho_cinco_etiquetas(self):
         texto = redes.texto_instagram(CON_TEMAS)
@@ -279,18 +285,29 @@ class Meta(unittest.TestCase):
             hecho = redes.threads(datos, {"THREADS_TOKEN": "t"}, {"url_clip": "https://audio.catodo.es/c.mp4"})
         return hecho, llamadas, creados
 
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": ""})
     def test_threads_publica_el_clip(self):
         hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}])
         self.assertEqual(creados, ["VIDEO"])
         self.assertEqual(hecho, {"id": "p1", "url": "https://www.threads.com/@catodo.es/post/x"})
         self.assertIn("error_message", next(kw["params"]["fields"] for m, u, kw in llamadas if u.endswith("/c1")))
 
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": ""})
     def test_threads_con_el_tema_de_la_primera_noticia(self):
         hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}], datos=CON_TEMAS)
         crear = next(kw["data"] for m, u, kw in llamadas if u.endswith("/me/threads"))
         self.assertEqual(crear["topic_tag"], "JensenHuang")
         self.assertEqual(hecho["tema"], "JensenHuang")
         self.assertNotIn("sin_tema", hecho)
+
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": "Tecnología"})
+    def test_threads_con_el_tema_fijo_tambien_en_la_portada(self):
+        hecho, llamadas, creados = self.threads_con([{"status": "ERROR", "error_message": "UNKNOWN"},
+                                                     {"status": "FINISHED"}], datos=CON_TEMAS)
+        self.assertEqual(creados, ["VIDEO", "IMAGE"])
+        temas = [kw["data"].get("topic_tag") for m, u, kw in llamadas if u.endswith("/me/threads")]
+        self.assertEqual(temas, ["Tecnología", "Tecnología"])
+        self.assertEqual(hecho["tema"], "Tecnología")
 
     def test_si_threads_rechaza_el_tema_publica_sin_el(self):
         hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}], datos=CON_TEMAS, rechaza_tema=True)

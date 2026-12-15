@@ -156,7 +156,12 @@ def facetas_bluesky(texto):
 
 
 def tema_threads(datos):
-    """El tema del post en Threads (solo admite uno): la etiqueta de la primera noticia."""
+    """El tema del post en Threads (solo admite uno): el fijo de `redes.threads_tema` en
+    settings.yaml si lo hay (uno general como «Tecnología» lo sigue mucha más gente que el de
+    una noticia) y, si no, la etiqueta de la primera noticia."""
+    fijo = (AJUSTES.get("threads_tema") or "").strip()
+    if fijo:
+        return fijo
     dia = etiquetas_dia(datos, 1)
     return dia[0] if dia else None
 
