@@ -15,6 +15,11 @@ que tengan sus credenciales. Para cada episodio:
     primera noticia (src/difusion.py), que antes se sube a R2 para que Meta lo descargue.
   - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short.
 
+Toda red lleva etiquetas, en la forma y el número que admita (ETIQUETAS_RED): las del día,
+sacadas de los temas de cada noticia, y si no hay, las fijas. Una red nueva entra en
+ETIQUETAS_RED o en SIN_ETIQUETAS (con el motivo, solo si de verdad no las admite): los
+tests fallan si no está en ninguna.
+
 Lo ya publicado se apunta en R2 (difusion/FECHA.json) red a red, en cuanto sale: si se
 repite, no se publica dos veces. Si una red falla, las demás siguen; al final, si alguna
 ha fallado, termina con error: ops avisa y lo reintenta, y solo se repiten las que faltan.
@@ -166,26 +171,39 @@ def tema_threads(datos):
     return dia[0] if dia else None
 
 
+def etiquetas_bluesky(datos):
+    return etiquetas_dia(datos, 2) or ETIQUETAS_FIJAS
+
+
+def etiquetas_meta(datos):
+    """Instagram y Facebook: 3 del día y las fijas (Instagram admite como mucho 5)."""
+    return etiquetas_dia(datos, 5 - len(ETIQUETAS_FIJAS)) + ETIQUETAS_FIJAS
+
+
+def etiquetas_threads(datos):
+    tema = tema_threads(datos)
+    return [tema] if tema else []
+
+
 # ---------------------------------------------------------------- textos
 
 def texto_bluesky(datos):
     cabecera = f"{datos['titulo']}\n\nEpisodio {datos['publicacion']['numero']} de Cátodo 🎧"
-    return con_lista(cabecera, titulares(datos["capitulos"]), almohadillas(etiquetas_dia(datos, 2)), 300, graphemes)
+    return con_lista(cabecera, titulares(datos["capitulos"]), almohadillas(etiquetas_bluesky(datos)), 300, graphemes)
 
 
 AVISO_IA_CORTO = "Guion y voz generados con IA y revisados por personas."
 
 
 def texto_instagram(datos):
-    # Instagram admite como mucho 5 etiquetas por publicación.
-    etiquetas = almohadillas(etiquetas_dia(datos, 5 - len(ETIQUETAS_FIJAS)) + ETIQUETAS_FIJAS)
     pie = (f"🎧 El episodio completo, en catodo.es (enlace en el perfil), Spotify y Apple Podcasts.\n\n"
-           f"{AVISO_IA_CORTO}\n\n{etiquetas}")
+           f"{AVISO_IA_CORTO}\n\n{almohadillas(etiquetas_meta(datos))}")
     return con_lista(f"{datos['titulo']}\n\nHoy en Cátodo:", titulares(datos["capitulos"]), pie, 2200)
 
 
 def texto_facebook(datos):
-    pie = f"🎧 Escúchalo entero: {url_pagina(datos['fecha'])}\n\n{AVISO_IA_CORTO}"
+    pie = (f"🎧 Escúchalo entero: {url_pagina(datos['fecha'])}\n\n{AVISO_IA_CORTO}\n\n"
+           f"{almohadillas(etiquetas_meta(datos))}")
     return con_lista(f"{datos['titulo']}\n\nHoy en Cátodo:", titulares(datos["capitulos"]), pie, 5000)
 
 
@@ -507,6 +525,12 @@ def youtube(datos, env, medios):
         hecho.update(short=short, url_short=f"https://youtube.com/shorts/{short}")
     return hecho
 
+
+# Las etiquetas que lleva cada red (ver el docstring del módulo). Una red que de verdad no
+# las admita va en SIN_ETIQUETAS con el motivo.
+ETIQUETAS_RED = {"bluesky": etiquetas_bluesky, "instagram": etiquetas_meta, "facebook": etiquetas_meta,
+                 "threads": etiquetas_threads, "youtube": etiquetas_youtube}
+SIN_ETIQUETAS = {}
 
 PUBLICAR = {"bluesky": bluesky, "instagram": instagram, "facebook": facebook, "threads": threads,
             "youtube": youtube}

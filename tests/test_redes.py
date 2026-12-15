@@ -141,9 +141,6 @@ class Textos(unittest.TestCase):
         muchas = {**DATOS, "temas": [[f"Tema número {i} bastante largo", f"Otro tema {i}"] for i in range(40)]}
         self.assertLessEqual(len(",".join(redes.etiquetas_youtube(muchas))), 450)
 
-    def test_facebook_sin_etiquetas(self):
-        self.assertNotIn("#", redes.texto_facebook(CON_TEMAS))
-
     def test_youtube_titulo_corto_y_capitulos(self):
         datos = {**DATOS, "titulo": "Un titular <muy> largo " * 10}
         titulo = redes.titulo_youtube(datos)
@@ -152,6 +149,42 @@ class Textos(unittest.TestCase):
         self.assertTrue(titulo.endswith("| Cátodo 2"))
         descripcion = redes.descripcion_youtube(DATOS)
         self.assertIn("0:00 Apertura\n0:23 Huang pide perdón", descripcion)
+
+
+class Etiquetas(unittest.TestCase):
+    """Toda red lleva etiquetas mientras las admita: una red nueva tiene que entrar en
+    redes.ETIQUETAS_RED o, con el motivo, en redes.SIN_ETIQUETAS."""
+
+    def test_toda_red_declara_sus_etiquetas(self):
+        for red in redes.REDES:
+            with self.subTest(red=red):
+                self.assertTrue(red in redes.ETIQUETAS_RED or red in redes.SIN_ETIQUETAS,
+                                f"{red}: falta en ETIQUETAS_RED (o en SIN_ETIQUETAS, con el motivo)")
+        for red, motivo in redes.SIN_ETIQUETAS.items():
+            self.assertTrue(motivo.strip(), f"{red}: SIN_ETIQUETAS necesita el motivo")
+
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": ""})
+    def test_ninguna_red_sale_sin_etiquetas_si_hay_temas(self):
+        for red, etiquetas in redes.ETIQUETAS_RED.items():
+            with self.subTest(red=red):
+                self.assertTrue(etiquetas(CON_TEMAS))
+
+    def test_sin_temas_las_fijas(self):
+        for red in ("bluesky", "instagram", "facebook", "youtube"):
+            with self.subTest(red=red):
+                self.assertTrue(redes.ETIQUETAS_RED[red](DATOS))
+
+    def test_las_etiquetas_salen_en_el_texto(self):
+        for red in ("bluesky", "instagram", "facebook"):
+            with self.subTest(red=red):
+                texto = redes.textos_de(red, CON_TEMAS, {})
+                for e in redes.ETIQUETAS_RED[red](CON_TEMAS):
+                    self.assertIn(f"#{e}", texto)
+
+    def test_facebook_con_las_del_dia_y_las_fijas(self):
+        texto = redes.texto_facebook(CON_TEMAS)
+        self.assertIn("#JensenHuang #Huawei #Tidal #tecnología #podcast", texto)
+        self.assertLessEqual(len(texto), 5000)
 
 
 class Difundir(unittest.TestCase):
