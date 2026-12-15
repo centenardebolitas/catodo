@@ -83,7 +83,8 @@ class Portada(unittest.TestCase):
         self.assertIn(f"<title>{self.cfg['titulo_web']}</title>", self.pagina)
         self.assertLessEqual(len(self.cfg["descripcion_corta"]), 160)
         self.assertEqual(meta(self.pagina, "description"), self.cfg["descripcion_corta"])
-        self.assertIn(self.cfg["descripcion"], self.pagina)  # el texto entero sigue en la página
+        self.assertIn(self.cfg["descripcion_corta"], self.pagina)  # a la vista, bajo el logo
+        self.assertEqual(json_ld(self.pagina)["description"], self.cfg["descripcion"])  # y el texto entero, en los datos
         self.assertIn('<link rel="canonical" href="https://catodo.es/">', self.pagina)
 
     def test_podcast_series(self):
@@ -140,31 +141,65 @@ class PaginaEpisodio(unittest.TestCase):
         self.assertNotIn("id=", feed.descripcion_episodio(EPISODIO, self.cfg))
 
 
-class DirectoriosSinAlta(unittest.TestCase):
+class EscuchaYSigue(unittest.TestCase):
+    CFG = {"escuchar": [{"nombre": "Spotify", "url": "https://open.spotify.com/show/x", "icono": "spotify", "color": "#1ED760"},
+                        {"nombre": "iVoox", "url": None, "icono": "ivoox"},
+                        {"nombre": "YouTube", "url": "https://www.youtube.com/playlist?list=x", "icono": "youtube"},
+                        {"nombre": "RSS", "url": "/feed.xml", "icono": "rss", "texto": "Suscríbete por RSS"}],
+           "redes": [{"nombre": "Telegram", "url": "https://t.me/x", "icono": "telegram", "color": "#26A5E4"},
+                     {"nombre": "YouTube", "url": "https://www.youtube.com/@x", "icono": "youtube"}]}
+
     def test_un_directorio_sin_url_no_sale(self):
-        cfg = {"escuchar": [{"nombre": "Spotify", "url": "https://open.spotify.com/x"},
-                            {"nombre": "iVoox", "url": None},
-                            {"nombre": "Otro", "url": "https://otro.example/cátodo"}]}
-        nav = feed.insignias(cfg)
-        self.assertNotIn("iVoox", nav)
-        self.assertIn('<a class="texto" href="https://otro.example/cátodo" target="_blank" rel="noopener">Escúchalo en Otro</a>', nav)
-        self.assertEqual(feed.enlaces_externos(cfg), ["https://open.spotify.com/x", "https://otro.example/cátodo"])
+        bloque = feed.escucha_y_sigue(self.CFG)
+        self.assertNotIn("iVoox", bloque)
+        self.assertEqual(feed.enlaces_externos(self.CFG), ["https://open.spotify.com/show/x",
+                                                          "https://www.youtube.com/playlist?list=x",
+                                                          "https://t.me/x", "https://www.youtube.com/@x"])
 
-
-class InsigniasEnOtraPestana(unittest.TestCase):
     def test_los_directorios_se_abren_aparte_y_el_feed_no(self):
-        cfg = {"escuchar": [{"nombre": "Spotify", "url": "https://open.spotify.com/show/x", "insignia": "/insignias/spotify.svg"},
-                            {"nombre": "iVoox", "url": "https://www.ivoox.com/x"},
-                            {"nombre": "Feed RSS", "url": "/feed.xml", "insignia": "/insignias/rss.svg"}]}
-        nav = feed.insignias(cfg)
-        self.assertIn('href="https://open.spotify.com/show/x" target="_blank" rel="noopener"><img', nav)
-        self.assertIn('href="https://www.ivoox.com/x" target="_blank" rel="noopener">Escúchalo en iVoox', nav)
-        self.assertIn('href="/feed.xml"><img', nav)
+        bloque = feed.escucha_y_sigue(self.CFG)
+        self.assertIn('style="--marca:#1ED760" href="https://open.spotify.com/show/x" target="_blank" rel="noopener" '
+                      'aria-label="Escúchalo en Spotify">', bloque)
+        self.assertIn('href="/feed.xml" aria-label="Suscríbete por RSS">', bloque)
 
-    def test_las_insignias_de_la_configuracion_existen(self):
-        for p in feed.cargar_yaml("podcast.yaml")["escuchar"]:
-            if p.get("insignia"):
-                self.assertTrue((feed.RAIZ / "docs" / p["insignia"].lstrip("/")).exists(), p["insignia"])
+    def test_siguelo_en_sin_repetir_lo_que_ya_esta_en_escuchalo(self):
+        bloque = feed.escucha_y_sigue(self.CFG)
+        sigue = bloque[bloque.index('id="donde-sigue"'):]
+        self.assertIn('aria-label="Cátodo en Telegram"', sigue)
+        self.assertNotIn("YouTube", sigue)  # ya está para escuchar; su canal sigue en el pie
+        self.assertIn('aria-label="Cátodo en YouTube"', feed.iconos_redes(self.CFG))
+
+    def test_en_un_episodio_apple_y_spotify_llevan_a_ese_episodio(self):
+        bloque = feed.escucha_y_sigue(self.CFG, {"url_spotify": "https://open.spotify.com/episode/y"})
+        self.assertIn('href="https://open.spotify.com/episode/y"', bloque)
+        self.assertNotIn('href="https://open.spotify.com/show/x"', bloque)
+
+    def test_los_iconos_de_la_configuracion_existen_y_tienen_color(self):
+        cfg = feed.cargar_yaml("podcast.yaml")
+        for p in cfg["escuchar"] + cfg["redes"]:
+            self.assertTrue((feed.ICONOS_REDES / f"{p['icono']}.svg").exists(), p["icono"])
+            self.assertRegex(p.get("color", ""), r"^#[0-9A-F]{6}$", p["nombre"])
+
+
+class Archivo(unittest.TestCase):
+    def test_todos_por_meses_con_el_dia_de_la_semana(self):
+        otro = {**EPISODIO, "fecha": "2026-12-01", "numero": 5, "titulo": "Otro de diciembre",
+                "publicado_en": "2026-12-01T05:00:00+01:00"}
+        pagina = feed.generar_archivo([otro, EPISODIO], cargar_yaml("podcast.yaml"))
+        self.assertLess(pagina.index('<h2 id="2026-12">Diciembre de 2026'), pagina.index('<h2 id="2026-11">Noviembre de 2026'))
+        self.assertIn('<time class="fecha" datetime="2026-11-25"><b>25</b><small>miércoles</small></time>', pagina)
+        self.assertIn('<li><span class="anio">2026</span><a href="#2026-11" aria-label="noviembre de 2026">nov</a>'
+                      '<a href="#2026-12" aria-label="diciembre de 2026">dic</a></li>', pagina)
+        self.assertIn('<link rel="canonical" href="https://catodo.es/episodios/">', pagina)
+        self.assertIn('id="donde-escucha"', pagina)
+
+    def test_la_portada_se_queda_en_en_portada_y_enlaza_el_archivo(self):
+        eps = [{**EPISODIO, "fecha": f"2026-12-{d:02d}", "numero": d} for d in range(20, 0, -1)]
+        portada = feed.generar_portada(eps, cargar_yaml("podcast.yaml"))
+        self.assertEqual(portada.count('<time class="fecha"'), feed.EN_PORTADA - 1)  # el último va destacado
+        self.assertIn('href="/episodios/"', portada[:portada.index("<footer>")])
+        self.assertIn("<small>(20)</small>", portada)
+        self.assertIn("<loc>https://catodo.es/episodios/</loc>", feed.generar_sitemap(eps, cargar_yaml("podcast.yaml")))
 
 
 class Analitica(unittest.TestCase):

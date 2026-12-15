@@ -353,7 +353,7 @@ def pagina(resumen, cfg, anterior=None, siguiente=None):
   <nav class="indice" aria-label="Temas">{" · ".join(f'<a href="#tema-{i}">{html.escape(t["nombre"])}</a>' for i, t in enumerate(resumen["temas"], start=1))}</nav>
 {chr(10).join(partes)}
   <p class="suave aviso-semana">Escrito con inteligencia artificial (Claude) a partir de lo que contó Cátodo en los episodios de la semana, que revisan personas. Los episodios, con las fuentes de cada noticia: {escuchar}. Si ves un error, escríbenos desde <a href="/#contacto">el formulario de contacto</a>.</p>
-  {feed.insignias(cfg)}
+  {feed.escucha_y_sigue(cfg)}
   {vecinos}"""
     direccion = url(cfg, semana)
     web = cfg["web"].rstrip("/")
@@ -385,22 +385,25 @@ ESTILO = """
   .abierto { color:var(--suave); }
   .abierto strong { color:var(--texto); font-weight:600; }
   .aviso-semana { font-size:0.9rem; margin-top:32px; }
-  .portada-semana { display:block; margin:8px 0 4px; padding:14px 16px; border:1px solid var(--acento);
-                    border-radius:12px; text-decoration:none; color:var(--texto); }
-  .portada-semana .dato { margin-bottom:2px; }
-  .portada-semana strong { color:var(--acento); }
+  .portada-semana { display:flex; align-items:center; gap:12px; margin:32px 0 0; padding:12px 16px;
+                    border:1px solid var(--borde); border-radius:12px; background:var(--caja);
+                    text-decoration:none; color:var(--texto); transition:border-color .2s, box-shadow .2s; }
+  .portada-semana:hover { border-color:var(--acento); box-shadow:0 0 18px rgba(34,211,238,.15); }
+  .portada-semana .dato { font-size:0.75rem; margin-bottom:2px; }
+  .portada-semana strong { display:block; font-weight:600; line-height:1.35; }
+  .portada-semana .flecha { margin-left:auto; padding-left:8px; color:var(--acento); font-size:1.15rem; }
 """
 
 
 def bloque_portada(resumenes):
-    """El enlace al último resumen en la portada, encima de los episodios. "" si no hay."""
+    """El enlace al último resumen en la portada, bajo «Escúchalo en» y «Síguelo en». "" si no hay."""
     import html
     if not resumenes:
         return ""
     r = resumenes[0]
-    return (f'  <a class="portada-semana" href="/semana/{r["semana"]}.html">'
-            f'<div class="dato">Resumen de la semana · {rango(r["semana"]).replace(" ", chr(160))}</div>'
-            f'<strong>{html.escape(r["titulo"])} →</strong></a>\n')
+    return (f'  <a class="portada-semana" href="/semana/{r["semana"]}.html"><span>'
+            f'<span class="dato">Resumen de la semana · {rango(r["semana"]).replace(" ", chr(160))}</span>'
+            f'<strong>{html.escape(r["titulo"])}</strong></span><span class="flecha" aria-hidden="true">→</span></a>\n')
 
 
 def generar_paginas(destino, cfg, resumenes=None):

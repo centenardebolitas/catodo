@@ -34,7 +34,8 @@ class Feed(unittest.TestCase):
                       '<img src="https://audio.catodo.es/episodios/catodo-2026-11-24-web-def.jpg"', pagina)
         self.assertIn('og:image" content="https://audio.catodo.es/episodios/catodo-2026-11-24-abc.jpg"', pagina)
         portada = feed.generar_portada([CON_PORTADA], self.cfg)
-        self.assertIn('class="mini" href="/episodios/2026-11-24.html"><img src="https://audio.catodo.es/episodios/catodo-2026-11-24-web-def.jpg"', portada)
+        self.assertIn('class="portada-ep" href="/episodios/2026-11-24.html" tabindex="-1" aria-hidden="true">'
+                      '<img src="https://audio.catodo.es/episodios/catodo-2026-11-24-web-def.jpg"', portada)
 
 
 class Rejilla(unittest.TestCase):

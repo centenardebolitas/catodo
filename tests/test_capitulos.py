@@ -54,15 +54,15 @@ class Feed(unittest.TestCase):
         self.assertIn('href="https://podcasts.apple.com/es/podcast/x/id6838674796?i=1"', pagina)
         self.assertNotIn("<strong>Capítulos</strong>", pagina)  # en la web van como botones
 
-    def test_insignias_bajo_la_descripcion_con_apple_primero_y_el_rss(self):
+    def test_escuchalo_en_bajo_el_ultimo_episodio_con_apple_primero_y_el_rss(self):
         portada = feed.generar_portada([EPISODIO], self.cfg)
-        nav = portada[portada.index('<nav class="insignias"'):]
+        nav = portada[portada.index('<nav class="donde" aria-labelledby="donde-escucha"'):]
         nav = nav[:nav.index("</nav>")]
-        self.assertLess(portada.index('class="suave">Tecnología'), portada.index('<nav class="insignias"'))
+        self.assertLess(portada.index("<audio"), portada.index('aria-labelledby="donde-escucha"'))
         self.assertLess(nav.index("Apple Podcasts"), nav.index("Spotify"))
-        self.assertRegex(nav, r'href="/feed.xml"><img src="/insignias/rss.svg\?v=[0-9a-f]{8}" alt="Suscríbete por RSS"')
+        self.assertIn('href="/feed.xml" aria-label="Suscríbete por RSS">', nav)
         pie = portada[portada.index("<footer>"):]
-        self.assertNotIn('href="/feed.xml"', pie)  # las plataformas ya están en las insignias de arriba
+        self.assertNotIn('href="/feed.xml"', pie)  # las plataformas ya están en «Escúchalo en»
 
 
 class Apple(unittest.TestCase):

@@ -7,13 +7,13 @@ Recorre los episodios publicados (los que tienen episodes/AAAA-MM-DD/publicacion
 que escribe publish.py) y regenera:
   - docs/feed.xml: RSS de podcast válido para Apple Podcasts y Spotify;
   - docs/sitemap.xml: las páginas que debe indexar Google (sin legal.html);
-  - docs/index.html: portada con la lista de episodios;
+  - docs/index.html: portada con el último episodio y los anteriores (EN_PORTADA);
+  - docs/episodios/index.html: todos los episodios, por meses;
   - docs/episodios/AAAA-MM-DD.html: una página por episodio con notas y el guion completo;
   - docs/temas/: una página por tema recurrente (config/temas.yaml) y su índice;
   - docs/semana/AAAA-Www.html: el resumen de cada semana (semanas/AAAA-Www.json, src/semana.py).
 """
 
-import hashlib
 import html
 import json
 import re
@@ -238,11 +238,12 @@ def generar_feed(episodios, cfg):
 
 
 def generar_sitemap(episodios, cfg, resumenes=(), temas=()):
-    """docs/sitemap.xml para Search Console: portada, sobre.html, cada episodio, cada resumen
+    """docs/sitemap.xml para Search Console: portada, sobre.html, el archivo, cada episodio, cada resumen
     de la semana y los temas. legal.html se queda fuera a propósito (además lleva noindex)."""
     web = cfg["web"].rstrip("/")
     urls = [(f"{web}/", episodios[0]["publicado_en"][:10] if episodios else None),
-            (f"{web}/sobre.html", None)]
+            (f"{web}/sobre.html", None),
+            (f"{web}/episodios/", episodios[0]["publicado_en"][:10] if episodios else None)]
     urls += [(f"{web}/episodios/{ep['fecha']}.html", ep["publicado_en"][:10]) for ep in episodios]
     urls += [(semana.url(cfg, r["semana"]), r.get("escrito")) for r in resumenes]
     if temas:
@@ -266,6 +267,7 @@ ESTILO_PIE = """  footer { margin-top:48px; font-size:0.85rem; color:var(--suave
            padding-top:20px; border-top:1px solid var(--borde); }
   footer a { color:var(--suave); }
   footer nav { margin:0; }
+  footer nav a { white-space:nowrap; }
   footer .redes { display:flex; gap:16px; }
   footer .redes a { display:block; line-height:0; }
   footer .redes a:hover { color:var(--texto); }
@@ -305,6 +307,92 @@ ESTILO_PIE = """  footer { margin-top:48px; font-size:0.85rem; color:var(--suave
   @media (max-width:520px) { .contacto .fila { grid-template-columns:1fr; } }
 """
 
+
+# «Escúchalo en» y «Síguelo en» (escucha_y_sigue): botones del ancho de su nombre, todos iguales en
+# reposo (icono blanco: Apple y Spotify no admiten otro color que el suyo, el blanco o el negro) y,
+# al pasar el ratón o con el foco, el icono en el color de su marca y el borde teñido de él. El fondo
+# no se tiñe: Spotify pide su verde solo sobre negro o blanco.
+ESTILO_ESCUCHA = """
+  .seccion { font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--suave);
+             margin:32px 0 12px; display:flex; align-items:center; gap:12px; }
+  .seccion::after { content:""; flex:1; height:1px; background:var(--borde); }
+  .escucha-y-sigue { margin:28px 0 8px; }
+  .escucha-y-sigue .seccion { margin-top:0; }
+  .donde + .donde { margin-top:24px; }
+  .degradados { position:absolute; width:0; height:0; overflow:hidden; }
+  .botones { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .marca { display:flex; align-items:center; gap:9px; height:42px; padding:0 14px 0 12px; box-sizing:border-box;
+           border:1px solid var(--borde); border-radius:10px; background:var(--caja); color:var(--texto);
+           text-decoration:none; font-size:0.9rem; white-space:nowrap;
+           transition:border-color .2s ease, box-shadow .2s ease; }
+  .marca svg { flex:none; color:#fff; transition:color .2s ease; }
+  .marca:hover, .marca:focus-visible { border-color:color-mix(in srgb, var(--marca) 65%, var(--borde));
+                                       box-shadow:0 0 14px color-mix(in srgb, var(--marca) 18%, transparent); }
+  .marca:hover svg, .marca:focus-visible svg { color:var(--marca); }
+  .marca:focus-visible { outline:2px solid var(--marca); outline-offset:2px; }
+  .m-applepodcasts:hover svg, .m-applepodcasts:focus-visible svg { fill:url(#g-applepodcasts) var(--marca); }
+  .m-instagram:hover svg, .m-instagram:focus-visible svg { fill:url(#g-instagram) var(--marca); }
+  @media (prefers-reduced-motion:reduce) { .marca, .marca svg { transition:none; } }
+"""
+
+# La portada (generar_portada) y el archivo (generar_archivo): el último episodio destacado, las
+# filas de episodio (día, titular, número y duración) y los botones a todos los episodios y a los temas.
+ESTILO_PORTADA = """
+  a:focus-visible, button:focus-visible { outline:2px solid var(--acento); outline-offset:3px; border-radius:6px; }
+  .intro { margin:4px 0 0; }
+  .intro a { white-space:nowrap; }
+  .destacado { display:grid; grid-template-columns:148px 1fr; gap:0 20px; align-items:center; }
+  .destacado.sin-portada { grid-template-columns:1fr; }
+  .destacado .portada-ep { display:block; line-height:0; }
+  .destacado .portada-ep img { width:148px; height:148px; border-radius:14px; display:block;
+                               box-shadow:0 0 32px rgba(34,211,238,.18); }
+  .destacado h3 { font-size:1.45rem; line-height:1.25; margin:0; letter-spacing:-0.01em; }
+  .destacado h3 a { color:var(--texto); text-decoration:none; }
+  .destacado h3 a:hover { color:var(--acento); text-decoration:underline; }
+  .destacado audio, .destacado .noticias, .destacado .notas { grid-column:1 / -1; }
+  .destacado audio { margin:16px 0 6px; }
+  .noticias { list-style:none; padding:0; margin:6px 0 4px; font-size:0.95rem; }
+  .noticias li { display:grid; grid-template-columns:3em 1fr; gap:0 8px; padding:3px 0; }
+  .noticias .t { color:var(--suave); font-size:0.8rem; font-variant-numeric:tabular-nums; padding-top:2px; }
+  .destacado .notas { font-size:0.9rem; margin-top:6px; }
+  .lista { list-style:none; padding:0; margin:0; border-top:1px solid var(--borde); }
+  .lista li { display:grid; grid-template-columns:4.6em 1fr auto; gap:0 14px; align-items:baseline;
+              padding:10px 0; border-bottom:1px solid var(--borde); }
+  .fecha { display:flex; flex-direction:column; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .fecha b { font-size:1.15rem; font-weight:600; }
+  .fecha small { font-size:0.72rem; color:var(--suave); }
+  .lista a { color:var(--texto); text-decoration:none; line-height:1.4; }
+  .lista a:hover { color:var(--acento); text-decoration:underline; }
+  .lista .meta { font-size:0.8rem; color:var(--suave); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .mas-episodios { list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .mas-episodios .marca { justify-content:center; height:48px; font-weight:600; font-size:0.95rem; }
+  .mas-episodios .marca svg { color:var(--suave); }
+  .mas-episodios .marca:hover svg, .mas-episodios .marca:focus-visible svg { color:var(--marca); }
+  .mas-episodios .marca small { font-weight:400; color:var(--suave); font-size:0.85rem; }
+  .logo { display:inline-block; font-size:1.6rem; line-height:1; text-decoration:none; margin:0 0 20px; }
+  .meses { list-style:none; font-size:0.9rem; margin:24px 0 0; padding:10px 0; border-top:1px solid var(--borde);
+           border-bottom:1px solid var(--borde); }
+  .meses li { display:flex; flex-wrap:wrap; gap:2px 14px; align-items:baseline; padding:2px 0; }
+  .meses .anio { font-weight:600; min-width:3em; font-variant-numeric:tabular-nums; }
+  .meses a { color:var(--suave); }
+  .meses a:hover { color:var(--acento); }
+  .mes { margin-top:28px; }
+  .mes h2 { position:sticky; top:0; z-index:1; margin:0; padding:10px 0 8px; background:var(--fondo);
+            font-size:1.05rem; display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+            scroll-margin-top:12px; }
+  .mes h2 .suave { font-size:0.85rem; font-weight:400; }
+  @media (max-width:520px) {
+    .destacado { grid-template-columns:88px 1fr; gap:0 14px; }
+    .destacado .portada-ep img { width:88px; height:88px; border-radius:10px; }
+    .destacado h3 { font-size:1.1rem; }
+    .destacado audio { margin-top:12px; }
+    .lista li { grid-template-columns:3.8em 1fr; gap:0 12px; }
+    .lista .meta { grid-column:2; }
+    .mas-episodios .marca { flex-direction:column; gap:2px; height:auto; padding:10px 8px; white-space:normal;
+                            text-align:center; line-height:1.25; }
+  }
+"""
+
 ESTILO = """
   :root { color-scheme:dark; --fondo:#0e0d13; --texto:#ecece8; --suave:#9a9aa8; --acento:#22d3ee; --borde:#25242e; --caja:#16151d; }
   html { background:var(--fondo); }
@@ -323,9 +411,6 @@ ESTILO = """
   audio { width:100%; margin:10px 0; }
   details summary { cursor:pointer; color:var(--suave); margin-top:24px; }
   .con-portada { display:grid; grid-template-columns:112px 1fr; gap:0 18px; align-items:center; }
-  .con-portada .mini { display:block; }
-  .con-portada .mini img { width:112px; height:112px; border-radius:12px; display:block; }
-  .con-portada audio { grid-column:1 / -1; }
   .cabecera { margin:20px 0 16px; }
   .cabecera.con-portada { grid-template-columns:168px 1fr; gap:20px; align-items:center; }
   .cabecera .portada-ep { display:block; line-height:0; }
@@ -337,17 +422,9 @@ ESTILO = """
     .cabecera.con-portada { grid-template-columns:96px 1fr; gap:14px; }
     .cabecera .portada-ep img { width:96px; height:96px; border-radius:10px; }
     .dato { font-size:0.75rem; letter-spacing:0.04em; }
-    .con-portada { grid-template-columns:96px 1fr; gap:0 14px; }
-    .con-portada .mini img { width:96px; height:96px; border-radius:10px; }
     .cabecera h1 { font-size:1.2rem; }
   }
 
-  .insignias { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 20px; }  /* abajo, lo mismo que hay bajo la raya (.episodio) */
-  .insignias a { display:block; line-height:0; }
-  .insignias img { height:34px; width:auto; }  /* el mismo tamaño en la portada y en cada episodio */
-  .insignias .texto { line-height:1.2; color:var(--acento); text-decoration:none; border:1px solid var(--acento);
-                      border-radius:8px; padding:9px 14px; font-size:0.95rem; }
-  .episodio-insignias { margin:6px 0 4px; }
   .capitulos { list-style:none; padding:0; margin:18px 0; }
   .capitulos li { margin:4px 0; display:grid; grid-template-columns:auto 1fr; align-items:baseline; }
   .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
@@ -371,7 +448,7 @@ ESTILO = """
   .temas li { padding:10px 0; border-top:1px solid var(--borde); }
   .temas li a { font-weight:600; }
   .temas li .suave { display:block; font-size:0.85rem; }
-""" + semana.ESTILO + ESTILO_PIE
+""" + ESTILO_ESCUCHA + ESTILO_PORTADA + semana.ESTILO + ESTILO_PIE
 
 
 # Favicon e iconos (assets/favicon/generar.py). Copiados tal cual en docs/sobre.html y docs/legal.html.
@@ -381,19 +458,44 @@ ICONOS = """<link rel="icon" href="/favicon.ico" sizes="32x32">
 <meta name="theme-color" content="#0e0d13">"""
 
 
-def con_version(ruta):
-    """/insignias/x.svg?v=huella: si cambia el fichero, cambia la URL y nadie ve la vieja en caché."""
-    fichero = DOCS / ruta.lstrip("/")
-    if not ruta.startswith("/") or not fichero.exists():
-        return ruta
-    return f"{ruta}?v={hashlib.sha256(fichero.read_bytes()).hexdigest()[:8]}"
+ICONOS_REDES = RAIZ / "assets" / "redes" / "iconos"
 
 
-def insignias(cfg, ep=None, clase="insignias"):
-    """Las insignias oficiales de config/podcast.yaml (escuchar), en el orden que piden (Apple primero).
+def icono_svg(nombre, tam=20):
+    """El icono assets/redes/iconos/<nombre>.svg en línea, del color del texto (currentColor) y sin
+    título: quien no ve oye el aria-label del enlace."""
+    svg = (ICONOS_REDES / f"{nombre}.svg").read_text(encoding="utf-8").strip()
+    svg = re.sub(r"<title>.*?</title>", "", svg)
+    return svg.replace('<svg role="img"', f'<svg aria-hidden="true" focusable="false" fill="currentColor" '
+                                          f'width="{tam}" height="{tam}"', 1)
 
-    Con un episodio, Apple enlaza al episodio si ya sabemos su enlace (url_apple)."""
-    enlaces = []
+
+# Los degradados de los iconos a color de Apple Podcasts e Instagram, que llevan al pasar el ratón.
+# Van una vez por página, en un SVG que no ocupa sitio (con display:none no se pintarían).
+DEGRADADOS = ('<svg class="degradados" aria-hidden="true" focusable="false" width="0" height="0"><defs>'
+              '<linearGradient id="g-applepodcasts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F452FF"/>'
+              '<stop offset="1" stop-color="#832BC1"/></linearGradient>'
+              '<radialGradient id="g-instagram" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFDD55"/>'
+              '<stop offset=".1" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/>'
+              '<stop offset="1" stop-color="#C837AB"/></radialGradient></defs></svg>')
+
+
+def boton_marca(nombre, url, icono, color, etiqueta):
+    """Un botón de «Escúchalo en» o «Síguelo en»: icono y nombre, en reposo todos iguales y, al pasar
+    el ratón o con el foco, en el color de su marca. Los sitios de fuera se abren en otra pestaña."""
+    fuera = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+    return (f'<li><a class="marca m-{html.escape(icono)}" style="--marca:{html.escape(color or "#22d3ee")}" '
+            f'href="{html.escape(url)}"{fuera} aria-label="{html.escape(etiqueta)}">'
+            f'{icono_svg(icono, 20)}<span>{html.escape(nombre)}</span></a></li>')
+
+
+def escucha_y_sigue(cfg, ep=None):
+    """«Escúchalo en» y «Síguelo en»: el mismo bloque en la portada, el archivo, cada episodio y cada
+    resumen de la semana. Los sitios de config/podcast.yaml (escuchar y redes) que ya tienen enlace;
+    en «Síguelo en» no se repite una red que ya está en «Escúchalo en» (YouTube).
+
+    Con un episodio, Apple y Spotify llevan a ese episodio si ya sabemos su enlace (url_apple, url_spotify)."""
+    escuchar = []
     for p in cfg.get("escuchar") or []:
         url = p.get("url")
         if not url:  # un directorio aún sin dar de alta: hueco preparado, sin enlace
@@ -402,27 +504,26 @@ def insignias(cfg, ep=None, clase="insignias"):
             url = ep["url_apple"]
         if ep and p["nombre"] == "Spotify" and ep.get("url_spotify"):
             url = ep["url_spotify"]
-        texto = p.get("texto") or f"Escúchalo en {p['nombre']}"
-        # Los directorios se abren en otra pestaña, para no sacar a nadie de la web; el feed, en la misma.
-        fuera = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
-        if p.get("insignia"):
-            enlaces.append(f'<a href="{html.escape(url)}"{fuera}><img src="{html.escape(con_version(p["insignia"]))}" '
-                           f'alt="{html.escape(texto)}"></a>')
-        else:
-            enlaces.append(f'<a class="texto" href="{html.escape(url)}"{fuera}>{html.escape(texto)}</a>')
-    return f'<nav class="{clase}" aria-label="Dónde escucharlo">{"".join(enlaces)}</nav>'
-
-
-ICONOS_REDES = RAIZ / "assets" / "redes" / "iconos"
+        escuchar.append(boton_marca(p["nombre"], url, p["icono"], p.get("color"),
+                                    p.get("texto") or f"Escúchalo en {p['nombre']}"))
+    ya = {p["nombre"] for p in cfg.get("escuchar") or [] if p.get("url")}
+    seguir = [boton_marca(r["nombre"], r["url"], r["icono"], r.get("color"), f"Cátodo en {r['nombre']}")
+              for r in cfg.get("redes") or [] if r.get("url") and r["nombre"] not in ya]
+    partes = []
+    for clave, titulo, botones in (("escucha", "Escúchalo en", escuchar), ("sigue", "Síguelo en", seguir)):
+        if botones:
+            partes.append(f'<nav class="donde" aria-labelledby="donde-{clave}"><h2 class="seccion" id="donde-{clave}">'
+                          f'{titulo}</h2><ul class="botones">{"".join(botones)}</ul></nav>')
+    if not partes:
+        return ""
+    return f'<div class="escucha-y-sigue">{DEGRADADOS}\n  ' + "\n  ".join(partes) + "\n  </div>"
 
 
 def iconos_redes(cfg):
-    """Los perfiles de config/podcast.yaml (redes), cada uno con su icono en el color del texto."""
+    """Los perfiles de config/podcast.yaml (redes) en el pie, cada uno con su icono en el color del texto."""
     enlaces = []
     for r in cfg.get("redes") or []:
-        svg = (ICONOS_REDES / f"{r['icono']}.svg").read_text(encoding="utf-8").strip()
-        svg = re.sub(r"<title>.*?</title>", "", svg)
-        svg = svg.replace('<svg role="img"', '<svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20"', 1)
+        svg = icono_svg(r["icono"], 20)
         enlaces.append(f'<a href="{html.escape(r["url"])}" target="_blank" rel="noopener" title="Cátodo en {html.escape(r["nombre"])}" '
                        f'aria-label="Cátodo en {html.escape(r["nombre"])}">{svg}</a>')
     return f'<nav class="redes" aria-label="Cátodo en redes">{"".join(enlaces)}</nav>' if enlaces else ""
@@ -432,7 +533,7 @@ def pie(cfg):
     """El pie de todas las páginas: enlaces a un lado y redes al otro, en una línea.
 
     El aviso de IA no va aquí: ya está en la descripción de la portada y en las notas de
-    cada episodio. Tampoco Apple, Spotify ni el RSS: están en las insignias de arriba.
+    cada episodio. Tampoco Apple, Spotify ni el RSS: están en «Escúchalo en» (escucha_y_sigue).
 
     Con clave de Web3Forms, «Contacto» abre un formulario y el correo no sale en la web."""
     clave = (cfg.get("contacto") or {}).get("web3forms")
@@ -440,7 +541,7 @@ def pie(cfg):
         contacto, dialogo = '<a href="#contacto">Contacto</a>', formulario_contacto(cfg, clave)
     else:
         contacto, dialogo = f'<a href="mailto:{cfg["email"]}">{cfg["email"]}</a>', ""
-    return f"""<footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/temas/">Temas</a> · <a href="/legal.html">Aviso legal y privacidad</a> · {contacto}</nav>
+    return f"""<footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/episodios/">Episodios</a> · <a href="/temas/">Temas</a> · <a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/legal.html">Aviso legal y privacidad</a> · {contacto}</nav>
   {iconos_redes(cfg)}{dialogo}</footer>"""
 
 
@@ -596,21 +697,84 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 """
 
 
-def generar_portada(episodios, cfg, resumenes=()):
-    lista = []
-    for ep in episodios:
-        pagina = f"/episodios/{ep['fecha']}.html"
-        mini = (f'<a class="mini" href="{pagina}"><img src="{html.escape(ep.get("url_portada_web") or ep["url_portada"])}" '
-                f'alt="" width="112" height="112"></a>\n    ' if ep.get("url_portada") else "")
-        lista.append(f"""  <article class="episodio{' con-portada' if mini else ''}">
-    {mini}<div><div class="dato">{dato_episodio(ep)}</div>
-    <h2><a href="{pagina}">{html.escape(ep['titulo'])}</a></h2></div>
-    <audio controls preload="none" src="{html.escape(ep['url_audio'])}"></audio>
-  </article>""")
+EN_PORTADA = 10       # episodios en la portada: el último destacado y los anteriores; el resto, en /episodios/
+NOTICIAS_DESTACADO = 4  # titulares del último episodio bajo su reproductor
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+                "octubre", "noviembre", "diciembre"]
+
+# Iconos de trazo para los botones a todos los episodios y a los temas (del color del texto).
+_TRAZO = ('<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+          'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{}</svg>')
+ICONO_ARCHIVO = _TRAZO.format('<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M7.5 17.5h6"/>')
+ICONO_TEMAS = _TRAZO.format('<path d="M3 11.5V4.2A1.2 1.2 0 0 1 4.2 3h7.3l9.2 9.2a1.2 1.2 0 0 1 0 1.7l-6.8 6.8a1.2 1.2 0 0 1-1.7 0z"/>'
+                            '<circle cx="7.8" cy="7.8" r="1.4"/>')
+
+
+def fila_episodio(ep, debajo):
+    """Una fila de la lista de episodios: el día en grande y `debajo` (el mes en la portada, el día de
+    la semana en el archivo), el titular y «Ep. N · M min»."""
+    d = datetime.fromisoformat(ep["fecha"])
+    meta = " · ".join(x for x in (f"Ep.\u00a0{ep['numero']}" if ep.get("numero") else "",
+                                  f"{int(ep['duracion_s'] // 60)}\u00a0min" if ep.get("duracion_s") else "") if x)
+    return (f'      <li><time class="fecha" datetime="{ep["fecha"]}"><b>{d.day}</b><small>{debajo}</small></time>'
+            f'<a href="/episodios/{ep["fecha"]}.html">{html.escape(ep["titulo"])}</a>'
+            f'<span class="meta">{meta}</span></li>')
+
+
+def destacado(ep):
+    """El último episodio en la portada: portada, título, reproductor y sus primeros titulares (de los
+    capítulos), con el enlace a las notas. El reproductor se ve sin bajar, en el móvil también."""
+    pagina = f"/episodios/{ep['fecha']}.html"
+    imagen = ep.get("url_portada_web") or ep.get("url_portada")
+    portada = (f'<a class="portada-ep" href="{pagina}" tabindex="-1" aria-hidden="true"><img src="{html.escape(imagen)}" '
+               f'alt="" width="148" height="148"></a>\n      ' if imagen else "")
+    noticias = [c for c in ep.get("capitulos") or [] if c["title"] not in ("Apertura", "Cierre")]
+    lista = "\n".join(f'        <li><span class="t">{marca(c["startTime"])}</span><span>{html.escape(c["title"])}</span></li>'
+                      for c in noticias[:NOTICIAS_DESTACADO])
+    lista = f'      <ul class="noticias" aria-label="Las noticias del episodio">\n{lista}\n      </ul>\n' if lista else ""
+    resto = len(noticias) - NOTICIAS_DESTACADO
+    notas = f"Y {resto} más: notas, capítulos y fuentes" if resto > 0 else "Notas, capítulos y fuentes"
+    return f"""  <section aria-labelledby="ultimo">
+    <h2 class="seccion" id="ultimo">Último episodio</h2>
+    <article class="destacado{'' if imagen else ' sin-portada'}">
+      {portada}<div><div class="dato">{dato_episodio(ep)}</div>
+      <h3><a href="{pagina}">{html.escape(ep['titulo'])}</a></h3></div>
+      <audio controls preload="none" src="{html.escape(ep['url_audio'])}" aria-label="Escuchar el episodio: {html.escape(ep['titulo'])}"></audio>
+{lista}      <a class="notas" href="{pagina}">{notas}&nbsp;→</a>
+    </article>
+  </section>"""
+
+
+def mas_episodios(episodios, temas):
+    """Los dos botones bajo los episodios anteriores: el archivo entero y los temas."""
+    botones = [f'<li><a class="marca" style="--marca:#22d3ee" href="/episodios/">{ICONO_ARCHIVO}<span>Todos los episodios</span>'
+               f'<small>({len(episodios)})</small></a></li>']
+    if temas:
+        botones.append(f'<li><a class="marca" style="--marca:#22d3ee" href="/temas/">{ICONO_TEMAS}<span>Por temas</span>'
+                       f'<small>({len(temas)})</small></a></li>')
+    return f'    <nav aria-label="Más episodios"><ul class="mas-episodios">{"".join(botones)}</ul></nav>'
+
+
+def generar_portada(episodios, cfg, resumenes=(), temas=()):
+    """La portada: qué es Cátodo en una frase, el último episodio con su reproductor, dónde escucharlo
+    y seguirlo, el resumen de la semana y los anteriores hasta EN_PORTADA. Mide lo mismo con 16
+    episodios que con 500: los demás están en /episodios/ (generar_archivo)."""
+    if episodios:
+        anteriores = "\n".join(fila_episodio(ep, MESES[int(ep["fecha"][5:7]) - 1]) for ep in episodios[1:EN_PORTADA])
+        anteriores = (f"""  <section aria-labelledby="anteriores">
+    <h2 class="seccion" id="anteriores">Episodios anteriores</h2>
+    <ol class="lista">
+{anteriores}
+    </ol>
+{mas_episodios(episodios, temas)}
+  </section>""" if anteriores else "")
+        episodios_html = f"{destacado(episodios[0])}\n  {escucha_y_sigue(cfg)}\n{semana.bloque_portada(resumenes)}{anteriores}"
+    else:
+        episodios_html = f"  <p>Muy pronto, el primer episodio.</p>\n  {escucha_y_sigue(cfg)}\n{semana.bloque_portada(resumenes)}"
     cuerpo = f"""  <h1 class="neon">Cátodo.</h1>
-  <p class="suave">{html.escape(cfg['subtitulo'])}. {html.escape(cfg['descripcion'])}</p>
-  {insignias(cfg)}
-{semana.bloque_portada(resumenes)}{chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
+  <p class="intro suave">{html.escape(cfg.get('descripcion_corta') or cfg['descripcion'])} <a href="/sobre.html">Cómo se hace&nbsp;→</a></p>
+{episodios_html}"""
     web = cfg["web"].rstrip("/")
     datos = {**serie_ld(cfg), "description": cfg["descripcion"], "image": cfg["imagen"],
              "inLanguage": "es", "webFeed": f"{web}/feed.xml",
@@ -618,6 +782,59 @@ def generar_portada(episodios, cfg, resumenes=()):
              "sameAs": enlaces_externos(cfg)}
     return plantilla(cfg.get("titulo_web") or cfg["titulo"], cfg.get("descripcion_corta") or cfg["descripcion"],
                      cuerpo, cfg, datos=datos)
+
+
+def generar_archivo(episodios, cfg):
+    """docs/episodios/index.html: todos los episodios, por meses, del más reciente al primero. Sin
+    imágenes ni reproductores, para que aguante cientos; arriba, un índice con una fila por año."""
+    web = cfg["web"].rstrip("/")
+    meses = {}
+    for ep in episodios:
+        meses.setdefault(ep["fecha"][:7], []).append(ep)
+    anios = {}
+    for clave in meses:
+        anios.setdefault(clave[:4], []).append(clave)
+    indice = "\n".join(
+        f'    <li><span class="anio">{a}</span>'
+        + "".join(f'<a href="#{c}" aria-label="{MESES_LARGOS[int(c[5:]) - 1]} de {a}">{MESES[int(c[5:]) - 1]}</a>'
+                  for c in sorted(claves))
+        + "</li>" for a, claves in anios.items())
+    secciones = []
+    for clave, eps in meses.items():
+        filas = "\n".join(fila_episodio(ep, DIAS[datetime.fromisoformat(ep["fecha"]).weekday()]) for ep in eps)
+        secciones.append(f"""  <section class="mes" aria-labelledby="{clave}">
+    <h2 id="{clave}">{MESES_LARGOS[int(clave[5:]) - 1].capitalize()} de {clave[:4]} <span class="suave">{_cuantas(len(eps), 'episodio', 'episodios')}</span></h2>
+    <ol class="lista">
+{filas}
+    </ol>
+  </section>""")
+    if episodios:
+        primero = datetime.fromisoformat(episodios[-1]["fecha"])
+        entradilla = (f"{_cuantas(len(episodios), 'episodio', 'episodios').capitalize()} de Cátodo, del más reciente al primero: "
+                      f"uno cada mañana, de lunes a viernes, desde el {primero.day} de {MESES_LARGOS[primero.month - 1]} "
+                      f"de {primero.year}. Cada uno con sus notas, capítulos y fuentes.")
+    else:
+        entradilla = "Muy pronto, el primer episodio."
+    cuerpo = f"""  <a class="logo neon" href="/" aria-label="Cátodo, a la portada">Cátodo.</a>
+  <header class="cabecera">
+    <h1>Todos los episodios</h1>
+  </header>
+  <p class="entradilla suave">{entradilla}</p>
+  {escucha_y_sigue(cfg)}
+  <nav aria-label="Ir a un mes"><ul class="meses">
+{indice}
+  </ul></nav>
+{chr(10).join(secciones)}"""
+    descripcion = recortar("Todos los episodios de Cátodo, el podcast diario de noticias de tecnología en español, "
+                           "por meses: cada uno con sus notas, capítulos y fuentes.")
+    datos = {"@type": "CollectionPage", "name": "Todos los episodios de Cátodo", "url": f"{web}/episodios/",
+             "description": descripcion, "inLanguage": "es", "isPartOf": serie_ld(cfg),
+             "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending",
+                            "numberOfItems": len(episodios),
+                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": ep["titulo"],
+                                                 "url": f"{web}/episodios/{ep['fecha']}.html"}
+                                                for i, ep in enumerate(episodios)]}}
+    return plantilla("Todos los episodios · Cátodo", descripcion, cuerpo, cfg, url=f"{web}/episodios/", datos=datos)
 
 
 def navegacion_episodios(anterior, siguiente):
@@ -637,7 +854,7 @@ def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None, temas=()):
     cuerpo = f"""  <p><a href="/">← Cátodo</a></p>
   {cabecera_episodio(ep)}
   <audio id="audio" controls preload="metadata" src="{html.escape(ep['url_audio'])}"></audio>
-  {insignias(cfg, ep, "insignias episodio-insignias")}
+  {escucha_y_sigue(cfg, ep)}
   {capitulos_html(ep)}{descripcion_episodio(ep, cfg, capitulos=False, anclas=True)}
   <details id="guion"><summary>Leer el guion completo</summary>
   {transcripcion}
@@ -964,7 +1181,8 @@ def generar_todo(destino=DOCS):
     (destino / "feed.xml").write_text(generar_feed(episodios, cfg), encoding="utf-8")
     (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg, resumenes, temas), encoding="utf-8")
     escribir_temas(temas, cfg, destino)
-    (destino / "index.html").write_text(generar_portada(episodios, cfg, resumenes), encoding="utf-8")
+    (destino / "index.html").write_text(generar_portada(episodios, cfg, resumenes, temas), encoding="utf-8")
+    (destino / "episodios" / "index.html").write_text(generar_archivo(episodios, cfg), encoding="utf-8")
     for estatica in ("sobre.html", "legal.html"):
         actualizar_pie(destino / estatica, cfg)
     for i, ep in enumerate(episodios):  # de más reciente a más antiguo
