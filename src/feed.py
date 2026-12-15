@@ -8,7 +8,9 @@ que escribe publish.py) y regenera:
   - docs/feed.xml: RSS de podcast válido para Apple Podcasts y Spotify;
   - docs/sitemap.xml: las páginas que debe indexar Google (sin legal.html);
   - docs/index.html: portada con la lista de episodios;
-  - docs/episodios/AAAA-MM-DD.html: una página por episodio con notas y el guion completo.
+  - docs/episodios/AAAA-MM-DD.html: una página por episodio con notas y el guion completo;
+  - docs/temas/: una página por tema recurrente (config/temas.yaml) y su índice;
+  - docs/semana/AAAA-Www.html: el resumen de cada semana (semanas/AAAA-Www.json, src/semana.py).
 """
 
 import hashlib
@@ -19,6 +21,8 @@ from datetime import datetime
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
+import memoria
+import semana
 from comun import EPISODIOS, RAIZ, cargar_yaml
 
 DOCS = RAIZ / "docs"
@@ -233,13 +237,17 @@ def generar_feed(episodios, cfg):
 """
 
 
-def generar_sitemap(episodios, cfg):
-    """docs/sitemap.xml para Search Console: portada, sobre.html y cada episodio.
-    legal.html se queda fuera a propósito (además lleva noindex)."""
+def generar_sitemap(episodios, cfg, resumenes=(), temas=()):
+    """docs/sitemap.xml para Search Console: portada, sobre.html, cada episodio, cada resumen
+    de la semana y los temas. legal.html se queda fuera a propósito (además lleva noindex)."""
     web = cfg["web"].rstrip("/")
     urls = [(f"{web}/", episodios[0]["publicado_en"][:10] if episodios else None),
             (f"{web}/sobre.html", None)]
     urls += [(f"{web}/episodios/{ep['fecha']}.html", ep["publicado_en"][:10]) for ep in episodios]
+    urls += [(semana.url(cfg, r["semana"]), r.get("escrito")) for r in resumenes]
+    if temas:
+        urls.append((f"{web}/temas/", max(t["noticias"][0]["fecha"] for t in temas)))
+        urls += [(f"{web}/temas/{t['slug']}.html", t["noticias"][0]["fecha"]) for t in temas]
     entradas = "\n".join(
         f"  <url><loc>{escape(loc)}</loc>{f'<lastmod>{fecha}</lastmod>' if fecha else ''}</url>"
         for loc, fecha in urls)
@@ -351,7 +359,19 @@ ESTILO = """
   .vecinos a { display:block; text-decoration:none; line-height:1.35; }
   .vecinos a .suave { display:block; font-size:0.85rem; margin-bottom:2px; }
   .vecinos .siguiente { text-align:right; }
-""" + ESTILO_PIE
+  .temas-episodio { margin-top:28px; line-height:1.9; }
+  .temas-episodio a { white-space:nowrap; }
+  .entradilla { font-size:1.1rem; margin:0 0 12px; }
+  .entrada { padding:18px 0; border-top:1px solid var(--borde); }
+  .entrada h2 { font-size:1.15rem; line-height:1.35; margin:0 0 6px; }
+  .entrada h2 a { color:var(--texto); text-decoration:none; }
+  .entrada h2 a:hover { color:var(--acento); text-decoration:underline; }
+  .entrada p { margin:0; }
+  .temas { list-style:none; padding:0; margin:24px 0; }
+  .temas li { padding:10px 0; border-top:1px solid var(--borde); }
+  .temas li a { font-weight:600; }
+  .temas li .suave { display:block; font-size:0.85rem; }
+""" + semana.ESTILO + ESTILO_PIE
 
 
 # Favicon e iconos (assets/favicon/generar.py). Copiados tal cual en docs/sobre.html y docs/legal.html.
@@ -420,7 +440,7 @@ def pie(cfg):
         contacto, dialogo = '<a href="#contacto">Contacto</a>', formulario_contacto(cfg, clave)
     else:
         contacto, dialogo = f'<a href="mailto:{cfg["email"]}">{cfg["email"]}</a>', ""
-    return f"""<footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/legal.html">Aviso legal y privacidad</a> · {contacto}</nav>
+    return f"""<footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/temas/">Temas</a> · <a href="/legal.html">Aviso legal y privacidad</a> · {contacto}</nav>
   {iconos_redes(cfg)}{dialogo}</footer>"""
 
 
@@ -576,7 +596,7 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 """
 
 
-def generar_portada(episodios, cfg):
+def generar_portada(episodios, cfg, resumenes=()):
     lista = []
     for ep in episodios:
         pagina = f"/episodios/{ep['fecha']}.html"
@@ -590,7 +610,7 @@ def generar_portada(episodios, cfg):
     cuerpo = f"""  <h1 class="neon">Cátodo.</h1>
   <p class="suave">{html.escape(cfg['subtitulo'])}. {html.escape(cfg['descripcion'])}</p>
   {insignias(cfg)}
-{chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
+{semana.bloque_portada(resumenes)}{chr(10).join(lista) if lista else '  <p>Muy pronto, el primer episodio.</p>'}"""
     web = cfg["web"].rstrip("/")
     datos = {**serie_ld(cfg), "description": cfg["descripcion"], "image": cfg["imagen"],
              "inLanguage": "es", "webFeed": f"{web}/feed.xml",
@@ -612,7 +632,7 @@ def navegacion_episodios(anterior, siguiente):
     return f'<nav class="vecinos" aria-label="Otros episodios">{"".join(partes)}</nav>'
 
 
-def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None):
+def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None, temas=()):
     transcripcion = md_a_html(ep["guion_md"], nivel_titulos=3)
     cuerpo = f"""  <p><a href="/">← Cátodo</a></p>
   {cabecera_episodio(ep)}
@@ -622,6 +642,7 @@ def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None):
   <details id="guion"><summary>Leer el guion completo</summary>
   {transcripcion}
   </details>
+  {enlaces_temas(temas)}
   {navegacion_episodios(anterior, siguiente)}"""
     url = f"{cfg['web'].rstrip('/')}/episodios/{ep['fecha']}.html"
     return plantilla(f"{ep['titulo']} · Cátodo", resumen_episodio(ep), cuerpo, cfg, imagen=ep.get("url_portada"),
@@ -702,20 +723,256 @@ def cabecera_episodio(ep):
             f'    {texto}\n  </header>')
 
 
+# ---------------------------------------------------------------- temas
+
+# Palabras que no sirven para casar una noticia de la memoria con la de las notas.
+_VACIAS = {"para", "como", "pero", "tras", "sobre", "entre", "desde", "hasta", "este", "esta", "estos",
+           "estas", "otra", "otro", "antes", "contra", "segun", "porque", "cuando", "donde", "mas",
+           "todo", "todos", "hace", "tiene", "dice", "quiere", "tambien", "llega", "nuevo", "nueva"}
+
+
+def _palabras(texto):
+    return {w for w in re.findall(r"\w+", memoria._normal(texto)) if len(w) >= 4 and w not in _VACIAS}
+
+
+def casar_noticias(contadas, noticias):
+    """Para cada noticia de la memoria (contadas), el índice de su noticia en las notas, o None.
+
+    Los titulares de la memoria no son los de las notas (se reescriben), pero el orden es el mismo
+    y las notas pueden traer de más el dato curioso. Se casa cada una con la noticia de las notas
+    que más palabras comparte (titular y temas frente a titular y resumen), solo si gana con
+    claridad (al menos dos palabras y más que ninguna otra) y sin romper el orden. Si no, None:
+    mejor enlazar al episodio que a la noticia equivocada."""
+    claves = [_palabras(f"{t} {r}") for t, r in noticias]
+    indices, ultimo = [], -1
+    for c in contadas:
+        mias = _palabras(" ".join([c.get("titulo", "")] + list(c.get("temas") or [])))
+        puntos = sorted(((len(mias & k), j) for j, k in enumerate(claves)), reverse=True)
+        if not puntos:
+            indices.append(None)
+            continue
+        mejor, j = puntos[0]
+        segundo = puntos[1][0] if len(puntos) > 1 else 0
+        if mejor >= 2 and mejor > segundo and j > ultimo:
+            indices.append(j)
+            ultimo = j
+        else:
+            indices.append(None)
+    return indices
+
+
+def slug(texto):
+    """criptografía poscuántica → criptografia-poscuantica."""
+    return re.sub(r"[^a-z0-9]+", "-", memoria._normal(texto)).strip("-")
+
+
+def cargar_temas():
+    """config/temas.yaml, o lo mínimo si no existe."""
+    ruta = RAIZ / "config" / "temas.yaml"
+    return cargar_yaml("temas.yaml") if ruta.exists() else {}
+
+
+def noticias_por_tema(episodios, cfg_temas):
+    """{slug: {"nombre", "noticias": [...]}} de todos los temas, con o sin página.
+
+    Cada noticia: fecha, número de episodio, titular, resumen, url (con su ancla si se ha podido
+    casar con las notas) y orden dentro del episodio. Titular y resumen son los de las notas (lo
+    que se publica); si no se casa, los de la memoria."""
+    fijos, alias, entradillas = {}, {}, {}
+    for clave, t in (cfg_temas.get("temas") or {}).items():
+        t = t or {}
+        fijos[clave] = t.get("nombre") or clave
+        if t.get("entradilla"):
+            entradillas[clave] = " ".join(t["entradilla"].split())
+        for nombre in [t.get("nombre") or clave] + list(t.get("alias") or []):
+            alias[memoria._normal(nombre)] = clave
+    excluidos = {memoria._normal(t) for t in cfg_temas.get("excluir") or []}
+
+    temas, grafias = {}, {}
+    for ep in episodios:
+        m = memoria.leer(ep["fecha"])
+        if not m:
+            continue
+        noticias = [(t, r) for t, r in noticias_de_notas(ep.get("notas_md", ""))
+                    if not t.lower().startswith("correcci")]
+        contadas = m.get("contadas", [])
+        for orden, (c, j) in enumerate(zip(contadas, casar_noticias(contadas, noticias))):
+            pagina = f"/episodios/{ep['fecha']}.html"
+            if j is not None:
+                titular, resumen = noticias[j]
+                url = f"{pagina}#noticia-{j + 1}"
+            else:
+                titular, resumen, url = c["titulo"], recortar(c.get("resumen", ""), 300), pagina
+            entrada = {"fecha": ep["fecha"], "numero": ep.get("numero"), "titular": titular,
+                       "resumen": resumen, "url": url, "orden": orden}
+            vistos = set()
+            for nombre in memoria.temas(c):
+                normal = memoria._normal(nombre)
+                if normal in excluidos:
+                    continue
+                clave = alias.get(normal) or slug(nombre)
+                if not clave or clave in vistos:
+                    continue
+                vistos.add(clave)
+                grafias.setdefault(clave, {}).setdefault(nombre, 0)
+                grafias[clave][nombre] += 1
+                temas.setdefault(clave, []).append(entrada)
+    resultado = {}
+    for clave, entradas in temas.items():
+        entradas.sort(key=lambda e: (e["fecha"], -e["orden"]), reverse=True)
+        nombre = fijos.get(clave) or max(grafias[clave].items(), key=lambda x: (x[1], x[0]))[0]
+        resultado[clave] = {"slug": clave, "nombre": nombre, "noticias": entradas,
+                            "entradilla": entradillas.get(clave),
+                            "episodios": len({e["fecha"] for e in entradas})}
+    return resultado
+
+
+def temas_con_pagina(episodios, cfg_temas):
+    """Los temas que salen en al menos minimo_episodios episodios, de más a menos episodios."""
+    minimo = cfg_temas.get("minimo_episodios", 3)
+    todos = noticias_por_tema(episodios, cfg_temas)
+    con = [t for t in todos.values() if t["episodios"] >= minimo]
+    return sorted(con, key=lambda t: (-t["episodios"], memoria._normal(t["nombre"])))
+
+
+def _cuantas(n, singular, plural):
+    return f"{n} {singular if n == 1 else plural}"
+
+
+def en_frase(nombre):
+    """El nombre de un tema a mitad de frase: «criptografía poscuántica», pero «Nvidia»,
+    «Comisión Europea» o «Dots de ChatGPT» (si alguna palabra tras la primera va en
+    mayúscula, es un nombre propio)."""
+    palabras = nombre.split()
+    if len(palabras) > 1 and all(p == p.lower() for p in palabras[1:]):
+        return nombre[0].lower() + nombre[1:]
+    return nombre
+
+
+def descripcion_tema(tema):
+    """La meta description: la entradilla, si la hay; si no, una frase con las cifras y lo último."""
+    if tema.get("entradilla"):
+        # Frases enteras mientras quepan; si se queda corta (o ni la primera cabe), recortada
+        # en una palabra.
+        texto = ""
+        for frase in re.split(r"(?<=[.!?])\s+", tema["entradilla"]):
+            if len(f"{texto} {frase}".strip()) > 155:
+                break
+            texto = f"{texto} {frase}".strip()
+        return texto if len(texto) >= 100 else recortar(tema["entradilla"])
+    n = len(tema["noticias"])
+    return recortar(f"Lo que ha contado Cátodo sobre {en_frase(tema['nombre'])}, de lo más reciente a lo más antiguo: "
+                    f"{_cuantas(n, 'noticia', 'noticias')} desde el {fecha_corta(tema['noticias'][-1]['fecha'])}. "
+                    f"Lo último: {tema['noticias'][0]['titular']}.")
+
+
+def generar_pagina_tema(tema, cfg):
+    web = cfg["web"].rstrip("/")
+    url = f"{web}/temas/{tema['slug']}.html"
+    entradas = []
+    for e in tema["noticias"]:
+        dato = " · ".join(x.replace(" ", " ") for x in
+                          (fecha_corta(e["fecha"]), f"Episodio {e['numero']}" if e.get("numero") else "") if x)
+        entradas.append(f"""  <article class="entrada">
+    <div class="dato"><time datetime="{e['fecha']}">{dato}</time></div>
+    <h2><a href="{html.escape(e['url'])}">{_en_linea(e['titular'])}</a></h2>
+    <p>{_en_linea(e['resumen'])}</p>
+  </article>""")
+    n, eps = len(tema["noticias"]), tema["episodios"]
+    entradilla = f'<p class="entradilla">{_en_linea(tema["entradilla"])}</p>\n  ' if tema.get("entradilla") else ""
+    nota_ia = " La entradilla está escrita con IA (Claude) a partir de esas noticias." if entradilla else ""
+    cuerpo = f"""  <p><a href="/">← Cátodo</a> · <a href="/temas/">Temas</a></p>
+  <header class="cabecera">
+    <div class="dato">Tema</div>
+    <h1>{html.escape(tema['nombre'])}</h1>
+  </header>
+  {entradilla}<p class="suave">Lo que ha contado Cátodo sobre {html.escape(en_frase(tema['nombre']))}, de lo más reciente a lo más antiguo:
+  {_cuantas(n, 'noticia', 'noticias')} en {_cuantas(eps, 'episodio', 'episodios')}. Cada titular lleva a la noticia en su episodio, con las fuentes.{nota_ia}</p>
+{chr(10).join(entradas)}"""
+    datos = {"@type": "CollectionPage", "name": f"{tema['nombre']} en Cátodo", "url": url,
+             "description": descripcion_tema(tema), "inLanguage": "es",
+             "dateModified": tema["noticias"][0]["fecha"],
+             "about": {"@type": "Thing", "name": tema["nombre"]},
+             "isPartOf": {"@type": "WebSite", "name": cfg["titulo"], "url": f"{web}/"},
+             "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderDescending",
+                            "numberOfItems": n,
+                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": web + e["url"],
+                                                 "name": e["titular"]}
+                                                for i, e in enumerate(tema["noticias"])]}}
+    return plantilla(f"{tema['nombre']}: noticias y cronología · Cátodo", descripcion_tema(tema), cuerpo, cfg,
+                     url=url, datos=datos)
+
+
+def generar_indice_temas(temas, cfg):
+    web = cfg["web"].rstrip("/")
+    filas = "\n".join(
+        f'    <li><a href="/temas/{t["slug"]}.html">{html.escape(t["nombre"])}</a> '
+        f'<span class="suave">{_cuantas(len(t["noticias"]), "noticia", "noticias")}, '
+        f'la última el {fecha_corta(t["noticias"][0]["fecha"]).replace(" ", chr(160))}</span></li>'
+        for t in temas)
+    cuerpo = f"""  <p><a href="/">← Cátodo</a></p>
+  <header class="cabecera">
+    <h1>Temas</h1>
+  </header>
+  <p class="suave">Los asuntos a los que Cátodo vuelve una y otra vez. En cada uno, todo lo que hemos contado, de lo más reciente a lo más antiguo.</p>
+  <ul class="temas">
+{filas}
+  </ul>"""
+    descripcion = recortar("Los temas a los que vuelve Cátodo, el podcast diario de noticias de tecnología: "
+                           + ", ".join(t["nombre"] for t in temas) + ".")
+    datos = {"@type": "CollectionPage", "name": "Temas de Cátodo", "url": f"{web}/temas/",
+             "description": descripcion, "inLanguage": "es",
+             "isPartOf": {"@type": "WebSite", "name": cfg["titulo"], "url": f"{web}/"},
+             "mainEntity": {"@type": "ItemList", "numberOfItems": len(temas),
+                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["nombre"],
+                                                 "url": f"{web}/temas/{t['slug']}.html"}
+                                                for i, t in enumerate(temas)]}}
+    return plantilla("Temas · Cátodo", descripcion, cuerpo, cfg, url=f"{web}/temas/", datos=datos)
+
+
+def temas_de_episodio(temas, fecha):
+    """Los temas con página en los que sale un episodio, en el orden del índice."""
+    return [t for t in temas if any(e["fecha"] == fecha for e in t["noticias"])]
+
+
+def enlaces_temas(temas):
+    if not temas:
+        return ""
+    enlaces = " · ".join(f'<a href="/temas/{t["slug"]}.html">{html.escape(t["nombre"])}</a>' for t in temas)
+    return f'<nav class="temas-episodio" aria-label="Temas de este episodio"><span class="suave">Temas:</span> {enlaces}</nav>'
+
+
+def escribir_temas(temas, cfg, destino):
+    """docs/temas/: una página por tema y el índice. Se borran las de temas que ya no tienen página."""
+    carpeta = destino / "temas"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    nuevas = {f"{t['slug']}.html" for t in temas} | {"index.html"}
+    for vieja in carpeta.glob("*.html"):
+        if vieja.name not in nuevas:
+            vieja.unlink()
+    for t in temas:
+        (carpeta / f"{t['slug']}.html").write_text(generar_pagina_tema(t, cfg), encoding="utf-8")
+    (carpeta / "index.html").write_text(generar_indice_temas(temas, cfg), encoding="utf-8")
+
+
 def generar_todo(destino=DOCS):
     cfg = cargar_yaml("podcast.yaml")
     episodios = episodios_publicados()
+    temas = temas_con_pagina(episodios, cargar_temas())
+    resumenes = semana.generar_paginas(destino, cfg)
     (destino / "episodios").mkdir(parents=True, exist_ok=True)
     (destino / "feed.xml").write_text(generar_feed(episodios, cfg), encoding="utf-8")
-    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg), encoding="utf-8")
-    (destino / "index.html").write_text(generar_portada(episodios, cfg), encoding="utf-8")
+    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg, resumenes, temas), encoding="utf-8")
+    escribir_temas(temas, cfg, destino)
+    (destino / "index.html").write_text(generar_portada(episodios, cfg, resumenes), encoding="utf-8")
     for estatica in ("sobre.html", "legal.html"):
         actualizar_pie(destino / estatica, cfg)
     for i, ep in enumerate(episodios):  # de más reciente a más antiguo
         anterior = episodios[i + 1] if i + 1 < len(episodios) else None
         siguiente = episodios[i - 1] if i > 0 else None
         (destino / "episodios" / f"{ep['fecha']}.html").write_text(
-            generar_pagina_episodio(ep, cfg, anterior, siguiente), encoding="utf-8")
+            generar_pagina_episodio(ep, cfg, anterior, siguiente, temas_de_episodio(temas, ep["fecha"])),
+            encoding="utf-8")
         if ep.get("capitulos"):  # lo que enlaza <podcast:chapters>
             (destino / "episodios" / f"{ep['fecha']}-capitulos.json").write_text(
                 json.dumps({"version": "1.2.0", "chapters": ep["capitulos"]}, ensure_ascii=False, indent=2) + "\n",
@@ -725,7 +982,11 @@ def generar_todo(destino=DOCS):
 
 def main():
     episodios = generar_todo()
-    print(f"Feed y web regenerados con {len(episodios)} episodios: docs/feed.xml, docs/sitemap.xml, docs/index.html, docs/episodios/")
+    sin = [t["slug"] for t in temas_con_pagina(episodios, cargar_temas()) if not t.get("entradilla")]
+    if sin:
+        print(f"Temas con página y sin entradilla: {', '.join(sin)}. Se redactan con `make entradillas`.")
+    print(f"Feed y web regenerados con {len(episodios)} episodios: docs/feed.xml, docs/sitemap.xml, docs/index.html, "
+          "docs/episodios/, docs/temas/")
 
 
 if __name__ == "__main__":
