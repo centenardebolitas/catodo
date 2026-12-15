@@ -37,55 +37,71 @@ analitica_cloudflare: b047a776884c4415905340bf03ed3bc9
 # secreta: está en docs/<clave>.txt para demostrar que el sitio es nuestro.
 indexnow: 2049733ea4c457173eef5149f2971897
 
-# Dónde escucharlo: insignias bajo la descripción de la web y en cada episodio.
-# Apple va primero (lo piden sus normas de marca). Sin insignia, sale un botón de texto.
+# Dónde escucharlo: los botones «Escúchalo en» de la portada, el archivo, cada episodio y cada
+# resumen de la semana (feed.escucha_y_sigue). Todos iguales, con el icono de cada app en blanco y,
+# al pasar el ratón, en su `color` (assets/redes/iconos/<icono>.svg). El orden de la lista es el de
+# la web: Apple primero (lo piden sus normas de marca) y luego por uso. Sin url, no sale (hueco
+# preparado hasta tener el alta).
 escuchar:
   - nombre: Apple Podcasts
     url: https://podcasts.apple.com/es/podcast/c%C3%A1todo/id6838674796
-    insignia: /insignias/apple-podcasts.svg   # oficial, sin tocar (toolbox.marketingtools.apple.com)
+    icono: applepodcasts
+    color: "#B150E2"                          # su morado; al pasar el ratón el icono lleva su degradado
   - nombre: Spotify
     url: https://open.spotify.com/show/0yoPeeD7SrWdvm9FAcuWf4
-    insignia: /insignias/spotify.svg          # su icono oficial, con el formato de la de Apple (assets/insignias/generar.py)
+    icono: spotify
+    color: "#1ED760"
   - nombre: iVoox
     url: https://www.ivoox.com/podcast-catodo_sq_f13263756_1.html   # alta del 15 de diciembre de 2026 (importado del feed)
-    insignia: /insignias/ivoox.svg            # no la publican: compuesta como la de Spotify, con su icono oficial (assets/insignias/generar.py)
-  - nombre: Pocket Casts
-    url: https://pca.st/e2i03bzb               # alta del 14 de diciembre de 2026 (pocketcasts.com/submit)
-    insignia: /insignias/pocket-casts.png     # oficial, sin tocar (kit de prensa de blog.pocketcasts.com/press; solo en inglés; PNG porque la SVG pide una fuente que no hay)
-  # Más directorios: sin insignia salen como botón de texto («Escúchalo en …»); sin url,
-  # no salen (hueco preparado hasta tener el alta). El orden de la lista es el de la web.
+    icono: ivoox
+    color: "#F45F31"
   - nombre: YouTube
     url: https://www.youtube.com/playlist?list=PLSf5MR0tq5DI   # el pódcast del canal (15 de diciembre de 2026), solo episodios completos
-    insignia: /insignias/youtube.svg          # oficial, sin tocar («Watch on YouTube», support.google.com/youtube/answer/13379217; no la hay en español y no se puede componer otra con su logo)
+    icono: youtube
+    color: "#FF0000"
   - nombre: Amazon Music
     url: https://music.amazon.es/podcasts/b6877ba5-a2ef-4008-88e9-0b366f7557e0/ctodo   # alta del 15 de diciembre de 2026 (podcasters.amazon.com); también sale en Audible
-    insignia: /insignias/amazon-music.png     # oficial en español, sin tocar (podcasters.amazon.com › Herramientas de promoción), reducida a 160 px de alto
-  - nombre: Feed RSS
+    icono: amazonmusic
+    color: "#46C3D0"
+  - nombre: Pocket Casts
+    url: https://pca.st/e2i03bzb               # alta del 14 de diciembre de 2026 (pocketcasts.com/submit)
+    icono: pocketcasts
+    color: "#F43E37"
+  - nombre: RSS
     url: /feed.xml
-    insignia: /insignias/rss.svg
-    texto: Suscríbete por RSS
+    icono: rss
+    color: "#FFA500"
+    texto: Suscríbete por RSS                 # lo que dice el enlace a quien no ve (los demás: «Escúchalo en …»)
 
-# Perfiles en redes: un icono por cada uno en el pie de la web (assets/redes/iconos/<icono>.svg).
-# Solo los que ya se pueden enlazar en público; los demás, comentados hasta que estén listos.
+# Perfiles en redes: los botones «Síguelo en» (como los de escuchar, con su `color` al pasar el
+# ratón) y los iconos del pie (assets/redes/iconos/<icono>.svg). Una red que ya está en `escuchar`
+# (YouTube) no se repite en «Síguelo en», solo en el pie. Solo los que ya se pueden enlazar en
+# público; los demás, comentados hasta que estén listos.
 redes:
   - nombre: Telegram
     url: https://t.me/catodo_es               # canal; @catodo estaba cogido y Telegram no admite puntos ni guiones
     icono: telegram
+    color: "#26A5E4"
   - nombre: Bluesky
     url: https://bsky.app/profile/catodo.es
     icono: bluesky
+    color: "#1185FE"
   - nombre: Threads
     url: https://www.threads.com/@catodo.es
     icono: threads
+    color: "#FFFFFF"
   - nombre: Facebook
     url: https://www.facebook.com/profile.php?id=61596923822721   # la URL pública, no el ID de la Graph API
     icono: facebook
+    color: "#0866FF"
   - nombre: Instagram
     url: https://www.instagram.com/catodo.es/
     icono: instagram
+    color: "#FF0069"
   - nombre: YouTube
     url: https://www.youtube.com/@catodo_es   # @catodo y @catodo.es estaban cogidos
     icono: youtube
+    color: "#FF0000"
 
 # Formulario de contacto del pie: los mensajes llegan a `email` sin publicar la dirección en la web.
 # Los envía Web3Forms (gratis hasta 250 al mes). La clave se saca en web3forms.com poniendo
