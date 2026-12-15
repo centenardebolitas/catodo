@@ -979,6 +979,9 @@ def generar_todo(destino=DOCS):
 
 def main():
     episodios = generar_todo()
+    sin = [t["slug"] for t in temas_con_pagina(episodios, cargar_temas()) if not t.get("entradilla")]
+    if sin:
+        print(f"Temas con página y sin entradilla: {', '.join(sin)}. Se redactan con `make entradillas`.")
     print(f"Feed y web regenerados con {len(episodios)} episodios: docs/feed.xml, docs/sitemap.xml, docs/index.html, "
           "docs/episodios/, docs/temas/")
 
