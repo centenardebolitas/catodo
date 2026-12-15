@@ -111,9 +111,12 @@ def contexto(fecha, dias=7, dias_pendientes=3):
     return "\n".join(partes)
 
 
-# Temas demasiado generales para enlazar episodios: casarían con casi todo.
-GENERICOS = {"ia", "inteligencia artificial", "tecnologia", "internet", "empresas", "gobierno",
-             "estados unidos", "eeuu", "europa", "china", "espana", "bolsa", "apps", "moviles"}
+# Temas demasiado generales para enlazar episodios (y para tener página en la web): casarían
+# con casi todo.
+GENERICOS = {"ia", "inteligencia artificial", "ia generativa", "tecnologia", "internet", "empresas",
+             "gobierno", "estados unidos", "eeuu", "europa", "china", "espana", "reino unido", "bolsa",
+             "apps", "moviles", "ciberataque", "ciberataques", "ciberseguridad", "privacidad",
+             "redes sociales", "videojuegos", "agentes de ia"}
 
 
 def _normal(texto):

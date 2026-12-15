@@ -1,0 +1,97 @@
+# Páginas de tema de catodo.es: /temas/<slug>.html, una cronología de lo que Cátodo ha contado
+# sobre cada tema, y el índice /temas/. Las genera src/feed.py en cada publicación.
+#
+# Los temas salen de "temas" de cada noticia en episodes/*/memoria.json (los escribe el guion),
+# sin los genéricos de memoria.GENERICOS. Mayúsculas y tildes dan igual al comparar.
+
+# Un tema tiene página cuando sale en al menos estos episodios.
+minimo_episodios: 3
+
+# Temas fijados: el slug es la clave (la URL: no debe cambiar una vez publicada), con el nombre
+# que se ve en la web y los alias que cuentan como el mismo tema. Un tema que no esté aquí y
+# llegue al mínimo también tiene página, con el slug sacado de su nombre.
+temas:
+  nvidia:
+    nombre: Nvidia
+  jensen-huang:          # ¿mejor como alias de Nvidia? De momento, página propia
+    nombre: Jensen Huang
+  megaspeed:
+    nombre: Megaspeed
+  controles-de-exportacion-de-chips:
+    nombre: Controles de exportación de chips
+    alias: [contrabando de chips a China, contrabando de chips por Europa]
+  anthropic:
+    nombre: Anthropic
+  openai:
+    nombre: OpenAI
+  google:
+    nombre: Google
+  microsoft:
+    nombre: Microsoft
+  apple:
+    nombre: Apple
+  meta:
+    nombre: Meta
+  spacex:
+    nombre: SpaceX
+  xai:
+    nombre: xAI
+  instagram:
+    nombre: Instagram
+  nsa:
+    nombre: NSA
+  criptografia-poscuantica:
+    nombre: Criptografía poscuántica
+    alias: [cifrado poscuántico]
+  curvas-elipticas:
+    nombre: Curvas elípticas
+    alias: [criptografía de curva elíptica, curva elíptica P-256]
+  filippo-valsorda:
+    nombre: Filippo Valsorda
+  gta-vi:
+    nombre: GTA VI
+  take-two:
+    nombre: Take-Two
+  rockstar-games:
+    nombre: Rockstar Games
+    alias: [Rockstar]
+  starmind:
+    nombre: Starmind
+  artex:
+    nombre: ARTEX
+  dario-amodei:
+    nombre: Dario Amodei
+  howard-lutnick:
+    nombre: Howard Lutnick
+  comision-europea:
+    nombre: Comisión Europea
+  verificacion-de-edad:
+    nombre: Verificación de edad
+  muse:
+    nombre: Muse de Meta
+    alias: [Muse, Meta Muse]
+  dots-de-chatgpt:
+    nombre: Dots de ChatGPT
+    alias: [Dots, ChatGPT Dots, Dots de OpenAI]
+  ley-de-servicios-digitales:
+    nombre: Ley de Servicios Digitales
+    alias: [DSA]
+  centros-de-datos-en-el-espacio:
+    nombre: Centros de datos en el espacio
+    alias: [centros de datos en órbita]
+  supermicro:
+    nombre: Supermicro
+    alias: [Super Micro]
+  gemini:
+    nombre: Gemini
+    alias: [Google Gemini]
+  aws:
+    nombre: AWS
+    alias: [Amazon Web Services]
+  ine:
+    nombre: INE
+    alias: [Instituto Nacional de Estadística]
+
+# Temas sin página, aunque lleguen al mínimo.
+excluir:
+  - Alice Huang          # investigada, sin cargos: mejor no tener una página con su nombre
