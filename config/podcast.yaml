@@ -83,6 +83,9 @@ redes:
   - nombre: YouTube
     url: https://www.youtube.com/@catodo_es   # @catodo y @catodo.es estaban cogidos
     icono: youtube
+  - nombre: Telegram
+    url: https://t.me/catodo_es               # canal; @catodo estaba cogido y Telegram no admite puntos ni guiones
+    icono: telegram
 
 # Formulario de contacto del pie: los mensajes llegan a `email` sin publicar la dirección en la web.
 # Los envía Web3Forms (gratis hasta 250 al mes). La clave se saca en web3forms.com poniendo
