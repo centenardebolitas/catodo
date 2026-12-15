@@ -53,7 +53,7 @@ escuchar:
   - nombre: YouTube
     url: https://www.youtube.com/playlist?list=PLSf5MR0tq5DI   # el pódcast del canal (15 de diciembre de 2026), solo episodios completos
   - nombre: Amazon Music
-    url:                                      # alta del 15 de diciembre de 2026; la URL llega por correo a hola@catodo.es
+    url: https://music.amazon.es/podcasts/b6877ba5-a2ef-4008-88e9-0b366f7557e0/ctodo   # alta del 15 de diciembre de 2026 (podcasters.amazon.com); también sale en Audible
   - nombre: iVoox
     url:                                      # la del programa en ivoox.com, cuando esté dado de alta
   - nombre: Feed RSS
