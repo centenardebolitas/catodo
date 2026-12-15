@@ -48,12 +48,15 @@ escuchar:
     insignia: /insignias/spotify.svg          # su icono oficial, con el formato de la de Apple (assets/insignias/generar.py)
   - nombre: Pocket Casts
     url: https://pca.st/e2i03bzb               # alta del 14 de diciembre de 2026 (pocketcasts.com/submit)
+    insignia: /insignias/pocket-casts.svg     # oficial, sin tocar (kit de prensa de blog.pocketcasts.com/press; solo en inglés)
   # Más directorios: sin insignia salen como botón de texto («Escúchalo en iVoox»); sin url,
   # no salen (hueco preparado hasta tener el alta). El orden de la lista es el de la web.
   - nombre: YouTube
     url: https://www.youtube.com/playlist?list=PLSf5MR0tq5DI   # el pódcast del canal (15 de diciembre de 2026), solo episodios completos
+    insignia: /insignias/youtube.svg          # oficial, sin tocar («Watch on YouTube», support.google.com/youtube/answer/13379217; no la hay en español y no se puede componer otra con su logo)
   - nombre: Amazon Music
     url: https://music.amazon.es/podcasts/b6877ba5-a2ef-4008-88e9-0b366f7557e0/ctodo   # alta del 15 de diciembre de 2026 (podcasters.amazon.com); también sale en Audible
+    insignia: /insignias/amazon-music.png     # oficial en español, sin tocar (podcasters.amazon.com › Herramientas de promoción), reducida a 160 px de alto
   - nombre: iVoox
     url:                                      # la del programa en ivoox.com, cuando esté dado de alta
   - nombre: Feed RSS
