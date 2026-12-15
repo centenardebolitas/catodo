@@ -345,15 +345,15 @@ Lo que la web dice a Google, Bing y los asistentes de IA (ChatGPT busca con Bing
 Pasos de Ulises con sus cuentas (Claude no crea cuentas):
 
 1. **Google Search Console:** hecho. La propiedad de dominio `catodo.es` existe y `https://catodo.es/sitemap.xml` está enviado desde el 26 de noviembre de 2026 (comprobado el 14 de diciembre: estado «Correcto», 16 páginas descubiertas).
-2. **Bing Webmaster Tools:** importar el sitio desde Search Console (un clic) o añadirlo a mano, y enviar el mismo sitemap. Es lo que usa ChatGPT para buscar.
+2. **Bing Webmaster Tools:** hecho el 15 de diciembre de 2026. Sitio importado desde Search Console (en la misma cuenta está también `scin.es`) y `https://catodo.es/sitemap.xml` enviado. Es lo que usa ChatGPT para buscar. Sus avisos de IndexNow y de meta descriptions cortas los resuelve este cambio; el de enlaces entrantes es trabajo de backlinks.
 3. **Cloudflare Web Analytics:** hecho el 14 de diciembre de 2026. El sitio `catodo.es` está en el panel de Cloudflare (Web Analytics, instalación con fragmento JS, porque la web no pasa por su proxy) y el token va en `analitica_cloudflare` de `config/podcast.yaml`. `feed.py` pone el fragmento en todas las páginas, también en `sobre.html` y `legal.html`, y el apartado de privacidad de `legal.html` ya lo cuenta.
-4. **Directorios** (feed `https://catodo.es/feed.xml`; cada alta es un enlace y otra puerta de entrada). Estado a 14 de diciembre de 2026:
+4. **Directorios** (feed `https://catodo.es/feed.xml`; cada alta es un enlace y otra puerta de entrada). Estado a 15 de diciembre de 2026:
    - **Pocket Casts:** dado de alta, público: `https://pca.st/e2i03bzb` (ya en `escuchar`).
    - **Podchaser:** ya estaba, importado de Apple. Reclamarlo (opcional) pide cuenta.
-   - **Podcast Index:** pendiente de un CAPTCHA en podcastindex.org/add. Goodpods y muchas apps importan de aquí, así que es el que más arrastra.
-   - **Goodpods:** aparecerá solo cuando esté en Podcast Index.
-   - **Amazon Music:** pendiente de iniciar sesión con la cuenta de Amazon en podcasters.amazon.com («Añade o reclama tu podcast»). Amazon manda un código a `hola@catodo.es`, el correo del feed.
-   - **YouTube como podcast:** pendiente de verificar el teléfono del canal en YouTube Studio. Después, Crear › Nuevo pódcast › Crear pódcast, con los episodios completos (no los Shorts). No por RSS: YouTube subiría el audio otra vez y se duplicarían los episodios. Para que los nuevos entren solos hará falta que `redes.youtube` los añada a esa lista.
+   - **Podcast Index:** ya estaba (feed 8158332, `https://podcastindex.org/podcast/8158332`). Goodpods y muchas apps importan de aquí.
+   - **Goodpods:** debería aparecer solo, porque ya está en Podcast Index.
+   - **Amazon Music y Audible:** dado de alta y confirmado el 15 de diciembre de 2026 en podcasters.amazon.com (país: España). Tarda hasta 24 horas en salir y la URL llega por correo a `hola@catodo.es`: entonces va en la entrada «Amazon Music» de `escuchar`, que ya tiene el hueco.
+   - **YouTube como podcast:** hecho el 15 de diciembre de 2026: pódcast «Cátodo» en el canal, público, con los 14 episodios completos subidos (3 a 16; el 1 y el 2 no están en YouTube) y sin Shorts: `https://www.youtube.com/playlist?list=PLSf5MR0tq5DI` (ya en `escuchar`). Se hizo desde los vídeos, no por RSS: YouTube subiría el audio otra vez y se duplicarían los episodios. **Pendiente:** que `redes.youtube` añada cada episodio nuevo a esa lista (`playlistItems.insert`, 50 unidades de cuota); hasta entonces hay que añadirlos a mano.
    - **Listen Notes:** no. Sus normas exigen audio grabado por personas («No AI-generated audio») y la voz de Cátodo es de IA: no se acepta esa condición.
    - **iVoox:** en marcha aparte.
 
