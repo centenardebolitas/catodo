@@ -114,9 +114,13 @@ class Textos(unittest.TestCase):
         datos = {**CON_TEMAS, "capitulos": CAPITULOS + [{"startTime": 600 + i, "title": "x" * 80} for i in range(5)]}
         texto = redes.texto_bluesky(datos)
         self.assertLessEqual(redes.graphemes(texto), 300)
-        self.assertTrue(texto.endswith("#JensenHuang #Huawei"))
-        facetas = redes.facetas_bluesky(texto)
-        self.assertEqual([f["features"][0]["tag"] for f in facetas], ["JensenHuang", "Huawei"])
+        self.assertTrue(texto.endswith("\n\n#tecnología"))  # no caben todos los titulares: una sola
+        corto = redes.texto_bluesky(CON_TEMAS)
+        self.assertTrue(corto.endswith("#tecnología #podcast #JensenHuang"))
+        self.assertEqual(corto.count("• "), 3)
+        facetas = redes.facetas_bluesky(corto)
+        self.assertEqual([f["features"][0]["tag"] for f in facetas], ["tecnología", "podcast", "JensenHuang"])
+        texto = corto
         crudo = texto.encode()
         for f in facetas:
             trozo = crudo[f["index"]["byteStart"]:f["index"]["byteEnd"]].decode()
@@ -174,8 +178,19 @@ class Etiquetas(unittest.TestCase):
             with self.subTest(red=red):
                 self.assertTrue(redes.ETIQUETAS_RED[red](DATOS))
 
+    def test_bluesky_quita_etiquetas_antes_que_titulares(self):
+        # Con las 3 etiquetas no caben todos los titulares; con 2, sí.
+        largo = {**CON_TEMAS, "capitulos": CAPITULOS + [{"startTime": 600, "title": "y" * 26}]}
+        texto = redes.texto_bluesky(largo)
+        self.assertLessEqual(redes.graphemes(texto), 300)
+        self.assertEqual(texto.count("• "), 4)
+        self.assertTrue(texto.endswith("\n\n#tecnología #podcast"))
+
+    def test_etiquetas_del_dia_cero(self):
+        self.assertEqual(redes.etiquetas_dia(CON_TEMAS, 0), [])
+
     def test_las_etiquetas_salen_en_el_texto(self):
-        for red in ("bluesky", "instagram", "facebook"):
+        for red in ("bluesky", "instagram", "facebook"):  # Bluesky, con pocos titulares: caben todas
             with self.subTest(red=red):
                 texto = redes.textos_de(red, CON_TEMAS, {})
                 for e in redes.ETIQUETAS_RED[red](CON_TEMAS):

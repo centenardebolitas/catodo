@@ -133,6 +133,8 @@ def etiquetas_dia(datos, n):
     """Hasta `n` etiquetas del episodio: de cada noticia, en orden, el primer tema que valga
     (suele ser la empresa o la persona principal), sin repetir ni pisar las fijas."""
     vistas, elegidas = {_comparable(e) for e in ETIQUETAS_FIJAS}, []
+    if n <= 0:
+        return elegidas
     for temas in datos.get("temas") or []:
         for tema in temas:
             candidata = etiqueta(tema)
@@ -172,7 +174,11 @@ def tema_threads(datos):
 
 
 def etiquetas_bluesky(datos):
-    return etiquetas_dia(datos, 2) or ETIQUETAS_FIJAS
+    """Las candidatas, de más a menos importante: primero las fijas (en Bluesky las etiquetas
+    sirven para que te encuentren los feeds por tema y la búsqueda, y #tecnología es la de los
+    que siguen tecnología en español; una de empresa, como #OpenAI, se pierde entre las de
+    inglés) y luego la de la primera noticia. texto_bluesky quita del final las que no quepan."""
+    return ETIQUETAS_FIJAS + etiquetas_dia(datos, 1)
 
 
 def etiquetas_meta(datos):
@@ -188,8 +194,15 @@ def etiquetas_threads(datos):
 # ---------------------------------------------------------------- textos
 
 def texto_bluesky(datos):
+    """Caben 300 caracteres. Los titulares van antes que las etiquetas: se quitan etiquetas del
+    final hasta que quepan todos, pero siempre queda una; si ni así caben, se quitan titulares."""
     cabecera = f"{datos['titulo']}\n\nEpisodio {datos['publicacion']['numero']} de Cátodo 🎧"
-    return con_lista(cabecera, titulares(datos["capitulos"]), almohadillas(etiquetas_bluesky(datos)), 300, graphemes)
+    lista, etiquetas = titulares(datos["capitulos"]), etiquetas_bluesky(datos)
+    for n in range(len(etiquetas), 1, -1):
+        texto = con_lista(cabecera, lista, almohadillas(etiquetas[:n]), 300, graphemes)
+        if texto.count("\n• ") + texto.startswith("• ") == len(lista):
+            return texto
+    return con_lista(cabecera, lista, almohadillas(etiquetas[:1]), 300, graphemes)
 
 
 AVISO_IA_CORTO = "Guion y voz generados con IA y revisados por personas."
