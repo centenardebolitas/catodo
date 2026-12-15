@@ -151,6 +151,28 @@ class DirectoriosSinAlta(unittest.TestCase):
         self.assertEqual(feed.enlaces_externos(cfg), ["https://open.spotify.com/x", "https://otro.example/cátodo"])
 
 
+class Analitica(unittest.TestCase):
+    def test_en_las_paginas_generadas_si_hay_token(self):
+        cfg = cargar_yaml("podcast.yaml")
+        pagina = feed.generar_pagina_episodio(EPISODIO, cfg)
+        self.assertIn(f'"token": "{cfg["analitica_cloudflare"]}"', pagina)
+        self.assertIn("static.cloudflareinsights.com/beacon.min.js", feed.generar_portada([EPISODIO], cfg))
+        sin = {**cfg, "analitica_cloudflare": None}
+        self.assertNotIn("cloudflareinsights", feed.generar_pagina_episodio(EPISODIO, sin))
+
+    def test_en_las_estaticas_una_sola_vez(self):
+        import tempfile
+        cfg = cargar_yaml("podcast.yaml")
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "sobre.html"
+            f.write_text("<html><head><style>x{}</style></head><body>\n<main>\n<p>Hola</p>\n</main>\n</body></html>")
+            feed.actualizar_pie(f, cfg)
+            feed.actualizar_pie(f, cfg)
+            self.assertEqual(f.read_text().count("cloudflareinsights"), 1)
+            feed.actualizar_pie(f, {**cfg, "analitica_cloudflare": None})
+            self.assertNotIn("cloudflareinsights", f.read_text())
+
+
 class IndexNow(unittest.TestCase):
     CFG = {"web": "https://catodo.es", "indexnow": "abc123"}
 

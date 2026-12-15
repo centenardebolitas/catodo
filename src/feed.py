@@ -492,6 +492,15 @@ def formulario_contacto(cfg, clave):
   {SCRIPT_CONTACTO}"""
 
 
+def analitica(cfg):
+    """El fragmento de Cloudflare Web Analytics (sin cookies), si hay token en config/podcast.yaml."""
+    token = cfg.get("analitica_cloudflare")
+    if not token:
+        return ""
+    return ("<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+            f"data-cf-beacon='{{\"token\": \"{html.escape(token)}\"}}'></script><!-- End Cloudflare Web Analytics -->")
+
+
 def actualizar_pie(fichero, cfg):
     """docs/sobre.html y docs/legal.html están escritas a mano: se les pone el mismo pie."""
     if not fichero.exists():
@@ -505,6 +514,10 @@ def actualizar_pie(fichero, cfg):
         nuevo = re.sub(r"  footer \{.*?(?=</style>)", lambda _: ESTILO_PIE, nuevo, count=1, flags=re.S)
     else:
         nuevo = nuevo.replace("</style>", ESTILO_PIE + "</style>", 1)
+    # La analítica, como en las generadas: se quita la que hubiera y se pone la de ahora.
+    nuevo = re.sub(r"<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n?", "", nuevo, flags=re.S)
+    if analitica(cfg):
+        nuevo = nuevo.replace("</body>", f"{analitica(cfg)}\n</body>", 1)
     if nuevo != texto:
         fichero.write_text(nuevo, encoding="utf-8")
 
@@ -556,6 +569,7 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 {cuerpo}
   {pie(cfg)}
 </main>
+{analitica(cfg)}
 </body>
 </html>
 """

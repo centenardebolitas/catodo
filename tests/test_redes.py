@@ -95,8 +95,14 @@ class Textos(unittest.TestCase):
         repetidas = {**DATOS, "temas": [["Apple"], ["apple", "Siri"], ["Tecnología", "Podcast"]]}
         self.assertEqual(redes.etiquetas_dia(repetidas, 5), ["Apple", "Siri"])
         self.assertEqual(redes.etiquetas_dia(DATOS, 3), [])
-        self.assertEqual(redes.tema_threads(CON_TEMAS), "JensenHuang")
-        self.assertIsNone(redes.tema_threads(DATOS))
+        with mock.patch.dict(redes.AJUSTES, {"threads_tema": ""}):
+            self.assertEqual(redes.tema_threads(CON_TEMAS), "JensenHuang")
+            self.assertIsNone(redes.tema_threads(DATOS))
+
+    def test_tema_fijo_de_threads(self):
+        with mock.patch.dict(redes.AJUSTES, {"threads_tema": " Tecnología "}):
+            self.assertEqual(redes.tema_threads(CON_TEMAS), "Tecnología")
+            self.assertEqual(redes.tema_threads(DATOS), "Tecnología")
 
     def test_instagram_como_mucho_cinco_etiquetas(self):
         texto = redes.texto_instagram(CON_TEMAS)
@@ -108,9 +114,13 @@ class Textos(unittest.TestCase):
         datos = {**CON_TEMAS, "capitulos": CAPITULOS + [{"startTime": 600 + i, "title": "x" * 80} for i in range(5)]}
         texto = redes.texto_bluesky(datos)
         self.assertLessEqual(redes.graphemes(texto), 300)
-        self.assertTrue(texto.endswith("#JensenHuang #Huawei"))
-        facetas = redes.facetas_bluesky(texto)
-        self.assertEqual([f["features"][0]["tag"] for f in facetas], ["JensenHuang", "Huawei"])
+        self.assertTrue(texto.endswith("\n\n#tecnología"))  # no caben todos los titulares: una sola
+        corto = redes.texto_bluesky(CON_TEMAS)
+        self.assertTrue(corto.endswith("#tecnología #podcast #JensenHuang"))
+        self.assertEqual(corto.count("• "), 3)
+        facetas = redes.facetas_bluesky(corto)
+        self.assertEqual([f["features"][0]["tag"] for f in facetas], ["tecnología", "podcast", "JensenHuang"])
+        texto = corto
         crudo = texto.encode()
         for f in facetas:
             trozo = crudo[f["index"]["byteStart"]:f["index"]["byteEnd"]].decode()
@@ -135,9 +145,6 @@ class Textos(unittest.TestCase):
         muchas = {**DATOS, "temas": [[f"Tema número {i} bastante largo", f"Otro tema {i}"] for i in range(40)]}
         self.assertLessEqual(len(",".join(redes.etiquetas_youtube(muchas))), 450)
 
-    def test_facebook_sin_etiquetas(self):
-        self.assertNotIn("#", redes.texto_facebook(CON_TEMAS))
-
     def test_youtube_titulo_corto_y_capitulos(self):
         datos = {**DATOS, "titulo": "Un titular <muy> largo " * 10}
         titulo = redes.titulo_youtube(datos)
@@ -146,6 +153,53 @@ class Textos(unittest.TestCase):
         self.assertTrue(titulo.endswith("| Cátodo 2"))
         descripcion = redes.descripcion_youtube(DATOS)
         self.assertIn("0:00 Apertura\n0:23 Huang pide perdón", descripcion)
+
+
+class Etiquetas(unittest.TestCase):
+    """Toda red lleva etiquetas mientras las admita: una red nueva tiene que entrar en
+    redes.ETIQUETAS_RED o, con el motivo, en redes.SIN_ETIQUETAS."""
+
+    def test_toda_red_declara_sus_etiquetas(self):
+        for red in redes.REDES:
+            with self.subTest(red=red):
+                self.assertTrue(red in redes.ETIQUETAS_RED or red in redes.SIN_ETIQUETAS,
+                                f"{red}: falta en ETIQUETAS_RED (o en SIN_ETIQUETAS, con el motivo)")
+        for red, motivo in redes.SIN_ETIQUETAS.items():
+            self.assertTrue(motivo.strip(), f"{red}: SIN_ETIQUETAS necesita el motivo")
+
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": ""})
+    def test_ninguna_red_sale_sin_etiquetas_si_hay_temas(self):
+        for red, etiquetas in redes.ETIQUETAS_RED.items():
+            with self.subTest(red=red):
+                self.assertTrue(etiquetas(CON_TEMAS))
+
+    def test_sin_temas_las_fijas(self):
+        for red in ("bluesky", "instagram", "facebook", "youtube"):
+            with self.subTest(red=red):
+                self.assertTrue(redes.ETIQUETAS_RED[red](DATOS))
+
+    def test_bluesky_quita_etiquetas_antes_que_titulares(self):
+        # Con las 3 etiquetas no caben todos los titulares; con 2, sí.
+        largo = {**CON_TEMAS, "capitulos": CAPITULOS + [{"startTime": 600, "title": "y" * 26}]}
+        texto = redes.texto_bluesky(largo)
+        self.assertLessEqual(redes.graphemes(texto), 300)
+        self.assertEqual(texto.count("• "), 4)
+        self.assertTrue(texto.endswith("\n\n#tecnología #podcast"))
+
+    def test_etiquetas_del_dia_cero(self):
+        self.assertEqual(redes.etiquetas_dia(CON_TEMAS, 0), [])
+
+    def test_las_etiquetas_salen_en_el_texto(self):
+        for red in ("bluesky", "instagram", "facebook"):  # Bluesky, con pocos titulares: caben todas
+            with self.subTest(red=red):
+                texto = redes.textos_de(red, CON_TEMAS, {})
+                for e in redes.ETIQUETAS_RED[red](CON_TEMAS):
+                    self.assertIn(f"#{e}", texto)
+
+    def test_facebook_con_las_del_dia_y_las_fijas(self):
+        texto = redes.texto_facebook(CON_TEMAS)
+        self.assertIn("#JensenHuang #Huawei #Tidal #tecnología #podcast", texto)
+        self.assertLessEqual(len(texto), 5000)
 
 
 class Difundir(unittest.TestCase):
@@ -279,18 +333,29 @@ class Meta(unittest.TestCase):
             hecho = redes.threads(datos, {"THREADS_TOKEN": "t"}, {"url_clip": "https://audio.catodo.es/c.mp4"})
         return hecho, llamadas, creados
 
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": ""})
     def test_threads_publica_el_clip(self):
         hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}])
         self.assertEqual(creados, ["VIDEO"])
         self.assertEqual(hecho, {"id": "p1", "url": "https://www.threads.com/@catodo.es/post/x"})
         self.assertIn("error_message", next(kw["params"]["fields"] for m, u, kw in llamadas if u.endswith("/c1")))
 
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": ""})
     def test_threads_con_el_tema_de_la_primera_noticia(self):
         hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}], datos=CON_TEMAS)
         crear = next(kw["data"] for m, u, kw in llamadas if u.endswith("/me/threads"))
         self.assertEqual(crear["topic_tag"], "JensenHuang")
         self.assertEqual(hecho["tema"], "JensenHuang")
         self.assertNotIn("sin_tema", hecho)
+
+    @mock.patch.dict(redes.AJUSTES, {"threads_tema": "Tecnología"})
+    def test_threads_con_el_tema_fijo_tambien_en_la_portada(self):
+        hecho, llamadas, creados = self.threads_con([{"status": "ERROR", "error_message": "UNKNOWN"},
+                                                     {"status": "FINISHED"}], datos=CON_TEMAS)
+        self.assertEqual(creados, ["VIDEO", "IMAGE"])
+        temas = [kw["data"].get("topic_tag") for m, u, kw in llamadas if u.endswith("/me/threads")]
+        self.assertEqual(temas, ["Tecnología", "Tecnología"])
+        self.assertEqual(hecho["tema"], "Tecnología")
 
     def test_si_threads_rechaza_el_tema_publica_sin_el(self):
         hecho, llamadas, creados = self.threads_con([{"status": "FINISHED"}], datos=CON_TEMAS, rechaza_tema=True)
@@ -431,6 +496,42 @@ class InstagramPorBuffer(unittest.TestCase):
                 redes.buffer(self.ENV, "{ account { id } }")
 
 
+class PodcastDeYoutube(unittest.TestCase):
+    def publicar(self, ajustes, respuesta=None, error=None):
+        post = mock.Mock(return_value=respuesta, side_effect=error)
+        with mock.patch.object(redes, "AJUSTES", ajustes), \
+                mock.patch.object(redes, "token_google", return_value="tok"), \
+                mock.patch.object(redes, "subir_youtube", return_value="vid1"), \
+                mock.patch.object(redes.requests, "post", post):
+            hecho = redes.youtube(DATOS, {}, {"video": Path("e.mp4")})
+        return hecho, post
+
+    def test_el_episodio_entra_en_la_lista_del_podcast(self):
+        hecho, post = self.publicar({"youtube_podcast": "PLx"}, mock.Mock(status_code=200))
+        self.assertEqual(hecho, {"id": "vid1", "url": "https://youtu.be/vid1", "podcast": "PLx"})
+        self.assertEqual(post.call_args.kwargs["json"]["snippet"],
+                         {"playlistId": "PLx", "resourceId": {"kind": "youtube#video", "videoId": "vid1"}})
+
+    def test_sin_permiso_el_video_queda_publicado_y_lo_avisa(self):
+        hecho, _ = self.publicar({"youtube_podcast": "PLx"}, mock.Mock(status_code=403, text="insufficientPermissions"))
+        self.assertEqual(hecho["url"], "https://youtu.be/vid1")
+        self.assertNotIn("podcast", hecho)
+        self.assertIn("autorizar-youtube.sh", hecho["podcast_error"])
+
+    def test_un_fallo_de_red_tampoco_rompe_la_publicacion(self):
+        hecho, _ = self.publicar({"youtube_podcast": "PLx"}, error=redes.requests.ConnectionError("caído"))
+        self.assertIn("caído", hecho["podcast_error"])
+
+    def test_sin_lista_no_se_toca_nada(self):
+        hecho, post = self.publicar({})
+        post.assert_not_called()
+        self.assertEqual(hecho, {"id": "vid1", "url": "https://youtu.be/vid1"})
+
+    def test_el_permiso_pide_subir_y_gestionar_listas(self):
+        self.assertIn("https://www.googleapis.com/auth/youtube", redes.ALCANCES_YOUTUBE)
+        self.assertIn("https://www.googleapis.com/auth/youtube.upload", redes.ALCANCES_YOUTUBE)
+
+
 class AvisoDeOps(unittest.TestCase):
     def test_difundir_solo_con_redes_activas_y_por_defecto_no(self):
         with mock.patch.object(redes, "AJUSTES", {"activas": []}):
@@ -470,6 +571,11 @@ class AvisoDeOps(unittest.TestCase):
     def test_responder_difundir_cuenta_si_instagram_sigue_en_buffer(self):
         _, nota = self.responder("difundir", return_value={"instagram": {"id": "p1", "via": "buffer", "pendiente": True}})
         self.assertIn("- Instagram: publicado (lo publica Buffer, pero aún no había salido", nota)
+
+    def test_responder_difundir_cuenta_si_youtube_no_entro_en_el_podcast(self):
+        _, nota = self.responder("difundir", return_value={"youtube": {
+            "url": "https://youtu.be/v", "podcast_error": "no se ha podido añadir al pódcast: HTTP 403"}})
+        self.assertIn("- YouTube: https://youtu.be/v (sin entrar en el pódcast: no se ha podido añadir", nota)
 
     def test_responder_difundir_falla_sin_nota_para_que_ops_lo_reintente(self):
         with self.assertRaises(SystemExit):
