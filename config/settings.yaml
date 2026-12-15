@@ -79,3 +79,4 @@ redes:                             # difusión en redes del episodio publicado (
   version_graph: v24.0             # versión de la Graph API de Meta (Instagram y Facebook)
   bluesky: catodo.es               # la cuenta de Bluesky (el dominio como nombre: registro TXT _atproto en Cloudflare)
   facebook_pagina: "1473516159180136"  # ID (Graph) de la página de Facebook «Cátodo» (no es secreto; el token, META_TOKEN)
+  # buffer_instagram: catodo.es    # canal de Instagram en Buffer (nombre o ID); si no, el único conectado (BUFFER_API_KEY)
