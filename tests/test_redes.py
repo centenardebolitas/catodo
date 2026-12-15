@@ -48,6 +48,17 @@ class Subtitulos(unittest.TestCase):
         lejos = difusion.repartir(["aaaa", "aaaa"], 0, 10, pausas=[8.0])
         self.assertEqual(lejos, [(0, 5.0), (5.0, 10)])
 
+    def test_la_voz_y_el_cierre_caben_en_un_reel_de_60_s(self):
+        texto = " ".join(f"Frase número {i} con unas cuantas palabras más." for i in range(40))
+        plan = difusion.plan_clip(texto, 100.0, 400.0, [], difusion.CLIP_MAX_S - difusion.CIERRE_S)
+        self.assertLessEqual(plan[-1][2] + 0.6 + difusion.CIERRE_S, 60)
+
+    def test_textos_y_onda_dentro_de_la_zona_segura(self):
+        x0, y0, x1, y1 = difusion.ZONA_SEGURA
+        self.assertGreaterEqual(difusion.PORTADA_Y, y0)
+        self.assertLessEqual(difusion.ONDA_Y + difusion.ONDA_ALTO, difusion.SUBTITULO_Y)
+        self.assertLessEqual(difusion.SUBTITULO_Y + 3 * round(54 * 1.2), y1)
+
     def test_el_clip_acaba_en_una_frase_y_no_se_pasa(self):
         texto = " ".join(f"Frase número {i} con unas cuantas palabras más." for i in range(40))
         plan = difusion.plan_clip(texto, 100.0, 400.0, pausas=[])
@@ -103,6 +114,11 @@ class Textos(unittest.TestCase):
         with mock.patch.dict(redes.AJUSTES, {"threads_tema": " Tecnología "}):
             self.assertEqual(redes.tema_threads(CON_TEMAS), "Tecnología")
             self.assertEqual(redes.tema_threads(DATOS), "Tecnología")
+
+    def test_instagram_dice_primero_donde_escuchar_el_episodio(self):
+        texto = redes.texto_instagram(DATOS)
+        self.assertTrue(texto.startswith(redes.LLAMADA_INSTAGRAM + "\n\n" + DATOS["titulo"]))
+        self.assertIn("perfil", texto.split("\n")[0])
 
     def test_instagram_como_mucho_cinco_etiquetas(self):
         texto = redes.texto_instagram(CON_TEMAS)
@@ -511,7 +527,9 @@ class InstagramPorBuffer(unittest.TestCase):
         self.assertEqual(post["channelId"], "ig1")
         self.assertEqual((post["mode"], post["schedulingType"]), ("shareNow", "automatic"))
         self.assertEqual(post["assets"], [{"video": {"id": "a1"}}])
-        self.assertEqual(post["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True})
+        self.assertEqual(post["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True,
+                                                         "firstComment": redes.texto_comentario(DATOS["fecha"])})
+        self.assertIn("https://catodo.es/episodios/2026-11-25.html", post["metadata"]["instagram"]["firstComment"])
         self.assertEqual(post["text"], redes.texto_instagram(DATOS))
 
     def test_sin_clave_de_buffer_va_por_meta(self):

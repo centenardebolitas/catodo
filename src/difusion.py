@@ -5,8 +5,10 @@ Uso:
 
 Deja en episodes/FECHA/difusion/ (o en --salida):
   - clip.mp4: vertical (1080x1920), de unos 45-60 s, con la primera noticia del episodio:
-    la portada del episodio, el título de la noticia, la forma de onda y subtítulos. Para
-    Instagram (Reels), Facebook, Threads y YouTube Shorts.
+    la portada del episodio, el título de la noticia, la forma de onda y subtítulos, y al final
+    unos segundos que dicen dónde escuchar el episodio entero. Para Instagram (Reels), Facebook,
+    Threads y YouTube Shorts. Todo va dentro de la zona que no tapan los botones y el texto de
+    esas apps (ZONA_SEGURA).
   - episodio.mp4: horizontal (1920x1080), el episodio entero con la portada y el título de
     cada capítulo mientras suena. Para YouTube.
 
@@ -36,6 +38,11 @@ from comun import EPISODIOS, RAIZ
 FUENTE = RAIZ / "assets" / "fuentes" / "TiltNeon.ttf"
 NOCHE, CIAN, NUCLEO, GRIS = "#0e0d13", "#22d3ee", "#e8feff", "#9aa4b2"
 CLIP_MIN_S, CLIP_MAX_S = 20.0, 58.0
+CIERRE_S = 3.5                  # el final del clip: dónde escuchar el episodio entero (va dentro de los 60 s)
+# Lo que se ve del vertical en Instagram, Facebook y YouTube Shorts: arriba van el «Reels» y la
+# cámara; abajo, la cuenta, el texto y el audio (más de un 20 % de la altura); a la derecha, los
+# botones de me gusta, comentar y compartir. Los textos y la onda van en (x0, y0, x1, y1).
+ZONA_SEGURA = (110, 200, 970, 1500)
 PALABRAS_SUBTITULO = 9          # palabras como mucho en cada subtítulo
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
@@ -135,19 +142,19 @@ def fin_de_voz(capitulos, n, total, noticia=True):
     return siguiente
 
 
-def plan_clip(texto, inicio, fin, pausas):
+def plan_clip(texto, inicio, fin, pausas, maximo=CLIP_MAX_S):
     """Las frases del clip y sus subtítulos: [(texto, desde, hasta)] relativos al inicio del clip.
 
-    Se queda con las primeras frases de la noticia que quepan en CLIP_MAX_S, y termina siempre
-    al final de una frase."""
+    Se queda con las primeras frases de la noticia que quepan en `maximo` segundos, y termina
+    siempre al final de una frase."""
     lista = frases(texto)
     tiempos = repartir(lista, inicio, fin, pausas)
     elegidas = []
     for frase, (a, b) in zip(lista, tiempos):
-        if b - inicio > CLIP_MAX_S and elegidas and elegidas[-1][2] - inicio >= CLIP_MIN_S:
+        if b - inicio > maximo and elegidas and elegidas[-1][2] - inicio >= CLIP_MIN_S:
             break
-        elegidas.append((frase, a, min(b, inicio + CLIP_MAX_S)))
-        if b - inicio >= CLIP_MAX_S:
+        elegidas.append((frase, a, min(b, inicio + maximo)))
+        if b - inicio >= maximo:
             break
     subtitulos = []
     for frase, a, b in elegidas:
@@ -218,19 +225,41 @@ def cargar_portada(publicacion):
     return Image.open(local).convert("RGB")
 
 
+# Dónde va cada cosa del clip, de arriba abajo, dentro de ZONA_SEGURA.
+ANCHO_TEXTO = ZONA_SEGURA[2] - ZONA_SEGURA[0]          # 860
+PORTADA_LADO, PORTADA_Y = 580, ZONA_SEGURA[1]           # 200 → 780
+DATO_Y, TITULO_Y = 810, 870                             # el episodio y la fecha; el título (hasta 3 líneas)
+ONDA_Y, ONDA_ALTO = 1130, 140                           # la forma de onda: 1130 → 1270
+SUBTITULO_Y = 1285                                      # hasta 3 líneas de 54 px: acaba antes de 1500
+
+
 def fondo_vertical(portada, titulo_noticia, publicacion, fecha):
     lienzo = Image.new("RGBA", (1080, 1920), NOCHE)
-    lienzo.paste(portada.resize((840, 840), Image.LANCZOS), (120, 150))
-    texto_centrado(lienzo, f"Episodio {publicacion['numero']} · {fecha_larga(fecha)}", 1030, 40, GRIS, 960, 1)
-    con_halo(lienzo, lambda capa: texto_centrado(capa, titulo_noticia, 1100, 68, CIAN, 960, 3))
-    texto_centrado(lienzo, "catodo.es · tecnología cada mañana", 1820, 38, GRIS, 960, 1)
+    lienzo.paste(portada.resize((PORTADA_LADO, PORTADA_LADO), Image.LANCZOS),
+                 ((1080 - PORTADA_LADO) // 2, PORTADA_Y))
+    texto_centrado(lienzo, f"catodo.es · episodio {publicacion['numero']} · {fecha_larga(fecha)}", DATO_Y, 38, GRIS,
+                   ANCHO_TEXTO, 1)
+    con_halo(lienzo, lambda capa: texto_centrado(capa, titulo_noticia, TITULO_Y, 64, CIAN, ANCHO_TEXTO, 3))
     return lienzo
 
 
 def subtitulo(texto):
-    capa = Image.new("RGBA", (1080, 260), (0, 0, 0, 0))
-    texto_centrado(capa, texto, 10, 58, NUCLEO, 980, 3)
+    capa = Image.new("RGBA", (1080, 1500 - SUBTITULO_Y), (0, 0, 0, 0))
+    texto_centrado(capa, texto, 0, 54, NUCLEO, ANCHO_TEXTO, 3)
     return capa
+
+
+def cierre_vertical(portada):
+    """El final del clip: a quien llega desde un Reel o un Short, dónde está el episodio entero
+    (en Instagram el enlace del texto no se puede pulsar; el del perfil, sí)."""
+    lienzo = Image.new("RGBA", (1080, 1920), NOCHE)
+    lado = 460
+    lienzo.paste(portada.resize((lado, lado), Image.LANCZOS), ((1080 - lado) // 2, 260))
+    con_halo(lienzo, lambda capa: texto_centrado(capa, "Escucha el episodio completo", 790, 76, NUCLEO, ANCHO_TEXTO, 2))
+    y = texto_centrado(lienzo, "Busca «Cátodo» en tu app de pódcast", 1010, 50, GRIS, ANCHO_TEXTO, 2)
+    con_halo(lienzo, lambda capa: texto_centrado(capa, "catodo.es", y + 40, 92, CIAN, ANCHO_TEXTO, 1))
+    texto_centrado(lienzo, "Spotify · Apple Podcasts · YouTube · iVoox", y + 180, 38, GRIS, ANCHO_TEXTO, 1)
+    return lienzo
 
 
 def fotograma_horizontal(portada, titulo_capitulo, publicacion, fecha, titulo):
@@ -267,19 +296,35 @@ def hacer_clip(datos, mp3, portada, salida, tmp):
     cabecera, texto = datos["bloques"][n]
     inicio = capitulos[n]["startTime"]
     fin = fin_de_voz(capitulos, n, datos["duracion"], cabecera.lower().startswith("noticia"))
-    plan = plan_clip(texto, inicio, fin, silencios(mp3, inicio, fin))
-    duracion = plan[-1][2] + 0.6
+    plan = plan_clip(texto, inicio, fin, silencios(mp3, inicio, fin), CLIP_MAX_S - CIERRE_S)
+    voz = plan[-1][2] + 0.6
+    duracion = voz + CIERRE_S
     fondo_vertical(portada, capitulos[n]["title"], datos["publicacion"], datos["fecha"]).convert("RGB").save(tmp / "fondo.png")
-    entradas = ["-ss", f"{inicio:.3f}", "-t", f"{duracion:.3f}", "-i", str(mp3), "-loop", "1", "-i", str(tmp / "fondo.png")]
-    filtros = [f"[0:a]afade=t=in:d=0.2,afade=t=out:st={duracion - 0.6:.2f}:d=0.6,asplit[a][w]",
-               "[w]showwaves=s=960x200:mode=cline:rate=30:colors=0x22d3ee@0.85:scale=sqrt:draw=full,format=rgba[onda]",
-               "[1:v][onda]overlay=60:1330[v0]"]
+    cierre_vertical(portada).convert("RGB").save(tmp / "cierre.png")
+    entradas = ["-ss", f"{inicio:.3f}", "-t", f"{voz:.3f}", "-i", str(mp3), "-loop", "1", "-i", str(tmp / "fondo.png"),
+                "-loop", "1", "-i", str(tmp / "cierre.png")]
+    x0 = ZONA_SEGURA[0]
+    filtros = [f"[0:a]afade=t=in:d=0.2,afade=t=out:st={voz - 0.6:.2f}:d=0.6,"
+               "aresample=44100,aformat=channel_layouts=stereo,asplit[voz][w]",
+               f"[w]showwaves=s={ANCHO_TEXTO}x{ONDA_ALTO}:mode=cline:rate=30:colors=0x22d3ee@0.85:scale=sqrt:draw=full,"
+               "format=rgba[onda]",
+               f"[1:v][onda]overlay={x0}:{ONDA_Y}[v0]"]
     for i, (parte, a, b) in enumerate(plan):
         ruta = tmp / f"sub{i:03d}.png"
         subtitulo(parte).save(ruta)
         entradas += ["-loop", "1", "-i", str(ruta)]
-        filtros.append(f"[v{i}][{i + 2}:v]overlay=0:1560:enable='between(t,{a},{b})'[v{i + 1}]")
-    ffmpeg(*entradas, "-filter_complex", ";".join(filtros), "-map", f"[v{len(plan)}]", "-map", "[a]",
+        filtros.append(f"[v{i}][{i + 3}:v]overlay=0:{SUBTITULO_Y}:enable='between(t,{a},{b})'[v{i + 1}]")
+    filtros.append(f"[v{len(plan)}][2:v]overlay=0:0:enable='gte(t,{voz:.3f})'[video]")
+    # Bajo el cierre, el principio de la sintonía de salida, que se apaga; sin ella, silencio.
+    outro = RAIZ / "assets" / "sintonia_outro.wav"
+    if outro.exists():
+        entradas += ["-i", str(outro)]
+        filtros.append(f"[{len(plan) + 3}:a]atrim=0:{CIERRE_S},asetpts=PTS-STARTPTS,afade=t=in:d=0.3,"
+                       f"afade=t=out:st={CIERRE_S - 1.2}:d=1.2,aresample=44100,aformat=channel_layouts=stereo[fin]")
+    else:
+        filtros.append(f"anullsrc=r=44100:cl=stereo,atrim=0:{CIERRE_S}[fin]")
+    filtros.append("[voz][fin]concat=n=2:v=0:a=1[a]")
+    ffmpeg(*entradas, "-filter_complex", ";".join(filtros), "-map", "[video]", "-map", "[a]",
            "-t", f"{duracion:.3f}", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-map_chapters", "-1", "-dn",
            "-movflags", "+faststart", str(salida))

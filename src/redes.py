@@ -15,6 +15,8 @@ que tengan sus credenciales. Para cada episodio:
   - Instagram (Reel), Facebook (vídeo de la página) y Threads: el clip vertical de la
     primera noticia (src/difusion.py), que antes se sube a R2 para que Meta lo descargue.
     Instagram va hoy por Buffer (BUFFER_API_KEY): se le sube el clip y lo publica al momento.
+    Como en Instagram y en los Reels de Facebook no se puede pulsar el enlace del texto, el de la
+    página del episodio va en un comentario de la cuenta (en Instagram, el primero, por Buffer).
   - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short. El vídeo
     entero entra además en la lista del pódcast del canal (`redes.youtube_podcast`).
   - Telegram: un mensaje en el canal (`redes.telegram_canal`) con el titular, los titulares y
@@ -227,10 +229,15 @@ def texto_bluesky(datos):
 AVISO_IA_CORTO = "Guion y voz generados con IA y revisados por personas."
 
 
+# En los Reels solo se ve la primera línea del texto (el resto, tras «más»), y en Instagram no se
+# puede pulsar ningún enlace salvo el del perfil: por eso cómo escuchar el episodio entero va lo primero.
+LLAMADA_INSTAGRAM = "🎧 El episodio completo, en el enlace del perfil o buscando «Cátodo» en tu app de pódcast."
+
+
 def texto_instagram(datos):
-    pie = (f"🎧 El episodio completo, en catodo.es (enlace en el perfil), Spotify y Apple Podcasts.\n\n"
-           f"{AVISO_IA_CORTO}\n\n{almohadillas(etiquetas_meta(datos))}")
-    return con_lista(f"{datos['titulo']}\n\nHoy en Cátodo:", titulares(datos["capitulos"]), pie, 2200)
+    pie = f"{AVISO_IA_CORTO}\n\n{almohadillas(etiquetas_meta(datos))}"
+    return con_lista(f"{LLAMADA_INSTAGRAM}\n\n{datos['titulo']}\n\nHoy en Cátodo:", titulares(datos["capitulos"]),
+                     pie, 2200)
 
 
 def texto_facebook(datos):
@@ -407,7 +414,15 @@ def instagram_meta(datos, env, medios):
     publicado = pedir("POST", f"{GRAPH}/{usuario}/media_publish",
                       data={"creation_id": contenedor, "access_token": token})["id"]
     enlace = pedir("GET", f"{GRAPH}/{publicado}", params={"fields": "permalink", "access_token": token})
-    return {"id": publicado, "url": enlace.get("permalink")}
+    resultado = {"id": publicado, "url": enlace.get("permalink")}
+    # Como en Facebook: el enlace al episodio, en un comentario. Si falla, el Reel ya está publicado.
+    try:
+        resultado["comentario"] = pedir("POST", f"{GRAPH}/{publicado}/comments", data={
+            "message": texto_comentario(datos["fecha"]), "access_token": token})["id"]
+    except (ErrorRed, requests.RequestException, KeyError) as e:
+        resultado["comentario_error"] = str(e)
+        print(f"  Instagram: el Reel está publicado, pero no el comentario con el enlace ({e}).", file=sys.stderr)
+    return resultado
 
 
 def buffer(env, consulta, variables=None):
@@ -451,7 +466,8 @@ def subir_buffer(env, organizacion, clip):
 
 
 def instagram_buffer(datos, env, medios):
-    """El clip como Reel (también en el feed), publicado al momento por Buffer. Una vez creado el
+    """El clip como Reel (también en el feed), publicado al momento por Buffer, con el enlace al episodio
+    en el primer comentario (texto_comentario), que Buffer pone en cuanto sale el Reel. Una vez creado el
     post, Buffer lo publica: si tarda más de la cuenta, cuenta como hecho (pendiente) para que un
     reintento no lo duplique. Si Buffer da error al publicarlo, falla y el reintento lo repite."""
     organizacion, canal = canal_buffer(env)
@@ -461,7 +477,8 @@ def instagram_buffer(datos, env, medios):
         ... on MutationError { message } } }""", {"input": {
         "channelId": canal, "text": texto_instagram(datos), "schedulingType": "automatic", "mode": "shareNow",
         "assets": [{"video": {"id": asset}}],
-        "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}}})["createPost"]
+        "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True,
+                                   "firstComment": texto_comentario(datos["fecha"])}}}})["createPost"]
     if "post" not in hecho:
         raise ErrorRed(f"Buffer no crea el post: {hecho.get('message', hecho)}")
     post = hecho["post"]["id"]
@@ -504,8 +521,11 @@ def facebook(datos, env, medios):
     return resultado
 
 
-def texto_comentario_facebook(fecha):
-    return f"🎧 El episodio completo, con las fuentes de cada noticia: {url_pagina(fecha)}"
+def texto_comentario(fecha):
+    """El comentario de la cuenta bajo el Reel de Facebook e Instagram, con el enlace al episodio
+    (en Instagram no se puede pulsar, pero sí copiar)."""
+    return (f"🎧 El episodio completo, con las fuentes de cada noticia: {url_pagina(fecha)}\n\n"
+            "También en Spotify, Apple Podcasts, YouTube, iVoox y tu app de pódcast: busca «Cátodo».")
 
 
 def comentar_facebook(token_pagina, video, fecha, intentos=6, espera=20):
@@ -514,7 +534,7 @@ def comentar_facebook(token_pagina, video, fecha, intentos=6, espera=20):
     for intento in range(intentos):
         try:
             return pedir("POST", f"{GRAPH}/{video}/comments", data={
-                "message": texto_comentario_facebook(fecha), "access_token": token_pagina})["id"]
+                "message": texto_comentario(fecha), "access_token": token_pagina})["id"]
         except ErrorRed:
             if intento == intentos - 1:
                 raise
