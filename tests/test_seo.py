@@ -147,8 +147,24 @@ class DirectoriosSinAlta(unittest.TestCase):
                             {"nombre": "Otro", "url": "https://otro.example/cátodo"}]}
         nav = feed.insignias(cfg)
         self.assertNotIn("iVoox", nav)
-        self.assertIn('<a class="texto" href="https://otro.example/cátodo">Escúchalo en Otro</a>', nav)
+        self.assertIn('<a class="texto" href="https://otro.example/cátodo" target="_blank" rel="noopener">Escúchalo en Otro</a>', nav)
         self.assertEqual(feed.enlaces_externos(cfg), ["https://open.spotify.com/x", "https://otro.example/cátodo"])
+
+
+class InsigniasEnOtraPestana(unittest.TestCase):
+    def test_los_directorios_se_abren_aparte_y_el_feed_no(self):
+        cfg = {"escuchar": [{"nombre": "Spotify", "url": "https://open.spotify.com/show/x", "insignia": "/insignias/spotify.svg"},
+                            {"nombre": "iVoox", "url": "https://www.ivoox.com/x"},
+                            {"nombre": "Feed RSS", "url": "/feed.xml", "insignia": "/insignias/rss.svg"}]}
+        nav = feed.insignias(cfg)
+        self.assertIn('href="https://open.spotify.com/show/x" target="_blank" rel="noopener"><img', nav)
+        self.assertIn('href="https://www.ivoox.com/x" target="_blank" rel="noopener">Escúchalo en iVoox', nav)
+        self.assertIn('href="/feed.xml"><img', nav)
+
+    def test_las_insignias_de_la_configuracion_existen(self):
+        for p in feed.cargar_yaml("podcast.yaml")["escuchar"]:
+            if p.get("insignia"):
+                self.assertTrue((feed.RAIZ / "docs" / p["insignia"].lstrip("/")).exists(), p["insignia"])
 
 
 class Analitica(unittest.TestCase):

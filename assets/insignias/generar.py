@@ -9,6 +9,15 @@ suya se compone como era su insignia oficial: su icono (el oficial, del kit de p
 de newsroom.spotify.com, sin modificar) y el texto «Escúchalo en / Spotify». La del RSS
 lleva el icono de feed de siempre. Las tres miden 40 de alto, con el mismo marco, la
 misma posición del icono y los mismos tamaños de letra que la de Apple.
+
+Las demás de docs/insignias/ son las oficiales, sin tocar, y no salen de aquí:
+  - pocket-casts.svg: kit de prensa de Pocket Casts (blog.pocketcasts.com/press,
+    Badges/pocketcasts_medium_dark.svg). Solo la hay en inglés; sus normas no dejan
+    rehacer el logotipo, así que no se compone una en español.
+  - youtube.svg: «Watch on YouTube», negra (support.google.com/youtube/answer/13379217).
+    YouTube pide usar solo sus insignias, sin cambios, y no hay versión en español.
+  - amazon-music.png: «Escuchar en amazon music», la española en color carbón
+    (podcasters.amazon.com › Herramientas de promoción), reducida a 160 px de alto.
 """
 
 import base64

@@ -384,11 +384,13 @@ def insignias(cfg, ep=None, clase="insignias"):
         if ep and p["nombre"] == "Spotify" and ep.get("url_spotify"):
             url = ep["url_spotify"]
         texto = p.get("texto") or f"Escúchalo en {p['nombre']}"
+        # Los directorios se abren en otra pestaña, para no sacar a nadie de la web; el feed, en la misma.
+        fuera = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
         if p.get("insignia"):
-            enlaces.append(f'<a href="{html.escape(url)}"><img src="{html.escape(con_version(p["insignia"]))}" '
+            enlaces.append(f'<a href="{html.escape(url)}"{fuera}><img src="{html.escape(con_version(p["insignia"]))}" '
                            f'alt="{html.escape(texto)}"></a>')
         else:
-            enlaces.append(f'<a class="texto" href="{html.escape(url)}">{html.escape(texto)}</a>')
+            enlaces.append(f'<a class="texto" href="{html.escape(url)}"{fuera}>{html.escape(texto)}</a>')
     return f'<nav class="{clase}" aria-label="Dónde escucharlo">{"".join(enlaces)}</nav>'
 
 
