@@ -1,4 +1,4 @@
-"""Difusión en redes del episodio publicado: Bluesky, Instagram, Facebook, Threads y YouTube.
+"""Difusión en redes del episodio publicado: Bluesky, Instagram, Facebook, Threads, YouTube y Telegram.
 
 Uso:
     python src/redes.py --fecha AAAA-MM-DD [--simulacro] [--solo red,red]
@@ -17,9 +17,11 @@ que tengan sus credenciales. Para cada episodio:
     Instagram va hoy por Buffer (BUFFER_API_KEY): se le sube el clip y lo publica al momento.
   - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short. El vídeo
     entero entra además en la lista del pódcast del canal (`redes.youtube_podcast`).
+  - Telegram: un mensaje en el canal (`redes.telegram_canal`) con el titular, los titulares y
+    el enlace a la página del episodio, cuya vista previa grande (la portada) va encima.
 
-El sábado, el resumen de la semana (src/semana.py) sale en Bluesky, Threads y Facebook
-(REDES_SEMANA): el titular, los temas y el enlace a su página, con las mismas etiquetas.
+El sábado, el resumen de la semana (src/semana.py) sale en Bluesky, Threads, Facebook y
+Telegram (REDES_SEMANA): el titular, los temas y el enlace a su página, con las mismas etiquetas.
 
 Toda red lleva etiquetas, en la forma y el número que admita (ETIQUETAS_RED): las del día,
 sacadas de los temas de cada noticia, y si no hay, las fijas. Una red nueva entra en
@@ -33,7 +35,8 @@ ha fallado, termina con error: ops avisa y lo reintenta, y solo se repiten las q
 Las credenciales llegan por el entorno (en el Mac, de .env): BLUESKY_APP_PASSWORD (la
 cuenta, `redes.bluesky` de settings.yaml); META_TOKEN; THREADS_TOKEN (THREADS_USER_ID, opcional: si no, «me»);
 YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET y YOUTUBE_REFRESH_TOKEN; BUFFER_API_KEY (clave personal
-de publish.buffer.com › Settings › API, con permiso para subir archivos; caduca al año).
+de publish.buffer.com › Settings › API, con permiso para subir archivos; caduca al año);
+TELEGRAM_BOT_TOKEN (el del bot de @BotFather, administrador del canal con permiso para publicar).
 
 Facebook e Instagram van con un solo token, META_TOKEN: el de un usuario del sistema del
 porfolio empresarial «Cátodo» (business.facebook.com › Usuarios del sistema), que no caduca,
@@ -46,6 +49,7 @@ CATODO_ESTADO (en ops, el HOME del trabajo, que no se borra entre ejecuciones).
 
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -58,7 +62,7 @@ import requests
 
 from comun import EPISODIOS, RAIZ, cargar_env, cargar_yaml
 
-REDES = ["bluesky", "instagram", "facebook", "threads", "youtube"]
+REDES = ["bluesky", "instagram", "facebook", "threads", "youtube", "telegram"]
 CARPETA_R2 = "difusion"
 AJUSTES = cargar_yaml("settings.yaml").get("redes", {})
 GRAPH = f"https://graph.facebook.com/{AJUSTES.get('version_graph', 'v24.0')}"
@@ -67,6 +71,7 @@ THREADS = "https://graph.threads.net/v1.0"
 BLUESKY = "https://bsky.social/xrpc"
 BUFFER = "https://api.buffer.com"
 BUFFER_SUBIDAS = "https://uploads.buffer.com"
+TELEGRAM = "https://api.telegram.org"
 ESPERA_MAX_S = 600
 
 
@@ -195,6 +200,11 @@ def etiquetas_meta(datos):
     return etiquetas_dia(datos, 5 - len(ETIQUETAS_FIJAS)) + ETIQUETAS_FIJAS
 
 
+def etiquetas_telegram(datos):
+    """Como Facebook: 3 del día y las fijas, al final del texto (en Telegram se pueden pulsar)."""
+    return etiquetas_meta(datos)
+
+
 def etiquetas_threads(datos):
     tema = tema_threads(datos)
     return [tema] if tema else []
@@ -232,6 +242,19 @@ def texto_facebook(datos):
 def texto_threads(datos):
     pie = f"🎧 {url_pagina(datos['fecha'])}"
     return con_lista(datos["titulo"], titulares(datos["capitulos"]), pie, 500)
+
+
+# Un mensaje de Telegram admite 4096 caracteres una vez quitado el HTML: midiendo con él, sobra.
+MAX_TELEGRAM = 4096
+
+
+def texto_telegram(datos):
+    """En HTML de la Bot API (lo que viene del episodio va escapado). La portada no va en el texto:
+    es la vista previa del enlace, grande y encima (ver telegram)."""
+    cabecera = f"<b>{html.escape(datos['titulo'])}</b>\n\nEpisodio {datos['publicacion']['numero']} de Cátodo"
+    pie = (f'🎧 <a href="{url_pagina(datos["fecha"])}">Escúchalo entero, con las fuentes</a>\n\n'
+           f"{AVISO_IA_CORTO}\n\n{almohadillas(etiquetas_telegram(datos))}")
+    return con_lista(cabecera, [html.escape(t) for t in titulares(datos["capitulos"])], pie, MAX_TELEGRAM)
 
 
 def titulo_youtube(datos):
@@ -357,7 +380,8 @@ def esperar(comprobar, nombre, espera=10, limite=ESPERA_MAX_S):
         time.sleep(espera)
 
 
-def id_meta(env, variable, ajuste):
+def id_de(env, variable, ajuste):
+    """Un identificador que no es secreto (la página, la cuenta, el canal): del entorno o de settings.yaml."""
     valor = env.get(variable) or AJUSTES.get(ajuste)
     if not valor:
         raise ErrorRed(f"falta {variable} (o redes.{ajuste} en settings.yaml)")
@@ -372,7 +396,7 @@ def instagram(datos, env, medios):
 
 def instagram_meta(datos, env, medios):
     falta(env, "META_TOKEN")
-    token, usuario = env["META_TOKEN"], id_meta(env, "INSTAGRAM_USER_ID", "instagram_id")
+    token, usuario = env["META_TOKEN"], id_de(env, "INSTAGRAM_USER_ID", "instagram_id")
     contenedor = pedir("POST", f"{GRAPH}/{usuario}/media", data={
         "media_type": "REELS", "video_url": medios["url_clip"], "caption": texto_instagram(datos),
         "share_to_feed": "true", "access_token": token})["id"]
@@ -462,7 +486,7 @@ def instagram_buffer(datos, env, medios):
 
 def facebook(datos, env, medios):
     falta(env, "META_TOKEN")
-    pagina = id_meta(env, "META_PAGE_ID", "facebook_pagina")
+    pagina = id_de(env, "META_PAGE_ID", "facebook_pagina")
     # Con el token del usuario del sistema se pide el de la página, que es el que publica en ella.
     token = pedir("GET", f"{GRAPH}/{pagina}", params={
         "fields": "access_token", "access_token": env["META_TOKEN"]})["access_token"]
@@ -654,14 +678,41 @@ def youtube(datos, env, medios):
     return hecho
 
 
+def api_telegram(env, metodo, **datos):
+    """Una llamada a la Bot API. El token va en la URL: ningún error lo enseña."""
+    falta(env, "TELEGRAM_BOT_TOKEN")
+    token = env["TELEGRAM_BOT_TOKEN"]
+    try:
+        r = pedir("POST", f"{TELEGRAM}/bot{token}/{metodo}", json=datos)
+    except (ErrorRed, requests.RequestException) as e:
+        raise ErrorRed(f"Telegram {metodo}: {str(e).replace(token, '***')}") from None
+    if not r.get("ok"):
+        raise ErrorRed(f"Telegram {metodo}: {r.get('description', r)}")
+    return r["result"]
+
+
+def publicar_telegram(env, texto, url):
+    """Un mensaje en el canal (`redes.telegram_canal`, como @usuario, o TELEGRAM_CANAL) con la
+    vista previa de `url` grande y encima del texto: la portada de la página, como imagen del post."""
+    canal = id_de(env, "TELEGRAM_CANAL", "telegram_canal")
+    hecho = api_telegram(env, "sendMessage", chat_id=canal, text=texto, parse_mode="HTML", link_preview_options={
+        "url": url, "prefer_large_media": True, "show_above_text": True})
+    usuario = (hecho.get("chat") or {}).get("username") or canal.lstrip("@")
+    return {"id": hecho["message_id"], "url": f"https://t.me/{usuario}/{hecho['message_id']}"}
+
+
+def telegram(datos, env, medios):
+    return publicar_telegram(env, texto_telegram(datos), url_pagina(datos["fecha"]))
+
+
 # Las etiquetas que lleva cada red (ver el docstring del módulo). Una red que de verdad no
 # las admita va en SIN_ETIQUETAS con el motivo.
 ETIQUETAS_RED = {"bluesky": etiquetas_bluesky, "instagram": etiquetas_meta, "facebook": etiquetas_meta,
-                 "threads": etiquetas_threads, "youtube": etiquetas_youtube}
+                 "threads": etiquetas_threads, "youtube": etiquetas_youtube, "telegram": etiquetas_telegram}
 SIN_ETIQUETAS = {}
 
 PUBLICAR = {"bluesky": bluesky, "instagram": instagram, "facebook": facebook, "threads": threads,
-            "youtube": youtube}
+            "youtube": youtube, "telegram": telegram}
 CON_CLIP = {"instagram", "facebook", "threads", "youtube"}
 
 
@@ -755,7 +806,7 @@ def difundir(fecha, simulacro=False, solo=None, salida=None, esperar=0):
 # Las redes en las que sale el resumen del sábado: un texto con el enlace a la página. Instagram
 # no publica sin imagen ni vídeo (y el enlace no se puede pulsar) y la API de YouTube no publica
 # posts de comunidad: se quedan fuera hasta que haya una imagen del resumen.
-REDES_SEMANA = ["bluesky", "threads", "facebook"]
+REDES_SEMANA = ["bluesky", "threads", "facebook", "telegram"]
 
 
 def datos_semana(nombre):
@@ -801,6 +852,14 @@ def texto_facebook_semana(datos):
     pie = (f"👉 Cómo evolucionó cada historia, día a día: {datos['url']}\n\n"
            f"{AVISO_IA_SEMANA}\n\n{almohadillas(etiquetas_meta(datos))}")
     return con_lista(f"{CABECERA_SEMANA}\n\n{datos['titulo']}\n\n{datos['entradilla']}", datos["nombres"], pie, 5000)
+
+
+def texto_telegram_semana(datos):
+    pie = (f'👉 <a href="{datos["url"]}">Cómo evolucionó cada historia, día a día</a>\n\n'
+           f"{AVISO_IA_SEMANA}\n\n{almohadillas(etiquetas_telegram(datos))}")
+    cabecera = (f"{CABECERA_SEMANA}\n\n<b>{html.escape(datos['titulo'])}</b>\n\n"
+                f"{html.escape(datos['entradilla'])}")
+    return con_lista(cabecera, [html.escape(n) for n in datos["nombres"]], pie, MAX_TELEGRAM)
 
 
 def bluesky_semana(datos, env):
@@ -860,7 +919,7 @@ def threads_semana(datos, env):
 def facebook_semana(datos, env):
     """Una publicación de la página con el enlace (Facebook pone la vista previa de la página)."""
     falta(env, "META_TOKEN")
-    pagina = id_meta(env, "META_PAGE_ID", "facebook_pagina")
+    pagina = id_de(env, "META_PAGE_ID", "facebook_pagina")
     token = pedir("GET", f"{GRAPH}/{pagina}", params={
         "fields": "access_token", "access_token": env["META_TOKEN"]})["access_token"]
     hecho = pedir("POST", f"{GRAPH}/{pagina}/feed", data={
@@ -868,8 +927,14 @@ def facebook_semana(datos, env):
     return {"id": hecho["id"], "url": f"https://www.facebook.com/{hecho['id']}"}
 
 
-PUBLICAR_SEMANA = {"bluesky": bluesky_semana, "threads": threads_semana, "facebook": facebook_semana}
-TEXTOS_SEMANA = {"bluesky": texto_bluesky_semana, "threads": texto_threads_semana, "facebook": texto_facebook_semana}
+def telegram_semana(datos, env):
+    return publicar_telegram(env, texto_telegram_semana(datos), datos["url"])
+
+
+PUBLICAR_SEMANA = {"bluesky": bluesky_semana, "threads": threads_semana, "facebook": facebook_semana,
+                   "telegram": telegram_semana}
+TEXTOS_SEMANA = {"bluesky": texto_bluesky_semana, "threads": texto_threads_semana, "facebook": texto_facebook_semana,
+                 "telegram": texto_telegram_semana}
 
 
 def activas_semana(solo=None):
@@ -939,6 +1004,8 @@ def textos_de(red, datos, medios):
         return texto_facebook(datos)
     if red == "threads":
         return f"{texto_threads(datos)}\n\n-- Tema: {tema_threads(datos) or '(ninguno)'}"
+    if red == "telegram":
+        return f"{texto_telegram(datos)}\n\n-- Vista previa grande, encima: {url_pagina(datos['fecha'])}"
     return (f"{titulo_youtube(datos)}\n\n{descripcion_youtube(datos)}\n\n-- Short --\n{descripcion_short(datos, None)}"
             f"\n\n-- Etiquetas: {', '.join(etiquetas_youtube(datos))}")
 

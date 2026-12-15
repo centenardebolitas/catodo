@@ -174,7 +174,7 @@ class Etiquetas(unittest.TestCase):
                 self.assertTrue(etiquetas(CON_TEMAS))
 
     def test_sin_temas_las_fijas(self):
-        for red in ("bluesky", "instagram", "facebook", "youtube"):
+        for red in ("bluesky", "instagram", "facebook", "youtube", "telegram"):
             with self.subTest(red=red):
                 self.assertTrue(redes.ETIQUETAS_RED[red](DATOS))
 
@@ -190,7 +190,7 @@ class Etiquetas(unittest.TestCase):
         self.assertEqual(redes.etiquetas_dia(CON_TEMAS, 0), [])
 
     def test_las_etiquetas_salen_en_el_texto(self):
-        for red in ("bluesky", "instagram", "facebook"):  # Bluesky, con pocos titulares: caben todas
+        for red in ("bluesky", "instagram", "facebook", "telegram"):  # Bluesky, con pocos titulares: caben todas
             with self.subTest(red=red):
                 texto = redes.textos_de(red, CON_TEMAS, {})
                 for e in redes.ETIQUETAS_RED[red](CON_TEMAS):
@@ -200,6 +200,66 @@ class Etiquetas(unittest.TestCase):
         texto = redes.texto_facebook(CON_TEMAS)
         self.assertIn("#JensenHuang #Huawei #Tidal #tecnología #podcast", texto)
         self.assertLessEqual(len(texto), 5000)
+
+
+class Telegram(unittest.TestCase):
+    TOKEN = "123456:ABC-secreto"
+
+    def publicar(self, respuesta=None, datos=DATOS, env=None):
+        llamadas = []
+
+        def pedir(metodo, url, **kw):
+            llamadas.append((metodo, url, kw))
+            return respuesta or {"ok": True, "result": {"message_id": 42, "chat": {"username": "catodo_es"}}}
+
+        with mock.patch.object(redes, "pedir", side_effect=pedir), \
+                mock.patch.dict(redes.AJUSTES, {"telegram_canal": "@catodo_es"}):
+            hecho = redes.telegram(datos, env or {"TELEGRAM_BOT_TOKEN": self.TOKEN}, {})
+        return hecho, llamadas
+
+    def test_texto_en_html_con_enlace_aviso_y_etiquetas(self):
+        datos = {**CON_TEMAS, "titulo": "Chips <3 & IA"}
+        texto = redes.texto_telegram(datos)
+        self.assertTrue(texto.startswith("<b>Chips &lt;3 &amp; IA</b>\n\nEpisodio 2 de Cátodo"))
+        self.assertIn("• Tidal echa la música hecha solo con IA", texto)
+        self.assertNotIn("Apertura", texto)
+        self.assertIn('<a href="https://catodo.es/episodios/2026-11-25.html">', texto)
+        self.assertIn(redes.AVISO_IA_CORTO, texto)
+        self.assertTrue(texto.endswith("#JensenHuang #Huawei #Tidal #tecnología #podcast"))
+        self.assertLessEqual(len(texto), redes.MAX_TELEGRAM)
+
+    def test_publica_en_el_canal_con_la_vista_previa_grande_encima(self):
+        hecho, llamadas = self.publicar()
+        self.assertEqual(hecho, {"id": 42, "url": "https://t.me/catodo_es/42"})
+        metodo, url, kw = llamadas[0]
+        self.assertEqual((metodo, url), ("POST", f"https://api.telegram.org/bot{self.TOKEN}/sendMessage"))
+        self.assertEqual(kw["json"]["chat_id"], "@catodo_es")
+        self.assertEqual(kw["json"]["parse_mode"], "HTML")
+        self.assertEqual(kw["json"]["text"], redes.texto_telegram(DATOS))
+        self.assertEqual(kw["json"]["link_preview_options"], {
+            "url": "https://catodo.es/episodios/2026-11-25.html", "prefer_large_media": True, "show_above_text": True})
+
+    def test_los_errores_no_ensenan_el_token(self):
+        for fallo in (redes.ErrorRed(f"POST https://api.telegram.org/bot{self.TOKEN}/sendMessage: HTTP 400: Bad Request"),
+                      redes.requests.ConnectionError(f"https://api.telegram.org/bot{self.TOKEN}/sendMessage: caído")):
+            with self.subTest(fallo=type(fallo).__name__), \
+                    mock.patch.object(redes, "pedir", side_effect=fallo), \
+                    mock.patch.dict(redes.AJUSTES, {"telegram_canal": "@catodo_es"}):
+                with self.assertRaises(redes.ErrorRed) as error:
+                    redes.telegram(DATOS, {"TELEGRAM_BOT_TOKEN": self.TOKEN}, {})
+                self.assertNotIn(self.TOKEN, str(error.exception))
+                self.assertIn("bot***", str(error.exception))
+
+    def test_si_telegram_no_lo_acepta_falla_con_su_motivo(self):
+        with self.assertRaisesRegex(redes.ErrorRed, "chat not found"):
+            self.publicar({"ok": False, "description": "Bad Request: chat not found"})
+
+    def test_sin_token_o_sin_canal_falla_con_un_error_de_red(self):
+        with self.assertRaisesRegex(redes.ErrorRed, "TELEGRAM_BOT_TOKEN"):
+            self.publicar(env={"OTRA": "x"})
+        with mock.patch.dict(redes.AJUSTES, {"telegram_canal": ""}), \
+                self.assertRaisesRegex(redes.ErrorRed, "telegram_canal"):
+            redes.telegram(DATOS, {"TELEGRAM_BOT_TOKEN": self.TOKEN}, {})
 
 
 class Difundir(unittest.TestCase):
