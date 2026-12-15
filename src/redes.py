@@ -13,6 +13,7 @@ que tengan sus credenciales. Para cada episodio:
   - Bluesky: un mensaje con el titular y una tarjeta con el enlace a la página del episodio.
   - Instagram (Reel), Facebook (vídeo de la página) y Threads: el clip vertical de la
     primera noticia (src/difusion.py), que antes se sube a R2 para que Meta lo descargue.
+    Instagram va hoy por Buffer (BUFFER_API_KEY): se le sube el clip y lo publica al momento.
   - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short. El vídeo
     entero entra además en la lista del pódcast del canal (`redes.youtube_podcast`).
 
@@ -27,7 +28,8 @@ ha fallado, termina con error: ops avisa y lo reintenta, y solo se repiten las q
 
 Las credenciales llegan por el entorno (en el Mac, de .env): BLUESKY_APP_PASSWORD (la
 cuenta, `redes.bluesky` de settings.yaml); META_TOKEN; THREADS_TOKEN (THREADS_USER_ID, opcional: si no, «me»);
-YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET y YOUTUBE_REFRESH_TOKEN.
+YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET y YOUTUBE_REFRESH_TOKEN; BUFFER_API_KEY (clave personal
+de publish.buffer.com › Settings › API, con permiso para subir archivos; caduca al año).
 
 Facebook e Instagram van con un solo token, META_TOKEN: el de un usuario del sistema del
 porfolio empresarial «Cátodo» (business.facebook.com › Usuarios del sistema), que no caduca,
@@ -59,6 +61,8 @@ GRAPH = f"https://graph.facebook.com/{AJUSTES.get('version_graph', 'v24.0')}"
 GRAPH_VIDEO = f"https://graph-video.facebook.com/{AJUSTES.get('version_graph', 'v24.0')}"
 THREADS = "https://graph.threads.net/v1.0"
 BLUESKY = "https://bsky.social/xrpc"
+BUFFER = "https://api.buffer.com"
+BUFFER_SUBIDAS = "https://uploads.buffer.com"
 ESPERA_MAX_S = 600
 
 
@@ -357,6 +361,12 @@ def id_meta(env, variable, ajuste):
 
 
 def instagram(datos, env, medios):
+    """Con BUFFER_API_KEY, a través de Buffer (la vía de hoy: Meta no deja asignar la cuenta al
+    porfolio); si no, directo con la Graph API y META_TOKEN."""
+    return instagram_buffer(datos, env, medios) if env.get("BUFFER_API_KEY") else instagram_meta(datos, env, medios)
+
+
+def instagram_meta(datos, env, medios):
     falta(env, "META_TOKEN")
     token, usuario = env["META_TOKEN"], id_meta(env, "INSTAGRAM_USER_ID", "instagram_id")
     contenedor = pedir("POST", f"{GRAPH}/{usuario}/media", data={
@@ -370,6 +380,80 @@ def instagram(datos, env, medios):
                       data={"creation_id": contenedor, "access_token": token})["id"]
     enlace = pedir("GET", f"{GRAPH}/{publicado}", params={"fields": "permalink", "access_token": token})
     return {"id": publicado, "url": enlace.get("permalink")}
+
+
+def buffer(env, consulta, variables=None):
+    """Una consulta a la API GraphQL de Buffer. Los errores de GraphQL llegan con HTTP 200."""
+    r = pedir("POST", BUFFER, json={"query": consulta, "variables": variables or {}},
+              headers={"Authorization": f"Bearer {env['BUFFER_API_KEY']}"})
+    if r.get("errors"):
+        raise ErrorRed(f"Buffer: {'; '.join(e.get('message', '?') for e in r['errors'])}")
+    return r["data"]
+
+
+def canal_buffer(env):
+    """(organización, canal) de Instagram en Buffer: el de `redes.buffer_instagram` o, si no
+    está, el único canal de Instagram conectado de la cuenta."""
+    orgs = buffer(env, "{ account { organizations { id } } }")["account"]["organizations"]
+    for org in orgs:
+        canales = buffer(env, """query($org: OrganizationId!) { channels(input: {organizationId: $org}) {
+            id name service type isDisconnected isLocked } }""", {"org": org["id"]})["channels"]
+        for c in canales:
+            if c["service"] == "instagram" and AJUSTES.get("buffer_instagram") in (None, c["id"], c["name"]):
+                if c["isDisconnected"] or c["isLocked"]:
+                    raise ErrorRed(f"Buffer: el canal de Instagram {c['name']} está desconectado o bloqueado")
+                return org["id"], c["id"]
+    raise ErrorRed("Buffer: no hay ningún canal de Instagram conectado")
+
+
+def subir_buffer(env, organizacion, clip):
+    """Sube el clip a Buffer (tus, de una vez: el clip pesa unos pocos MB) y devuelve el asset."""
+    import base64
+    b64 = lambda s: base64.b64encode(s.encode()).decode()
+    r = requests.post(f"{BUFFER_SUBIDAS}/uploads", data=clip.read_bytes(), timeout=300, headers={
+        "Authorization": f"Bearer {env['BUFFER_API_KEY']}", "Tus-Resumable": "1.0.0",
+        "Content-Type": "application/offset+octet-stream", "Upload-Length": str(clip.stat().st_size),
+        "Upload-Metadata": f"filename {b64(clip.name)},organizationId {b64(organizacion)}"})
+    if r.status_code >= 400:
+        raise ErrorRed(f"Buffer: la subida del clip da HTTP {r.status_code}: {r.text[:300]}")
+    asset = r.json()
+    if asset.get("status") != "ready":
+        raise ErrorRed(f"Buffer: el clip ha quedado {asset.get('status')} al subirlo")
+    return asset["id"]
+
+
+def instagram_buffer(datos, env, medios):
+    """El clip como Reel (también en el feed), publicado al momento por Buffer. Una vez creado el
+    post, Buffer lo publica: si tarda más de la cuenta, cuenta como hecho (pendiente) para que un
+    reintento no lo duplique. Si Buffer da error al publicarlo, falla y el reintento lo repite."""
+    organizacion, canal = canal_buffer(env)
+    asset = subir_buffer(env, organizacion, Path(medios["clip"]))
+    hecho = buffer(env, """mutation($input: CreatePostInput!) { createPost(input: $input) {
+        ... on PostActionSuccess { post { id status externalLink } }
+        ... on MutationError { message } } }""", {"input": {
+        "channelId": canal, "text": texto_instagram(datos), "schedulingType": "automatic", "mode": "shareNow",
+        "assets": [{"video": {"id": asset}}],
+        "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}}})["createPost"]
+    if "post" not in hecho:
+        raise ErrorRed(f"Buffer no crea el post: {hecho.get('message', hecho)}")
+    post = hecho["post"]["id"]
+    resultado = {"id": post, "via": "buffer"}
+
+    def comprobar():
+        p = buffer(env, """query($id: PostId!) { post(input: {id: $id}) {
+            status externalLink error { message } } }""", {"id": post})["post"]
+        resultado["url"] = p.get("externalLink")
+        estado = {"sent": "PUBLISHED", "error": "ERROR"}.get(p["status"], p["status"])
+        return estado, (p.get("error") or {}).get("message")
+    try:
+        esperar(comprobar, "Instagram (Buffer)", espera=15)
+    except ErrorProcesado:
+        raise
+    except (ErrorRed, requests.RequestException, KeyError, TypeError) as e:
+        print(f"  Instagram: Buffer aún no lo ha publicado ({e}); lo dejo como hecho para no duplicarlo.",
+              file=sys.stderr)
+        resultado["pendiente"] = True
+    return resultado
 
 
 def facebook(datos, env, medios):

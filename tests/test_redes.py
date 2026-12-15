@@ -402,6 +402,100 @@ class Meta(unittest.TestCase):
                 redes.instagram(DATOS, {"META_TOKEN": "suat"}, {"url_clip": "x"})
 
 
+CANALES = [{"id": "b1", "name": "catodo.bsky", "service": "bluesky", "type": "profile",
+            "isDisconnected": False, "isLocked": False},
+           {"id": "ig1", "name": "catodo.es", "service": "instagram", "type": "business",
+            "isDisconnected": False, "isLocked": False}]
+
+
+class InstagramPorBuffer(unittest.TestCase):
+    ENV = {"BUFFER_API_KEY": "clave", "META_TOKEN": "suat"}
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.clip = Path(self.dir.name) / "clip.mp4"
+        self.clip.write_bytes(b"video")
+        self.addCleanup(self.dir.cleanup)
+
+    def con(self, estados, canales=CANALES, crear=None, subida=None):
+        """Llama a redes.instagram con Buffer simulado; devuelve (resultado, peticiones GraphQL)."""
+        llamadas, estados = [], list(estados)
+
+        def pedir(metodo, url, **kw):
+            self.assertEqual(url, redes.BUFFER)
+            self.assertEqual(kw["headers"]["Authorization"], "Bearer clave")
+            consulta, variables = kw["json"]["query"], kw["json"]["variables"]
+            llamadas.append((consulta, variables))
+            if "organizations" in consulta:
+                return {"data": {"account": {"organizations": [{"id": "org1"}]}}}
+            if "channels" in consulta:
+                return {"data": {"channels": canales}}
+            if "createPost" in consulta:
+                return {"data": {"createPost": crear or {"post": {"id": "p1", "status": "sending", "externalLink": None}}}}
+            return {"data": {"post": estados.pop(0)}}
+
+        respuesta = mock.Mock(status_code=201, **{"json.return_value": subida or {"id": "a1", "status": "ready"}})
+        with mock.patch.object(redes, "pedir", side_effect=pedir), mock.patch.object(redes.time, "sleep"), \
+                mock.patch.object(redes, "AJUSTES", {}), \
+                mock.patch.object(redes.requests, "post", return_value=respuesta) as subir:
+            resultado = redes.instagram(DATOS, self.ENV, {"clip": self.clip, "url_clip": "x"})
+        self.subida = subir.call_args
+        return resultado, llamadas
+
+    def test_sube_el_clip_y_publica_el_reel_al_momento(self):
+        resultado, llamadas = self.con([{"status": "sent", "externalLink": "https://instagram.com/reel/X", "error": None}])
+        self.assertEqual(resultado, {"id": "p1", "via": "buffer", "url": "https://instagram.com/reel/X"})
+        self.assertEqual(self.subida.args[0], "https://uploads.buffer.com/uploads")
+        self.assertIn("organizationId b3JnMQ==", self.subida.kwargs["headers"]["Upload-Metadata"])
+        post = next(v["input"] for c, v in llamadas if "createPost" in c)
+        self.assertEqual(post["channelId"], "ig1")
+        self.assertEqual((post["mode"], post["schedulingType"]), ("shareNow", "automatic"))
+        self.assertEqual(post["assets"], [{"video": {"id": "a1"}}])
+        self.assertEqual(post["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True})
+        self.assertEqual(post["text"], redes.texto_instagram(DATOS))
+
+    def test_sin_clave_de_buffer_va_por_meta(self):
+        with mock.patch.object(redes, "instagram_meta", return_value={"id": "m"}) as meta, \
+                mock.patch.object(redes, "instagram_buffer") as por_buffer:
+            redes.instagram(DATOS, {"META_TOKEN": "suat"}, {})
+        meta.assert_called_once()
+        por_buffer.assert_not_called()
+
+    def test_si_buffer_no_lo_publica_falla_con_su_motivo(self):
+        with self.assertRaisesRegex(redes.ErrorProcesado, "aspect ratio"):
+            self.con([{"status": "sending", "externalLink": None, "error": None},
+                      {"status": "error", "externalLink": None, "error": {"message": "Bad aspect ratio"}}])
+
+    def test_si_tarda_queda_como_hecho_para_no_duplicarlo(self):
+        with mock.patch.object(redes, "ESPERA_MAX_S", 0), \
+                mock.patch.object(redes, "esperar", side_effect=redes.ErrorRed("sigue procesándose")):
+            resultado, _ = self.con([])
+        self.assertTrue(resultado["pendiente"])
+        self.assertEqual(resultado["id"], "p1")
+
+    def test_si_buffer_rechaza_el_post_falla(self):
+        with self.assertRaisesRegex(redes.ErrorRed, "aspect"):
+            self.con([], crear={"message": "Invalid aspect"})
+
+    def test_sin_canal_de_instagram_falla(self):
+        with self.assertRaisesRegex(redes.ErrorRed, "ningún canal"):
+            self.con([], canales=CANALES[:1])
+
+    def test_canal_desconectado_falla(self):
+        caido = [{**CANALES[1], "isDisconnected": True}]
+        with self.assertRaisesRegex(redes.ErrorRed, "desconectado"):
+            self.con([], canales=caido)
+
+    def test_subida_que_no_queda_lista_falla(self):
+        with self.assertRaisesRegex(redes.ErrorRed, "processing"):
+            self.con([], subida={"id": "a1", "status": "processing"})
+
+    def test_errores_de_graphql(self):
+        with mock.patch.object(redes, "pedir", return_value={"errors": [{"message": "Unauthorized"}]}):
+            with self.assertRaisesRegex(redes.ErrorRed, "Unauthorized"):
+                redes.buffer(self.ENV, "{ account { id } }")
+
+
 class PodcastDeYoutube(unittest.TestCase):
     def publicar(self, ajustes, respuesta=None, error=None):
         post = mock.Mock(return_value=respuesta, side_effect=error)
@@ -473,6 +567,10 @@ class AvisoDeOps(unittest.TestCase):
             "url": "https://www.threads.com/@catodo.es/post/x", "sin_video": True,
             "video_error": "Threads (contenedor c1): el vídeo no se ha podido procesar (ERROR: UNKNOWN)"}})
         self.assertIn("- Threads: https://www.threads.com/@catodo.es/post/x (con la portada en vez del vídeo:", nota)
+
+    def test_responder_difundir_cuenta_si_instagram_sigue_en_buffer(self):
+        _, nota = self.responder("difundir", return_value={"instagram": {"id": "p1", "via": "buffer", "pendiente": True}})
+        self.assertIn("- Instagram: publicado (lo publica Buffer, pero aún no había salido", nota)
 
     def test_responder_difundir_cuenta_si_youtube_no_entro_en_el_podcast(self):
         _, nota = self.responder("difundir", return_value={"youtube": {
