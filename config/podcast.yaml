@@ -50,6 +50,10 @@ escuchar:
     url: https://pca.st/e2i03bzb               # alta del 14 de diciembre de 2026 (pocketcasts.com/submit)
   # Más directorios: sin insignia salen como botón de texto («Escúchalo en iVoox»); sin url,
   # no salen (hueco preparado hasta tener el alta). El orden de la lista es el de la web.
+  - nombre: YouTube
+    url: https://www.youtube.com/playlist?list=PLSf5MR0tq5DI   # el pódcast del canal (15 de diciembre de 2026), solo episodios completos
+  - nombre: Amazon Music
+    url:                                      # alta del 15 de diciembre de 2026; la URL llega por correo a hola@catodo.es
   - nombre: iVoox
     url:                                      # la del programa en ivoox.com, cuando esté dado de alta
   - nombre: Feed RSS
