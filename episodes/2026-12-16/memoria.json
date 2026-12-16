@@ -1,0 +1,206 @@
+{
+  "fecha": "2026-12-16",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Tesla, a un paso de activar su conducción asistida en la UE",
+      "resumen": "Los países de la UE votaron a favor del sistema de conducción asistida de Tesla, a propuesta de Países Bajos. Falta que la Comisión adopte y publique la decisión, previsiblemente en enero, y en España llegaría como pronto entonces. Se explicó que es de nivel dos y supervisado: el responsable es el conductor. En Europa se llamará Tesla Assisted Driving porque Alemania pidió cambiar el nombre. Lleva un límite del diez por ciento sobre la velocidad (frente al cincuenta en EEUU) y más vigilancia del conductor, y no habrá modo Mad Max. Según Electrek, solo funciona en coches con HW4 y por suscripción, en torno a noventa y nueve euros al mes según la prensa italiana. La acción subió. Hubo críticas del Consejo Europeo de Seguridad en el Transporte por la falta de transparencia y porque no se han publicado las pruebas ni los datos de intervención. Opinión: es un paso real, pero lejos del robotaxi.",
+      "asuntos_abiertos": [
+        "Publicación de la decisión de la Comisión y fecha real de activación en España",
+        "Si la DGT o las aseguradoras se pronuncian",
+        "Precio definitivo de la suscripción en España",
+        "Si se publican las pruebas del regulador neerlandés o los datos de intervención de Tesla"
+      ],
+      "temas": [
+        "Tesla",
+        "Tesla Assisted Driving",
+        "FSD",
+        "Comisión Europea",
+        "RDW (regulador neerlandés)",
+        "Elon Musk"
+      ]
+    },
+    {
+      "titulo": "Nvidia frena sus envíos a China y su acción toca fondo",
+      "resumen": "Según Reuters, recogido por TechCrunch, Tom's Hardware y Xataka, Nvidia dejó de enviar a China chips de gama modesta permitidos por las normas de EEUU y anuló los primeros envíos del servidor RTX Pro 5500, por el que ByteDance, Alibaba y Tencent habían hecho grandes pedidos. Nvidia no ha dado explicaciones. La acción cerró en su nivel más bajo en año y medio y borró la subida que trajo la vuelta de Huang. Se recordó que Raimondo acusa a Lutnick de haber permitido supuestamente la venta de H200 a China, que él lo niega y que comparece el jueves en el Senado. Según Politico, Huang faltó a última hora a la cena de Trump con el G20, y Nvidia no lo comentó. Huang no tiene cargos. Opinión: puede ser prudencia o un gesto para Washington, y Huawei puede aprovechar el hueco.",
+      "asuntos_abiertos": [
+        "Comparecencia de Lutnick ante el comité de Banca del Senado (jueves)",
+        "Si Nvidia confirma la pausa y cuánto dura",
+        "Qué pasa con los pedidos de ByteDance, Alibaba y Tencent",
+        "Evolución de la acción de Nvidia"
+      ],
+      "temas": [
+        "Nvidia",
+        "Jensen Huang",
+        "Howard Lutnick",
+        "Gina Raimondo",
+        "controles de exportación de chips",
+        "RTX Pro 5500"
+      ]
+    },
+    {
+      "titulo": "Quién paga la fiebre de la IA: Oracle y la memoria reciclada de los móviles",
+      "resumen": "Oracle presentó resultados: crece con fuerza gracias a la nube, la acción subió y la empresa dice que la demanda no se frena. Pero, según The Next Web, invirtió unos treinta mil millones de dólares en un trimestre, mucho más de lo que ingresó, y dice tener financiada su expansión hasta 2030. Parte va al campus de Abilene para OpenAI. Según The Register, su cartera de pedidos bajó unos veintiséis mil millones, en parte por las restricciones de Comercio al uso a distancia de chips avanzados. Oracle no ha dicho qué contratos quitó y asegura haberlos recolocado. Según Counterpoint, en 2027 unos cincuenta millones de móviles llevarán memoria reciclada, sobre todo de gama de entrada, con calidad irregular y sin que el comprador lo sepa. Se recordó que OpenAI gasta más de lo que ingresa.",
+      "asuntos_abiertos": [
+        "Si Oracle sostiene su gasto y su deuda",
+        "Qué contratos quitó Oracle (posible acuerdo con Tencent, según el FT)",
+        "Si los fabricantes avisarán de la memoria reciclada en los móviles",
+        "Dependencia de Oracle respecto a OpenAI"
+      ],
+      "temas": [
+        "Oracle",
+        "OpenAI",
+        "Abilene",
+        "Counterpoint",
+        "memoria reciclada en móviles",
+        "restricciones al acceso remoto a chips"
+      ]
+    },
+    {
+      "titulo": "NemesIIS se convierte en un gusano",
+      "resumen": "Según The Register, ESET encontró un gusano que aprovecha NemesIIS para buscar e infectar por su cuenta servidores IIS sin parchear y luego descarga más malware. ESET no detalla cuál, aunque en otros ataques con este fallo se han visto mineros y ransomware. ESET ha visto decenas de copias y cree que la campaña es más amplia. Aparte, según empresas de seguridad citadas por WWWhatsnew, los atacantes de los organismos de EEUU podrían haber entrado en más de trescientas organizaciones. Entre los objetivos del gusano hay varios países europeos, pero no consta ninguna víctima en España. No hay atribución oficial y no está claro el papel de la IA. Consejo: parchear, regenerar las claves de máquina de ASP.NET, invalidar sesiones y buscar intrusiones.",
+      "asuntos_abiertos": [
+        "Víctimas en España o Europa",
+        "Qué carga descarga el gusano",
+        "Atribución oficial de los ataques",
+        "Papel real de la IA en los ataques a organismos de EEUU"
+      ],
+      "temas": [
+        "NemesIIS",
+        "Microsoft IIS",
+        "ESET",
+        "ARTEX",
+        "ASP.NET"
+      ]
+    },
+    {
+      "titulo": "Ciberataque a Nuek, la filial de pagos de Indra",
+      "resumen": "Nuek (antes Minsait Payments), la empresa de pagos de Indra que emite y procesa tarjetas y da servicio a clientes como Getnet, del Santander, sufrió un incidente en algunos servidores. Cortó el servicio por precaución y afectó a varios clientes. Según Xataka y Vozpópuli, restableció una parte y esperaba recuperarlo todo ese día. Dice no haber detectado accesos no autorizados ni robo de datos, pero la investigación sigue. No se sabe la autoría, el tipo de ataque ni si hubo rescate. Se recordó el ataque a Redsys del Cyber Monday (unas quinientas mil tarjetas, según Vozpópuli), sin relación conocida. Consejo: desconfiar de SMS y correos que aprovechen el ruido.",
+      "asuntos_abiertos": [
+        "Autoría y tipo de ataque",
+        "Si se confirma o no el robo de datos",
+        "Si hubo petición de rescate",
+        "Impacto en los clientes de Getnet"
+      ],
+      "temas": [
+        "Nuek",
+        "Indra",
+        "Minsait",
+        "Getnet",
+        "Redsys"
+      ]
+    },
+    {
+      "titulo": "Gemini maneja el Mac gratis, pero no en Europa",
+      "resumen": "Un día después de Skydive, Google hizo gratuita la función con la que Gemini maneja el Mac en una pantalla virtual, con permisos por aplicación, y en EEUU la conectó con Mail, Mensajes y Calendario. Solo en EEUU, India, Japón y Corea del Sur, y en inglés: Europa se queda fuera, según The Next Web. Son tres agentes en dos días que no llegan del todo a Europa, junto con Skydive para Pro y Gemini Agent. Xataka usó Skydive desde España con una VPN y facturación estadounidense, que no es la vía oficial. Preguntas: lo gratis se paga con datos o dependencia; no se sabe si la ausencia en Europa es prudencia ante el RGPD y la DMA o presión. Riesgo de instrucciones escondidas.",
+      "asuntos_abiertos": [
+        "Si llega a Europa y cuándo",
+        "Si Google o OpenAI explican por qué excluyen a Europa",
+        "Problemas de seguridad con instrucciones escondidas en agentes"
+      ],
+      "temas": [
+        "Google Gemini",
+        "Skydive",
+        "OpenAI",
+        "Gemini Agent",
+        "Ley de Mercados Digitales"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Huang y su testimonio ante el Congreso",
+      "candidata": 4,
+      "motivo": "Todas las fuentes clave (NYT, Bloomberg, CNBC, Gizmodo) son ilegibles. Además, son detalles íntimos sobre una persona con nombre y apellidos, y la noticia de fondo, una posible contradicción bajo juramento, no está confirmada. Solo entraría mañana, junto a la comparecencia de Lutnick, si un medio legible lo recoge y se cuenta solo lo relevante (posibles discrepancias en el testimonio, que Trump dice haber hablado del caso con Xi), sin detalles íntimos.",
+      "resumen": "Según el NYT, Huang reconoció en una audiencia a puerta cerrada más relaciones con extranjeras de las que había admitido, lo que plantea dudas sobre posibles contradicciones bajo juramento. Trump dice que habló del caso con Xi.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.businessinsider.es/economia/jensen-huang-ausente-cena-trump-g20-lideres-tecnologicos_7073568_0.html",
+        "https://www.nytimes.com/2026/12/15/us/politics/nvidia-chief-affairs-testimony.html?unlocked_article_code=1.YVE.zptu.GzFT1d2WHdjK&amp;smid=url-share",
+        "https://www.cnbc.com/2026/12/16/trump-xi-nvidia-huang.html",
+        "https://gizmodo.com/jensen-huangs-reported-affair-tally-does-not-technically-budge-despite-new-infidelity-report-2000853180",
+        "http://twitter.com/home?status=Jensen+Huang+Admitted+Sex+With+More+Foreign+Women%2C+Prompting+Concerns%3A+https%3A%2F%2Fyro.slashdot.org%2Fstory%2F26%2F12%2F16%2F0049247%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter"
+      ]
+    },
+    {
+      "titulo": "iOS 27.3: nueva app Salud con edad biológica y Siri AI en más idiomas",
+      "candidata": 6,
+      "motivo": "Ayer ya se contaron los parches, los límites de Siri AI y el aplazamiento de las funciones de escucha. Merece hueco solo si alguna fuente confirma que el español está entre los cuatro idiomas nuevos de Siri AI: es un asunto abierto desde el 14 de diciembre.",
+      "anunciar": false,
+      "enlaces": [
+        "https://computerhoy.20minutos.es/moviles/ya-esta-disponible-ios-27-3-tu-iphone-esta-punto-cambiar-para-siempre-estas-son-todas-las-novedades_7073507_0.html",
+        "https://9to5mac.com/2026/12/15/heres-what-it-looks-like-to-take-the-brutally-honest-health-age-test-in-ios-27-3/",
+        "https://www.fayerwayer.com/moviles/2026/12/15/ios-273-ya-esta-disponible-siri-con-ia-en-cuatro-idiomas-nuevos-salud-redisenada-y-dos-funciones-que-apple-retraso/",
+        "https://9to5mac.com/2026/12/15/ios-27-3-gives-siri-ai-these-30-new-app-actions-as-revealed-by-apple/",
+        "https://9to5mac.com/2026/12/15/ios-27-3-adds-all-new-apple-health-app-details-here/"
+      ],
+      "resumen": "La actualización trae una app Salud rediseñada con «edad biológica», desbloqueo facial para el iPhone Duo y nuevas acciones de Siri AI. Apple retrasa dos funciones de escucha."
+    },
+    {
+      "titulo": "Windows 11 exigirá UEFI desde la 27H2",
+      "candidata": 15,
+      "motivo": "Se propone usarla como dato de cierre. Si no, puede entrar como noticia breve y práctica otro día.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.muycomputer.com/2026/12/15/el-firmware-uefi-sera-obligatorio-para-ejecutar-las-nuevas-versiones-de-windows-11-en-2027/",
+        "https://computerhoy.20minutos.es/software/adios-las-bios-heredadas-windows-microsoft-confirma-que-firmware-uefi-sera-obligatorio-desde-2027_7073516_0.html",
+        "https://www.tomshardware.com/software/windows/microsoft-removes-1980s-era-legacy-bios-support-in-windows-11-27h2-moving-to-uefi-only-to-support-modern-boot-protections"
+      ],
+      "resumen": "Microsoft quitará el arranque con BIOS heredada en las próximas versiones de Windows 11, empezando por la 27H2."
+    },
+    {
+      "titulo": "Lyria 4, el modelo de música de Google",
+      "candidata": 5,
+      "motivo": "Anuncio de producto con fuentes legibles suficientes, pero hoy no hay hueco. Podría entrar en una pieza sobre la IA y la música o la creatividad, junto a la polémica de Epic.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.muycomputer.com/2026/12/15/lyria-4-quiere-que-dejes-de-generar-canciones-y-empieces-a-componerlas/",
+        "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
+        "https://thenextweb.com/news/google-lyria-4-flow-music-song-editing-synthid",
+        "https://www.androidauthority.com/google-lyria-4-released-flow-music-3746731/",
+        "https://hipertextual.com/inteligencia-artificial/lyria-4-nueva-ia-musical-google/"
+      ],
+      "resumen": "El nuevo modelo de DeepMind ofrece más control creativo: permite editar partes de una canción, remezclar y convertir una muestra de audio en un tema completo."
+    },
+    {
+      "titulo": "Epic dice que la IA haría un GTA VI en meses",
+      "candidata": 17,
+      "motivo": "Polémica entretenida que enlaza con los premios de GTA VI (11 de diciembre), pero es una declaración más que una noticia. Puede acompañar a Lyria 4 en un día flojo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://computerhoy.20minutos.es/tecnologia/mike-dailly-programador-uno-los-creadores-gta-ia-no-es-inteligente-nunca-se-le-ocurrira-nada-verdaderamente-innovador_7073525_0.html",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/epic-games-coo-blasted-after-claiming-ai-could-build-a-gta-vi-scale-game-in-a-few-months-says-he-plans-to-hone-the-fun-of-award-winning-game-using-ai-agents-and-hardware",
+        "https://www.muycomputer.com/2026/12/15/gta-vi-y-la-arrogancia-de-quienes-creen-que-crear-es-automatizar/"
+      ],
+      "resumen": "El COO de Epic, Daniel Vogel, recibe críticas por decir que la IA podría crear un juego como GTA VI en pocos meses; uno de los creadores de GTA le responde."
+    },
+    {
+      "titulo": "Claude permite crear widgets para el móvil",
+      "candidata": 13,
+      "motivo": "Producto menor de Anthropic. Si entra, habría que dar el aviso, porque no se ha dado en los episodios recientes de la memoria. Solo un día con hueco.",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+        "https://hipertextual.com/inteligencia-artificial/claude-crea-widgets-iphone-android-ia/",
+        "https://www.muycomputer.com/2026/12/15/claude-lleva-el-vibe-coding-a-la-pantalla-de-inicio-de-tu-movil/"
+      ],
+      "resumen": "Anthropic deja que los usuarios de iOS y Android describan con lenguaje natural un widget para la pantalla de inicio y Claude lo crea."
+    },
+    {
+      "titulo": "Cloudflare firma 8.600 millones con un laboratorio de IA sin nombre",
+      "motivo": "Sigue pendiente desde ayer. Podría acompañar a una próxima pieza sobre infraestructura para agentes; hoy Oracle ya cubre el ángulo de las cuentas de la IA.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Apple recurre la multa de la UE por el caso Spotify",
+      "motivo": "Pendiente desde el día 10. Sigue sin URL en la memoria; hay que recuperar los enlaces de MacRumors, 9to5Mac y Engadget.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-16T05:25",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

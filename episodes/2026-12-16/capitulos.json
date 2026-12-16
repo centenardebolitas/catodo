@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 25.02,
+      "title": "Tesla, casi aprobado en Europa"
+    },
+    {
+      "startTime": 163.02,
+      "title": "Nvidia frena en China"
+    },
+    {
+      "startTime": 262.5,
+      "title": "Quién paga la fiebre de la IA"
+    },
+    {
+      "startTime": 365.38,
+      "title": "NemesIIS ya es un gusano"
+    },
+    {
+      "startTime": 443.7,
+      "title": "Ciberataque a Nuek, de Indra"
+    },
+    {
+      "startTime": 525.82,
+      "title": "Gemini maneja el Mac gratis, pero no aquí"
+    },
+    {
+      "startTime": 604.62,
+      "title": "Cierre"
+    }
+  ]
+}

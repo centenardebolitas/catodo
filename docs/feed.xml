@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Tue, 15 Dec 2026 05:24:04 +0100</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 05:25:14 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -22,6 +22,43 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Tesla roza el permiso europeo, Nvidia cae en bolsa y un gusano que va solo</title>
+      <link>https://catodo.es/episodios/2026-12-16.html</link>
+      <guid isPermaLink="false">catodo-2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 05:25:14 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:25 Tesla, casi aprobado en Europa<br>2:43 Nvidia frena en China<br>4:22 Quién paga la fiebre de la IA<br>6:05 NemesIIS ya es un gusano<br>7:23 Ciberataque a Nuek, de Indra<br>8:45 Gemini maneja el Mac gratis, pero no aquí<br>10:04 Cierre</p>
+<h4>Tesla, a un paso de activar su conducción asistida en la UE</h4>
+<p>Los Veintisiete respaldan el sistema supervisado de Tesla, que en Europa se llamará Tesla Assisted Driving; falta que la Comisión publique la decisión, previsiblemente en enero, y el conductor sigue siendo el responsable.<br><a href="https://www.elconfidencial.com/tecnologia/2026-12-15/ue-autoriza-conduccion-asistida-tesla-1tps_4484895/">El Confidencial</a> · <a href="https://techcrunch.com/2026/12/15/tesla-gets-green-light-to-sell-its-assisted-driving-software-across-the-eu/">TechCrunch</a> · <a href="https://www.engadget.com/2346897/tesla-wins-preliminary-approval-to-deploy-assisted-driving-in-the-eu/">Engadget</a> · <a href="https://www.elespanol.com/omicrono/tecnologia/20261215/oficial-union-europea-aprueba-llegada-conduccion-sin-conductor-tesla-continente/1003744495147_0.html">El Español</a> · <a href="https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/">Electrek</a> · <a href="https://www.businessinsider.es/mercados/tesla-sube-bolsa-tras-recibir-luz-verde-europa-su-sistema-conduccion-asistida_7073747_0.html">Business Insider</a> · <a href="https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo">BBC</a> · <a href="https://www.cnbc.com/2026/12/15/tesla-eu-assisted-driving.html">CNBC</a></p>
+<h4>Nvidia frena sus envíos a China y su acción toca fondo</h4>
+<p>Según Reuters, Nvidia ha dejado de enviar a China chips que sí podía vender y ha anulado los primeros envíos de un servidor nuevo, mientras su acción cae a mínimos en año y medio a las puertas de la comparecencia de Lutnick en el Senado.<br><a href="https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business">Tom's Hardware</a> · <a href="https://www.xataka.com/robotica-e-ia/nvidia-cierra-grifo-chips-ia-a-china-incluso-cumplen-normas-exportacion-eeuu">Xataka</a> · <a href="https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/">TechCrunch</a> · <a href="https://www.businessinsider.es/big-tech/nvidia-borra-rally-por-retorno-jensen-huang-vuelve-cerrar-minimos-desde-mayo-2025_7073565_0.html">Business Insider</a> · <a href="https://www.businessinsider.es/economia/jensen-huang-ausente-cena-trump-g20-lideres-tecnologicos_7073568_0.html">Business Insider</a> · <a href="https://thenextweb.com/news/jensen-huang-pulls-out-trump-g20-dinner">The Next Web</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-15/nvidia-s-stock-swings-wildly-as-huang-scrutiny-lingers-over-firm">Bloomberg</a></p>
+<h4>Quién paga la fiebre de la IA: Oracle y la memoria reciclada de los móviles</h4>
+<p>Oracle crece gracias a la nube, pero gasta mucho más de lo que ingresa y su cartera de pedidos se resiente por las restricciones a los chips; mientras, la escasez de memoria llevará componentes reciclados a unos cincuenta millones de móviles en 2027.<br><a href="https://thenextweb.com/news/oracle-results-q2-cash-30-8bn-capex-abilene-microsoft-gpus">The Next Web</a> · <a href="https://www.theregister.com/ai-and-ml/2026/12/15/oracle-ai-cloud-backlog-takes-a-hit-from-us-chip-restrictions/5316690">The Register</a> · <a href="https://www.businessinsider.es/big-tech/oracle-ahuyenta-los-fantasmas-ia-con-un-relato-optimista-no-vemos-ninguna-desaceleracion-demanda-reves_7073551_0.html">Business Insider</a> · <a href="https://counterpointresearch.com/en/insights/refurbished-memory-to-power-over-50-million-smartphones-in-2027">Counterpoint</a> · <a href="https://www.androidauthority.com/new-phones-second-hand-recycled-ram-2027-3746647/">Android Authority</a> · <a href="https://hipertextual.com/mobile/mas-moviles-usaran-ram-de-segunda-mano-en-2027/">Hipertextual</a> · <a href="https://www.zdnet.com/tech/more-refurbished-ram-phones-2027/">ZDNet</a></p>
+<h4>NemesIIS se convierte en un gusano</h4>
+<p>ESET ha encontrado un gusano que busca e infecta por su cuenta servidores IIS sin parchear; quien gestione servidores debe parchear, cambiar las claves de máquina de ASP.NET y buscar intrusiones.<br><a href="https://www.theregister.com/security/2026/12/15/nemesiis-worm-comes-alive-hunts-and-infects-unpatched-microsoft-iis-servers/5316807">The Register</a> · <a href="https://wwwhatsnew.com/2026/12/15/nemesiis-microsoft-iis-hackers-ia-artex-nasa-organismos-eeuu/">WWWhatsnew</a> · <a href="https://computerhoy.20minutos.es/ciberseguridad/un-fallo-seguridad-esta-poniendo-jaque-miles-servidores-amenaza-windows-sigue-creciendo_7073520_0.html">Computer Hoy</a></p>
+<h4>Ciberataque a Nuek, la filial de pagos de Indra</h4>
+<p>Nuek cortó su servicio por precaución tras un incidente en sus servidores; dice no haber detectado robo de datos, y aún no se sabe quién está detrás.<br><a href="https://www.xataka.com/seguridad/indra-ha-tenido-que-desconectar-su-plataforma-pagos-ciberataque-ha-puesto-jaque-a-nuek">Xataka</a> · <a href="https://www.businessinsider.es/neobancos/ciberataque-indra-su-filial-pagos-nuek-sufre-incidencias-sus-servicios_7073694_0.html">Business Insider</a> · <a href="https://www.vozpopuli.com/economia/empresas/la-filial-de-pagos-de-indra-corta-el-servicio-a-varios-clientes-por-un-ciberataque.html">Vozpópuli</a></p>
+<h4>Gemini maneja el Mac gratis, pero no en Europa</h4>
+<p>Google hace gratuito el control del ordenador de Gemini en el Mac y lo conecta con las apps de Apple, solo en cuatro países y en inglés.<br><a href="https://thenextweb.com/news/google-gemini-mac-computer-use-free-four-countries">The Next Web</a> · <a href="https://9to5google.com/2026/12/15/gemini-mac-messages-mail/">9to5Google</a> · <a href="https://www.macrumors.com/2026/12/15/gemini-mac-computer-use-free/">MacRumors</a> · <a href="https://www.androidauthority.com/gemini-desktop-updates-mac-windows-3746881/">Android Authority</a> · <a href="https://www.engadget.com/2347493/google-gemini-computer-use-mac-app-free-users/">Engadget</a> · <a href="https://www.xataka.com/robotica-e-ia/como-activar-chatgpt-skydive-espana-requisitos-pasos-para-controlar-mac-solo-voz">Xataka</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free">The Verge</a></p>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2026-12-16-0c993c9c.mp3" length="8049410" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2026-12-16-6dec899c.jpg"/>
+      <podcast:chapters url="https://catodo.es/episodios/2026-12-16-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Apertura"/>
+        <psc:chapter start="00:00:25.020" title="Tesla, casi aprobado en Europa"/>
+        <psc:chapter start="00:02:43.020" title="Nvidia frena en China"/>
+        <psc:chapter start="00:04:22.500" title="Quién paga la fiebre de la IA"/>
+        <psc:chapter start="00:06:05.380" title="NemesIIS ya es un gusano"/>
+        <psc:chapter start="00:07:23.700" title="Ciberataque a Nuek, de Indra"/>
+        <psc:chapter start="00:08:45.820" title="Gemini maneja el Mac gratis, pero no aquí"/>
+        <psc:chapter start="00:10:04.620" title="Cierre"/>
+      </psc:chapters>
+      <itunes:duration>00:11:11</itunes:duration>
+      <itunes:episode>17</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>NemesIIS llega a la NASA, ChatGPT maneja tu Mac y Google regala su agente</title>
       <link>https://catodo.es/episodios/2026-12-15.html</link>
