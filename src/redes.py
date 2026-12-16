@@ -16,7 +16,8 @@ que tengan sus credenciales. Para cada episodio:
     primera noticia (src/difusion.py), que antes se sube a R2 para que Meta lo descargue.
     Instagram va hoy por Buffer (BUFFER_API_KEY): se le sube el clip y lo publica al momento.
     Como en Instagram y en los Reels de Facebook no se puede pulsar el enlace del texto, el de la
-    página del episodio va en un comentario de la cuenta (en Instagram, el primero, por Buffer).
+    página del episodio va en un comentario de la cuenta (en Instagram, solo por la Graph API: el
+    primer comentario de Buffer es de pago, y el plan de Cátodo es el gratuito).
   - YouTube: el episodio entero en vídeo, con sus capítulos, y el clip como Short. El vídeo
     entero entra además en la lista del pódcast del canal (`redes.youtube_podcast`).
   - Telegram: un mensaje en el canal (`redes.telegram_canal`) con el titular, los titulares y
@@ -466,8 +467,9 @@ def subir_buffer(env, organizacion, clip):
 
 
 def instagram_buffer(datos, env, medios):
-    """El clip como Reel (también en el feed), publicado al momento por Buffer, con el enlace al episodio
-    en el primer comentario (texto_comentario), que Buffer pone en cuanto sale el Reel. Una vez creado el
+    """El clip como Reel (también en el feed), publicado al momento por Buffer. Sin el comentario con el
+    enlace al episodio: el primer comentario (firstComment) es de pago y Buffer rechaza el post entero en el
+    plan gratuito; el texto ya empieza por cómo escuchar el episodio (LLAMADA_INSTAGRAM). Una vez creado el
     post, Buffer lo publica: si tarda más de la cuenta, cuenta como hecho (pendiente) para que un
     reintento no lo duplique. Si Buffer da error al publicarlo, falla y el reintento lo repite."""
     organizacion, canal = canal_buffer(env)
@@ -477,8 +479,7 @@ def instagram_buffer(datos, env, medios):
         ... on MutationError { message } } }""", {"input": {
         "channelId": canal, "text": texto_instagram(datos), "schedulingType": "automatic", "mode": "shareNow",
         "assets": [{"video": {"id": asset}}],
-        "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True,
-                                   "firstComment": texto_comentario(datos["fecha"])}}}})["createPost"]
+        "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}}})["createPost"]
     if "post" not in hecho:
         raise ErrorRed(f"Buffer no crea el post: {hecho.get('message', hecho)}")
     post = hecho["post"]["id"]
