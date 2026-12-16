@@ -527,9 +527,8 @@ class InstagramPorBuffer(unittest.TestCase):
         self.assertEqual(post["channelId"], "ig1")
         self.assertEqual((post["mode"], post["schedulingType"]), ("shareNow", "automatic"))
         self.assertEqual(post["assets"], [{"video": {"id": "a1"}}])
-        self.assertEqual(post["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True,
-                                                         "firstComment": redes.texto_comentario(DATOS["fecha"])})
-        self.assertIn("https://catodo.es/episodios/2026-11-25.html", post["metadata"]["instagram"]["firstComment"])
+        # Sin firstComment: en el plan gratuito de Buffer es de pago y rechaza el post entero.
+        self.assertEqual(post["metadata"]["instagram"], {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True})
         self.assertEqual(post["text"], redes.texto_instagram(DATOS))
 
     def test_sin_clave_de_buffer_va_por_meta(self):
