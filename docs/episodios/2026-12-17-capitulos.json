@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 31.5,
+      "title": "Google y el interruptor de la IA en los colegios"
+    },
+    {
+      "startTime": 136.98,
+      "title": "Redsys, qué hace tu banco con tu tarjeta"
+    },
+    {
+      "startTime": 222.62,
+      "title": "Cuatro estados contra las grandes de la IA"
+    },
+    {
+      "startTime": 382.42,
+      "title": "Gemini Titanium y el ataque a Justicia"
+    },
+    {
+      "startTime": 471.22,
+      "title": "La IA que adivina tu PIN"
+    },
+    {
+      "startTime": 546.02,
+      "title": "Lutnick llega al Senado"
+    },
+    {
+      "startTime": 634.42,
+      "title": "Cierre"
+    }
+  ]
+}
