@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 23.7,
+      "title": "Bruselas multa a TikTok por su diseño adictivo"
+    },
+    {
+      "startTime": 152.9,
+      "title": "Hacienda y los nombres sacados con el NIF"
+    },
+    {
+      "startTime": 234.26,
+      "title": "Lutnick ante el Senado"
+    },
+    {
+      "startTime": 355.7,
+      "title": "Mistral 5, modelos abiertos europeos"
+    },
+    {
+      "startTime": 435.22,
+      "title": "La demanda contra xAI por Grok"
+    },
+    {
+      "startTime": 515.66,
+      "title": "El PIN que adivinaba GPT-6.3 Astra"
+    },
+    {
+      "startTime": 594.38,
+      "title": "Cierre"
+    }
+  ]
+}

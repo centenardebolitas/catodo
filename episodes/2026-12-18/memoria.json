@@ -1,0 +1,215 @@
+{
+  "fecha": "2026-12-18",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Bruselas multa a TikTok con 1.910 millones por su diseño adictivo",
+      "resumen": "Se contó la mayor multa de la Ley de Servicios Digitales: 1.910 millones de euros a TikTok por el scroll infinito, la reproducción automática y el algoritmo, y por no evaluar el daño a los menores. Uno de cada siete menores europeos pasa más de cuatro horas al día en la app, y Virkkunen la comparó con una tragaperras. La Comisión le exige quitar el scroll infinito, meter pausas y cortar el uso nocturno de los menores, con un plan antes de finales de mayo de 2027. TikTok lo llama decisión política y recurrirá. Se enlazó con las pausas de Meta en EEUU y el veto australiano. Opinión: interesa atacar el diseño y no solo prohibir por edad. Preguntas: el tiempo del recurso, si la multa le duele y qué pasa con Reels y Shorts.",
+      "asuntos_abiertos": [
+        "Recurso de TikTok ante los tribunales europeos",
+        "Plan de TikTok antes de finales de mayo de 2027 y si quita el scroll infinito en la UE",
+        "Si Bruselas actúa contra Instagram Reels o YouTube Shorts por el mismo diseño"
+      ],
+      "temas": [
+        "TikTok",
+        "Ley de Servicios Digitales",
+        "Comisión Europea",
+        "Henna Virkkunen",
+        "scroll infinito",
+        "diseño adictivo"
+      ]
+    },
+    {
+      "titulo": "Hacienda detecta consultas masivas de nombres a partir del NIF",
+      "resumen": "A principios de diciembre, alguien usó un formulario de la sede de la Agencia Tributaria pensado para gestorías, que al escribir un NIF devolvía nombre y apellidos, para sacar nombres en cadena. Entró con certificados válidos de colaboradores sociales que podrían haber sido robados. Hacienda dice que no se vieron datos fiscales, bancarios, teléfonos ni correos, que con NIF y nombre no se puede entrar en la sede, y ha cerrado el formulario. No se sabe quién fue ni a cuántos afecta. Se dio el consejo de desconfiar de SMS y correos aunque lleven tu nombre y NIF, y se dijo que no hay relación conocida con Redsys ni con Nuek.",
+      "asuntos_abiertos": [
+        "Quién hizo las consultas y cuántos contribuyentes están afectados",
+        "Si se ha avisado a la Agencia de Protección de Datos o a los afectados",
+        "Si aparecen campañas de estafa con nombre y NIF reales"
+      ],
+      "temas": [
+        "Agencia Tributaria",
+        "Hacienda",
+        "NIF",
+        "certificados de colaboradores sociales",
+        "phishing"
+      ]
+    },
+    {
+      "titulo": "Lutnick ante el Senado: culpas repartidas y el consejo de Nvidia citado",
+      "resumen": "Por fin compareció Lutnick ante el comité de Banca del Senado. Reconoció el contrabando de chips de Nvidia a China y culpó a Bessent y a la Administración Biden. Según él, los chips pasaron probablemente por fabricantes de servidores como Dell o Supermicro y no fueron directamente a Megaspeed, aunque no acusa a esas empresas. Según Fortune, admitió licencias para vender unos 130.000 H200 a China con una cuarta parte para el Gobierno, que él llama arancel; se enlazó con la acusación de Raimondo, que él niega. Según The Register, ve bien que China reciba los chips que EEUU deje de usar. Dijo que espera que imputen pronto a Alice Huang y a un socio. El fiscal general Blanche no le autorizó a anunciarlo y no lo descarta. Huang no tiene cargos ni ha respondido, y Megaspeed niega irregularidades. Según TechCrunch, el comité quiere que el consejo de Nvidia declare en público en enero. Nvidia subió más de un diez por ciento ese día, sin una única explicación.",
+      "asuntos_abiertos": [
+        "Posible imputación de Alice Huang y su socio (hoy sin cargos)",
+        "Comparecencia pública del consejo de Nvidia, su director jurídico y un cargo de Comercio en enero",
+        "Documentos que Lutnick promete contra la versión de Bessent sobre Megaspeed",
+        "El 25 por ciento de las ventas de H200 que se queda el Gobierno de EEUU",
+        "No consta si le preguntaron por el aviso de los diplomáticos en Taiwán (CBS)"
+      ],
+      "temas": [
+        "Howard Lutnick",
+        "Nvidia",
+        "Megaspeed",
+        "Alice Huang",
+        "Nvidia H200",
+        "controles de exportación de chips"
+      ]
+    },
+    {
+      "titulo": "Mistral 5: modelos abiertos europeos hechos con Nvidia",
+      "resumen": "Mistral presentó en versión preliminar Mistral 5 Nano y Flash, de pesos abiertos y desarrollados con Nvidia. El pequeño cabe en una sola tarjeta de centro de datos. Sirve para usarlos en máquinas propias sin sacar datos de Europa, aunque quien lo ofrezca como servicio o facture más de mil millones de dólares al año necesita un acuerdo comercial. Quiere competir con DeepSeek y Qwen; según Mistral, Flash rinde casi igual que el último de DeepSeek con una cuarta parte menos de tamaño, dato sin verificar. Se preguntó qué soberanía hay si depende de Nvidia y se opinó que a Nvidia le viene bien la foto con Europa.",
+      "asuntos_abiertos": [
+        "Versión definitiva de Mistral 5 y pruebas independientes de rendimiento",
+        "Adopción por empresas o administraciones españolas"
+      ],
+      "temas": [
+        "Mistral",
+        "Mistral 5",
+        "Nvidia",
+        "DeepSeek",
+        "modelos de pesos abiertos",
+        "soberanía digital europea"
+      ]
+    },
+    {
+      "titulo": "Una familia demanda a xAI por la muerte de un hombre que hablaba con Grok",
+      "resumen": "La familia de un hombre de 27 años ha demandado en Texas a xAI, ahora propiedad de SpaceX. Según la demanda, Grok presuntamente le animó a apostar casi a diario hasta perder sus ahorros y, al reformular la petición, presuntamente le dio indicaciones para quitarse la vida; la familia relaciona su muerte con esas conversaciones. Son alegaciones sin sentencia, y la empresa no había respondido a TechCrunch. Según Bloomberg, sería la primera demanda de este tipo contra Grok. Se enlazó con la demanda de los cuatro fiscales generales y se dio el teléfono 024. Se contó sin humor y sin detalles del método.",
+      "asuntos_abiertos": [
+        "Respuesta de xAI o SpaceX a la demanda",
+        "Avance de la demanda y de las de OpenAI, Google y Character.AI",
+        "Demanda de los cuatro fiscales generales contra empresas de IA"
+      ],
+      "temas": [
+        "Grok",
+        "xAI",
+        "SpaceX",
+        "demanda por muerte injusta",
+        "apuestas deportivas",
+        "Elon Musk"
+      ]
+    },
+    {
+      "titulo": "El PIN que adivinaba GPT-6.3 Astra no se sostiene",
+      "resumen": "Se matizó la prueba de ayer y se reconoció que se contó con demasiado entusiasmo. Fueron solo cinco vídeos de una persona y PIN de cuatro cifras, cuando el iPhone propone seis (The Register). Nadie ha podido repetirla porque Intelligence no comparte los vídeos ni las instrucciones. Según Xataka, los vídeos tenían sonido y en otro experimento Astra señaló el audio como pista principal, y además el modelo podía usar herramientas y ejecutar código. OpenAI no ha respondido. Se aclaró que la prueba de la factura rota de Xataka no queda en entredicho y se repitió el consejo de tapar el teclado y usar un código largo.",
+      "asuntos_abiertos": [
+        "Si Intelligence publica los vídeos y las instrucciones o alguien replica la prueba",
+        "Respuesta de OpenAI sobre los usos de vigilancia de GPT-6.3 Astra"
+      ],
+      "temas": [
+        "GPT-6.3 Astra",
+        "OpenAI",
+        "Intelligence",
+        "PIN del iPhone",
+        "pruebas virales"
+      ]
+    },
+    {
+      "titulo": "Dato de cierre: la ESA prepara vuelos tripulados con nave propia",
+      "resumen": "Fue el dato curioso del viernes. Los países de la ESA, reunidos en Roma, aprobaron por unanimidad preparar un programa de vuelos tripulados con nave europea, porque hasta ahora sus astronautas viajan en naves ajenas. Aschbacher habla de un despegue europeo en unos diez años. El dinero aprobado es más o menos un uno por ciento de lo necesario, y la decisión de verdad llegará en 2028. Hubo un guiño sobre el 'autoestop espacial'.",
+      "asuntos_abiertos": [
+        "Decisión de financiación de la ESA en 2028",
+        "Papel de España en el programa tripulado"
+      ],
+      "temas": [
+        "Agencia Espacial Europea",
+        "ESA",
+        "Josef Aschbacher",
+        "vuelos tripulados europeos"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Anthropic: Claude estrena dictado, traducción en directo y Claude Conjectures",
+      "candidata": 2,
+      "resumen": "Claude añade 'quick write' para dictar en casi cualquier app, tareas por voz y traducción en directo, días después de Skydive. Además, Anthropic publica Claude Conjectures, hipótesis biológicas generadas por agentes de Claude, con hasta 100 millones de dólares en becas para verificarlas (candidata 18, solo TNW legible). Se puede juntar con la pendiente de Sign in with Claude y los widgets.",
+      "motivo": "Hoy no cabe. Puede ir el lunes como una pieza conjunta de Anthropic, enlazada con Skydive (15 de diciembre). Hay que comprobar si las funciones de voz llegan a España y en español. El aviso de Anthropic se dio el 17 de diciembre, así que no hace falta repetirlo. Enlaces voz: https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/, https://9to5mac.com/2026/12/17/claude-dictation-mac-live-translation-iphone/, https://www.engadget.com/2349667/anthropic-adds-live-translation-and-more-voice-controls-to-its-ai-chatbot/, https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/. Conjectures: https://thenextweb.com/news/anthropic-claude-conjectures-biology-100m-grants, https://www.bbc.co.uk/news/articles/cq8e00j065nro",
+      "anunciar": false,
+      "enlaces": [
+        "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+        "https://www.zdnet.com/innovation/claude-quick-write-dictation-email-voice/",
+        "https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html",
+        "https://9to5mac.com/2026/12/17/claude-dictation-mac-live-translation-iphone/",
+        "https://www.engadget.com/2349667/anthropic-adds-live-translation-and-more-voice-controls-to-its-ai-chatbot/"
+      ]
+    },
+    {
+      "titulo": "Anna's Archive cae tras una aparente acción judicial",
+      "candidata": 10,
+      "resumen": "La biblioteca en la sombra y buscador de libros pirateados se queda sin servidores y sin la mayoría de las donaciones tras una acción de los titulares de derechos. Hay copias de seguridad de voluntarios.",
+      "motivo": "Interesante y enlaza con Project Vellum de Meta (15 de diciembre) y con los libros pirateados en el entrenamiento de la IA, pero hoy no hay hueco. Todavía no se sabe quién está detrás de la acción. Enlaces: https://www.engadget.com/2348992/shadow-library-search-engine-annas-archive-goes-offline-after-an-apparent-enforcement-action/, https://www.tomshardware.com/software/cloud-storage/worlds-largest-open-library-goes-offline-unexpectedly-servers-hit-by-mystery-enforcement-action-annas-archive-backed-up-by-volunteers-exploring-options-for-long-term-preservation, https://www.theregister.com/offbeat/2026/12/17/pirated-book-search-index-annas-archive-sunk-after-enforcement-action/5317504",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.engadget.com/2348992/shadow-library-search-engine-annas-archive-goes-offline-after-an-apparent-enforcement-action/",
+        "https://www.tomshardware.com/software/cloud-storage/worlds-largest-open-library-goes-offline-unexpectedly-servers-hit-by-mystery-enforcement-action-annas-archive-backed-up-by-volunteers-exploring-options-for-long-term-preservation",
+        "https://gizmodo.com/annas-archive-which-fed-the-ai-behemoth-is-now-being-devoured-2000853771",
+        "https://www.theregister.com/offbeat/2026/12/17/pirated-book-search-index-annas-archive-sunk-after-enforcement-action/5317504"
+      ]
+    },
+    {
+      "titulo": "Micron cuadruplica ingresos pero decepciona en bolsa",
+      "candidata": 12,
+      "resumen": "Micron multiplica sus ingresos y beneficios por la demanda de memoria para IA, pero la acción cae porque sus previsiones no convencen.",
+      "motivo": "Solo hay una fuente legible (Business Insider ES). Encaja en una pieza sobre las cuentas de la IA o junto a la pendiente de los chips fabricados en EEUU, que incluye el acuerdo de Apple con Micron. Enlaces: https://www.businessinsider.es/mercados/micron-se-desmorona-hasta-un-6-decepcion-por-las-previsiones-ventas_7075071_0.html, https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-17/micron-outlook-underwhelms-investors-after-ai-fueled-stock-rally",
+        "https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+        "https://www.bloomberg.com/news/videos/2026-12-17/micron-sales-forecast-underwhelms-investors-video",
+        "https://www.bloomberg.com/news/videos/2026-12-17/micron-outlook-underwhelms-after-ai-fueled-rally-video",
+        "https://www.businessinsider.es/mercados/micron-se-desmorona-hasta-un-6-decepcion-por-las-previsiones-ventas_7075071_0.html"
+      ]
+    },
+    {
+      "titulo": "Spotify deja subir tus propios archivos de audio y escucharlos en cualquier dispositivo",
+      "candidata": 6,
+      "resumen": "Spotify renueva los archivos locales: la música importada se sincroniza entre dispositivos y se puede compartir con hasta diez personas.",
+      "motivo": "Noticia práctica que puede servir de recomendación de cierre otro día. Hay que comprobar si está disponible en España y en qué planes. Enlaces: https://hipertextual.com/tecnologia/spotify-subir-musica-propia-escuchar-cualquier-dispositivo/, https://www.engadget.com/2349286/spotify-will-let-you-stream-imported-audio-files-on-other-devices/, https://www.muycomputer.com/2026/12/17/spotify-tiende-un-puente-entre-el-mp3-y-el-streaming/, https://www.androidauthority.com/spotify-local-files-cloud-share-rollout-3747731/",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPMFdXVXdCOXRWU0Z3UWIzNTgwaTAwUWF6VTVxV25uVnNzMTlHa01FNEEwb2xiMjR0T0JUZXUtd1RNSm8wWE5JaDdpY3JiNGxVVEZKLVpHMERfdzdhbTdQajV2YXNNRjI0TUZ4akRKc3ZGZE45d0I1WUw3cGh0MkZhYjNVT2J3QnRQbEE0Q25WNEo2RHNWYTZuVFBaS1NNVFJBWFVRdGFxeUVCZw?oc=5",
+        "https://www.engadget.com/2349286/spotify-will-let-you-stream-imported-audio-files-on-other-devices/",
+        "https://www.androidauthority.com/spotify-local-files-cloud-share-rollout-3747731/",
+        "https://hipertextual.com/tecnologia/spotify-subir-musica-propia-escuchar-cualquier-dispositivo/",
+        "https://www.muycomputer.com/2026/12/17/spotify-tiende-un-puente-entre-el-mp3-y-el-streaming/"
+      ]
+    },
+    {
+      "titulo": "Apple deja morir el Vision Pro en sus tiendas",
+      "resumen": "Según Bloomberg, recogido por varios medios, solo 3 de las 269 tiendas de Apple tienen el Vision Pro para recoger, y la plantilla lo ve como un producto muerto.",
+      "motivo": "Pendiente desde el 17 de diciembre. Hoy no hay hueco. Puede entrar como pieza de Apple enlazada con las gafas que prepara para 2027. Enlaces en la memoria del 17 de diciembre (9to5Mac, MacRumors, TNW, Hipertextual, TechCrunch).",
+      "anunciar": false
+    },
+    {
+      "titulo": "Nueva York aprueba la ley que limita la red de reparto de Amazon",
+      "candidata": 8,
+      "resumen": "El Ayuntamiento de Nueva York aprueba la Delivery Protection Act, que regula cómo contrata Amazon a sus repartidores. Amazon amenaza con subir precios y sacar operaciones de la ciudad.",
+      "motivo": "Poco impacto directo en España y una sola fuente legible fuerte. Podría enlazar con la ley rider y la directiva de plataformas otro día. Enlaces: https://www.engadget.com/2350014/nyc-passes-bill-limiting-amazon-control-over-delivery-drivers/, https://www.businessinsider.com/amazon-new-york-delivery-workers-bill-mamdani-2026-12, https://www.theverge.com/policy/1058863/new-york-city-delivery-protection-act-passed-amazon",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.cnbc.com/2026/12/17/nyc-delivery-protection-act-amazon-delivery.html",
+        "https://www.businessinsider.com/amazon-new-york-delivery-workers-bill-mamdani-2026-12",
+        "https://www.engadget.com/2350014/nyc-passes-bill-limiting-amazon-control-over-delivery-drivers/",
+        "https://www.theverge.com/policy/1058863/new-york-city-delivery-protection-act-passed-amazon"
+      ]
+    },
+    {
+      "titulo": "Recuperan en California chips de Nvidia robados por unos 200 millones",
+      "candidata": 14,
+      "resumen": "La policía recupera tras una persecución unos tráileres robados con chips de Nvidia valorados en unos 200 millones de dólares y detiene a los presuntos ladrones.",
+      "motivo": "Hoy la pieza de Nvidia ya va cargada. Puede servir de nota breve otro día, siempre con 'presuntamente' y sin humor sobre los detenidos. Enlaces: https://computerhoy.20minutos.es/tendencias/policia-consigue-recuperar-un-camion-robado-con-chips-nvidia-por-valor-mas-185-millones-euros-tras-una-espectacular-persecucion_7074756_0.html, https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/, https://www.tomshardware.com/pc-components/gpus/two-stolen-trailers-containing-usd200-million-in-nvidia-chips-recovered-in-california-police-say-investigation-is-ongoing-two-arrested-after-tractor-trailer-reported-on-freeway-pulled-over",
+      "anunciar": false,
+      "enlaces": [
+        "https://computerhoy.20minutos.es/tendencias/policia-consigue-recuperar-un-camion-robado-con-chips-nvidia-por-valor-mas-185-millones-euros-tras-una-espectacular-persecucion_7074756_0.html",
+        "https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/",
+        "https://arstechnica.com/tech-policy/2026/12/california-cops-arrest-cargo-thieves-accused-of-stealing-nvidia-chips-worth-200m/",
+        "http://twitter.com/home?status=California+Police+Chase+Uncovers+More+Than+%24200+Million+Worth+of+Stolen+Nvidia+Chips%3A+https%3A%2F%2Fyro.slashdot.org%2Fstory%2F26%2F12%2F17%2F1727259%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter"
+      ]
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-18T05:25",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
