@@ -58,3 +58,5 @@ episodes/*/*/revision.md
 episodes/*/*/*.wav
 episodes/*/*/*.m4a
 episodes/*/*/*.mp3
+episodes/*/*/portada.jpg
+episodes/*/*/portada-web.jpg

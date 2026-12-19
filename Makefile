@@ -97,10 +97,11 @@ entradillas: ## Redacta con Claude las entradillas de los temas que no la tienen
 	$(PYTHON) src/entradillas.py $(if $(TEMA),--tema $(TEMA))
 
 
-ingles: ## Cathode, la edición en inglés del episodio de FECHA ya publicado: adapta, voz y montaje, sin publicar
+ingles: ## Cathode, la edición en inglés del episodio de FECHA ya publicado: adapta, voz, montaje y portada, sin publicar
 	$(PYTHON) src/adaptar.py --fecha $(FECHA) --edicion en
 	$(PYTHON) src/tts.py --fecha $(FECHA) --edicion en
 	$(PYTHON) src/mix.py --fecha $(FECHA) --edicion en
+	$(PYTHON) src/portada_episodio.py --fecha $(FECHA) --edicion en
 
 simulacro-ingles: ## Prueba la publicación de Cathode sin subir nada (feed y web en una carpeta temporal)
 	$(PYTHON) src/publish.py --fecha $(FECHA) --edicion en --simulacro

@@ -25,8 +25,9 @@ las 6:00; desde entonces el episodio lo publica ops al terminar (src/ops.py publ
 
 Con --edicion publica la adaptación de ese día (src/ediciones.py, src/adaptar.py), que necesita
 el episodio en español ya publicado: lleva su mismo número, su MP3 va a <edición>/episodios/ en
-R2, sin portada propia ni memoria (la del episodio es la española), y feed.py regenera su feed y
-su web (docs/<edición>/) con las de siempre. --programar no vale para una edición.
+R2, con su portada si la hay (la española en su color: portada_episodio.py --edicion) y sin
+memoria, y feed.py regenera su feed y su web (docs/<edición>/) con las de siempre. --programar no
+vale para una edición.
 """
 
 import argparse
@@ -101,25 +102,28 @@ def comprobar_url(url, bytes_esperados):
         sys.exit(f"El tamaño publicado de {url} ({tamano}) no coincide con el local ({bytes_esperados}).")
 
 
-def clave_portada(fecha, portada, sufijo=""):
+def clave_portada(fecha, portada, sufijo="", edicion=None):
     """La portada del episodio lleva un trozo de su huella en el nombre: si se rehace,
-    cambia la URL y las apps no se quedan con la vieja (en R2 se guarda como inmutable)."""
+    cambia la URL y las apps no se quedan con la vieja (en R2 se guarda como inmutable).
+    La de una edición, junto a su MP3: en/episodios/cathode-FECHA-xxxx.jpg."""
+    edicion = edicion or ediciones.Edicion()
     huella = hashlib.sha256(portada.read_bytes()).hexdigest()[:8]
-    return f"{CARPETA_R2}/catodo-{fecha}{sufijo}-{huella}.jpg"
+    return f"{edicion.carpeta_r2}/{edicion.archivo}-{fecha}{sufijo}-{huella}.jpg"
 
 
-def publicar_portada(fecha, env):
+def publicar_portada(fecha, env, edicion=None):
     """Sube a R2 la portada del episodio (grande y, si está, la de la web).
 
     Devuelve {"url_portada": ..., "url_portada_web": ...} con lo que haya, o {} si no
     hay portada."""
+    edicion = edicion or ediciones.Edicion()
     base = env.get("R2_PUBLIC_BASE_URL", "https://audio.catodo.es").rstrip("/")
     urls = {}
     for nombre, campo in (("portada.jpg", "url_portada"), ("portada-web.jpg", "url_portada_web")):
-        fichero = EPISODIOS / fecha / nombre
+        fichero = edicion.carpeta(fecha) / nombre
         if not fichero.exists():
             continue
-        clave = clave_portada(fecha, fichero, sufijo="-web" if campo.endswith("web") else "")
+        clave = clave_portada(fecha, fichero, sufijo="-web" if campo.endswith("web") else "", edicion=edicion)
         subir_a_r2(fichero, clave, env, "image/jpeg")
         comprobar_url(f"{base}/{clave}", fichero.stat().st_size)
         urls[campo] = f"{base}/{clave}"
@@ -181,6 +185,9 @@ def publicar_edicion(edicion, fecha, simulacro=False, sin_push=False):
     subir_a_r2(mp3, clave_r2, env)
     comprobar_url(url_audio, datos["bytes"])
     print(f"  Audio disponible en {url_audio}")
+    datos.update(publicar_portada(fecha, env, edicion))
+    if datos.get("url_portada"):
+        print(f"  Portada del episodio en {datos['url_portada']}")
     publicacion.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
     feed.generar_todo()
     print("  Feed y web actualizados.")

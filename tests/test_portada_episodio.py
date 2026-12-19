@@ -65,6 +65,23 @@ class Rejilla(unittest.TestCase):
     def test_hueco_entre_parrafos_y_corte_si_no_cabe(self):
         self.assertEqual(list(self.p.secuencia(["⚡⚡", "", "🐛"])), ["⚡", "⚡", None, "🐛"])
 
+    def test_en_r2_junto_a_su_mp3(self):
+        import tempfile
+
+        import ediciones
+        import publish
+        with tempfile.TemporaryDirectory() as tmp:
+            jpg = Path(tmp) / "portada.jpg"
+            jpg.write_bytes(b"x")
+            self.assertRegex(publish.clave_portada("2026-12-18", jpg), r"^episodios/catodo-2026-12-18-[0-9a-f]{8}\.jpg$")
+            self.assertRegex(publish.clave_portada("2026-12-18", jpg, "-web", ediciones.Edicion("en")),
+                             r"^en/episodios/cathode-2026-12-18-web-[0-9a-f]{8}\.jpg$")
+
+    def test_cada_edicion_con_su_nombre_y_su_color(self):
+        import ediciones
+        self.assertEqual(self.p.estilo(ediciones.Edicion()), ("Cátodo.", self.p.CIAN, self.p.NUCLEO))
+        self.assertEqual(self.p.estilo(ediciones.Edicion("en")), ("Cathode.", "#fb923c", "#fff4ea"))
+
 
 if __name__ == "__main__":
     unittest.main()
