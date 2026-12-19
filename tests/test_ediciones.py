@@ -157,7 +157,9 @@ class Web(unittest.TestCase):
         espanoles = feed.episodios_publicados()
         por_fecha, portada, urls = feed.otras_ediciones(self.docs, espanoles, "https://catodo.es")
         en = self.docs / "en"
-        self.assertEqual(sorted(p.name for p in en.iterdir()), ["about.html", "episodes", "feed.xml", "index.html", "portada.jpg"])
+        self.assertEqual(sorted(p.name for p in en.iterdir()),
+                         ["about.html", "apple-touch-icon.png", "episodes", "favicon-32.png", "favicon.ico", "feed.xml",
+                          "icon-512.png", "index.html", "portada.jpg"])
         pagina = (en / "episodes" / "2026-12-18.html").read_text(encoding="utf-8")
         self.assertIn('<html lang="en">', pagina)
         self.assertIn('hreflang="es" href="https://catodo.es/episodios/2026-12-18.html"', pagina)
@@ -177,6 +179,10 @@ class Web(unittest.TestCase):
             self.assertIn("--acento:#fb923c", pagina_en)
             self.assertIn("text-shadow:0 0 4px #fb923c", pagina_en)
         self.assertEqual(feed.estilo_edicion(ediciones.Edicion().podcast), "")
+        # Su favicon, el naranja de /en/; la web en español, el cian de la raíz.
+        self.assertIn('<link rel="icon" href="/en/favicon.ico" sizes="32x32">', pagina)
+        self.assertIn('<link rel="apple-touch-icon" href="/en/apple-touch-icon.png">', portada_en)
+        self.assertIn('<link rel="icon" href="/favicon.ico" sizes="32x32">', feed.iconos(ediciones.Edicion().podcast))
         # En el pie, cada una enlaza con la otra en su idioma.
         self.assertIn('<a href="/" hreflang="es" lang="es">En español</a></nav>', pagina)
         self.assertIn(' · <a href="/en/" hreflang="en" lang="en">In English</a></nav>',

@@ -476,7 +476,7 @@ El mismo episodio, contado en inglés para oyentes de toda Europa (Reino Unido, 
 - Spotify: https://open.spotify.com/show/2XcdmelsCVMvN3Y2kfIOBr (alta con feed externo y código a hola@catodo.es; país España, categoría Business & Technology > Technology).
 
 - Audiencia: el informe de `catodo.audiencia` cuenta las descargas de Cathode aparte («Descargas de Cathode», con sus episodios, apps y países), con las mismas reglas IAB que las de Cátodo y sin sumarlas a ellas (`descargas.ediciones.en` en `metricas/AAAA-Www.json`).
-- Web: el color de Cathode es el naranja de su portada (`neon` en `config/en/podcast.yaml`): el logo de neón, los enlaces y los botones de `catodo.es/en/`. La web en español sigue en cian.
+- Web: el color de Cathode es el naranja de su portada (`neon` en `config/en/podcast.yaml`): el logo de neón, los enlaces y los botones de `catodo.es/en/`, y su favicon (la «C.» de Cátodo en naranja, desde el 20 de diciembre de 2026: `python assets/favicon/generar.py f1-c-punto cathode` lo deja en `config/en/` y `src/web_edicion.py` lo copia a `docs/en/`). La web en español sigue en cian.
 
 **Pendiente:** más adelante, dominio propio y redes en inglés.
 

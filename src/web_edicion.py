@@ -20,6 +20,9 @@ import shutil
 
 import feed
 
+# Los iconos de la edición, si los tiene en config/<código>/ (assets/favicon/generar.py).
+ICONOS_EDICION = ("favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-512.png")
+
 
 def pie(cfg):
     """El pie de la edición: sus enlaces, el aviso legal (en español) y el formulario de contacto."""
@@ -96,6 +99,9 @@ def generar(edicion, destino, web_es, titulos_es):
     (raiz / "about.html").write_text(sobre(cfg), encoding="utf-8")
     if (edicion.config / "portada.jpg").exists():  # la suya (assets/portada/generar.py cathode)
         shutil.copyfile(edicion.config / "portada.jpg", raiz / "portada.jpg")
+    for icono in ICONOS_EDICION:  # sus iconos, en su color (assets/favicon/generar.py f1-c-punto cathode)
+        if (edicion.config / icono).exists():
+            shutil.copyfile(edicion.config / icono, raiz / icono)
     for i, ep in enumerate(episodios):  # de más reciente a más antiguo
         if ep["fecha"] in titulos_es:
             ep["otros_idiomas"] = [("es", f"{web_es}/episodios/{ep['fecha']}.html", cfg["textos"]["en_otro_idioma"],
