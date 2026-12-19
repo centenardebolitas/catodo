@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# catodo.ingles en ops (por dar de alta): la edición en inglés, Cathode, del episodio del día
+# catodo.ingles en ops (ops#163, de lunes a viernes a las 6:30): la edición en inglés, Cathode, del episodio del día
 # (src/ops.py edicion). Va aparte de catodo.preparar y después de él (decidido el 19 de
 # diciembre de 2026): necesita el episodio en español ya en main, y si la adaptación falla, el
 # español no se retrasa ni falla. Adapta con Claude, pone la voz, monta y publica en
