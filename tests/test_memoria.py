@@ -129,7 +129,7 @@ class Despedida(unittest.TestCase):
 
     def test_la_persona_dice_la_de_hoy(self):
         texto = comun.persona("2026-11-27")
-        self.assertIn("Buenos días, soy Cátodo, una inteligencia artificial que sigue la tecnología muy de cerca.", texto)
+        self.assertIn("Buenos días, soy Cátodo, una IA que sigue la tecnología muy de cerca.", texto)
         self.assertIn('Se publica un viernes. La despedida de hoy es exactamente: "Buen fin de semana."', texto)
         self.assertTrue(texto.rstrip().endswith("El próximo episodio sale el lunes."))
         self.assertTrue(comun.persona("2026-11-26").rstrip().endswith("El próximo episodio sale mañana."))
