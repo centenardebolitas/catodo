@@ -507,6 +507,16 @@ ICONOS = """<link rel="icon" href="/favicon.ico" sizes="32x32">
 <meta name="theme-color" content="#0e0d13">"""
 
 
+def iconos(cfg):
+    """Los iconos de la web de la edición: los de Cátodo en la raíz; los de una adaptación con los
+    suyos en config/<código>/ (Cathode, en naranja), en su carpeta: /en/favicon.ico (web_edicion
+    los copia)."""
+    ruta = ruta_web(cfg)
+    if ruta and (RAIZ / "config" / ruta.strip("/") / "favicon.ico").exists():
+        return ICONOS.replace('href="/', f'href="{ruta}/')
+    return ICONOS
+
+
 ICONOS_REDES = RAIZ / "assets" / "redes" / "iconos"
 
 
@@ -782,7 +792,7 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 {articulo}<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{html.escape(url or web + '/')}">
 {alternos_html(alternos)}<link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['titulo'])}" href="{ruta_web(cfg)}/feed.xml">
-{ICONOS}
+{iconos(cfg)}
 {json_ld(datos) if datos else ""}<style>{ESTILO}{estilo_edicion(cfg)}</style>
 </head>
 <body>
