@@ -178,12 +178,18 @@ class Web(unittest.TestCase):
             self.assertIn("text-shadow:0 0 4px #fb923c", pagina_en)
         self.assertEqual(feed.estilo_edicion(ediciones.Edicion().podcast), "")
         # En el pie, cada una enlaza con la otra en su idioma.
-        self.assertIn('<a href="/" hreflang="es" lang="es">En español: Cátodo</a></nav>', pagina)
-        self.assertIn(' · <a href="/en/" hreflang="en" lang="en">In English: Cathode</a></nav>',
+        self.assertIn('<a href="/" hreflang="es" lang="es">En español</a></nav>', pagina)
+        self.assertIn(' · <a href="/en/" hreflang="en" lang="en">In English</a></nav>',
                       feed.pie(ediciones.Edicion().podcast))
         # Lo que la web en español necesita para enlazar con la inglesa.
         self.assertEqual(por_fecha["2026-12-18"],
-                         [("en", "https://catodo.es/en/episodes/2026-12-18.html", "In English: Cathode")])
+                         [("en", "https://catodo.es/en/episodes/2026-12-18.html", "In English",
+                           "Brussels fines TikTok and Spain's tax agency scare")])
+        # Debajo del guion, el episodio en español con su título; arriba y en la portada, nada (basta el pie).
+        self.assertIn('</details>\n  <p class="otro-idioma suave" lang="es">En español: '
+                      '<a href="https://catodo.es/episodios/2026-12-18.html" hreflang="es">Título</a></p>', pagina)
+        self.assertEqual(pagina.count("otro-idioma"), 1)
+        self.assertNotIn("otro-idioma", portada_en)
         self.assertNotIn("2026-12-17", por_fecha)
         self.assertEqual(portada, [("en", "https://catodo.es/en/")])
         self.assertIn(("https://catodo.es/en/episodes/2026-12-18.html", "2026-12-18"), urls)
@@ -206,12 +212,13 @@ class Web(unittest.TestCase):
 
     def test_la_pagina_en_espanol_enlaza_la_inglesa(self):
         ep = feed.episodios_publicados()[0]
-        ep["otros_idiomas"] = [("en", "https://catodo.es/en/episodes/2026-12-18.html", "In English: Cathode")]
+        ep["otros_idiomas"] = [("en", "https://catodo.es/en/episodes/2026-12-18.html", "In English", "Brussels fines TikTok")]
         pagina = feed.generar_pagina_episodio(ep, cargar_yaml("podcast.yaml"))
         self.assertIn('<html lang="es">', pagina)
         self.assertIn('hreflang="es" href="https://catodo.es/episodios/2026-12-18.html"', pagina)
         self.assertIn('hreflang="en" href="https://catodo.es/en/episodes/2026-12-18.html"', pagina)
-        self.assertIn("In English: Cathode", pagina)
+        self.assertIn('</details>\n  <p class="otro-idioma suave" lang="en">In English: '
+                      '<a href="https://catodo.es/en/episodes/2026-12-18.html" hreflang="en">Brussels fines TikTok</a></p>', pagina)
         sin = feed.generar_pagina_episodio(feed.episodios_publicados()[1], cargar_yaml("podcast.yaml"))
         self.assertNotIn("hreflang", sin)
 

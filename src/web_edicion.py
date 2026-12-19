@@ -53,7 +53,6 @@ def portada(episodios, cfg, alternos):
         cuerpo_eps = f"  <p>{html.escape(t['pronto'])}</p>\n  {feed.escucha_y_sigue(cfg)}"
     cuerpo = f"""  <h1 class="neon">{html.escape(cfg['titulo'])}.</h1>
   <p class="intro suave">{html.escape(cfg.get('descripcion_corta') or cfg['descripcion'])} <a href="{ruta}/about.html">{html.escape(t['como_se_hace'])}&nbsp;→</a></p>
-  <p class="otro-idioma suave" lang="es"><a href="/" hreflang="es">{html.escape(t['en_otro_idioma'])}&nbsp;→</a></p>
 {cuerpo_eps}"""
     web = cfg["web"].rstrip("/")
     datos = {**feed.serie_ld(cfg), "description": cfg["descripcion"], "image": cfg["imagen"],
@@ -77,10 +76,10 @@ def sobre(cfg):
                           cuerpo, cfg, url=f"{web}/about.html", pie_html=pie(cfg))
 
 
-def generar(edicion, destino, web_es, fechas_es):
+def generar(edicion, destino, web_es, titulos_es):
     """Escribe la web y el feed de la edición en destino/<edición>/ (destino: docs/ o la carpeta de un
-    simulacro). web_es: la web en español (https://catodo.es); fechas_es: las fechas de sus episodios,
-    para enlazar cada página con la suya en español (hreflang).
+    simulacro). web_es: la web en español (https://catodo.es); titulos_es: {fecha: título} de sus
+    episodios, para enlazar cada página con la suya en español (hreflang y el enlace bajo el guion).
     Devuelve sus episodios y las URL para el sitemap [(url, fecha)]; ([], []) si no tiene ninguno."""
     episodios = feed.episodios_publicados(edicion)
     if not episodios:
@@ -98,8 +97,9 @@ def generar(edicion, destino, web_es, fechas_es):
     if (edicion.config / "portada.jpg").exists():  # la suya (assets/portada/generar.py cathode)
         shutil.copyfile(edicion.config / "portada.jpg", raiz / "portada.jpg")
     for i, ep in enumerate(episodios):  # de más reciente a más antiguo
-        if ep["fecha"] in fechas_es:
-            ep["otros_idiomas"] = [("es", f"{web_es}/episodios/{ep['fecha']}.html", cfg["textos"]["en_otro_idioma"])]
+        if ep["fecha"] in titulos_es:
+            ep["otros_idiomas"] = [("es", f"{web_es}/episodios/{ep['fecha']}.html", cfg["textos"]["en_otro_idioma"],
+                                    titulos_es[ep["fecha"]])]
         anterior = episodios[i + 1] if i + 1 < len(episodios) else None
         siguiente = episodios[i - 1] if i > 0 else None
         (carpeta / f"{ep['fecha']}.html").write_text(
