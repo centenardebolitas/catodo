@@ -2,12 +2,16 @@
 
 Uso:
     python src/audiencia.py [--semana AAAA-Www] [--json]   # el informe de esa semana (por defecto, la pasada)
+    python src/audiencia.py --ops                           # lo que hace el trabajo catodo.audiencia de ops
     python src/audiencia.py --cifras "Spotify 120, Apple 80, Amazon 4" [--mes AAAA-MM]
 
-Lo llama ops los lunes (src/ops.py, aviso del episodio publicado): el aviso lleva el informe
-de la semana anterior (de lunes a domingo) y el histórico se guarda en R2
-(metricas/AAAA-Www.json). Si una fuente falla, el informe sale sin ella y lo dice; nada de
-aquí puede impedir que salga el aviso del episodio.
+Lo lanza su propio trabajo de ops, catodo.audiencia (scripts/ops/audiencia.sh), todos los días
+a las 8:00: guarda en R2 la semana anterior, de lunes a domingo (metricas/AAAA-Www.json), cada
+día más completa, y abre un aviso: el lunes, con la semana pasada entera; los demás días, con
+cómo va la semana en curso. Con «Ejecutar ahora», desde el móvil, cuando se quiera: la salida
+trae la semana en curso y la pasada, sin repetir el aviso del día. Va aparte del episodio para
+que el histórico se guarde aunque un lunes no haya episodio. Si una fuente falla, el informe
+sale sin ella y lo dice.
 
 Fuentes (ver catodo-proyecto.md, «Audiencia»):
 
@@ -25,7 +29,8 @@ Fuentes (ver catodo-proyecto.md, «Audiencia»):
   - Bluesky: me gusta, reposts, respuestas y citas de lo publicado (difusion/FECHA.json en
     R2) y los seguidores; datos públicos, sin credenciales.
   - Web: Cloudflare Web Analytics (visitas por página y referentes), con el mismo token.
-  - Spotify, Apple y Amazon: solo tienen panel. El primer lunes de cada mes el aviso deja
+  - Spotify, Apple y Amazon: solo tienen panel. El primer lunes de cada mes el aviso del
+    episodio (src/ops.py; el de catodo.audiencia no admite respuesta, porque no lleva IA) deja
     contestar con sus cifras del mes anterior, que se guardan en metricas/plataformas.json.
 
 Threads y Facebook quedan para cuando sus tokens tengan los permisos de estadísticas
@@ -34,6 +39,7 @@ Threads y Facebook quedan para cuando sus tokens tengan los permisos de estadís
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -461,11 +467,17 @@ def numero(n):
     return f"{int(round(n or 0)):,}".replace(",", ".")
 
 
-def texto_informe(datos, anterior=None):
-    """«La semana en cifras» en markdown, para el aviso de ops."""
+def texto_informe(datos, anterior=None, en_curso=False):
+    """«La semana en cifras» en markdown, para el aviso de ops. `en_curso`: la semana de hoy,
+    sin acabar (otro título y sin comparar con la anterior, que sí está entera)."""
     lunes, domingo = date.fromisoformat(datos["desde"]), date.fromisoformat(datos["hasta"])
-    lineas = [f"## La semana en cifras ({lunes.day} de {MESES[lunes.month - 1]} al {domingo.day} de "
-              f"{MESES[domingo.month - 1]})", ""]
+    if en_curso:
+        titulo = f"## Esta semana, hasta hoy (desde el lunes {lunes.day} de {MESES[lunes.month - 1]})"
+        anterior = None
+    else:
+        titulo = (f"## La semana en cifras ({lunes.day} de {MESES[lunes.month - 1]} al {domingo.day} de "
+                  f"{MESES[domingo.month - 1]})")
+    lineas = [titulo, ""]
     errores = datos.get("errores", {})
 
     def comparar(actual, previo):
@@ -541,32 +553,69 @@ def texto_pedir_cifras(mes):
             "Connect › Oyentes; Amazon Music for Podcasters › Oyentes). Se guardan en el histórico.")
 
 
-def informe_semana(semana, env=None, guardar=True):
-    """Recoge la semana, la guarda en R2 (metricas/AAAA-Www.json) y devuelve el texto."""
+def informe_semana(semana, env=None, guardar=True, en_curso=False):
+    """Recoge la semana, la guarda en R2 (metricas/AAAA-Www.json) y devuelve el texto. Si no
+    ha podido guardarla, lo deja en datos["errores"]["histórico"]."""
     env = env or cargar_env()
     datos = recoger(semana, env)
     anterior = None
-    try:
-        previa = semana_iso(date.fromisoformat(datos["desde"]) - timedelta(days=7))
-        anterior = leer_json_r2(env, f"{CARPETA_R2}/{previa}.json")
-        if guardar:
+    if guardar:
+        try:
             guardar_json_r2(env, f"{CARPETA_R2}/{semana}.json", datos)
-    except Exception as e:  # noqa: BLE001
-        datos["errores"]["histórico"] = str(e)[:300]
-    return texto_informe(datos, anterior), datos
+        except Exception as e:  # noqa: BLE001
+            datos["errores"]["histórico"] = str(e)[:300]
+    if not en_curso:
+        try:
+            previa = semana_iso(date.fromisoformat(datos["desde"]) - timedelta(days=7))
+            anterior = leer_json_r2(env, f"{CARPETA_R2}/{previa}.json")
+        except Exception as e:  # noqa: BLE001
+            datos["errores"]["semana anterior"] = str(e)[:300]
+    return texto_informe(datos, anterior, en_curso), datos
 
 
 def seccion_aviso(fecha):
     """Lo que añade el aviso del episodio de `fecha`: (texto, admite respuesta de texto).
-    Los lunes, el informe de la semana pasada; el primer lunes de mes, además, pide las cifras
-    de los paneles del mes anterior. Los demás días, ("", False)."""
+    El primer lunes de mes, la petición de las cifras de los paneles del mes anterior (el
+    informe ya no va aquí: lo manda catodo.audiencia). Los demás días, ("", False)."""
     dia = date.fromisoformat(fecha)
-    if dia.weekday() != 0:
-        return "", False
-    texto, _ = informe_semana(semana_pasada(dia))
     if es_primer_lunes(dia):
-        return f"{texto}\n\n{texto_pedir_cifras(mes_anterior(dia))}", True
-    return texto, False
+        return texto_pedir_cifras(mes_anterior(dia)), True
+    return "", False
+
+
+def trabajo_ops(env=None, hoy=None, avisado=None):
+    """Lo que hace catodo.audiencia (scripts/ops/audiencia.sh), todos los días a las 8:00 y con
+    «Ejecutar ahora». Guarda la semana pasada (cada día, más completa: YouTube tarda de 2 a 3
+    días) y devuelve (texto de la salida, aviso o None, si ha podido guardarla).
+
+    El aviso, el lunes, es la semana pasada entera; los demás días, cómo va la semana en curso.
+    La salida lleva además la semana pasada. Avisa una vez al día (`avisado`: la fecha del
+    último aviso): «Ejecutar ahora» se ve en la salida sin repetir el aviso, y si la de las
+    8:00 falla, la que se lance a mano después avisa en su lugar. Desde el código de ops no se
+    sabe si una ejecución es programada o a mano (la marca la consume el ejecutor)."""
+    env = env or cargar_env()
+    hoy = hoy or date.today()
+    pasada = semana_pasada(hoy)
+    texto_pasada, datos = informe_semana(pasada, env)
+    guardada = "histórico" not in datos["errores"]
+    if hoy.weekday() == 0:
+        partes = [texto_pasada]
+        titulo = f"Cátodo: la semana en cifras ({pasada})"
+    else:
+        texto_actual, _ = informe_semana(semana_iso(hoy), env, guardar=False, en_curso=True)
+        partes = [texto_actual, texto_pasada]
+        titulo = f"Cátodo: la semana, hasta el {hoy.day} de {MESES[hoy.month - 1]}"
+    aviso = None
+    if guardada and avisado != hoy.isoformat():
+        aviso = {"message": partes[0],
+                 "decision": {"title": titulo, "options": [{"key": "visto", "label": "Visto"}],
+                              "defaultOption": "visto"}}
+    return "\n\n".join(partes), aviso, guardada
+
+
+def fichero_avisado():
+    """Dónde apunta catodo.audiencia la fecha de su último aviso: en su HOME, fuera del clon."""
+    return Path(os.environ.get("CATODO_AUDIENCIA_AVISADO") or Path.home() / "audiencia-avisado")
 
 
 def main():
@@ -576,8 +625,22 @@ def main():
     parser.add_argument("--sin-guardar", action="store_true", help="no guarda el histórico en R2")
     parser.add_argument("--cifras", help="apunta las cifras de los paneles, p. ej. «Spotify 120, Apple 80, Amazon 4»")
     parser.add_argument("--mes", help="AAAA-MM de esas cifras (por defecto, el anterior)")
+    parser.add_argument("--ops", action="store_true",
+                        help="lo del trabajo catodo.audiencia: la semana en curso y la pasada, guardada, y el aviso del día")
     args = parser.parse_args()
     env = cargar_env()
+    if args.ops:
+        marca = fichero_avisado()
+        avisado = marca.read_text().strip() if marca.exists() else None
+        texto, aviso, guardada = trabajo_ops(env, avisado=avisado)
+        print(texto)
+        destino = os.environ.get("OPS_DECISION_FILE")
+        if aviso and destino:
+            Path(destino).write_text(json.dumps(aviso, ensure_ascii=False), encoding="utf-8")
+            marca.write_text(date.today().isoformat())
+        if not guardada:
+            sys.exit("No se ha podido guardar la semana pasada en el histórico (ver «Sin datos de»).")
+        return
     if args.cifras:
         print(apuntar_cifras(env, args.cifras, args.mes or mes_anterior(date.today())))
         return

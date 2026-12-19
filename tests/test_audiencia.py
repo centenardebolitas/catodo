@@ -156,16 +156,69 @@ class Informe(unittest.TestCase):
         self.assertIn("CLOUDFLARE", datos["errores"]["descargas"])
         self.assertEqual(datos["bluesky"]["seguidores"], 1)
 
-    def test_seccion_solo_los_lunes_y_cifras_el_primero(self):
-        with mock.patch.object(audiencia, "informe_semana", return_value=("## La semana en cifras", {})) as inf:
+    def test_seccion_del_episodio_solo_pide_cifras_el_primer_lunes(self):
+        with mock.patch.object(audiencia, "informe_semana") as inf:
             self.assertEqual(audiencia.seccion_aviso("2026-12-15"), ("", False))
-            inf.assert_not_called()
-            texto, libre = audiencia.seccion_aviso("2026-12-14")
-            self.assertFalse(libre)
-            inf.assert_called_with("2026-W50")
+            self.assertEqual(audiencia.seccion_aviso("2026-12-14"), ("", False))
             texto, libre = audiencia.seccion_aviso("2027-01-04")
             self.assertTrue(libre)
             self.assertIn("Cifras de diciembre de 2026", texto)
+            inf.assert_not_called()
+
+    def test_semana_en_curso_sin_comparar(self):
+        texto = audiencia.texto_informe(DATOS, {"descargas": {"total": 100}}, en_curso=True)
+        self.assertIn("## Esta semana, hasta hoy (desde el lunes 14 de diciembre)", texto)
+        self.assertIn("**Descargas: 150**. Según", texto)
+
+
+class TrabajoOps(unittest.TestCase):
+    def correr(self, hoy, avisado=None, falla_guardar=False):
+        guardado = {}
+
+        def guardar(env, clave, datos):
+            if falla_guardar:
+                raise RuntimeError("R2 caído")
+            guardado[clave] = datos
+
+        with mock.patch.dict(audiencia.FUENTES, {"bluesky": mock.Mock(
+                return_value={"posts": 1, "interacciones": {}, "seguidores": 3})}, clear=True), \
+                mock.patch.object(audiencia, "leer_json_r2", return_value=None), \
+                mock.patch.object(audiencia, "guardar_json_r2", side_effect=guardar):
+            texto, aviso, ok = audiencia.trabajo_ops(env={}, hoy=hoy, avisado=avisado)
+        return texto, aviso, ok, guardado
+
+    def test_el_lunes_avisa_con_la_semana_pasada_entera(self):
+        texto, aviso, ok, guardado = self.correr(date(2026, 12, 21))
+        self.assertTrue(ok)
+        self.assertEqual(list(guardado), ["metricas/2026-W51.json"])
+        self.assertNotIn("Esta semana", texto)
+        self.assertIn("## La semana en cifras (14 de diciembre al 20 de diciembre)", texto)
+        self.assertEqual(aviso["decision"]["title"], "Cátodo: la semana en cifras (2026-W51)")
+        self.assertEqual(aviso["decision"]["defaultOption"], "visto")
+        self.assertEqual(aviso["message"], texto)
+
+    def test_los_demas_dias_avisa_con_la_semana_en_curso(self):
+        texto, aviso, ok, guardado = self.correr(date(2026, 12, 23))
+        self.assertTrue(ok)
+        self.assertEqual(list(guardado), ["metricas/2026-W51.json"])  # la pasada, cada día más completa
+        self.assertLess(texto.index("## Esta semana, hasta hoy (desde el lunes 21 de diciembre)"),
+                        texto.index("## La semana en cifras (14 de diciembre al 20 de diciembre)"))
+        self.assertEqual(aviso["decision"]["title"], "Cátodo: la semana, hasta el 23 de diciembre")
+        self.assertTrue(aviso["message"].startswith("## Esta semana, hasta hoy"))
+        self.assertNotIn("## La semana en cifras", aviso["message"])
+
+    def test_un_aviso_al_dia(self):
+        _, aviso, ok, _ = self.correr(date(2026, 12, 23), avisado="2026-12-23")
+        self.assertTrue(ok)
+        self.assertIsNone(aviso)
+        _, aviso, _, _ = self.correr(date(2026, 12, 23), avisado="2026-12-22")
+        self.assertIsNotNone(aviso)
+
+    def test_si_no_puede_guardar_no_avisa_y_falla(self):
+        texto, aviso, ok, _ = self.correr(date(2026, 12, 21), falla_guardar=True)
+        self.assertFalse(ok)
+        self.assertIsNone(aviso)
+        self.assertIn("histórico (R2 caído)", texto)
 
 
 class EnOps(unittest.TestCase):
@@ -175,10 +228,10 @@ class EnOps(unittest.TestCase):
         self.assertLessEqual(len(largo), ops.MAX_CUERPO)
         self.assertTrue(largo.startswith("cuerpo"))
 
-    def test_si_el_informe_falla_el_aviso_sale(self):
+    def test_si_la_peticion_falla_el_aviso_sale(self):
         with mock.patch.object(audiencia, "seccion_aviso", side_effect=RuntimeError("roto")):
-            texto, libre = ops.informe_audiencia("2026-12-14")
-        self.assertIn("No ha salido: roto", texto)
+            texto, libre = ops.informe_audiencia("2027-01-04")
+        self.assertIn("no ha salido la petición (roto)", texto)
         self.assertFalse(libre)
 
     def responder(self, hilo, opcion=None, texto=None):
