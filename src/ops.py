@@ -7,6 +7,7 @@ Uso (lo lanzan scripts/ops/preparar.sh y scripts/ops/responder.sh):
     python src/ops.py responder
     python src/ops.py difundir --fecha AAAA-MM-DD
     python src/ops.py semana [--semana AAAA-Www]
+    python src/ops.py edicion --fecha AAAA-MM-DD [--edicion en]
 
 semana: lo del sábado a las 5:00 (el mismo trabajo catodo.preparar: scripts/ops/preparar.sh
 lo lanza si es sábado, para compartir credenciales y el token de Threads renovado de su HOME). Escribe el resumen de
@@ -14,6 +15,12 @@ la semana que termina (src/semana.py, una pasada de Claude), regenera la web con
 deja el commit, que ops empuja a main. Abre un aviso con el enlace y, con redes activas que
 lo admitan (Bluesky, Threads y Facebook), «Difundir en redes» y «No difundir». La respuesta
 la atiende responder, como la del episodio: el título del aviso lleva la semana.
+
+edicion: la adaptación del episodio del día a otra edición (de momento, «en»: Cathode), en su propio
+trabajo de ops (scripts/ops/edicion.sh), después de catodo.preparar: necesita el episodio en
+español ya en main. Adapta (src/adaptar.py, dos pasadas de Claude), pone la voz y monta
+(tts.py y mix.py con --edicion), publica (publish.py --edicion, sin push: lo empuja ops) y abre un
+aviso con el enlace y lo que conviene mirar, con «Visto». Retoma como publicar si falla a medias.
 
 publicar: lo de cada mañana desde el 26 de noviembre de 2026. Prepara el episodio
 del día como preparar y lo publica solo, sin revisión previa: lo deja como
@@ -63,6 +70,7 @@ from pathlib import Path
 
 import claude_cli
 import comentarios
+import ediciones
 import memoria
 from comun import EPISODIOS, RAIZ, cargar_env
 from comun import persona as persona_del_dia
@@ -164,6 +172,8 @@ def base_publica(env):
 # (script, si llama a Claude): lo de `make preparar` y `make audio`.
 PASOS = [("src/fetch.py", False), ("src/rank.py", True), ("src/script.py", True),
          ("src/tts.py", False), ("src/mix.py", False)]
+# Los de una edición adaptada (`make ingles`), todos con --edicion.
+PASOS_EDICION = [("src/adaptar.py", True), ("src/tts.py", False), ("src/mix.py", False)]
 
 # Lo ya hecho de cada episodio, fuera del clon: ops lo deja limpio (git reset --hard y
 # git clean -ffdx) antes de cada ejecución, y episodes/<fecha>/ desaparecería con todo lo
@@ -178,6 +188,11 @@ def carpeta_estado(fecha):
     return Path(ESTADO) / fecha if ESTADO else None
 
 
+def origen(fecha, edicion=None):
+    """La carpeta del episodio que se guarda y se restaura: la española o la de una edición."""
+    return edicion.carpeta(fecha) if edicion else EPISODIOS / fecha
+
+
 def podar_estado():
     """Borra lo guardado de episodios de hace más de DIAS_ESTADO días."""
     if not ESTADO or not Path(ESTADO).is_dir():
@@ -188,29 +203,29 @@ def podar_estado():
             shutil.rmtree(vieja, ignore_errors=True)
 
 
-def restaurar(fecha):
+def restaurar(fecha, edicion=None):
     """Si una ejecución anterior de esta fecha falló, devuelve su carpeta del episodio a
     episodes/<fecha>/ y la lista de pasos que terminó. Si no, []."""
     guardada = carpeta_estado(fecha)
     if not guardada or not guardada.is_dir():
         return []
     hechos = json.loads((guardada / HECHOS).read_text(encoding="utf-8")) if (guardada / HECHOS).exists() else []
-    shutil.copytree(guardada, EPISODIOS / fecha, dirs_exist_ok=True, ignore=shutil.ignore_patterns(HECHOS))
+    shutil.copytree(guardada, origen(fecha, edicion), dirs_exist_ok=True, ignore=shutil.ignore_patterns(HECHOS))
     print(f"Retomo el {fecha} de una ejecución anterior: hechos {', '.join(hechos) or 'ninguno'}.", flush=True)
     return hechos
 
 
-def guardar(fecha, hechos):
+def guardar(fecha, hechos, edicion=None):
     """Copia episodes/<fecha>/ fuera del clon con los pasos terminados. Se copia entero en
     una carpeta nueva y luego se cambia por la anterior: si se corta a medias, la de antes
     sigue entera."""
     guardada = carpeta_estado(fecha)
-    origen = EPISODIOS / fecha
-    if not guardada or not origen.is_dir():
+    carpeta = origen(fecha, edicion)
+    if not guardada or not carpeta.is_dir():
         return
     nueva = guardada.with_name(f"{fecha}.nueva")
     shutil.rmtree(nueva, ignore_errors=True)
-    shutil.copytree(origen, nueva)
+    shutil.copytree(carpeta, nueva)
     (nueva / HECHOS).write_text(json.dumps(hechos), encoding="utf-8")
     shutil.rmtree(guardada, ignore_errors=True)
     nueva.rename(guardada)
@@ -223,40 +238,42 @@ def olvidar(fecha):
         shutil.rmtree(guardada, ignore_errors=True)
 
 
-def pasos(fecha, token):
+def pasos(fecha, token, edicion=None):
     """Los pasos de la preparación, retomando donde se quedó una ejecución anterior que falló:
     los pasos que terminó no se repiten (si falla el montaje, no se rehacen noticias, guion
-    ni voz). Lo hecho se guarda aunque el paso falle: tts.py se salta los bloques ya hechos."""
+    ni voz). Lo hecho se guarda aunque el paso falle: tts.py se salta los bloques ya hechos.
+    Con una edición, los de su adaptación (PASOS_EDICION) y solo su carpeta."""
     podar_estado()
-    hechos = restaurar(fecha)
+    hechos = restaurar(fecha, edicion)
+    extra = ("--edicion", edicion.codigo) if edicion else ()
     rehacer = False  # rehecho un paso, se rehacen también los siguientes
     try:
-        for script, con_claude in PASOS:
+        for script, con_claude in (PASOS_EDICION if edicion else PASOS):
             if script in hechos and not rehacer:
                 print(f"== {script}: hecho en una ejecución anterior", flush=True)
                 continue
             rehacer = True
             hechos = [h for h in hechos if h != script]
             print(f"== {script}", flush=True)
-            paso(script, fecha, token if con_claude else None)
+            paso(script, fecha, token if con_claude else None, extra)
             hechos.append(script)
     finally:
-        guardar(fecha, hechos)
+        guardar(fecha, hechos, edicion)
 
 
-def paso(script, fecha, token):
+def paso(script, fecha, token, extra=()):
     """Un paso de la preparación, en su proceso. Con token, por un descriptor suyo."""
     env = {k: v for k, v in os.environ.items() if k != "OPS_CLAUDE_TOKEN_FD"}
-    extra = {}
+    abrir = {}
     leer = None
     if token:
         leer, escribir = os.pipe()
         os.write(escribir, f"{token}\n".encode())
         os.close(escribir)
         env["OPS_CLAUDE_TOKEN_FD"] = str(leer)
-        extra["pass_fds"] = (leer,)
+        abrir["pass_fds"] = (leer,)
     try:
-        resultado = subprocess.run([sys.executable, script, "--fecha", fecha], cwd=RAIZ, env=env, **extra)
+        resultado = subprocess.run([sys.executable, script, "--fecha", fecha, *extra], cwd=RAIZ, env=env, **abrir)
     finally:
         if leer is not None:
             os.close(leer)
@@ -283,6 +300,70 @@ def publicar(fecha):
     python("src/publish.py", "--fecha", fecha, "--sin-push")
     aviso_publicado(fecha)
     olvidar(fecha)
+
+
+def edicion(fecha, codigo):
+    """La adaptación del episodio del día (trabajo aparte de ops, scripts/ops/edicion.sh): la prepara,
+    la publica (commit sin push: lo empuja ops) y deja el aviso."""
+    token = claude_cli.token_ops()  # lo primero: luego ya no se puede leer
+    ed = ediciones.Edicion(codigo)
+    if not (EPISODIOS / fecha / "publicacion.json").exists():
+        sys.exit(f"El episodio en español del {fecha} no está en main: {ed.podcast['titulo']} sale después. "
+                 "Si catodo.preparar ha fallado o aún no ha terminado, relánzalo cuando lo haya hecho.")
+    pasos(fecha, token, ed)
+    print("== src/publish.py", flush=True)
+    python("src/publish.py", "--fecha", fecha, "--edicion", codigo, "--sin-push")
+    aviso_edicion(fecha, ed)
+    olvidar(fecha)
+
+
+def titulo_edicion(fecha, ed):
+    return f"{ed.podcast['titulo']} {fecha}: publicado"
+
+
+def cuerpo_aviso_edicion(fecha, ed, revision_md, publicacion, rama):
+    """El aviso de la adaptación publicada: los enlaces y lo que conviene mirar al escucharla."""
+    partes = secciones(revision_md)
+    cabecera = re.sub(r"(?m)^# .*\n?", "", partes.get("", "")).strip()
+    web = ed.podcast["web"].rstrip("/")
+    lineas = [
+        f"{ed.podcast['titulo']}, episodio {publicacion['numero']} del **{fecha}**, unos "
+        f"{publicacion.get('duracion_s', 0) / 60:.0f} minutos. Publicado solo: ops lo empuja a `{rama}`.",
+        "",
+        f"- [Escuchar el episodio]({publicacion['url_audio']})",
+        f"- [Página del episodio]({web}/{ed.podcast.get('carpeta_web', 'episodios')}/{fecha}.html)",
+        "",
+        cabecera,
+        "",
+        "## Puntos a comprobar al escucharlo",
+        "",
+        partes.get("Puntos a comprobar", "Nada destacado."),
+    ]
+    if partes.get("Añadido respecto al español"):
+        lineas += ["", "## Añadido respecto al español", "", partes["Añadido respecto al español"]]
+    texto = "\n".join(lineas).strip()
+    if len(texto) > MAX_CUERPO:
+        aviso = "\n\n(Recortado: el resto, en revision.md del estado del trabajo.)"
+        texto = texto[:MAX_CUERPO - len(aviso)].rstrip() + aviso
+    return texto
+
+
+def aviso_edicion(fecha, ed):
+    """Deja en OPS_DECISION_FILE el aviso de la adaptación publicada, con «Visto»."""
+    destino = os.environ.get("OPS_DECISION_FILE")
+    if not destino:
+        print("Sin OPS_DECISION_FILE: no dejo aviso (fuera de ops).")
+        return
+    carpeta = ed.carpeta(fecha)
+    revision = carpeta / "revision.md"
+    publicacion = json.loads((carpeta / "publicacion.json").read_text(encoding="utf-8"))
+    cuerpo = cuerpo_aviso_edicion(fecha, ed, revision.read_text(encoding="utf-8") if revision.exists() else "",
+                                  publicacion, os.environ.get("OPS_GIT_PUSH", "main"))
+    datos = {"message": cuerpo,
+             "decision": {"title": titulo_edicion(fecha, ed), "options": [{"key": OPCION_VISTO, "label": "Visto"}],
+                          "defaultOption": OPCION_VISTO, "allowFreeText": False}}
+    Path(destino).write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+    print(f"Aviso listo para ops: {titulo_edicion(fecha, ed)}")
 
 
 def difundir(fecha, esperar=ESPERA_WEB_S):
@@ -742,6 +823,11 @@ def responder():
     if semana:
         responder_semana(semana, opcion, nota)
         return
+    for codigo in ediciones.adaptaciones():  # el aviso de una adaptación solo tiene «Visto»
+        ed = ediciones.Edicion(codigo)
+        if (hilo.get("title") or "").startswith(f"{ed.podcast['titulo']} "):
+            nota(f"Visto: {hilo['title'].removesuffix(': publicado')}.")
+            return
     fecha = fecha_de_titulo(hilo.get("title"))
     if not fecha:
         nota(f"No sé de qué episodio es «{hilo.get('title')}»: no he hecho nada.")
@@ -819,6 +905,9 @@ def main():
     redes_.add_argument("--fecha", required=True)
     resumen = ordenes.add_parser("semana", help="escribe y publica el resumen de la semana (lo empuja ops)")
     resumen.add_argument("--semana", help="AAAA-Www (por defecto, la que termina el viernes más reciente)")
+    adaptar = ordenes.add_parser("edicion", help="adapta el episodio del día a otra edición y la publica (lo empuja ops)")
+    adaptar.add_argument("--fecha", required=True)
+    adaptar.add_argument("--edicion", default="en", choices=ediciones.adaptaciones())
     args = parser.parse_args()
     if args.orden == "publicar":
         publicar(args.fecha)
@@ -828,6 +917,8 @@ def main():
         decision(args.fecha)
     elif args.orden == "difundir":
         difundir(args.fecha)
+    elif args.orden == "edicion":
+        edicion(args.fecha, args.edicion)
     elif args.orden == "semana":
         import semana
         resumen_semana(args.semana or semana.semana_terminada())

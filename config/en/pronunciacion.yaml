@@ -1,0 +1,4 @@
+# Sustituciones de texto del guion en inglés justo antes de sintetizar la voz (como config/pronunciacion.yaml).
+# Las claves distinguen mayúsculas y minúsculas.
+
+sustituciones: {}

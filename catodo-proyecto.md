@@ -451,6 +451,29 @@ Si una fuente falla, sale sin ella y lo dice; si no puede guardar la semana, el 
 
 Las subidas a R2 (`publish.py`, `redes.py`) van por la API S3 y no pasan por el contador. Meta descarga los clips de `audio.catodo.es` y el contador se los entrega igual, sin apuntarlos, porque solo apunta los MP3. Coste: nada (plan gratuito: 100.000 peticiones al día en Workers, 100.000 puntos al día en Analytics Engine). El apartado «Privacidad» de `legal.html` lo explica.
 
+## Edición en inglés: Cathode (decidido el 19 de diciembre de 2026)
+
+El mismo episodio, contado en inglés para oyentes de toda Europa (Reino Unido, Irlanda, Países Bajos, Alemania…). No es una edición propia: mismas noticias, mismo orden y misma verificación que el español, con el contexto adaptado (la UE en vez de España, el RGPD como «GDPR», teléfonos de ayuda de varios países en las noticias delicadas).
+
+- **Nombre y firma:** Cathode. La apertura dice «Good morning, I'm Cathode, an AI that follows technology very closely.»; el cierre, «The script and the voice are made by an artificial intelligence, and reviewed by people…», con «artificial intelligence» entero, como en español. Despedida: «See you tomorrow.» y, el viernes, «Have a good weekend.».
+- **Voz:** la misma de Cátodo, `es-es-csagent-3`, hablando inglés con su propio estilo (`ediciones.en.tts` en `config/settings.yaml`): registro grave y tranquilo, inglés internacional neutro y un ligero acento español permitido. A Ulises no le convencían ni el acento británico ni el americano (tres rondas de muestras, de la A a la Q: `pruebas/salida/ingles-2026-12-18/muestras/claves.json`, fuera del repositorio), y en inglés esta voz sonaba más aguda (115 Hz frente a 106 en español); con el estilo ajustado queda en unos 96 Hz en el episodio entero, sin retocar el audio. Aprobada al escuchar el episodio 19 entero en inglés («lo veo genial»).
+- **Número:** el mismo que el episodio en español (decidido por Ulises).
+- **Cómo se hace** (`src/ediciones.py`): una «edición» es una carpeta de configuración (`config/en/`: `podcast.yaml`, `persona.md`, `pronunciacion.yaml`) y unas rutas propias. La española no cambia nada.
+  1. `src/adaptar.py`: dos pasadas de Claude (el modelo del guion). La primera adapta guion y notas con `config/persona.md` y `config/en/persona.md`, y apunta todo lo que añade respecto al español. La segunda compara la adaptación con el español, comprueba lo añadido en fuentes oficiales (WebSearch y WebFetch; no abre los artículos de los medios, ya verificados en español), corrige y deja la versión final y `revision.md`. Si la estructura no cuadra con el español (apertura, el mismo número de noticias, cierre), no sigue.
+  2. `tts.py` y `mix.py` con `--edicion en`: la voz por bloques y el montaje de siempre, con la sintonía y el «bzz»; el MP3 es `cathode-FECHA.mp3` y los capítulos se llaman «Opening», el título de cada noticia y «Closing».
+  3. `publish.py --edicion en`: el MP3 a R2 (`en/episodios/`), `publicacion.json` con el número del español, y `feed.py` regenera todo.
+- **Dónde queda:** `episodes/FECHA/en/` (en git, solo guion, notas, capítulos y publicación), `catodo.es/en/` con su feed `catodo.es/en/feed.xml` (`src/web_edicion.py`): portada, una página por episodio (notas, capítulos y guion), `about.html` y el pie con el formulario de contacto en inglés. Lo básico, sin temas, archivo por meses ni resumen de la semana (decidido el 19 de diciembre de 2026). Cada página de episodio y las portadas se enlazan con la del otro idioma (`hreflang` y un enlace visible: «In English: Cathode», «En español: Cátodo»), y las páginas en inglés entran en el sitemap. Sin episodios en inglés, `feed.py` no escribe nada en `docs/en/`.
+- **Cada día, en ops:** un trabajo aparte, `catodo.ingles` (`scripts/ops/edicion.sh`, `src/ops.py edicion`), después de `catodo.preparar`, para que un fallo de la adaptación no retrase ni haga fallar el español. Necesita el episodio en español ya en `main`; retoma desde el paso que falló como el del español, publica sin push (lo empuja ops) y abre un aviso con el enlace, lo añadido y los puntos a comprobar, con «Visto». Necesita el token de Claude, la cuenta de servicio de Google para la voz y las claves de R2, como `catodo.preparar`.
+- **En el Mac:** `make ingles FECHA=…` (adapta, voz y montaje, sin publicar), `make simulacro-ingles` y `make publicar-ingles`.
+
+**Pendiente, y nada se publica sin que Ulises lo pida:**
+
+1. Una portada propia de 3000x3000 px con «Cathode» (`imagen` de `config/en/podcast.yaml` apunta de momento a la de Cátodo).
+2. Dar de alta `catodo.ingles` en el manifiesto de ops (repositorio ops, `jobs/manifest.json`), de lunes a viernes después de `catodo.preparar` (por ejemplo, a las 6:00), con los mismos secretos y `commandGitPush` a `main`. Es lo que lo pone en marcha.
+3. Con el primer episodio publicado, el alta del feed `https://catodo.es/en/feed.xml` en Apple Podcasts y Spotify como programa aparte, desde las cuentas de hola@catodo.es, y sus enlaces en `escuchar` de `config/en/podcast.yaml`.
+4. Audiencia: el informe solo cuenta los MP3 de Cátodo (`catodo-…`); los de Cathode (`cathode-…`) no se mezclan, pero tampoco se cuentan todavía.
+5. Más adelante: dominio propio y redes en inglés.
+
 ## Decisiones pendientes
 
 - Subtítulo del podcast (propuesta: "tecnología cada mañana").

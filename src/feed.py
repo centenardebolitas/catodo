@@ -11,7 +11,9 @@ que escribe publish.py) y regenera:
   - docs/episodios/index.html: todos los episodios, por meses;
   - docs/episodios/AAAA-MM-DD.html: una página por episodio con notas y el guion completo;
   - docs/temas/: una página por tema recurrente (config/temas.yaml) y su índice;
-  - docs/semana/AAAA-Www.html: el resumen de cada semana (semanas/AAAA-Www.json, src/semana.py).
+  - docs/semana/AAAA-Www.html: el resumen de cada semana (semanas/AAAA-Www.json, src/semana.py);
+  - docs/<edición>/: el feed y la web de cada adaptación que ya tenga episodios (src/web_edicion.py),
+    y en las páginas de los dos idiomas, los enlaces hreflang de una a otra.
 """
 
 import html
@@ -19,13 +21,54 @@ import json
 import re
 from datetime import datetime
 from email.utils import format_datetime
+from urllib.parse import urlparse
 from xml.sax.saxutils import escape
 
+import ediciones
 import memoria
 import semana
 from comun import EPISODIOS, RAIZ, cargar_yaml
 
 DOCS = RAIZ / "docs"
+
+# Los textos de la web que cambian con la edición: estos son los de Cátodo, y una adaptación pone los
+# suyos en `textos` de su config/<edición>/podcast.yaml (tx).
+TEXTOS = {
+    "escuchalo_en": "Escúchalo en", "siguelo_en": "Síguelo en", "escuchalo_en_marca": "Escúchalo en {nombre}",
+    "ultimo_episodio": "Último episodio", "anteriores": "Episodios anteriores", "episodio": "Episodio",
+    "min": "min", "notas_capitulos": "Notas, capítulos y fuentes", "y_mas": "Y {n} más: notas, capítulos y fuentes",
+    "noticias_del_episodio": "Las noticias del episodio", "escuchar_episodio": "Escuchar el episodio: {titulo}",
+    "capitulos": "Capítulos", "leer_guion": "Leer el guion completo", "anterior": "Anterior", "siguiente": "Siguiente",
+    "otros_episodios": "Otros episodios", "portada_episodio": "Portada del episodio",
+    "meses": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"],
+    "formulario": {
+        "de": "Web de {titulo}", "titulo": "Escribe a {titulo}", "cerrar": "Cerrar", "sobre_que": "¿Sobre qué?",
+        "mensaje": "Mensaje", "nombre": "Nombre (opcional)", "correo": "Tu correo, para responderte",
+        "trampa": "No marques esta casilla",
+        "aviso": 'Usaremos tu correo solo para responderte. Más en <a href="/legal.html#privacidad">privacidad</a>.',
+        "enviar": "Enviar", "asunto": "Cátodo", "enviando": "Enviando…",
+        "enviado": "Enviado. Gracias: te contestaremos a tu correo.",
+        "error": "No se ha podido enviar. Inténtalo de nuevo en un rato."},
+}
+
+
+def tx(cfg, clave):
+    """Un texto de la web en el idioma de la edición de `cfg` (sus `textos`) o, si no lo tiene, en español."""
+    return ((cfg or {}).get("textos") or {}).get(clave, TEXTOS[clave])
+
+
+def ruta_web(cfg):
+    """La ruta de la web de la edición dentro de catodo.es: "" para Cátodo, "/en" para Cathode."""
+    return urlparse((cfg or {}).get("web", "")).path.rstrip("/")
+
+
+def url_episodio(ep, cfg=None):
+    """La ruta de la página de un episodio: /episodios/FECHA.html, /en/episodes/FECHA.html."""
+    return f"{ruta_web(cfg)}/{(cfg or {}).get('carpeta_web', 'episodios')}/{ep['fecha']}.html"
+
+
+def es_correccion(titulo):
+    return titulo.lower().startswith(("correcci", "correction"))
 
 # ---------------------------------------------------------------- Markdown mínimo
 
@@ -43,7 +86,7 @@ def _en_linea(texto):
 def ancla_noticia(titulo, n):
     """El id de un título de segundo nivel de las notas: noticia-1, noticia-2…
     (correcciones, si un día las hay como sección propia)."""
-    return "correcciones" if titulo.lower().startswith("correcci") else f"noticia-{n}"
+    return "correcciones" if es_correccion(titulo) else f"noticia-{n}"
 
 
 def md_a_html(texto, nivel_titulos=2, anclas=False):
@@ -87,14 +130,18 @@ def md_a_html(texto, nivel_titulos=2, anclas=False):
 # ---------------------------------------------------------------- episodios
 
 
-def episodios_publicados():
+def episodios_publicados(edicion=None):
+    """Los episodios publicados de la edición (la española si no se dice), del más reciente al primero."""
+    edicion = edicion or ediciones.Edicion()
+    patron = "*/publicacion.json" if edicion.original else f"*/{edicion.codigo}/publicacion.json"
+    nombre = edicion.podcast["titulo"]
     episodios = []
-    for pub in sorted(EPISODIOS.glob("*/publicacion.json"), reverse=True):
+    for pub in sorted(EPISODIOS.glob(patron), reverse=True):
         datos = json.loads(pub.read_text(encoding="utf-8"))
         carpeta = pub.parent
         notas = (carpeta / "notas.md").read_text(encoding="utf-8")
         titulo = re.search(r"(?m)^#\s+(.+)$", notas)
-        datos["titulo"] = datos.get("titulo") or (titulo.group(1).strip() if titulo else f"Cátodo · {datos['fecha']}")
+        datos["titulo"] = datos.get("titulo") or (titulo.group(1).strip() if titulo else f"{nombre} · {datos['fecha']}")
         datos["notas_md"] = re.sub(r"(?m)^#\s+.+$\n?", "", notas, count=1).strip()
         datos["guion_md"] = (carpeta / "guion.md").read_text(encoding="utf-8")
         capitulos = carpeta / "capitulos.json"
@@ -154,22 +201,22 @@ def noticias_de_notas(notas_md):
 
 def resumen_episodio(ep, limite=155):
     """La descripción de la página del episodio (buscadores y redes): sus titulares, uno tras otro."""
-    titulares = [t for t, _ in noticias_de_notas(ep["notas_md"]) if not t.lower().startswith("correcci")]
+    titulares = [t for t, _ in noticias_de_notas(ep["notas_md"]) if not es_correccion(t)]
     return recortar("; ".join(titulares) or ep["titulo"], limite)
 
 
-def capitulos_texto(ep):
+def capitulos_texto(ep, cfg=None):
     """Los capítulos en las notas del feed: Apple los hace pulsables y Spotify los usa si no hay otros."""
     if not ep.get("capitulos"):
         return ""
     lineas = "<br>".join(f"{marca(c['startTime'])} {html.escape(c['title'])}" for c in ep["capitulos"])
-    return f"<p><strong>Capítulos</strong><br>{lineas}</p>"
+    return f"<p><strong>{tx(cfg, 'capitulos')}</strong><br>{lineas}</p>"
 
 
 def descripcion_episodio(ep, cfg, capitulos=True, anclas=False):
-    cuerpo = ((capitulos_texto(ep) + "\n" if capitulos and ep.get("capitulos") else "")
+    cuerpo = ((capitulos_texto(ep, cfg) + "\n" if capitulos and ep.get("capitulos") else "")
               + md_a_html(ep["notas_md"], nivel_titulos=3, anclas=anclas))
-    if "inteligencia artificial" not in ep["notas_md"].lower():
+    if cfg.get("aviso_contiene", "inteligencia artificial") not in ep["notas_md"].lower():
         cuerpo += f"\n<p>{html.escape(cfg['aviso_ia'])}</p>"
     return cuerpo
 
@@ -177,30 +224,31 @@ def descripcion_episodio(ep, cfg, capitulos=True, anclas=False):
 # ---------------------------------------------------------------- feed RSS
 
 
-def capitulos_feed(ep, web):
+def capitulos_feed(ep, web, carpeta="episodios"):
     """Capítulos en el feed: JSON de Podcasting 2.0 (enlazado) y Podlove Simple Chapters (Spotify)."""
     if not ep.get("capitulos"):
         return ""
     psc = "\n".join(f'        <psc:chapter start="{hms(c["startTime"])}" title="{escape(c["title"], {chr(34): "&quot;"})}"/>'
                     for c in ep["capitulos"])
-    return (f'      <podcast:chapters url="{web}/episodios/{ep["fecha"]}-capitulos.json" type="application/json+chapters"/>\n'
+    return (f'      <podcast:chapters url="{web}/{carpeta}/{ep["fecha"]}-capitulos.json" type="application/json+chapters"/>\n'
             f'      <psc:chapters version="1.2">\n{psc}\n      </psc:chapters>')
 
 
 def generar_feed(episodios, cfg):
     web = cfg["web"].rstrip("/")
+    carpeta = cfg.get("carpeta_web", "episodios")
     items = []
     for ep in episodios:
-        pagina = f"{web}/episodios/{ep['fecha']}.html"
+        pagina = f"{web}/{carpeta}/{ep['fecha']}.html"
         items.append(f"""    <item>
       <title>{escape(ep['titulo'])}</title>
       <link>{pagina}</link>
-      <guid isPermaLink="false">catodo-{ep['fecha']}</guid>
+      <guid isPermaLink="false">{cfg.get('archivo', 'catodo')}-{ep['fecha']}</guid>
       <pubDate>{fecha_rfc(ep['publicado_en'])}</pubDate>
       <description><![CDATA[{descripcion_episodio(ep, cfg)}]]></description>
       <enclosure url="{escape(ep['url_audio'])}" length="{ep['bytes']}" type="audio/mpeg"/>
       {f'<itunes:image href="{escape(ep["url_portada"])}"/>' if ep.get("url_portada") else ""}
-{capitulos_feed(ep, web)}
+{capitulos_feed(ep, web, carpeta)}
       <itunes:duration>{duracion_hms(ep['duracion_s'])}</itunes:duration>
       <itunes:episode>{ep['numero']}</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
@@ -237,7 +285,7 @@ def generar_feed(episodios, cfg):
 """
 
 
-def generar_sitemap(episodios, cfg, resumenes=(), temas=()):
+def generar_sitemap(episodios, cfg, resumenes=(), temas=(), otras=()):
     """docs/sitemap.xml para Search Console: portada, sobre.html, el archivo, cada episodio, cada resumen
     de la semana y los temas. legal.html se queda fuera a propósito (además lleva noindex)."""
     web = cfg["web"].rstrip("/")
@@ -249,6 +297,7 @@ def generar_sitemap(episodios, cfg, resumenes=(), temas=()):
     if temas:
         urls.append((f"{web}/temas/", max(t["noticias"][0]["fecha"] for t in temas)))
         urls += [(f"{web}/temas/{t['slug']}.html", t["noticias"][0]["fecha"]) for t in temas]
+    urls += list(otras)  # las páginas de las otras ediciones (catodo.es/en/…)
     entradas = "\n".join(
         f"  <url><loc>{escape(loc)}</loc>{f'<lastmod>{fecha}</lastmod>' if fecha else ''}</url>"
         for loc, fecha in urls)
@@ -505,12 +554,12 @@ def escucha_y_sigue(cfg, ep=None):
         if ep and p["nombre"] == "Spotify" and ep.get("url_spotify"):
             url = ep["url_spotify"]
         escuchar.append(boton_marca(p["nombre"], url, p["icono"], p.get("color"),
-                                    p.get("texto") or f"Escúchalo en {p['nombre']}"))
+                                    p.get("texto") or tx(cfg, "escuchalo_en_marca").format(nombre=p["nombre"])))
     ya = {p["nombre"] for p in cfg.get("escuchar") or [] if p.get("url")}
-    seguir = [boton_marca(r["nombre"], r["url"], r["icono"], r.get("color"), f"Cátodo en {r['nombre']}")
+    seguir = [boton_marca(r["nombre"], r["url"], r["icono"], r.get("color"), f"{cfg.get('titulo', 'Cátodo')} en {r['nombre']}")
               for r in cfg.get("redes") or [] if r.get("url") and r["nombre"] not in ya]
     partes = []
-    for clave, titulo, botones in (("escucha", "Escúchalo en", escuchar), ("sigue", "Síguelo en", seguir)):
+    for clave, titulo, botones in (("escucha", tx(cfg, "escuchalo_en"), escuchar), ("sigue", tx(cfg, "siguelo_en"), seguir)):
         if botones:
             partes.append(f'<nav class="donde" aria-labelledby="donde-{clave}"><h2 class="seccion" id="donde-{clave}">'
                           f'{titulo}</h2><ul class="botones">{"".join(botones)}</ul></nav>')
@@ -563,22 +612,31 @@ SCRIPT_CONTACTO = """<script>
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const datos = Object.fromEntries(new FormData(f));
-      datos.subject = 'Cátodo · ' + datos.asunto;
+      datos.subject = '{asunto} · ' + datos.asunto;
       datos.pagina = location.origin + location.pathname;
-      boton.disabled = true; estado.className = 'estado'; estado.textContent = 'Enviando…';
+      boton.disabled = true; estado.className = 'estado'; estado.textContent = '{enviando}';
       try {
         const r = await fetch(f.action, { method: 'POST', body: JSON.stringify(datos),
                                           headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
         if (!(await r.json()).success) throw new Error();
         f.reset(); pista();
-        estado.textContent = 'Enviado. Gracias: te contestaremos a tu correo.';
+        estado.textContent = '{enviado}';
       } catch {
         estado.className = 'estado error';
-        estado.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un rato.';
+        estado.textContent = '{error}';
       } finally { boton.disabled = false; }
     });
   })();
   </script>"""
+
+
+def script_contacto(textos):
+    """SCRIPT_CONTACTO con los textos del formulario (los de la edición): rellena sus {huecos} sin
+    tocar las llaves del JavaScript."""
+    script = SCRIPT_CONTACTO
+    for clave in ("asunto", "enviando", "enviado", "error"):
+        script = script.replace("{" + clave + "}", textos[clave].replace("'", "\\'"))
+    return script
 
 
 def formulario_contacto(cfg, clave):
@@ -586,6 +644,7 @@ def formulario_contacto(cfg, clave):
 
     Contra el spam: Web3Forms filtra en su lado y descarta lo que marque la casilla trampa
     (botcheck), que una persona no ve."""
+    f = {**TEXTOS["formulario"], **tx(cfg, "formulario")}
     asuntos = "\n      ".join(
         f'<label class="asunto"><input type="radio" name="asunto" value="{html.escape(a["texto"])}" '
         f'data-pista="{html.escape(a.get("pista", ""))}"{" checked" if i == 0 else ""}><span>{html.escape(a["texto"])}</span></label>'
@@ -594,24 +653,24 @@ def formulario_contacto(cfg, clave):
   <dialog id="contacto" class="contacto" aria-labelledby="contacto-titulo">
     <form action="https://api.web3forms.com/submit" method="post">
     <input type="hidden" name="access_key" value="{html.escape(clave)}">
-    <input type="hidden" name="from_name" value="Web de {html.escape(cfg['titulo'])}">
-    <h2 id="contacto-titulo">Escribe a {html.escape(cfg['titulo'])}</h2>
-    <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    <input type="hidden" name="from_name" value="{html.escape(f['de'].format(titulo=cfg['titulo']))}">
+    <h2 id="contacto-titulo">{html.escape(f['titulo'].format(titulo=cfg['titulo']))}</h2>
+    <button type="button" class="cerrar" aria-label="{f['cerrar']}">×</button>
     <fieldset>
-      <legend>¿Sobre qué?</legend>
+      <legend>{f['sobre_que']}</legend>
       {asuntos}
     </fieldset>
-    <label class="campo">Mensaje<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
+    <label class="campo">{f['mensaje']}<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
     <div class="fila">
-      <label class="campo">Nombre (opcional)<input type="text" name="name" maxlength="100" autocomplete="name"></label>
-      <label class="campo">Tu correo, para responderte<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+      <label class="campo">{f['nombre']}<input type="text" name="name" maxlength="100" autocomplete="name"></label>
+      <label class="campo">{f['correo']}<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
     </div>
-    <label class="trampa" aria-hidden="true">No marques esta casilla<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
-    <p class="aviso">Usaremos tu correo solo para responderte. Más en <a href="/legal.html#privacidad">privacidad</a>.</p>
-    <div class="acciones"><button type="submit" class="enviar">Enviar</button><p class="estado" role="status"></p></div>
+    <label class="trampa" aria-hidden="true">{f['trampa']}<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <p class="aviso">{f['aviso']}</p>
+    <div class="acciones"><button type="submit" class="enviar">{f['enviar']}</button><p class="estado" role="status"></p></div>
     </form>
   </dialog>
-  {SCRIPT_CONTACTO}"""
+  {script_contacto(f)}"""
 
 
 def analitica(cfg):
@@ -662,13 +721,22 @@ def serie_ld(cfg):
     return {"@type": "PodcastSeries", "name": cfg["titulo"], "url": f"{web}/"}
 
 
+def alternos_html(alternos):
+    """<link rel="alternate" hreflang> a la misma página en los otros idiomas, y a ella misma."""
+    return "".join(f'<link rel="alternate" hreflang="{html.escape(idioma)}" href="{html.escape(url)}">\n'
+                   for idioma, url in alternos)
+
+
 def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, tipo="website",
-              publicado=None, datos=None):
+              publicado=None, datos=None, alternos=(), pie_html=None):
+    """La página entera. alternos: [(idioma, url)] de la misma página en cada idioma, ella incluida
+    (hreflang). pie_html: el pie de una edición que no es la española (web_edicion.pie)."""
     web = cfg["web"].rstrip("/")
+    idioma = cfg.get("idioma", "es")[:2]
     articulo = (f'<meta property="article:published_time" content="{html.escape(publicado)}">\n'
                 if publicado else "")
     return f"""<!doctype html>
-<html lang="es">
+<html lang="{idioma}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -682,14 +750,14 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 <meta property="og:url" content="{html.escape(url or web + '/')}">
 {articulo}<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{html.escape(url or web + '/')}">
-<link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['titulo'])}" href="/feed.xml">
+{alternos_html(alternos)}<link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['titulo'])}" href="{ruta_web(cfg)}/feed.xml">
 {ICONOS}
 {json_ld(datos) if datos else ""}<style>{ESTILO}</style>
 </head>
 <body>
 <main>
 {cuerpo}
-  {pie(cfg)}
+  {pie_html or pie(cfg)}
 </main>
 {analitica(cfg)}
 </body>
@@ -711,36 +779,38 @@ ICONO_TEMAS = _TRAZO.format('<path d="M3 11.5V4.2A1.2 1.2 0 0 1 4.2 3h7.3l9.2 9.
                             '<circle cx="7.8" cy="7.8" r="1.4"/>')
 
 
-def fila_episodio(ep, debajo):
+def fila_episodio(ep, debajo, cfg=None):
     """Una fila de la lista de episodios: el día en grande y `debajo` (el mes en la portada, el día de
     la semana en el archivo), el titular y «Ep. N · M min»."""
     d = datetime.fromisoformat(ep["fecha"])
     meta = " · ".join(x for x in (f"Ep.\u00a0{ep['numero']}" if ep.get("numero") else "",
-                                  f"{int(ep['duracion_s'] // 60)}\u00a0min" if ep.get("duracion_s") else "") if x)
+                                  f"{int(ep['duracion_s'] // 60)}\u00a0{tx(cfg, 'min')}" if ep.get("duracion_s") else "") if x)
     return (f'      <li><time class="fecha" datetime="{ep["fecha"]}"><b>{d.day}</b><small>{debajo}</small></time>'
-            f'<a href="/episodios/{ep["fecha"]}.html">{html.escape(ep["titulo"])}</a>'
+            f'<a href="{url_episodio(ep, cfg)}">{html.escape(ep["titulo"])}</a>'
             f'<span class="meta">{meta}</span></li>')
 
 
-def destacado(ep):
+def destacado(ep, cfg=None):
     """El último episodio en la portada: portada, título, reproductor y sus primeros titulares (de los
     capítulos), con el enlace a las notas. El reproductor se ve sin bajar, en el móvil también."""
-    pagina = f"/episodios/{ep['fecha']}.html"
+    pagina = url_episodio(ep, cfg)
     imagen = ep.get("url_portada_web") or ep.get("url_portada")
+    bloques = {**ediciones.BLOQUES_ES, **((cfg or {}).get("bloques") or {})}
     portada = (f'<a class="portada-ep" href="{pagina}" tabindex="-1" aria-hidden="true"><img src="{html.escape(imagen)}" '
                f'alt="" width="148" height="148"></a>\n      ' if imagen else "")
-    noticias = [c for c in ep.get("capitulos") or [] if c["title"] not in ("Apertura", "Cierre")]
+    noticias = [c for c in ep.get("capitulos") or [] if c["title"] not in (bloques["apertura"], bloques["cierre"])]
     lista = "\n".join(f'        <li><span class="t">{marca(c["startTime"])}</span><span>{html.escape(c["title"])}</span></li>'
                       for c in noticias[:NOTICIAS_DESTACADO])
-    lista = f'      <ul class="noticias" aria-label="Las noticias del episodio">\n{lista}\n      </ul>\n' if lista else ""
+    lista = (f'      <ul class="noticias" aria-label="{tx(cfg, "noticias_del_episodio")}">\n{lista}\n      </ul>\n'
+             if lista else "")
     resto = len(noticias) - NOTICIAS_DESTACADO
-    notas = f"Y {resto} más: notas, capítulos y fuentes" if resto > 0 else "Notas, capítulos y fuentes"
+    notas = tx(cfg, "y_mas").format(n=resto) if resto > 0 else tx(cfg, "notas_capitulos")
     return f"""  <section aria-labelledby="ultimo">
-    <h2 class="seccion" id="ultimo">Último episodio</h2>
+    <h2 class="seccion" id="ultimo">{tx(cfg, "ultimo_episodio")}</h2>
     <article class="destacado{'' if imagen else ' sin-portada'}">
-      {portada}<div><div class="dato">{dato_episodio(ep)}</div>
+      {portada}<div><div class="dato">{dato_episodio(ep, cfg)}</div>
       <h3><a href="{pagina}">{html.escape(ep['titulo'])}</a></h3></div>
-      <audio controls preload="none" src="{html.escape(ep['url_audio'])}" aria-label="Escuchar el episodio: {html.escape(ep['titulo'])}"></audio>
+      <audio controls preload="none" src="{html.escape(ep['url_audio'])}" aria-label="{html.escape(tx(cfg, 'escuchar_episodio').format(titulo=ep['titulo']))}"></audio>
 {lista}      <a class="notas" href="{pagina}">{notas}&nbsp;→</a>
     </article>
   </section>"""
@@ -756,7 +826,7 @@ def mas_episodios(episodios, temas):
     return f'    <nav aria-label="Más episodios"><ul class="mas-episodios">{"".join(botones)}</ul></nav>'
 
 
-def generar_portada(episodios, cfg, resumenes=(), temas=()):
+def generar_portada(episodios, cfg, resumenes=(), temas=(), alternos=()):
     """La portada: qué es Cátodo en una frase, el último episodio con su reproductor, dónde escucharlo
     y seguirlo, el resumen de la semana y los anteriores hasta EN_PORTADA. Mide lo mismo con 16
     episodios que con 500: los demás están en /episodios/ (generar_archivo)."""
@@ -781,7 +851,7 @@ def generar_portada(episodios, cfg, resumenes=(), temas=()):
              "author": {"@type": "Organization", "name": cfg["autor"], "url": f"{web}/"},
              "sameAs": enlaces_externos(cfg)}
     return plantilla(cfg.get("titulo_web") or cfg["titulo"], cfg.get("descripcion_corta") or cfg["descripcion"],
-                     cuerpo, cfg, datos=datos)
+                     cuerpo, cfg, datos=datos, alternos=alternos)
 
 
 def generar_archivo(episodios, cfg):
@@ -837,40 +907,51 @@ def generar_archivo(episodios, cfg):
     return plantilla("Todos los episodios · Cátodo", descripcion, cuerpo, cfg, url=f"{web}/episodios/", datos=datos)
 
 
-def navegacion_episodios(anterior, siguiente):
+def navegacion_episodios(anterior, siguiente, cfg=None):
     """Enlaces al episodio anterior (más antiguo) y al siguiente (más reciente), si los hay."""
     if not anterior and not siguiente:
         return ""
     def enlace(ep, rel, flecha_antes, flecha_despues, texto):
-        return (f'<a class="{rel}" rel="{"prev" if rel == "anterior" else "next"}" href="/episodios/{ep["fecha"]}.html">'
+        return (f'<a class="{rel}" rel="{"prev" if rel == "anterior" else "next"}" href="{url_episodio(ep, cfg)}">'
                 f'<span class="suave">{flecha_antes}{texto}{flecha_despues}</span>{html.escape(ep["titulo"])}</a>')
-    partes = [enlace(anterior, "anterior", "← ", "", "Anterior") if anterior else "<span></span>",
-              enlace(siguiente, "siguiente", "", " →", "Siguiente") if siguiente else "<span></span>"]
-    return f'<nav class="vecinos" aria-label="Otros episodios">{"".join(partes)}</nav>'
+    partes = [enlace(anterior, "anterior", "← ", "", tx(cfg, "anterior")) if anterior else "<span></span>",
+              enlace(siguiente, "siguiente", "", " →", tx(cfg, "siguiente")) if siguiente else "<span></span>"]
+    return f'<nav class="vecinos" aria-label="{tx(cfg, "otros_episodios")}">{"".join(partes)}</nav>'
 
 
-def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None, temas=()):
+def otro_idioma(ep):
+    """El enlace visible a la misma página en el otro idioma («In English: Cathode»), si la hay."""
+    return "".join(f'<p class="otro-idioma suave" lang="{html.escape(i)}"><a href="{html.escape(url)}" hreflang="{html.escape(i)}">'
+                   f'{html.escape(texto)}&nbsp;→</a></p>\n  ' for i, url, texto in ep.get("otros_idiomas") or [])
+
+
+def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None, temas=(), pie_html=None):
+    """La página de un episodio. ep["otros_idiomas"]: [(idioma, url, texto)] de la misma página en las
+    otras ediciones, para los hreflang y el enlace visible (generar_todo)."""
     transcripcion = md_a_html(ep["guion_md"], nivel_titulos=3)
-    cuerpo = f"""  <p><a href="/">← Cátodo</a></p>
-  {cabecera_episodio(ep)}
+    cuerpo = f"""  <p><a href="{ruta_web(cfg)}/">← {html.escape(cfg['titulo'])}</a></p>
+  {otro_idioma(ep)}{cabecera_episodio(ep, cfg)}
   <audio id="audio" controls preload="metadata" src="{html.escape(ep['url_audio'])}"></audio>
   {escucha_y_sigue(cfg, ep)}
-  {capitulos_html(ep)}{descripcion_episodio(ep, cfg, capitulos=False, anclas=True)}
-  <details id="guion"><summary>Leer el guion completo</summary>
+  {capitulos_html(ep, cfg)}{descripcion_episodio(ep, cfg, capitulos=False, anclas=True)}
+  <details id="guion"><summary>{tx(cfg, "leer_guion")}</summary>
   {transcripcion}
   </details>
   {enlaces_temas(temas)}
-  {navegacion_episodios(anterior, siguiente)}"""
-    url = f"{cfg['web'].rstrip('/')}/episodios/{ep['fecha']}.html"
-    return plantilla(f"{ep['titulo']} · Cátodo", resumen_episodio(ep), cuerpo, cfg, imagen=ep.get("url_portada"),
-                     url=url, tipo="article", publicado=ep.get("publicado_en"), datos=episodio_ld(ep, cfg, url))
+  {navegacion_episodios(anterior, siguiente, cfg)}"""
+    url = f"{cfg['web'].rstrip('/')}/{cfg.get('carpeta_web', 'episodios')}/{ep['fecha']}.html"
+    alternos = ([(cfg.get("idioma", "es")[:2], url)] + [(i, u) for i, u, _ in ep["otros_idiomas"]]
+                if ep.get("otros_idiomas") else ())
+    return plantilla(f"{ep['titulo']} · {cfg['titulo']}", resumen_episodio(ep), cuerpo, cfg, imagen=ep.get("url_portada"),
+                     url=url, tipo="article", publicado=ep.get("publicado_en"), datos=episodio_ld(ep, cfg, url),
+                     alternos=alternos, pie_html=pie_html)
 
 
 def episodio_ld(ep, cfg, url):
     """PodcastEpisode de schema.org: el episodio, su audio y la serie a la que pertenece."""
     datos = {"@type": "PodcastEpisode", "name": ep["titulo"], "url": url,
              "datePublished": ep.get("publicado_en") or ep["fecha"],
-             "description": resumen_episodio(ep, limite=500), "inLanguage": "es",
+             "description": resumen_episodio(ep, limite=500), "inLanguage": cfg.get("idioma", "es")[:2],
              "partOfSeries": serie_ld(cfg),
              "associatedMedia": {"@type": "AudioObject", "contentUrl": ep["url_audio"],
                                  "encodingFormat": "audio/mpeg"}}
@@ -883,22 +964,23 @@ def episodio_ld(ep, cfg, url):
     return datos
 
 
-def capitulos_html(ep):
+def capitulos_html(ep, cfg=None):
     """Los capítulos en la web: cada marca salta a ese punto del audio."""
     if not ep.get("capitulos"):
         return ""
-    noticias = len([t for t, _ in noticias_de_notas(ep.get("notas_md", "")) if not t.lower().startswith("correcci")])
+    bloques = {**ediciones.BLOQUES_ES, **((cfg or {}).get("bloques") or {})}
+    noticias = len([t for t, _ in noticias_de_notas(ep.get("notas_md", "")) if not es_correccion(t)])
     filas, n = [], 0
     for c in ep["capitulos"]:
         titulo = html.escape(c["title"])
         # Los capítulos de noticias van en el mismo orden que las noticias de las notas.
-        if c["title"] not in ("Apertura", "Cierre") and n < noticias:
+        if c["title"] not in (bloques["apertura"], bloques["cierre"]) and n < noticias:
             n += 1
             titulo = f'<a href="#noticia-{n}">{titulo}</a>'
         filas.append(f'    <li><button type="button" data-t="{c["startTime"]}">{marca(c["startTime"])}</button>'
                      f'<span>{titulo}</span></li>')
     filas = "\n".join(filas)
-    return f"""<ol class="capitulos" aria-label="Capítulos">
+    return f"""<ol class="capitulos" aria-label="{tx(cfg, 'capitulos')}">
 {filas}
   </ol>
   <script>
@@ -912,31 +994,31 @@ def capitulos_html(ep):
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]
 
 
-def fecha_corta(iso):
+def fecha_corta(iso, cfg=None):
     """26 nov 2026."""
     d = datetime.fromisoformat(iso)
-    return f"{d.day} {MESES[d.month - 1]} {d.year}"
+    return f"{d.day} {tx(cfg, 'meses')[d.month - 1]} {d.year}"
 
 
-def dato_episodio(ep):
+def dato_episodio(ep, cfg=None):
     """Episodio 3 · 26 nov 2026 · 11 min (en mayúsculas por CSS), encima del título."""
-    partes = (f"Episodio {ep['numero']}" if ep.get("numero") else "", fecha_corta(ep["fecha"]),
-              f"{int(ep['duracion_s'] // 60)} min")
+    partes = (f"{tx(cfg, 'episodio')} {ep['numero']}" if ep.get("numero") else "", fecha_corta(ep["fecha"], cfg),
+              f"{int(ep['duracion_s'] // 60)} {tx(cfg, 'min')}")
     return " · ".join(x.replace(" ", "\u00a0") for x in partes if x)  # solo se corta entre los puntos
 
 
-def cabecera_episodio(ep):
+def cabecera_episodio(ep, cfg=None):
     """Ficha del episodio: la portada en pequeño y, a su lado, número, fecha, duración y título.
 
     La portada (el guion en emojis) abre en grande al pulsarla. Sin explicación a propósito:
     que sea un huevo de pascua para quien se fije."""
-    texto = f'<div><div class="dato">{dato_episodio(ep)}</div>\n    <h1>{html.escape(ep["titulo"])}</h1></div>'
+    texto = f'<div><div class="dato">{dato_episodio(ep, cfg)}</div>\n    <h1>{html.escape(ep["titulo"])}</h1></div>'
     if not ep.get("url_portada"):
         return f'<header class="cabecera">\n    {texto}\n  </header>'
     mini = ep.get("url_portada_web") or ep["url_portada"]
     return (f'<header class="cabecera con-portada">\n'
             f'    <a class="portada-ep" href="{html.escape(ep["url_portada"])}"><img src="{html.escape(mini)}" '
-            f'width="168" height="168" alt="Portada del episodio"></a>\n'
+            f'width="168" height="168" alt="{tx(cfg, "portada_episodio")}"></a>\n'
             f'    {texto}\n  </header>')
 
 
@@ -1172,16 +1254,44 @@ def escribir_temas(temas, cfg, destino):
     (carpeta / "index.html").write_text(generar_indice_temas(temas, cfg), encoding="utf-8")
 
 
+def otras_ediciones(destino, episodios, web):
+    """La web de cada adaptación con episodios (web_edicion.generar), y lo que la española necesita de
+    ellas: {fecha: [(idioma, url, texto)]} para enlazar cada episodio con el suyo, los hreflang de la
+    portada [(idioma, url)] y las URL para el sitemap."""
+    import web_edicion  # aquí: web_edicion importa feed
+    por_fecha, portada, urls = {}, [], []
+    fechas = {ep["fecha"] for ep in episodios}
+    for codigo in ediciones.adaptaciones():
+        edicion = ediciones.Edicion(codigo)
+        suyos, suyas = web_edicion.generar(edicion, destino, web, fechas)
+        if not suyos:
+            continue
+        cfg = edicion.podcast
+        idioma, base = cfg["idioma"][:2], cfg["web"].rstrip("/")
+        portada.append((idioma, f"{base}/"))
+        urls += suyas
+        for ep in suyos:
+            por_fecha.setdefault(ep["fecha"], []).append(
+                (idioma, f"{base}/{cfg.get('carpeta_web', 'episodios')}/{ep['fecha']}.html", cfg["enlace_desde_original"]))
+    return por_fecha, portada, urls
+
+
 def generar_todo(destino=DOCS):
     cfg = cargar_yaml("podcast.yaml")
     episodios = episodios_publicados()
+    web = cfg["web"].rstrip("/")
+    por_fecha, portada_otras, urls_otras = otras_ediciones(destino, episodios, web)
+    for ep in episodios:
+        if ep["fecha"] in por_fecha:
+            ep["otros_idiomas"] = por_fecha[ep["fecha"]]
+    alternos = [("es", f"{web}/")] + portada_otras if portada_otras else ()
     temas = temas_con_pagina(episodios, cargar_temas())
     resumenes = semana.generar_paginas(destino, cfg)
     (destino / "episodios").mkdir(parents=True, exist_ok=True)
     (destino / "feed.xml").write_text(generar_feed(episodios, cfg), encoding="utf-8")
-    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg, resumenes, temas), encoding="utf-8")
+    (destino / "sitemap.xml").write_text(generar_sitemap(episodios, cfg, resumenes, temas, urls_otras), encoding="utf-8")
     escribir_temas(temas, cfg, destino)
-    (destino / "index.html").write_text(generar_portada(episodios, cfg, resumenes, temas), encoding="utf-8")
+    (destino / "index.html").write_text(generar_portada(episodios, cfg, resumenes, temas, alternos), encoding="utf-8")
     (destino / "episodios" / "index.html").write_text(generar_archivo(episodios, cfg), encoding="utf-8")
     for estatica in ("sobre.html", "legal.html"):
         actualizar_pie(destino / estatica, cfg)

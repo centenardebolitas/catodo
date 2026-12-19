@@ -63,6 +63,18 @@ tts:
     quien lo cuenta tomando un café. Con algo de humor; nada de locutor
     de telediario.
 
+ediciones:                         # adaptaciones del episodio a otros idiomas (src/ediciones.py, src/adaptar.py)
+  en:                              # Cathode, en inglés para Europa (config/en/); su voz se suma a la de tts
+    tts:
+      voz: es-es-csagent-3         # la misma de Cátodo hablando inglés (decidido el 19-12-2026: ni acento británico ni americano)
+      estilo: >-
+        Speak in a low, relaxed, deep register, the same calm voice you use in Spanish: do not raise your pitch
+        and keep the intonation gentle, without big rises. Clear, neutral international English, the way an
+        educated European speaks it; a light Spanish accent is fine.
+        Warm, close and friendly, like the host of a morning technology podcast, telling the news over a coffee.
+        Calm, unhurried pace: let the sentences breathe, with a brief pause after each full stop.
+        A touch of humour; never a newsreader tone.
+
 audio:
   loudness_lufs: -16
   bitrate_kbps: 96

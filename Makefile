@@ -6,7 +6,7 @@ FECHA  ?= $(shell if [ $$(date +%H) -ge 15 ]; then date -v+1d +%Y-%m-%d; else da
 PLIST  := $(HOME)/Library/LaunchAgents/es.catodo.noche.plist
 
 .DEFAULT_GOAL := ayuda
-.PHONY: audiencia contador contador-probar contador-secreto semana redes-semana redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed entradillas probar-voces
+.PHONY: audiencia contador contador-probar contador-secreto semana redes-semana redes ayuda instalar noticias guion preparar memoria aprobar marcar-publicado corregir reservas voz audio portada noche programar instalar-noche desinstalar-noche publicar simulacro feed entradillas probar-voces ingles simulacro-ingles publicar-ingles
 
 ayuda: ## Muestra esta ayuda
 	@echo "Cátodo: comandos disponibles"
@@ -96,6 +96,17 @@ feed: ## Regenera docs/feed.xml y la web a partir de los episodios publicados
 entradillas: ## Redacta con Claude las entradillas de los temas que no la tienen (TEMA=slug rehace una)
 	$(PYTHON) src/entradillas.py $(if $(TEMA),--tema $(TEMA))
 
+
+ingles: ## Cathode, la edición en inglés del episodio de FECHA ya publicado: adapta, voz y montaje, sin publicar
+	$(PYTHON) src/adaptar.py --fecha $(FECHA) --edicion en
+	$(PYTHON) src/tts.py --fecha $(FECHA) --edicion en
+	$(PYTHON) src/mix.py --fecha $(FECHA) --edicion en
+
+simulacro-ingles: ## Prueba la publicación de Cathode sin subir nada (feed y web en una carpeta temporal)
+	$(PYTHON) src/publish.py --fecha $(FECHA) --edicion en --simulacro
+
+publicar-ingles: ## Publica ya Cathode de FECHA: R2, catodo.es/en/, su feed y push
+	$(PYTHON) src/publish.py --fecha $(FECHA) --edicion en
 
 probar-voces: ## Prueba a ciegas de voces (pruebas/voces.toml)
 	python3 pruebas/prueba_voces.py

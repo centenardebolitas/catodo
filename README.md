@@ -23,6 +23,8 @@ Cátodo se prepara y se publica solo cada mañana en [ops](https://ops.wmail.es)
 2. **En el móvil:** un aviso con el enlace, los puntos a comprobar al escucharlo y el orden del episodio. Con redes activas, sus opciones son «Difundir en redes», que lo publica en ellas (`src/redes.py`), y «No difundir»; sin redes, solo «Visto». Es el único trabajo del episodio en ops: si falla, no hay nada más que falle detrás. Aparte va `catodo.audiencia`, que cada día a las 8:00 manda las cifras de audiencia (el lunes, la semana pasada entera) y se puede lanzar desde el móvil cuando quieras (botón **Ejecutar ahora** en su página de ops; catodo-proyecto.md, «Audiencia»).
 3. **Si algo no cuadra al escucharlo:** `make corregir FECHA=… TEXTO="…"` lo añade a las notas del episodio y el siguiente lo menciona.
 
+**Cathode, la edición en inglés** (catodo-proyecto.md, «Edición en inglés»): el mismo episodio adaptado al inglés para Europa, en `catodo.es/en/` y con su propio feed. Lo hará cada día un trabajo aparte de ops, `catodo.ingles` (`scripts/ops/edicion.sh`), aún sin dar de alta. En el Mac: `make ingles FECHA=…` lo prepara sin publicar, `make simulacro-ingles` enseña la web y `make publicar-ingles` lo publica.
+
 El flujo anterior (preparar a las 22:00, «Aprobar y programar» desde el móvil y publicar desde la rama `programado`) sigue en el código (`src/ops.py preparar` y `responder`), pero ops ya no lo lanza, y `publicar.yml` ya no corre solo a las 6:00: la rama `programado` se pasa a `main` a mano (Actions › Publicar episodio programado › Run workflow).
 
 Si hay que corregir el guion antes de aprobar, se hace en el Mac, como antes:
@@ -56,9 +58,9 @@ make preparar FECHA=2026-11-24
 
 ## Estructura
 
-- `config/`: fuentes, ajustes, persona del presentador y pronunciación.
+- `config/`: fuentes, ajustes, persona del presentador y pronunciación; `config/en/`, lo propio de Cathode.
 - `src/`: código de cada paso.
-- `episodes/AAAA-MM-DD/`: noticias, guion, notas y audio de cada episodio.
+- `episodes/AAAA-MM-DD/`: noticias, guion, notas y audio de cada episodio; en `en/`, los de Cathode.
 - `docs/`: web y `feed.xml` publicados en GitHub Pages.
 - `pruebas/`: herramienta de prueba a ciegas de voces.
 

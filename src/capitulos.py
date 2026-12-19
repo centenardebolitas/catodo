@@ -1,7 +1,7 @@
 """Capítulos del episodio: dónde empieza cada bloque del guion en el MP3.
 
 Uso:
-    python src/capitulos.py --fecha AAAA-MM-DD [--incrustar]
+    python src/capitulos.py --fecha AAAA-MM-DD [--edicion en] [--incrustar]
 
 Calcula el inicio de cada bloque (apertura, cada noticia y cierre) con la misma línea de
 tiempo que monta mix.py: los bloques de voz de bloques/, las pausas, el «bzz» al final de
@@ -22,19 +22,21 @@ import sys
 import tempfile
 from pathlib import Path
 
+import ediciones
 import mix
-from comun import EPISODIOS, RAIZ, cargar_yaml
+from comun import RAIZ, cargar_yaml
 from feed import marca
 
 FORMATO = "1.2.0"
 
 
-def titulo_capitulo(cabecera):
-    """«Noticia 2: CrowdStrike compra Zscaler» -> «CrowdStrike compra Zscaler»."""
-    return re.sub(r"^Noticia\s+\d+\s*:\s*", "", cabecera.strip())
+def titulo_capitulo(cabecera, edicion=None):
+    """«Noticia 2: CrowdStrike compra Zscaler» -> «CrowdStrike compra Zscaler» («Story 2: …» en inglés)."""
+    palabra = (edicion or ediciones.Edicion()).bloques["noticia"]
+    return re.sub(rf"^{re.escape(palabra)}\s+\d+\s*:\s*", "", cabecera.strip())
 
 
-def linea_de_tiempo(carpeta):
+def linea_de_tiempo(carpeta, edicion=None):
     """[(cabecera del bloque, segundo en que empieza en el MP3)], como lo monta mix.py."""
     guion = (carpeta / "guion.md").read_text(encoding="utf-8")
     titulos = re.findall(r"(?m)^## (.+)$", guion)
@@ -53,18 +55,18 @@ def linea_de_tiempo(carpeta):
         t += mix.duracion(bloque) / tempo
         if n == len(bloques) - 1:
             break
-        if separador.exists() and titulo.lower().startswith("noticia"):
+        if separador.exists() and (edicion or ediciones.Edicion()).es_noticia(titulo):
             t += mix.PAUSA_ANTES_SEPARADOR_S + bzz + mix.PAUSA_TRAS_SEPARADOR_S
         else:
             t += mix.PAUSA_ENTRE_BLOQUES_S
     return inicios
 
 
-def calcular(carpeta):
+def calcular(carpeta, edicion=None):
     """Los capítulos en JSON chapters. El primero empieza en 0 (con la sintonía)."""
     capitulos = []
-    for n, (cabecera, inicio) in enumerate(linea_de_tiempo(carpeta)):
-        capitulos.append({"startTime": 0 if n == 0 else round(inicio, 2), "title": titulo_capitulo(cabecera)})
+    for n, (cabecera, inicio) in enumerate(linea_de_tiempo(carpeta, edicion)):
+        capitulos.append({"startTime": 0 if n == 0 else round(inicio, 2), "title": titulo_capitulo(cabecera, edicion)})
     return {"version": FORMATO, "chapters": capitulos}
 
 
@@ -73,8 +75,8 @@ def leer(carpeta):
     return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else None
 
 
-def escribir(carpeta):
-    datos = calcular(carpeta)
+def escribir(carpeta, edicion=None):
+    datos = calcular(carpeta, edicion)
     (carpeta / "capitulos.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return datos
 
@@ -110,13 +112,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--fecha", required=True)
     p.add_argument("--incrustar", action="store_true", help="mete los capítulos en el MP3 (ID3)")
+    ediciones.opcion(p)
     args = p.parse_args()
-    carpeta = EPISODIOS / args.fecha
-    datos = escribir(carpeta)
+    edicion = ediciones.Edicion(args.edicion)
+    carpeta = edicion.carpeta(args.fecha)
+    datos = escribir(carpeta, edicion)
     for c in datos["chapters"]:
         print(f"  {marca(c['startTime']):>6}  {c['title']}")
     if args.incrustar:
-        mp3 = carpeta / f"catodo-{args.fecha}.mp3"
+        mp3 = edicion.mp3(args.fecha)
         incrustar(mp3, datos)
         print(f"Capítulos en {mp3.name}: {len(capitulos_del_mp3(mp3))}")
 
