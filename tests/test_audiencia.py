@@ -137,16 +137,65 @@ DATOS = {
 
 class Informe(unittest.TestCase):
     def test_texto(self):
-        texto = audiencia.texto_informe(DATOS, {"descargas": {"total": 100}})
+        texto = audiencia.texto_informe({**DATOS, "generado": "2026-12-21T07:00:00+00:00"}, {"descargas": {"total": 100}})
         self.assertIn("## La semana en cifras (14 de diciembre al 20 de diciembre)", texto)
-        self.assertIn("**Descargas: 150** (+50 % frente a la anterior)", texto)
+        self.assertIn("### Descargas: 150 (+50 % frente a la anterior)", texto)
         self.assertIn("No incluye Spotify", texto)
-        self.assertIn("14/12 40, 18/12 20 (aún no)", texto)
-        self.assertIn("episodios enteros, 300 vistas (200 comprometidas) y 1.500 minutos; Shorts, 2.000 vistas", texto)
-        self.assertIn("(+6 en la semana)", texto)
-        self.assertIn("**Instagram** (5 Reels): 900 reproducciones, 700 de alcance, 30 me gusta.", texto)
-        self.assertIn("Seguidores: 40.", texto)
-        self.assertIn("Sin datos de: web (HTTP 403).", texto)
+        # El más reciente primero; el que aún no ha cumplido 7 días lo dice.
+        self.assertIn("| nº 17 | vie 18/12 | 20 | cuenta hasta el 24/12 |\n| nº 13 | lun 14/12 | 40 |  |", texto)
+        self.assertIn("| Apple Podcasts | 100 | 67 % |", texto)
+        self.assertIn("| ES | 120 | 80 % |", texto)
+        self.assertIn("| YouTube | – | 300 episodios (200 comprometidas), 2.000 Shorts | – | – | "
+                      "1.500 min vistos de episodios | 120 (+6) |", texto)
+        self.assertIn("| Instagram | 5 Reels | 900 | 700 | 30 | – | – |", texto)
+        self.assertIn("| Bluesky | 5 posts | – | – | 7 | 2 reposts, 1 respuesta | 40 |", texto)
+        self.assertIn("### Sin datos\n\n- **Web:** HTTP 403", texto)
+
+    def test_tabla_escapa_las_barras(self):
+        self.assertEqual(audiencia.tabla(["A"], [["x|y"]])[-1], "| x\\|y |")
+
+    def test_episodios_de_antes_del_contador(self):
+        d = {"contador_desde": "2026-12-15", "por_episodio": [
+            {"fecha": "2026-12-07", "numero": 10, "a_7_dias": 0, "completo": True},
+            {"fecha": "2026-12-11", "numero": 14, "a_7_dias": 1, "completo": True},
+            {"fecha": "2026-12-15", "numero": 16, "a_7_dias": 8, "completo": False}]}
+        filas = audiencia.filas_episodios(d, date(2026, 12, 20), date(2026, 12, 19))
+        self.assertEqual(filas, [
+            ["nº 16", "mar 15/12", "8", "cuenta hasta el 21/12"],
+            ["nº 14", "vie 11/12", "1", "medido desde el 15/12"],
+            ["nº 10", "lun 07/12", "–", "sin medir"]])
+
+    def test_contador_desde(self):
+        self.assertEqual(audiencia.contador_desde([fila(dia="2026-12-16"), fila(dia="2026-12-15")], date(2026, 12, 7)),
+                         "2026-12-15")
+        self.assertIsNone(audiencia.contador_desde([fila(dia="2026-12-07")], date(2026, 12, 7)))
+        self.assertIsNone(audiencia.contador_desde([], date(2026, 12, 7)))
+
+    def test_api_de_google_desactivada(self):
+        r = mock.Mock(status_code=403, content=b"x")
+        r.json.return_value = {"error": {"code": 403, "message": "YouTube Analytics API has not been used...", "details": [
+            {"@type": "type.googleapis.com/google.rpc.ErrorInfo", "reason": "SERVICE_DISABLED", "metadata": {
+                "consumer": "projects/983488745876", "service": "youtubeanalytics.googleapis.com",
+                "serviceTitle": "YouTube Analytics API",
+                "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=983488745876"}}]}}
+        with mock.patch.object(audiencia.requests, "request", return_value=r):
+            with self.assertRaises(audiencia.ErrorFuente) as error:
+                audiencia.pedir("GET", "https://youtubeanalytics.googleapis.com/v2/reports?ids=x")
+        self.assertEqual(str(error.exception),
+                         "GET https://youtubeanalytics.googleapis.com/v2/reports: HTTP 403: YouTube Analytics API "
+                         "desactivada en el proyecto 983488745876 de Google Cloud; se activa en "
+                         "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=983488745876")
+        self.assertLess(len(str(error.exception)), 300)
+
+    def test_otros_errores_en_una_linea(self):
+        r = mock.Mock(status_code=400, content=b"x")
+        r.json.return_value = {"error": "invalid_grant", "error_description": "Token has been expired or revoked."}
+        self.assertEqual(audiencia.motivo_error(r), "invalid_grant: Token has been expired or revoked.")
+        r.json.return_value = {"error": {"code": 500, "message": "Algo\n  ha fallado"}}
+        self.assertEqual(audiencia.motivo_error(r), "Algo ha fallado")
+        r.json.side_effect = ValueError
+        r.text = "<html>\n502 Bad Gateway\n</html>"
+        self.assertEqual(audiencia.motivo_error(r), "<html> 502 Bad Gateway </html>")
 
     def test_una_fuente_rota_no_tumba_las_demas(self):
         fuentes = {"descargas": mock.Mock(side_effect=audiencia.ErrorFuente("faltan CLOUDFLARE_ANALYTICS_TOKEN")),
@@ -168,7 +217,7 @@ class Informe(unittest.TestCase):
     def test_semana_en_curso_sin_comparar(self):
         texto = audiencia.texto_informe(DATOS, {"descargas": {"total": 100}}, en_curso=True)
         self.assertIn("## Esta semana, hasta hoy (desde el lunes 14 de diciembre)", texto)
-        self.assertIn("**Descargas: 150**. Según", texto)
+        self.assertIn("### Descargas: 150\n", texto)
 
 
 class TrabajoOps(unittest.TestCase):
@@ -218,7 +267,7 @@ class TrabajoOps(unittest.TestCase):
         texto, aviso, ok, _ = self.correr(date(2026, 12, 21), falla_guardar=True)
         self.assertFalse(ok)
         self.assertIsNone(aviso)
-        self.assertIn("histórico (R2 caído)", texto)
+        self.assertIn("- **Histórico (R2):** R2 caído", texto)
 
 
 class EnOps(unittest.TestCase):
