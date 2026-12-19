@@ -16,6 +16,7 @@ página con la misma en español (hreflang). Sin temas, archivo por meses ni res
 
 import html
 import json
+import shutil
 
 import feed
 
@@ -94,6 +95,8 @@ def generar(edicion, destino, web_es, fechas_es):
     (raiz / "index.html").write_text(portada(episodios, cfg, [(idioma, f"{web}/"), ("es", f"{web_es}/")]),
                                      encoding="utf-8")
     (raiz / "about.html").write_text(sobre(cfg), encoding="utf-8")
+    if (edicion.config / "portada.jpg").exists():  # la suya (assets/portada/generar.py cathode)
+        shutil.copyfile(edicion.config / "portada.jpg", raiz / "portada.jpg")
     for i, ep in enumerate(episodios):  # de más reciente a más antiguo
         if ep["fecha"] in fechas_es:
             ep["otros_idiomas"] = [("es", f"{web_es}/episodios/{ep['fecha']}.html", cfg["textos"]["en_otro_idioma"])]

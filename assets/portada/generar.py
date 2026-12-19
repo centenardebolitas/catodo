@@ -2,6 +2,8 @@
 
 Uso:
     python assets/portada/generar.py
+    python assets/portada/generar.py neon       # la tanda de neón, de donde salió la portada de Cátodo
+    python assets/portada/generar.py cathode    # la portada de Cathode, la edición en inglés: config/en/portada.jpg
 
 Cada variante es una página HTML con la tipografía Space Grotesk (Google Fonts,
 licencia OFL). Se renderiza a PNG y se convierte a JPEG con `sips` (macOS).
@@ -62,8 +64,10 @@ FUENTE_NEON = ('<link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&f
                '&display=block" rel="stylesheet">')
 
 
-def neon(color, nucleo, fuente="'Tilt Neon'", tam=600, punto=None, sub_color=None, inclinacion=0):
-    """Cartel de neón: núcleo casi blanco y halo del color, sobre una pared oscura."""
+def neon(color, nucleo, fuente="'Tilt Neon'", tam=600, punto=None, sub_color=None, inclinacion=0,
+         marca="Cátodo", sub="tecnología cada mañana", insignia=None):
+    """Cartel de neón: núcleo casi blanco y halo del color, sobre una pared oscura. `insignia` es un
+    letrero pequeño arriba a la derecha (el «EN» de Cathode)."""
     def halo(c):
         return ",".join(f"0 0 {r}px {c}" for r in (6, 16, 40, 90, 170, 300))
     punto = punto or color
@@ -76,9 +80,19 @@ body::before{{content:'';position:absolute;inset:0;background:radial-gradient(el
 .punto{{color:#fff6fb;text-shadow:{halo(punto)}}}
 .sub{{font-family:'Tilt Neon';font-weight:400;font-size:140px;color:{nucleo};opacity:.92;text-shadow:{halo(sub_color)};margin-top:110px}}
 .bloque{{text-align:center}}"""
-    cuerpo = ('<div class="bloque"><div class="marca">Cátodo<span class="punto">.</span></div>'
-              '<div class="sub">tecnología cada mañana</div></div>')
+    cuerpo = (f'<div class="bloque"><div class="marca">{marca}<span class="punto">.</span></div>'
+              f'<div class="sub">{sub}</div></div>')
+    if insignia:
+        borde = ",".join(f"0 0 {r}px {color}" for r in (6, 16, 40, 90))
+        extra += (f"\n.insignia{{position:absolute;top:300px;right:330px;z-index:3;font-family:'Tilt Neon';font-size:190px;"
+                  f"color:{nucleo};padding:30px 70px;border:14px solid {nucleo};border-radius:90px;"
+                  f"text-shadow:{borde};box-shadow:{borde},inset 0 0 6px {color}}}")
+        cuerpo = f'<div class="insignia">{insignia}</div>' + cuerpo
     return dict(extra=extra, cuerpo=cuerpo)
+
+
+# Cathode: el neón de Cátodo en naranja y con el «EN», para que en las apps no se confundan los dos.
+CATHODE = neon("#fb923c", "#fff4ea", marca="Cathode", sub="tech news every morning", insignia="EN")
 
 
 VARIANTES_NEON = {
@@ -131,6 +145,12 @@ img{{border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}}</style></head><b
 
 def main():
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "cathode":
+        jpg = renderizar("cathode", BASE.format(fuente=FUENTE_NEON, **CATHODE))
+        destino = CARPETA.parents[1] / "config" / "en" / "portada.jpg"
+        jpg.replace(destino)
+        print("Portada de Cathode:", destino)
+        return
     tanda_neon = len(sys.argv) > 1 and sys.argv[1] == "neon"
     variantes, fuente = (VARIANTES_NEON, FUENTE_NEON) if tanda_neon else (VARIANTES, FUENTE)
     jpgs = []

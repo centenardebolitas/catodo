@@ -458,6 +458,7 @@ El mismo episodio, contado en inglés para oyentes de toda Europa (Reino Unido, 
 - **Nombre y firma:** Cathode. La apertura dice «Good morning, I'm Cathode, an AI that follows technology very closely.»; el cierre, «The script and the voice are made by an artificial intelligence, and reviewed by people…», con «artificial intelligence» entero, como en español. Despedida: «See you tomorrow.» y, el viernes, «Have a good weekend.».
 - **Voz:** la misma de Cátodo, `es-es-csagent-3`, hablando inglés con su propio estilo (`ediciones.en.tts` en `config/settings.yaml`): registro grave y tranquilo, inglés internacional neutro y un ligero acento español permitido. A Ulises no le convencían ni el acento británico ni el americano (tres rondas de muestras, de la A a la Q: `pruebas/salida/ingles-2026-12-18/muestras/claves.json`, fuera del repositorio), y en inglés esta voz sonaba más aguda (115 Hz frente a 106 en español); con el estilo ajustado queda en unos 96 Hz en el episodio entero, sin retocar el audio. Aprobada al escuchar el episodio 19 entero en inglés («lo veo genial»).
 - **Número:** el mismo que el episodio en español (decidido por Ulises).
+- **Portada:** el neón de Cátodo en naranja, con «Cathode.», «tech news every morning» y un letrero «EN» arriba a la derecha (elegida por Ulises el 19 de diciembre de 2026, entre cian, rosa y naranja). El color es lo que distingue los dos programas en miniatura, donde ni el «EN» ni el subtítulo se leen. Se genera con `python assets/portada/generar.py cathode`, queda en `config/en/portada.jpg` y `src/web_edicion.py` la copia a `docs/en/portada.jpg`.
 - **Cómo se hace** (`src/ediciones.py`): una «edición» es una carpeta de configuración (`config/en/`: `podcast.yaml`, `persona.md`, `pronunciacion.yaml`) y unas rutas propias. La española no cambia nada.
   1. `src/adaptar.py`: dos pasadas de Claude (el modelo del guion). La primera adapta guion y notas con `config/persona.md` y `config/en/persona.md`, y apunta todo lo que añade respecto al español. La segunda compara la adaptación con el español, comprueba lo añadido en fuentes oficiales (WebSearch y WebFetch; no abre los artículos de los medios, ya verificados en español), corrige y deja la versión final y `revision.md`. Si la estructura no cuadra con el español (apertura, el mismo número de noticias, cierre), no sigue.
   2. `tts.py` y `mix.py` con `--edicion en`: la voz por bloques y el montaje de siempre, con la sintonía y el «bzz»; el MP3 es `cathode-FECHA.mp3` y los capítulos se llaman «Opening», el título de cada noticia y «Closing».
@@ -468,11 +469,10 @@ El mismo episodio, contado en inglés para oyentes de toda Europa (Reino Unido, 
 
 **Pendiente, y nada se publica sin que Ulises lo pida:**
 
-1. Una portada propia de 3000x3000 px con «Cathode» (`imagen` de `config/en/podcast.yaml` apunta de momento a la de Cátodo).
-2. Dar de alta `catodo.ingles` en el manifiesto de ops (repositorio ops, `jobs/manifest.json`), de lunes a viernes después de `catodo.preparar` (por ejemplo, a las 6:00), con los mismos secretos y `commandGitPush` a `main`. Es lo que lo pone en marcha.
-3. Con el primer episodio publicado, el alta del feed `https://catodo.es/en/feed.xml` en Apple Podcasts y Spotify como programa aparte, desde las cuentas de hola@catodo.es, y sus enlaces en `escuchar` de `config/en/podcast.yaml`.
-4. Audiencia: el informe solo cuenta los MP3 de Cátodo (`catodo-…`); los de Cathode (`cathode-…`) no se mezclan, pero tampoco se cuentan todavía.
-5. Más adelante: dominio propio y redes en inglés.
+1. Dar de alta `catodo.ingles` en el manifiesto de ops (repositorio ops, `jobs/manifest.json`), de lunes a viernes después de `catodo.preparar` (por ejemplo, a las 6:00), con los mismos secretos y `commandGitPush` a `main`. Es lo que lo pone en marcha.
+2. Con el primer episodio publicado, el alta del feed `https://catodo.es/en/feed.xml` en Apple Podcasts y Spotify como programa aparte, desde las cuentas de hola@catodo.es, y sus enlaces en `escuchar` de `config/en/podcast.yaml`.
+3. Audiencia: el informe solo cuenta los MP3 de Cátodo (`catodo-…`); los de Cathode (`cathode-…`) no se mezclan, pero tampoco se cuentan todavía.
+4. Más adelante: dominio propio y redes en inglés.
 
 ## Decisiones pendientes
 
