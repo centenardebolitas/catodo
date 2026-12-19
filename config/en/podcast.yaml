@@ -33,6 +33,9 @@ categoria: Technology
 subcategoria: Tech News
 explicito: false
 web: https://catodo.es/en
+# El color de la web, el de la portada (assets/portada/generar.py cathode): el neón del logo, los
+# enlaces y los botones en naranja, en vez del cian de Cátodo (src/feed.py, estilo_edicion).
+neon: {color: "#fb923c", nucleo: "#fff4ea"}
 imagen: https://catodo.es/en/portada.jpg   # 3000x3000 px: config/en/portada.jpg, que se copia a docs/en/
 copyright: Cátodo
 analitica_cloudflare: b047a776884c4415905340bf03ed3bc9

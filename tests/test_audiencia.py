@@ -95,6 +95,58 @@ class Iab(unittest.TestCase):
         self.assertFalse(ep["2026-12-18"]["completo"])
 
 
+class Ediciones(unittest.TestCase):
+    """Las descargas de Cathode (en/episodios/cathode-…) se cuentan igual que las de Cátodo, pero aparte."""
+
+    CLAVE_EN = "en/episodios/cathode-2026-12-08-9098e8b6.mp3"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        raiz = Path(self.tmp.name)
+        for carpeta, pub in ((raiz / "2026-12-08", PUB),
+                             (raiz / "2026-12-08" / "en", {**PUB, "url_audio": f"https://audio.catodo.es/{self.CLAVE_EN}"})):
+            carpeta.mkdir(parents=True, exist_ok=True)
+            (carpeta / "publicacion.json").write_text(json.dumps(pub), encoding="utf-8")
+        parche = mock.patch.object(audiencia, "EPISODIOS", raiz)
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    def test_episodios_de_cada_edicion(self):
+        self.assertEqual(list(audiencia.episodios()), [CLAVE])
+        self.assertEqual(list(audiencia.episodios("en")), [self.CLAVE_EN])
+
+    def test_descargas_de_cathode_aparte(self):
+        filas = [fila(), fila(huella="h2"), fila(huella="h3", clave=self.CLAVE_EN, pais="NL")]
+        with mock.patch.object(audiencia, "filas_contador", return_value=filas), \
+                mock.patch.object(audiencia, "leer_id3", side_effect=lambda env, claves: {c: 0 for c in claves}), \
+                mock.patch.object(audiencia, "listas_opawg", return_value=(ROBOTS, APPS)):
+            d = audiencia.descargas({}, date(2026, 12, 7), date(2026, 12, 13))
+        self.assertEqual(d["total"], 2)  # las de Cathode no se suman
+        en = d["ediciones"]["en"]
+        self.assertEqual((en["titulo"], en["total"], en["por_pais"]), ("Cathode", 1, {"NL": 1}))
+        self.assertEqual(en["por_episodio"][0]["a_7_dias"], 1)
+
+    def test_el_informe_las_saca_aparte(self):
+        datos = {**DATOS, "generado": "2026-12-21T07:00:00+00:00",
+                 "descargas": {**DATOS["descargas"], "ediciones": {"en": {
+                     "titulo": "Cathode", "total": 12, "por_app": {"Apple Podcasts": 12}, "por_pais": {"GB": 9, "NL": 3},
+                     "por_episodio": [{"fecha": "2026-12-18", "numero": 19, "a_7_dias": 12, "completo": False}]}}}}
+        anterior = {"descargas": {"total": 100, "ediciones": {"en": {"total": 6}}}}
+        texto = audiencia.texto_informe(datos, anterior)
+        self.assertIn("### Descargas: 150 (+50 % frente a la anterior)", texto)
+        self.assertIn("### Descargas de Cathode: 12 (+100 % frente a la anterior)", texto)
+        self.assertIn("| nº 19 | vie 18/12 | 12 | cuenta hasta el 24/12 |", texto)
+        self.assertIn("| GB | 9 | 75 % |", texto)
+        # La nota de IAB, una sola vez y al final de las descargas.
+        self.assertEqual(texto.count("Según IAB v2.3"), 1)
+        self.assertLess(texto.index("Descargas de Cathode"), texto.index("Según IAB v2.3"))
+
+    def test_sin_episodios_en_ingles_no_hay_seccion(self):
+        texto = audiencia.texto_informe({**DATOS, "generado": "2026-12-21T07:00:00+00:00"})
+        self.assertNotIn("Cathode", texto)
+
+
 class Cifras(unittest.TestCase):
     def test_leer_cifras(self):
         self.assertEqual(audiencia.leer_cifras("Spotify 120, apple: 1.080 y Amazon 4"),

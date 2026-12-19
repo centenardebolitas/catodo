@@ -171,6 +171,11 @@ class Web(unittest.TestCase):
         portada_en = (en / "index.html").read_text(encoding="utf-8")
         self.assertIn('hreflang="es" href="https://catodo.es/"', portada_en)
         self.assertIn("Latest episode", portada_en)
+        # El naranja de su portada, no el cian de Cátodo; la web en español no lo lleva.
+        for pagina_en in (portada_en, pagina):
+            self.assertIn("--acento:#fb923c", pagina_en)
+            self.assertIn("text-shadow:0 0 4px #fb923c", pagina_en)
+        self.assertEqual(feed.estilo_edicion(ediciones.Edicion().podcast), "")
         # Lo que la web en español necesita para enlazar con la inglesa.
         self.assertEqual(por_fecha["2026-12-18"],
                          [("en", "https://catodo.es/en/episodes/2026-12-18.html", "In English: Cathode")])

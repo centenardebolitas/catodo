@@ -727,6 +727,22 @@ def alternos_html(alternos):
                    for idioma, url in alternos)
 
 
+def estilo_edicion(cfg):
+    """El color de una adaptación (`neon` de su podcast.yaml, el de su portada) en vez del cian de
+    Cátodo: el logo de neón, los enlaces y botones (--acento) y el brillo de las portadas. Cátodo no
+    lo lleva, y su web no cambia."""
+    neon = (cfg or {}).get("neon")
+    if not neon:
+        return ""
+    color, nucleo = neon["color"], neon["nucleo"]
+    rgb = ",".join(str(int(color[i:i + 2], 16)) for i in (1, 3, 5))
+    return f"""
+  :root {{ --acento:{color}; }}
+  .neon {{ color:{nucleo}; text-shadow:0 0 4px {color},0 0 12px {color},0 0 30px rgba({rgb},.6),0 0 70px rgba({rgb},.35); }}
+  .destacado .portada-ep img, .cabecera .portada-ep img {{ box-shadow:0 0 32px rgba({rgb},.18); }}
+"""
+
+
 def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, tipo="website",
               publicado=None, datos=None, alternos=(), pie_html=None):
     """La página entera. alternos: [(idioma, url)] de la misma página en cada idioma, ella incluida
@@ -752,7 +768,7 @@ def plantilla(titulo, descripcion, cuerpo, cfg, raiz="", imagen=None, url=None, 
 <link rel="canonical" href="{html.escape(url or web + '/')}">
 {alternos_html(alternos)}<link rel="alternate" type="application/rss+xml" title="{html.escape(cfg['titulo'])}" href="{ruta_web(cfg)}/feed.xml">
 {ICONOS}
-{json_ld(datos) if datos else ""}<style>{ESTILO}</style>
+{json_ld(datos) if datos else ""}<style>{ESTILO}{estilo_edicion(cfg)}</style>
 </head>
 <body>
 <main>
