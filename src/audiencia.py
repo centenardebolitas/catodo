@@ -311,15 +311,17 @@ def descargas(env, lunes, domingo):
     resumen = resumen_descargas(lista, pubs, lunes, domingo)
     resumen["peticiones"] = len([f for f in filas if lunes.isoformat() <= f["dia"]])
     resumen["filtro_robots"] = "OPAWG" if robots is not None else "básico"
-    resumen["contador_desde"] = contador_desde(filas, desde)
+    resumen["contador_desde"] = medido_desde(desde)
     return resumen
 
 
-def contador_desde(filas, desde):
-    """El primer día con peticiones si es posterior al primero consultado (AAAA-MM-DD), o None.
-    El contador empezó el 15 de diciembre de 2026: lo de antes no es «nadie», es «sin medir»."""
-    primero = min((f["dia"] for f in filas), default=None)
-    return primero if primero and primero > desde.isoformat() else None
+def medido_desde(desde, inicio=None):
+    """AAAA-MM-DD en que empezó a medirse (`audiencia.medido_desde`: el contador y la analítica
+    de la web, el 15 de diciembre de 2026) si es posterior a `desde`, o None. Lo de antes no es
+    «nadie», es «sin medir». Va en la configuración y no se deduce de los datos: sin una sola
+    petición no se sabe, y con tan pocos oyentes hay días sin ninguna."""
+    inicio = str(inicio or AJUSTES.get("medido_desde") or "")
+    return inicio if inicio > desde.isoformat() else None
 
 
 # ---------------------------------------------------------------- YouTube
@@ -423,7 +425,7 @@ def web(env, lunes, domingo):
         raise ErrorFuente("; ".join(e.get("message", "?") for e in r["errors"]))
     datos = r["data"]["viewer"]["accounts"][0]
     total = (datos["total"] or [{}])[0]
-    return {"visitas": total.get("sum", {}).get("visits", 0), "paginas_vistas": total.get("count", 0),
+    return {"medido_desde": medido_desde(lunes), "visitas": total.get("sum", {}).get("visits", 0), "paginas_vistas": total.get("count", 0),
             "paginas": [{"ruta": p["dimensions"]["requestPath"], "vistas": p["count"]} for p in datos["paginas"]],
             "referentes": [{"host": p["dimensions"]["refererHost"] or "(directo)", "visitas": p["sum"]["visits"]}
                            for p in datos["referentes"]]}
@@ -569,10 +571,20 @@ def texto_informe(datos, anterior=None, en_curso=False):
         cambio = (actual - previo) / previo * 100
         return f" ({'+' if cambio >= 0 else ''}{cambio:.0f} % frente a la anterior)"
 
+    def sin_medir(fuente):
+        """(nada medido en la semana, "" o " (desde el DD/MM)") según cuándo empezó a medirse."""
+        inicio = (fuente or {}).get("medido_desde") or (fuente or {}).get("contador_desde")
+        if not inicio or inicio <= datos["desde"]:
+            return False, ""
+        return inicio > datos["hasta"], f" (desde el {dia_mes(date.fromisoformat(inicio))})"
+
     d = datos.get("descargas")
-    if d:
+    nada, parcial = sin_medir(d)
+    if d and nada:
+        lineas += [f"### Descargas: sin medir. El contador empezó el {parcial[11:-1]}.", ""]
+    elif d:
         previo = ((anterior or {}).get("descargas") or {}).get("total")
-        lineas += [f"### Descargas: {numero(d['total'])}{comparar(d['total'], previo)}", ""]
+        lineas += [f"### Descargas: {numero(d['total'])}{parcial}{comparar(d['total'], previo)}", ""]
         if d["por_episodio"]:
             lineas += tabla(["Episodio", "Publicado", "Descargas en sus 7 primeros días", "Nota"],
                             filas_episodios(d, domingo, generado)) + [""]
@@ -621,8 +633,11 @@ def texto_informe(datos, anterior=None, en_curso=False):
                        "lo ganado en la semana._", ""]
 
     w = datos.get("web")
-    if w:
-        lineas += [f"### Web: {numero(w['visitas'])} visitas, {numero(w['paginas_vistas'])} páginas vistas", ""]
+    nada, parcial = sin_medir(w)
+    if w and nada:
+        lineas += [f"### Web: sin medir. La analítica empezó el {parcial[11:-1]}.", ""]
+    elif w:
+        lineas += [f"### Web: {numero(w['visitas'])} visitas, {numero(w['paginas_vistas'])} páginas vistas{parcial}", ""]
         if w["paginas"]:
             lineas += tabla(["Página", "Vistas"], [[p["ruta"], numero(p["vistas"])] for p in w["paginas"][:5]]) + [""]
         referentes = [r for r in w["referentes"][:5] if r["visitas"]]

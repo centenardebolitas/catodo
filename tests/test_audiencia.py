@@ -165,11 +165,31 @@ class Informe(unittest.TestCase):
             ["nº 14", "vie 11/12", "1", "medido desde el 15/12"],
             ["nº 10", "lun 07/12", "–", "sin medir"]])
 
-    def test_contador_desde(self):
-        self.assertEqual(audiencia.contador_desde([fila(dia="2026-12-16"), fila(dia="2026-12-15")], date(2026, 12, 7)),
-                         "2026-12-15")
-        self.assertIsNone(audiencia.contador_desde([fila(dia="2026-12-07")], date(2026, 12, 7)))
-        self.assertIsNone(audiencia.contador_desde([], date(2026, 12, 7)))
+    def test_medido_desde(self):
+        self.assertEqual(audiencia.medido_desde(date(2026, 12, 7), "2026-12-15"), "2026-12-15")
+        self.assertIsNone(audiencia.medido_desde(date(2026, 12, 15), "2026-12-15"))
+        self.assertIsNone(audiencia.medido_desde(date(2026, 12, 21), "2026-12-15"))
+        with mock.patch.dict(audiencia.AJUSTES, {"medido_desde": ""}):
+            self.assertIsNone(audiencia.medido_desde(date(2026, 12, 7)))
+        self.assertEqual(audiencia.medido_desde(date(2026, 12, 7)), "2026-12-15")  # el de settings.yaml
+
+    def test_semana_sin_medir(self):
+        datos = {"semana": "2026-W50", "desde": "2026-12-07", "hasta": "2026-12-13", "errores": {},
+                 "descargas": {"total": 0, "contador_desde": "2026-12-15", "por_app": {}, "por_pais": {},
+                               "por_episodio": [{"fecha": "2026-12-07", "numero": 10, "a_7_dias": 0, "completo": True}]},
+                 "web": {"medido_desde": "2026-12-15", "visitas": 0, "paginas_vistas": 0, "paginas": [], "referentes": []}}
+        texto = audiencia.texto_informe(datos)
+        self.assertIn("### Descargas: sin medir. El contador empezó el 15/12.", texto)
+        self.assertIn("### Web: sin medir. La analítica empezó el 15/12.", texto)
+        self.assertNotIn("| Episodio |", texto)
+        self.assertNotIn("Según IAB", texto)
+
+    def test_semana_medida_a_medias(self):
+        datos = {**DATOS, "errores": {}, "descargas": {**DATOS["descargas"], "contador_desde": "2026-12-15"},
+                 "web": {"medido_desde": "2026-12-15", "visitas": 40, "paginas_vistas": 103, "paginas": [], "referentes": []}}
+        texto = audiencia.texto_informe(datos, en_curso=True)
+        self.assertIn("### Descargas: 150 (desde el 15/12)\n", texto)
+        self.assertIn("### Web: 40 visitas, 103 páginas vistas (desde el 15/12)", texto)
 
     def test_api_de_google_desactivada(self):
         r = mock.Mock(status_code=403, content=b"x")
