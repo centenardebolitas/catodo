@@ -5,12 +5,13 @@ Uso:
     python src/audiencia.py --ops                           # lo que hace el trabajo catodo.audiencia de ops
     python src/audiencia.py --cifras "Spotify 120, Apple 80, Amazon 4" [--mes AAAA-MM]
 
-Lo lanza su propio trabajo de ops, catodo.audiencia (scripts/ops/audiencia.sh): los lunes a las
-8:00 guarda en R2 la semana anterior, de lunes a domingo (metricas/AAAA-Www.json), y abre un
-aviso con el informe. Con «Ejecutar ahora», desde el móvil, cualquier día: la salida trae
-cómo va la semana en curso y la pasada, que vuelve a guardar (más completa: YouTube tarda
-de 2 a 3 días), sin otro aviso. Va aparte del episodio para que el histórico se guarde
-aunque un lunes no haya episodio. Si una fuente falla, el informe sale sin ella y lo dice.
+Lo lanza su propio trabajo de ops, catodo.audiencia (scripts/ops/audiencia.sh), todos los días
+a las 8:00: guarda en R2 la semana anterior, de lunes a domingo (metricas/AAAA-Www.json), cada
+día más completa, y abre un aviso: el lunes, con la semana pasada entera; los demás días, con
+cómo va la semana en curso. Con «Ejecutar ahora», desde el móvil, cuando se quiera: la salida
+trae la semana en curso y la pasada, sin repetir el aviso del día. Va aparte del episodio para
+que el histórico se guarde aunque un lunes no haya episodio. Si una fuente falla, el informe
+sale sin ella y lo dice.
 
 Fuentes (ver catodo-proyecto.md, «Audiencia»):
 
@@ -582,40 +583,39 @@ def seccion_aviso(fecha):
     return "", False
 
 
-def ya_guardada(env, semana):
-    """Si el histórico ya tiene esa semana. Ante la duda, no (y el trabajo avisa)."""
-    try:
-        return leer_json_r2(env, f"{CARPETA_R2}/{semana}.json") is not None
-    except Exception:  # noqa: BLE001
-        return False
+def trabajo_ops(env=None, hoy=None, avisado=None):
+    """Lo que hace catodo.audiencia (scripts/ops/audiencia.sh), todos los días a las 8:00 y con
+    «Ejecutar ahora». Guarda la semana pasada (cada día, más completa: YouTube tarda de 2 a 3
+    días) y devuelve (texto de la salida, aviso o None, si ha podido guardarla).
 
-
-def trabajo_ops(env=None, hoy=None):
-    """Lo que hace catodo.audiencia (scripts/ops/audiencia.sh). Guarda la semana pasada y
-    devuelve (texto de la salida, aviso o None, si ha podido guardarla).
-
-    La salida lleva la semana en curso (si ya ha pasado el lunes) y la pasada. El aviso, con
-    la pasada, solo la primera vez que se guarda esa semana: la ejecución de los lunes. Así,
-    «Ejecutar ahora» se ve en la salida sin llenar el móvil de avisos, y si la del lunes
-    falla, la que se lance a mano después avisa en su lugar. Desde el código de ops no se
+    El aviso, el lunes, es la semana pasada entera; los demás días, cómo va la semana en curso.
+    La salida lleva además la semana pasada. Avisa una vez al día (`avisado`: la fecha del
+    último aviso): «Ejecutar ahora» se ve en la salida sin repetir el aviso, y si la de las
+    8:00 falla, la que se lance a mano después avisa en su lugar. Desde el código de ops no se
     sabe si una ejecución es programada o a mano (la marca la consume el ejecutor)."""
     env = env or cargar_env()
     hoy = hoy or date.today()
     pasada = semana_pasada(hoy)
-    primera = not ya_guardada(env, pasada)
     texto_pasada, datos = informe_semana(pasada, env)
     guardada = "histórico" not in datos["errores"]
-    partes = []
-    if hoy.weekday() > 0:
+    if hoy.weekday() == 0:
+        partes = [texto_pasada]
+        titulo = f"Cátodo: la semana en cifras ({pasada})"
+    else:
         texto_actual, _ = informe_semana(semana_iso(hoy), env, guardar=False, en_curso=True)
-        partes.append(texto_actual)
-    partes.append(texto_pasada)
+        partes = [texto_actual, texto_pasada]
+        titulo = f"Cátodo: la semana, hasta el {hoy.day} de {MESES[hoy.month - 1]}"
     aviso = None
-    if primera and guardada:
-        aviso = {"message": texto_pasada,
-                 "decision": {"title": f"Cátodo: la semana en cifras ({pasada})",
-                              "options": [{"key": "visto", "label": "Visto"}], "defaultOption": "visto"}}
+    if guardada and avisado != hoy.isoformat():
+        aviso = {"message": partes[0],
+                 "decision": {"title": titulo, "options": [{"key": "visto", "label": "Visto"}],
+                              "defaultOption": "visto"}}
     return "\n\n".join(partes), aviso, guardada
+
+
+def fichero_avisado():
+    """Dónde apunta catodo.audiencia la fecha de su último aviso: en su HOME, fuera del clon."""
+    return Path(os.environ.get("CATODO_AUDIENCIA_AVISADO") or Path.home() / "audiencia-avisado")
 
 
 def main():
@@ -626,15 +626,18 @@ def main():
     parser.add_argument("--cifras", help="apunta las cifras de los paneles, p. ej. «Spotify 120, Apple 80, Amazon 4»")
     parser.add_argument("--mes", help="AAAA-MM de esas cifras (por defecto, el anterior)")
     parser.add_argument("--ops", action="store_true",
-                        help="lo del trabajo catodo.audiencia: la semana en curso y la pasada, guardada, y su aviso")
+                        help="lo del trabajo catodo.audiencia: la semana en curso y la pasada, guardada, y el aviso del día")
     args = parser.parse_args()
     env = cargar_env()
     if args.ops:
-        texto, aviso, guardada = trabajo_ops(env)
+        marca = fichero_avisado()
+        avisado = marca.read_text().strip() if marca.exists() else None
+        texto, aviso, guardada = trabajo_ops(env, avisado=avisado)
         print(texto)
         destino = os.environ.get("OPS_DECISION_FILE")
         if aviso and destino:
             Path(destino).write_text(json.dumps(aviso, ensure_ascii=False), encoding="utf-8")
+            marca.write_text(date.today().isoformat())
         if not guardada:
             sys.exit("No se ha podido guardar la semana pasada en el histórico (ver «Sin datos de»).")
         return

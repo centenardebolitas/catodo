@@ -172,11 +172,8 @@ class Informe(unittest.TestCase):
 
 
 class TrabajoOps(unittest.TestCase):
-    def correr(self, hoy, guardadas=(), falla_guardar=False):
+    def correr(self, hoy, avisado=None, falla_guardar=False):
         guardado = {}
-
-        def leer(env, clave):
-            return {} if clave in guardadas or clave in guardado else None
 
         def guardar(env, clave, datos):
             if falla_guardar:
@@ -185,12 +182,12 @@ class TrabajoOps(unittest.TestCase):
 
         with mock.patch.dict(audiencia.FUENTES, {"bluesky": mock.Mock(
                 return_value={"posts": 1, "interacciones": {}, "seguidores": 3})}, clear=True), \
-                mock.patch.object(audiencia, "leer_json_r2", side_effect=leer), \
+                mock.patch.object(audiencia, "leer_json_r2", return_value=None), \
                 mock.patch.object(audiencia, "guardar_json_r2", side_effect=guardar):
-            texto, aviso, ok = audiencia.trabajo_ops(env={}, hoy=hoy)
+            texto, aviso, ok = audiencia.trabajo_ops(env={}, hoy=hoy, avisado=avisado)
         return texto, aviso, ok, guardado
 
-    def test_el_lunes_guarda_la_pasada_y_avisa(self):
+    def test_el_lunes_avisa_con_la_semana_pasada_entera(self):
         texto, aviso, ok, guardado = self.correr(date(2026, 12, 21))
         self.assertTrue(ok)
         self.assertEqual(list(guardado), ["metricas/2026-W51.json"])
@@ -200,16 +197,21 @@ class TrabajoOps(unittest.TestCase):
         self.assertEqual(aviso["decision"]["defaultOption"], "visto")
         self.assertEqual(aviso["message"], texto)
 
-    def test_a_mano_ensena_la_semana_en_curso_y_no_avisa_otra_vez(self):
-        texto, aviso, ok, guardado = self.correr(date(2026, 12, 23), guardadas={"metricas/2026-W51.json"})
+    def test_los_demas_dias_avisa_con_la_semana_en_curso(self):
+        texto, aviso, ok, guardado = self.correr(date(2026, 12, 23))
         self.assertTrue(ok)
-        self.assertIsNone(aviso)
-        self.assertEqual(list(guardado), ["metricas/2026-W51.json"])  # la vuelve a guardar, más completa
+        self.assertEqual(list(guardado), ["metricas/2026-W51.json"])  # la pasada, cada día más completa
         self.assertLess(texto.index("## Esta semana, hasta hoy (desde el lunes 21 de diciembre)"),
                         texto.index("## La semana en cifras (14 de diciembre al 20 de diciembre)"))
+        self.assertEqual(aviso["decision"]["title"], "Cátodo: la semana, hasta el 23 de diciembre")
+        self.assertTrue(aviso["message"].startswith("## Esta semana, hasta hoy"))
+        self.assertNotIn("## La semana en cifras", aviso["message"])
 
-    def test_si_el_lunes_fallo_avisa_la_de_a_mano(self):
-        _, aviso, _, _ = self.correr(date(2026, 12, 23))
+    def test_un_aviso_al_dia(self):
+        _, aviso, ok, _ = self.correr(date(2026, 12, 23), avisado="2026-12-23")
+        self.assertTrue(ok)
+        self.assertIsNone(aviso)
+        _, aviso, _, _ = self.correr(date(2026, 12, 23), avisado="2026-12-22")
         self.assertIsNotNone(aviso)
 
     def test_si_no_puede_guardar_no_avisa_y_falla(self):

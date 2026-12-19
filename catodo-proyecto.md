@@ -424,9 +424,9 @@ Para algún día poder ofrecer un patrocinio con cifras creíbles. La propuesta 
 
 **El informe.** Lo hace su propio trabajo de ops, `catodo.audiencia` (`scripts/ops/audiencia.sh`, `src/audiencia.py --ops`):
 
-- **Los lunes a las 8:00** guarda la semana anterior, de lunes a domingo, y abre un aviso con «La semana en cifras».
-- **Cualquier día, desde el móvil:** botón **Ejecutar ahora** en la página del trabajo en ops. La salida, en esa misma página, trae cómo va la semana en curso y la semana pasada, que vuelve a guardar (más completa: YouTube tarda de 2 a 3 días). No manda otro aviso: avisa solo la primera vez que se guarda cada semana, así que si la del lunes falla, avisa la siguiente.
-- **Por qué aparte del episodio:** hasta el 19 de diciembre de 2026 iba en el aviso del episodio de los lunes, y una semana sin episodio el lunes se habría quedado sin guardar. Necesita las claves de R2, el token de Cloudflare, las de YouTube y la de Buffer, pero no el token de Threads, que es lo que obliga a `catodo.preparar` a ir en un solo trabajo.
+- **Todos los días a las 8:00** guarda la semana anterior, de lunes a domingo (cada día más completa: YouTube tarda de 2 a 3 días), y abre un aviso. El lunes, con «La semana en cifras» de la semana pasada entera; los demás días, con cómo va la semana en curso.
+- **Cuando quieras, desde el móvil:** botón **Ejecutar ahora** en la página del trabajo en ops. La salida, en esa misma página, trae la semana en curso y la pasada. No repite el aviso: avisa una vez al día (la fecha del último aviso queda en el `HOME` del trabajo), así que si el de las 8:00 falla, avisa el siguiente.
+- **Por qué aparte del episodio:** hasta el 19 de diciembre de 2026 iba en el aviso del episodio de los lunes, y una semana sin episodio el lunes se habría quedado sin guardar; además, así sale también los fines de semana. Necesita las claves de R2, el token de Cloudflare, las de YouTube y la de Buffer, pero no el token de Threads, que es lo que obliga a `catodo.preparar` a ir en un solo trabajo.
 
 El informe lleva:
 - descargas totales, con su tendencia frente a la semana anterior;
