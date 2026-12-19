@@ -150,6 +150,7 @@ class Web(unittest.TestCase):
         por_fecha, portada, urls = feed.otras_ediciones(self.docs, feed.episodios_publicados(), "https://catodo.es")
         self.assertEqual((por_fecha, portada, urls), ({}, [], []))
         self.assertFalse((self.docs / "en").exists())
+        self.assertNotIn("In English", feed.pie(ediciones.Edicion().podcast))  # sin episodios, sin web a la que enlazar
 
     def test_cathode_en_en_con_hreflang(self):
         episodio(self.episodios, "2026-12-18", 19, "en", GUION_EN, NOTAS_EN)
@@ -176,6 +177,10 @@ class Web(unittest.TestCase):
             self.assertIn("--acento:#fb923c", pagina_en)
             self.assertIn("text-shadow:0 0 4px #fb923c", pagina_en)
         self.assertEqual(feed.estilo_edicion(ediciones.Edicion().podcast), "")
+        # En el pie, cada una enlaza con la otra en su idioma.
+        self.assertIn('<a href="/" hreflang="es" lang="es">En español: Cátodo</a></nav>', pagina)
+        self.assertIn(' · <a href="/en/" hreflang="en" lang="en">In English: Cathode</a></nav>',
+                      feed.pie(ediciones.Edicion().podcast))
         # Lo que la web en español necesita para enlazar con la inglesa.
         self.assertEqual(por_fecha["2026-12-18"],
                          [("en", "https://catodo.es/en/episodes/2026-12-18.html", "In English: Cathode")])
