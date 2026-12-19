@@ -33,7 +33,7 @@ def pie(cfg):
     return (f'<footer><nav class="enlaces-pie" aria-label="{html.escape(t["enlaces_pie"])}">'
             f'<a href="{ruta}/">{html.escape(cfg["titulo"])}</a> · <a href="{ruta}/about.html">{html.escape(t["sobre"])}</a> · '
             f'<a href="/legal.html" hreflang="es">{html.escape(t["legal"])}</a> · {contacto} · '
-            f'<a href="/" hreflang="es" lang="es">Cátodo</a></nav>\n  {feed.iconos_redes(cfg)}{dialogo}</footer>')
+            f'<a href="/" hreflang="es" lang="es">{html.escape(t["en_otro_idioma"])}</a></nav>\n  {feed.iconos_redes(cfg)}{dialogo}</footer>')
 
 
 def portada(episodios, cfg, alternos):

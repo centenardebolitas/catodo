@@ -578,6 +578,20 @@ def iconos_redes(cfg):
     return f'<nav class="redes" aria-label="Cátodo en redes">{"".join(enlaces)}</nav>' if enlaces else ""
 
 
+def pie_otras_ediciones():
+    """Al final de los enlaces del pie de Cátodo, la web de cada adaptación en su idioma
+    (« · In English: Cathode»), si ya tiene algún episodio publicado: sin él, su web no existe. La de
+    Cathode lleva al revés «En español: Cátodo» (web_edicion.pie)."""
+    enlaces = []
+    for codigo in ediciones.adaptaciones():
+        cfg = ediciones.Edicion(codigo).podcast
+        if cfg.get("enlace_desde_original") and next(EPISODIOS.glob(f"*/{codigo}/publicacion.json"), None):
+            idioma = html.escape(cfg.get("idioma", codigo))
+            enlaces.append(f' · <a href="{ruta_web(cfg)}/" hreflang="{idioma}" lang="{idioma}">'
+                           f'{html.escape(cfg["enlace_desde_original"])}</a>')
+    return "".join(enlaces)
+
+
 def pie(cfg):
     """El pie de todas las páginas: enlaces a un lado y redes al otro, en una línea.
 
@@ -590,7 +604,7 @@ def pie(cfg):
         contacto, dialogo = '<a href="#contacto">Contacto</a>', formulario_contacto(cfg, clave)
     else:
         contacto, dialogo = f'<a href="mailto:{cfg["email"]}">{cfg["email"]}</a>', ""
-    return f"""<footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/episodios/">Episodios</a> · <a href="/temas/">Temas</a> · <a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/legal.html">Aviso legal y privacidad</a> · {contacto}</nav>
+    return f"""<footer><nav class="enlaces-pie" aria-label="Más sobre Cátodo"><a href="/episodios/">Episodios</a> · <a href="/temas/">Temas</a> · <a href="/sobre.html">De dónde sale Cátodo</a> · <a href="/legal.html">Aviso legal y privacidad</a> · {contacto}{pie_otras_ediciones()}</nav>
   {iconos_redes(cfg)}{dialogo}</footer>"""
 
 
