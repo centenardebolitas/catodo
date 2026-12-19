@@ -89,6 +89,7 @@ redes:                             # difusión en redes del episodio publicado (
 audiencia:                         # informe semanal de audiencia (src/audiencia.py; su trabajo de ops, catodo.audiencia)
   dataset: catodo_descargas        # el de Analytics Engine donde apunta el contador (cloudflare/contador/wrangler.toml)
   web_sitio: ""                    # «site tag» de Cloudflare Web Analytics (no es el token del fragmento); vacío = lo busca la API
+  medido_desde: "2026-12-15"       # cuándo empezaron el contador y la analítica de la web: lo de antes sale «sin medir», no a 0
   # Redes de centros de datos y VPN (número de AS) cuyas descargas no cuentan (IAB v2.3: no son oyentes):
   # Amazon, Google, Microsoft, Cloudflare (WARP), DigitalOcean, OVH, Hetzner, Akamai/Linode, Oracle,
   # Vultr, Scaleway, Contabo, Alibaba y Tencent.
