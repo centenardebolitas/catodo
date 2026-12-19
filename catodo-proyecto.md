@@ -474,10 +474,10 @@ El mismo episodio, contado en inglés para oyentes de toda Europa (Reino Unido, 
 - Apple Podcasts: «Cathode's Tech News», ID 6849674110, https://podcasts.apple.com/us/podcast/cathodes-tech-news/id6849674110. Declarado «sin contenido de terceros», frecuencia diaria, todos los países, como Cátodo.
 - Spotify: https://open.spotify.com/show/2XcdmelsCVMvN3Y2kfIOBr (alta con feed externo y código a hola@catodo.es; país España, categoría Business & Technology > Technology).
 
-**Pendiente:**
+- Audiencia: el informe de `catodo.audiencia` cuenta las descargas de Cathode aparte («Descargas de Cathode», con sus episodios, apps y países), con las mismas reglas IAB que las de Cátodo y sin sumarlas a ellas (`descargas.ediciones.en` en `metricas/AAAA-Www.json`).
+- Web: el color de Cathode es el naranja de su portada (`neon` en `config/en/podcast.yaml`): el logo de neón, los enlaces y los botones de `catodo.es/en/`. La web en español sigue en cian.
 
-1. Audiencia: el informe solo cuenta los MP3 de Cátodo (`catodo-…`); los de Cathode (`cathode-…`) no se mezclan, pero tampoco se cuentan todavía.
-2. Más adelante: dominio propio y redes en inglés.
+**Pendiente:** más adelante, dominio propio y redes en inglés.
 
 ## Decisiones pendientes
 

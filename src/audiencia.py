@@ -17,7 +17,8 @@ Fuentes (ver catodo-proyecto.md, «Audiencia»):
 
   - Descargas: el contador propio (cloudflare/contador), que entrega los MP3 en
     audio.catodo.es y apunta cada petición en Analytics Engine. Aquí se cuentan según la
-    guía IAB v2.3: solo GET con 200 o 206; fuera robots y servicios (listas de OPAWG),
+    guía IAB v2.3 (las de Cathode, la edición en inglés, aparte: sus MP3 están en en/episodios/
+    y se cuentan igual, pero no se suman a las de Cátodo); solo GET con 200 o 206; fuera robots y servicios (listas de OPAWG),
     centros de datos (`audiencia.asn_centros_datos`) y el Apple Watch; una descarga por
     huella (IP con hash + app), episodio y día UTC; y solo si entre todos sus rangos se ha
     bajado al menos la etiqueta ID3 más un minuto de audio. Spotify no pasa por aquí: copia
@@ -48,6 +49,7 @@ from pathlib import Path
 
 import requests
 
+import ediciones
 from comun import EPISODIOS, cargar_env, cargar_yaml
 
 AJUSTES = cargar_yaml("settings.yaml").get("audiencia", {}) or {}
@@ -131,10 +133,12 @@ def es_primer_lunes(dia):
 
 # ---------------------------------------------------------------- descargas (IAB v2.3)
 
-def episodios():
-    """{clave en R2: publicación} de los episodios publicados (publicacion.json)."""
+def episodios(edicion=ediciones.ORIGINAL):
+    """{clave en R2: publicación} de los episodios publicados de una edición (publicacion.json):
+    los de Cátodo en episodes/FECHA/, los de una adaptación en episodes/FECHA/<edición>/."""
     resultado = {}
-    for f in EPISODIOS.glob("*/publicacion.json"):
+    patron = "*/publicacion.json" if edicion == ediciones.ORIGINAL else f"*/{edicion}/publicacion.json"
+    for f in EPISODIOS.glob(patron):
         try:
             pub = json.loads(f.read_text(encoding="utf-8"))
             resultado[pub["url_audio"].split("/", 3)[3]] = pub
@@ -300,18 +304,30 @@ def resumen_descargas(descargas, pubs, lunes, domingo):
 
 
 def descargas(env, lunes, domingo):
+    """Las de Cátodo y, en «ediciones», las de cada adaptación con episodios (Cathode: «en»), por
+    separado: mismo contador y mismas reglas, pero cada una con sus episodios."""
     pubs = episodios()
+    otras = {codigo: episodios(codigo) for codigo in ediciones.adaptaciones()}
+    otras = {codigo: p for codigo, p in otras.items() if p}
+    todas = {**pubs, **{c: pub for p in otras.values() for c, pub in p.items()}}
     desde = lunes - timedelta(days=7)  # para tener los 7 días de los episodios de la semana anterior
     filas = filas_contador(env, desde, domingo)
-    claves = {f["clave"] for f in filas} & set(pubs)
+    claves = {f["clave"] for f in filas} & set(todas)
     id3 = leer_id3(env, claves)
-    minimos = {c: minimo_bytes(pubs[c], id3[c]) for c in claves}
+    minimos = {c: minimo_bytes(todas[c], id3[c]) for c in claves}
     robots, apps = listas_opawg()
     lista = contar(filas, minimos, robots, apps, AJUSTES.get("asn_centros_datos") or [])
-    resumen = resumen_descargas(lista, pubs, lunes, domingo)
+    resumen = resumen_descargas([d for d in lista if d["clave"] in pubs], pubs, lunes, domingo)
     resumen["peticiones"] = len([f for f in filas if lunes.isoformat() <= f["dia"]])
     resumen["filtro_robots"] = "OPAWG" if robots is not None else "básico"
     resumen["contador_desde"] = medido_desde(desde)
+    if otras:
+        resumen["ediciones"] = {}
+        for codigo, p in otras.items():
+            r = resumen_descargas([d for d in lista if d["clave"] in p], p, lunes, domingo)
+            r["titulo"] = ediciones.Edicion(codigo).podcast["titulo"]
+            r["contador_desde"] = resumen["contador_desde"]
+            resumen["ediciones"][codigo] = r
     return resumen
 
 
@@ -578,23 +594,32 @@ def texto_informe(datos, anterior=None, en_curso=False):
             return False, ""
         return inicio > datos["hasta"], f" (desde el {dia_mes(date.fromisoformat(inicio))})"
 
+    def bloque_descargas(d, previo, nombre="Descargas"):
+        """El total, cada episodio en sus 7 primeros días, apps y países, de una edición."""
+        total = d["total"]
+        salida = [f"### {nombre}: {numero(total)}{parcial}{comparar(total, previo)}", ""]
+        if d["por_episodio"]:
+            salida += tabla(["Episodio", "Publicado", "Descargas en sus 7 primeros días", "Nota"],
+                            filas_episodios(d, domingo, generado)) + [""]
+        if d["por_app"]:
+            salida += tabla(["App", "Descargas", "Parte"], [[a, numero(n), porcentaje(n, total)]
+                                                           for a, n in list(d["por_app"].items())[:6]]) + [""]
+        if d["por_pais"]:
+            salida += tabla(["País", "Descargas", "Parte"], [[p, numero(n), porcentaje(n, total)]
+                                                            for p, n in list(d["por_pais"].items())[:5]]) + [""]
+        return salida
+
     d = datos.get("descargas")
     nada, parcial = sin_medir(d)
     if d and nada:
         lineas += [f"### Descargas: sin medir. El contador empezó el {parcial[11:-1]}.", ""]
     elif d:
-        previo = ((anterior or {}).get("descargas") or {}).get("total")
-        lineas += [f"### Descargas: {numero(d['total'])}{parcial}{comparar(d['total'], previo)}", ""]
-        if d["por_episodio"]:
-            lineas += tabla(["Episodio", "Publicado", "Descargas en sus 7 primeros días", "Nota"],
-                            filas_episodios(d, domingo, generado)) + [""]
-        total = d["total"]
-        if d["por_app"]:
-            lineas += tabla(["App", "Descargas", "Parte"], [[a, numero(n), porcentaje(n, total)]
-                                                           for a, n in list(d["por_app"].items())[:6]]) + [""]
-        if d["por_pais"]:
-            lineas += tabla(["País", "Descargas", "Parte"], [[p, numero(n), porcentaje(n, total)]
-                                                            for p, n in list(d["por_pais"].items())[:5]]) + [""]
+        previas = (anterior or {}).get("descargas") or {}
+        lineas += bloque_descargas(d, previas.get("total"))
+        # Las de cada adaptación, aparte (Cathode, en inglés): no se suman a las de Cátodo.
+        for codigo, e in (d.get("ediciones") or {}).items():
+            previo = ((previas.get("ediciones") or {}).get(codigo) or {}).get("total")
+            lineas += bloque_descargas(e, previo, f"Descargas de {e.get('titulo', codigo)}")
         lineas += ["_Según IAB v2.3: sin robots ni centros de datos, una por oyente, episodio y día, y con al "
                    "menos un minuto bajado. No incluye Spotify, que sirve el audio desde sus servidores._", ""]
 
