@@ -182,7 +182,7 @@ class Web(unittest.TestCase):
         episodio(self.episodios, "2026-12-18", 19, "en", GUION_EN, NOTAS_EN)
         feed.otras_ediciones(self.docs, feed.episodios_publicados(), "https://catodo.es")
         xml = (self.docs / "en" / "feed.xml").read_text(encoding="utf-8")
-        self.assertIn("<title>Cathode</title>", xml)
+        self.assertIn("<title>Cathode's Tech News</title>", xml)
         self.assertIn('<itunes:image href="https://catodo.es/en/portada.jpg"/>', xml)
         self.assertIn("<language>en</language>", xml)
         self.assertIn('<guid isPermaLink="false">cathode-2026-12-18</guid>', xml)

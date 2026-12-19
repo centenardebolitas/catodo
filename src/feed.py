@@ -260,7 +260,7 @@ def generar_feed(episodios, cfg):
      xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"
      xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters">
   <channel>
-    <title>{escape(cfg['titulo'])}</title>
+    <title>{escape(cfg.get('titulo_feed') or cfg['titulo'])}</title>
     <link>{web}</link>
     <atom:link href="{web}/feed.xml" rel="self" type="application/rss+xml"/>
     <language>{cfg['idioma']}</language>
@@ -275,7 +275,7 @@ def generar_feed(episodios, cfg):
       <itunes:email>{escape(cfg['email'])}</itunes:email>
     </itunes:owner>
     <itunes:image href="{escape(cfg['imagen'])}"/>
-    <image><url>{escape(cfg['imagen'])}</url><title>{escape(cfg['titulo'])}</title><link>{web}</link></image>
+    <image><url>{escape(cfg['imagen'])}</url><title>{escape(cfg.get('titulo_feed') or cfg['titulo'])}</title><link>{web}</link></image>
     <itunes:category text="{escape(cfg['categoria'])}"><itunes:category text="{escape(cfg['subcategoria'])}"/></itunes:category>
     <itunes:explicit>{'true' if cfg['explicito'] else 'false'}</itunes:explicit>
     <itunes:type>episodic</itunes:type>

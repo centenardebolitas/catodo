@@ -5,6 +5,9 @@
 # solo si el código lo dice; los textos de la web, en `textos`.
 
 titulo: Cathode
+# El nombre en Apple Podcasts y Spotify (el <title> del feed): con «Tech News» dentro, como los diarios de
+# tecnología en inglés, para que se encuentre al buscar. En todo lo demás (web, audio, contacto), «Cathode».
+titulo_feed: Cathode's Tech News
 titulo_web: "Cathode: a daily tech news podcast for Europe"
 subtitulo: Tech news every morning
 descripcion: >-
