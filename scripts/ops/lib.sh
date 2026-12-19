@@ -1,6 +1,7 @@
 # shellcheck shell=bash
-# Común a los scripts de Cátodo en ops (trabajo catodo.preparar, ops#118). Se carga
-# con `source`; no se ejecuta solo.
+# Común a los scripts de Cátodo en ops (trabajos catodo.preparar, ops#118, y
+# catodo.audiencia). Se carga con `source`; no se ejecuta solo. Cada trabajo tiene su
+# propio HOME, y con él su propio venv.
 #
 # Deja el clon como directorio de trabajo, el venv del trabajo en $PY (fuera del
 # clon, en el HOME del trabajo: ops limpia el clon con git clean antes de cada

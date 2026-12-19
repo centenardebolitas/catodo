@@ -477,15 +477,16 @@ def titulo_publicado(fecha):
 
 
 def informe_audiencia(fecha):
-    """Los lunes, «La semana en cifras» (src/audiencia.py) para el aviso; el primer lunes de
-    mes, además, admite contestar con las cifras de los paneles. El episodio ya está
-    publicado: si el informe falla, el aviso sale sin él y lo dice."""
+    """El primer lunes de mes, el aviso pide las cifras de los paneles del mes anterior y admite
+    contestar con ellas (src/audiencia.py). «La semana en cifras» ya no va aquí: la manda su
+    propio trabajo, catodo.audiencia, para que el histórico no dependa del episodio. El episodio
+    ya está publicado: si esto falla, el aviso sale sin ello y lo dice."""
     try:
         import audiencia
         return audiencia.seccion_aviso(fecha)
     except Exception as e:  # noqa: BLE001
-        print(f"Aviso: sin informe de audiencia ({e}).")
-        return f"## La semana en cifras\n\nNo ha salido: {str(e)[:300]}", False
+        print(f"Aviso: sin la petición de cifras de audiencia ({e}).")
+        return f"Las cifras de los paneles: no ha salido la petición ({str(e)[:300]}).", False
 
 
 def con_informe(cuerpo, informe):
