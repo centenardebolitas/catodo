@@ -40,7 +40,7 @@ imagen: https://catodo.es/en/portada.jpg   # 3000x3000 px: config/en/portada.jpg
 copyright: Cátodo
 analitica_cloudflare: b047a776884c4415905340bf03ed3bc9
 
-enlace_desde_original: "In English: Cathode"   # el enlace a la versión en inglés en cada página de Cátodo
+enlace_desde_original: "In English"   # en Cátodo: en el pie y, bajo el guion de cada episodio, «In English: <su título>»
 archivo: cathode            # cathode-AAAA-MM-DD.mp3
 carpeta_web: episodes       # catodo.es/en/episodes/AAAA-MM-DD.html
 despedidas:                 # la despedida del cierre (src/adaptar.py; la del viernes vale también para el fin de semana)
@@ -103,7 +103,7 @@ textos:
   pronto: The first episode is coming soon.
   como_se_hace: How it's made
   a_la_portada: Cathode, back to the home page
-  en_otro_idioma: "En español: Cátodo"
+  en_otro_idioma: "En español"   # en el pie y, bajo el guion, «En español: <título del episodio>»
   enlaces_pie: More about Cathode
   sobre: About Cathode
   legal: Legal notice and privacy (in Spanish)

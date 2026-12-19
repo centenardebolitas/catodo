@@ -580,8 +580,9 @@ def iconos_redes(cfg):
 
 def pie_otras_ediciones():
     """Al final de los enlaces del pie de Cátodo, la web de cada adaptación en su idioma
-    (« · In English: Cathode»), si ya tiene algún episodio publicado: sin él, su web no existe. La de
-    Cathode lleva al revés «En español: Cátodo» (web_edicion.pie)."""
+    (« · In English»), si ya tiene algún episodio publicado: sin él, su web no existe. La de
+    Cathode lleva al revés «En español» (web_edicion.pie). Es el único enlace entre las portadas
+    de las dos webs (decidido por Ulises el 19 de diciembre de 2026)."""
     enlaces = []
     for codigo in ediciones.adaptaciones():
         cfg = ediciones.Edicion(codigo).podcast
@@ -950,27 +951,30 @@ def navegacion_episodios(anterior, siguiente, cfg=None):
 
 
 def otro_idioma(ep):
-    """El enlace visible a la misma página en el otro idioma («In English: Cathode»), si la hay."""
-    return "".join(f'<p class="otro-idioma suave" lang="{html.escape(i)}"><a href="{html.escape(url)}" hreflang="{html.escape(i)}">'
-                   f'{html.escape(texto)}&nbsp;→</a></p>\n  ' for i, url, texto in ep.get("otros_idiomas") or [])
+    """Debajo del guion, el mismo episodio en el otro idioma con su título en ese idioma («In English:
+    Brussels fines TikTok…»), si lo hay. Abajo y no arriba: arriba distrae del episodio (decidido por
+    Ulises el 19 de diciembre de 2026)."""
+    return "".join(f'<p class="otro-idioma suave" lang="{html.escape(i)}">{html.escape(etiqueta)}: '
+                   f'<a href="{html.escape(url)}" hreflang="{html.escape(i)}">{html.escape(titulo)}</a></p>\n  '
+                   for i, url, etiqueta, titulo in ep.get("otros_idiomas") or [])
 
 
 def generar_pagina_episodio(ep, cfg, anterior=None, siguiente=None, temas=(), pie_html=None):
-    """La página de un episodio. ep["otros_idiomas"]: [(idioma, url, texto)] de la misma página en las
-    otras ediciones, para los hreflang y el enlace visible (generar_todo)."""
+    """La página de un episodio. ep["otros_idiomas"]: [(idioma, url, etiqueta, título)] de la misma
+    página en las otras ediciones, para los hreflang y el enlace visible (generar_todo)."""
     transcripcion = md_a_html(ep["guion_md"], nivel_titulos=3)
     cuerpo = f"""  <p><a href="{ruta_web(cfg)}/">← {html.escape(cfg['titulo'])}</a></p>
-  {otro_idioma(ep)}{cabecera_episodio(ep, cfg)}
+  {cabecera_episodio(ep, cfg)}
   <audio id="audio" controls preload="metadata" src="{html.escape(ep['url_audio'])}"></audio>
   {escucha_y_sigue(cfg, ep)}
   {capitulos_html(ep, cfg)}{descripcion_episodio(ep, cfg, capitulos=False, anclas=True)}
   <details id="guion"><summary>{tx(cfg, "leer_guion")}</summary>
   {transcripcion}
   </details>
-  {enlaces_temas(temas)}
+  {otro_idioma(ep)}{enlaces_temas(temas)}
   {navegacion_episodios(anterior, siguiente, cfg)}"""
     url = f"{cfg['web'].rstrip('/')}/{cfg.get('carpeta_web', 'episodios')}/{ep['fecha']}.html"
-    alternos = ([(cfg.get("idioma", "es")[:2], url)] + [(i, u) for i, u, _ in ep["otros_idiomas"]]
+    alternos = ([(cfg.get("idioma", "es")[:2], url)] + [(i, u) for i, u, _, _ in ep["otros_idiomas"]]
                 if ep.get("otros_idiomas") else ())
     return plantilla(f"{ep['titulo']} · {cfg['titulo']}", resumen_episodio(ep), cuerpo, cfg, imagen=ep.get("url_portada"),
                      url=url, tipo="article", publicado=ep.get("publicado_en"), datos=episodio_ld(ep, cfg, url),
@@ -1286,14 +1290,14 @@ def escribir_temas(temas, cfg, destino):
 
 def otras_ediciones(destino, episodios, web):
     """La web de cada adaptación con episodios (web_edicion.generar), y lo que la española necesita de
-    ellas: {fecha: [(idioma, url, texto)]} para enlazar cada episodio con el suyo, los hreflang de la
+    ellas: {fecha: [(idioma, url, etiqueta, título)]} para enlazar cada episodio con el suyo, los hreflang de la
     portada [(idioma, url)] y las URL para el sitemap."""
     import web_edicion  # aquí: web_edicion importa feed
     por_fecha, portada, urls = {}, [], []
-    fechas = {ep["fecha"] for ep in episodios}
+    titulos = {ep["fecha"]: ep["titulo"] for ep in episodios}
     for codigo in ediciones.adaptaciones():
         edicion = ediciones.Edicion(codigo)
-        suyos, suyas = web_edicion.generar(edicion, destino, web, fechas)
+        suyos, suyas = web_edicion.generar(edicion, destino, web, titulos)
         if not suyos:
             continue
         cfg = edicion.podcast
@@ -1302,7 +1306,8 @@ def otras_ediciones(destino, episodios, web):
         urls += suyas
         for ep in suyos:
             por_fecha.setdefault(ep["fecha"], []).append(
-                (idioma, f"{base}/{cfg.get('carpeta_web', 'episodios')}/{ep['fecha']}.html", cfg["enlace_desde_original"]))
+                (idioma, f"{base}/{cfg.get('carpeta_web', 'episodios')}/{ep['fecha']}.html", cfg["enlace_desde_original"],
+                 ep["titulo"]))
     return por_fecha, portada, urls
 
 
