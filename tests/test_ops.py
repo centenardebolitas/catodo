@@ -13,6 +13,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import claude_cli  # noqa: E402
+import ediciones  # noqa: E402
 import ops  # noqa: E402
 
 REVISION = """# Revisión del episodio del 2026-11-25
@@ -179,6 +180,17 @@ with open({str(visto)!r}, "a") as f:
             fallo = mock.Mock(returncode=1)
             with mock.patch.object(ops, "EPISODIOS", Path(tmp)), mock.patch("subprocess.run", return_value=fallo):
                 ops.portada("2026-11-25")  # no lanza
+            self.assertFalse((carpeta / "portada.jpg").exists())
+
+    def test_la_portada_de_una_edicion_va_a_su_carpeta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp) / "2026-11-25" / "en"
+            carpeta.mkdir(parents=True)
+            (carpeta / "portada.jpg").write_bytes(b"vieja")
+            fallo = mock.Mock(returncode=1)
+            with mock.patch.object(ops, "EPISODIOS", Path(tmp)), mock.patch("subprocess.run", return_value=fallo) as run:
+                ops.portada("2026-11-25", ediciones.Edicion("en"))
+            self.assertEqual(run.call_args.args[0][-2:], ["--edicion", "en"])
             self.assertFalse((carpeta / "portada.jpg").exists())
 
     def test_los_pasos_son_los_de_make_noche(self):

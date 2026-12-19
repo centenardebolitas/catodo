@@ -311,6 +311,7 @@ def edicion(fecha, codigo):
         sys.exit(f"El episodio en español del {fecha} no está en main: {ed.podcast['titulo']} sale después. "
                  "Si catodo.preparar ha fallado o aún no ha terminado, relánzalo cuando lo haya hecho.")
     pasos(fecha, token, ed)
+    portada(fecha, ed)
     print("== src/publish.py", flush=True)
     python("src/publish.py", "--fecha", fecha, "--edicion", codigo, "--sin-push")
     aviso_edicion(fecha, ed)
@@ -615,12 +616,15 @@ def aviso_publicado(fecha):
     print(f"Aviso listo para ops: Cátodo {fecha}: publicado")
 
 
-def portada(fecha):
-    """La portada del episodio (src/portada_episodio.py). Si falla, el episodio sigue sin ella:
-    no es motivo para quedarse sin programa (publish.py solo la sube si existe)."""
-    carpeta = EPISODIOS / fecha
+def portada(fecha, ed=None):
+    """La portada del episodio (src/portada_episodio.py; la de una edición, con los emojis del
+    español en su color). Si falla, el episodio sigue sin ella: no es motivo para quedarse sin
+    programa (publish.py solo la sube si existe)."""
+    ed = ed or ediciones.Edicion()
+    carpeta = EPISODIOS / fecha if ed.original else EPISODIOS / fecha / ed.codigo
     print("== src/portada_episodio.py", flush=True)
-    resultado = subprocess.run([sys.executable, "src/portada_episodio.py", "--fecha", fecha], cwd=RAIZ)
+    resultado = subprocess.run([sys.executable, "src/portada_episodio.py", "--fecha", fecha, "--edicion", ed.codigo],
+                               cwd=RAIZ)
     if resultado.returncode != 0:
         print(f"Aviso: no se ha podido hacer la portada (código {resultado.returncode}); el episodio irá sin ella.",
               flush=True)

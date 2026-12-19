@@ -1,13 +1,18 @@
 """Portada de cada episodio: el guion «impreso» en emojis, en duotono cian sobre noche.
 
 Uso:
-    python src/portada_episodio.py --fecha AAAA-MM-DD [--emojis fichero.txt]
+    python src/portada_episodio.py --fecha AAAA-MM-DD [--edicion en] [--emojis fichero.txt]
 
 Lee episodes/FECHA/emojis.txt (una línea por párrafo del guion, solo emojis) y deja
 episodes/FECHA/portada.jpg (3000x3000, para el feed) y portada-web.jpg (600x600). Los emojis van siempre del mismo tamaño en una
 rejilla fija: si el guion no cabe, se corta; si sobra sitio, queda vacío. Entre párrafo
 y párrafo, una casilla en blanco. La esquina de abajo a la derecha se reserva para
 «Cátodo.» en neón, y los emojis la rodean, no pasan por detrás.
+
+Con --edicion, la de una adaptación (Cathode): los mismos emojis del episodio en español
+(episodes/FECHA/emojis.txt: son las mismas noticias, y los emojis no tienen idioma), en el
+color de su portada (`neon` de config/<edición>/podcast.yaml) y con su nombre («Cathode.»);
+queda en episodes/FECHA/<edición>/. Decidido con Ulises el 19 de diciembre de 2026.
 
 Los dibujos de los emojis son los PNG de Noto Emoji de Google (imágenes con licencia
 Apache 2.0; las banderas, de region-flags, de dominio público), descargados de su
@@ -25,6 +30,7 @@ import regex
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+import ediciones
 from comun import EPISODIOS, RAIZ, cargar_yaml
 
 AJUSTES = cargar_yaml("settings.yaml")["portada"]
@@ -76,10 +82,10 @@ def imagen_emoji(grafema, sesion):
     return Image.open(local).convert("RGBA")
 
 
-def duotono(img):
-    """Grises llevados a la rampa noche-cian, conservando la transparencia."""
+def duotono(img, color=CIAN):
+    """Grises llevados a la rampa noche-cian (o noche-`color`), conservando la transparencia."""
     alfa = img.getchannel("A").point(lambda a: round(a * OPACIDAD))
-    tono = ImageOps.colorize(ImageOps.grayscale(img.convert("RGB")), black=NOCHE, white=CIAN).convert("RGBA")
+    tono = ImageOps.colorize(ImageOps.grayscale(img.convert("RGB")), black=NOCHE, white=color).convert("RGBA")
     tono.putalpha(alfa)
     return tono
 
@@ -113,11 +119,10 @@ def secuencia(lineas):
         yield from trozos
 
 
-def neon(lienzo):
-    """«Cátodo.» en neón dentro del recuadro reservado."""
+def neon(lienzo, texto="Cátodo.", color=CIAN, nucleo=NUCLEO):
+    """«Cátodo.» (o el nombre de la edición) en neón dentro del recuadro reservado."""
     ancho, alto = MARCA[0] * CASILLA, MARCA[1] * CASILLA
     x0, y0 = LADO - ancho, LADO - alto
-    texto = "Cátodo."
     tam = 300
     fuente = ImageFont.truetype(str(FUENTE), tam)
     while fuente.getbbox(texto)[2] > ancho * 0.82:
@@ -127,15 +132,23 @@ def neon(lienzo):
     x = x0 + (ancho - (caja[2] - caja[0])) // 2 - caja[0]
     y = y0 + (alto - (caja[3] - caja[1])) // 2 - caja[1]
     capa = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
-    ImageDraw.Draw(capa).text((x, y), texto, font=fuente, fill=CIAN)
+    ImageDraw.Draw(capa).text((x, y), texto, font=fuente, fill=color)
     for radio, veces in ((90, 2), (45, 2), (20, 2), (8, 2), (3, 1)):
         halo = capa.filter(ImageFilter.GaussianBlur(radio))
         for _ in range(veces):
             lienzo.alpha_composite(halo)
-    ImageDraw.Draw(lienzo).text((x, y), texto, font=fuente, fill=NUCLEO)
+    ImageDraw.Draw(lienzo).text((x, y), texto, font=fuente, fill=nucleo)
 
 
-def generar(lineas, salida):
+def estilo(edicion):
+    """(marca, color, núcleo) de la portada de una edición: «Cátodo.» en cian, «Cathode.» en naranja."""
+    if edicion.original:
+        return "Cátodo.", CIAN, NUCLEO
+    neon_ed = edicion.podcast.get("neon") or {}
+    return f"{edicion.podcast['titulo']}.", neon_ed.get("color", CIAN), neon_ed.get("nucleo", NUCLEO)
+
+
+def generar(lineas, salida, marca="Cátodo.", color=CIAN, nucleo=NUCLEO):
     lienzo = Image.new("RGBA", (LADO, LADO), NOCHE)
     sesion = requests.Session()
     margen = (CASILLA - EMOJI) // 2
@@ -154,9 +167,9 @@ def generar(lineas, salida):
         if sitio is None:
             break
         col, fila = sitio
-        lienzo.alpha_composite(duotono(encajar(img, EMOJI)), (col * CASILLA + margen, fila * CASILLA + margen))
+        lienzo.alpha_composite(duotono(encajar(img, EMOJI), color), (col * CASILLA + margen, fila * CASILLA + margen))
         puestos += 1
-    neon(lienzo)
+    neon(lienzo, marca, color, nucleo)
     final = lienzo.convert("RGB")
     final.save(salida, "JPEG", quality=85, optimize=True, progressive=True)
     # Versión ligera para la web (la grande va al feed, como piden Apple y Spotify).
@@ -168,14 +181,17 @@ def generar(lineas, salida):
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--fecha", required=True)
-    p.add_argument("--emojis", help="fichero de emojis (por defecto, episodes/FECHA/emojis.txt)")
+    p.add_argument("--emojis", help="fichero de emojis (por defecto, episodes/FECHA/emojis.txt, también para una edición)")
+    ediciones.opcion(p)
     args = p.parse_args()
-    carpeta = EPISODIOS / args.fecha
-    origen = Path(args.emojis) if args.emojis else carpeta / "emojis.txt"
+    edicion = ediciones.Edicion(args.edicion)
+    carpeta = edicion.carpeta(args.fecha)
+    origen = Path(args.emojis) if args.emojis else EPISODIOS / args.fecha / "emojis.txt"
     if not origen.exists():
         sys.exit(f"No encuentro {origen}")
+    carpeta.mkdir(parents=True, exist_ok=True)
     salida = carpeta / "portada.jpg"
-    puestos, saltados = generar(origen.read_text(encoding="utf-8").splitlines(), salida)
+    puestos, saltados = generar(origen.read_text(encoding="utf-8").splitlines(), salida, *estilo(edicion))
     total = COLUMNAS * COLUMNAS - MARCA[0] * MARCA[1]
     print(f"Portada: {salida} ({puestos} emojis de {total} casillas; {saltados} sin dibujo en Noto, "
           f"{salida.stat().st_size // 1024} KB)")
