@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Cathode · Cathode</title>
+<meta name="description" content="Daily tech news for Europe, Monday to Friday, in about ten minutes. Sources linked; script and voice made with AI and reviewed by people.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cathode">
+<meta property="og:title" content="About Cathode · Cathode">
+<meta property="og:description" content="Daily tech news for Europe, Monday to Friday, in about ten minutes. Sources linked; script and voice made with AI and reviewed by people.">
+<meta property="og:image" content="https://catodo.es/en/portada.jpg">
+<meta property="og:url" content="https://catodo.es/en/about.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://catodo.es/en/about.html">
+<link rel="alternate" type="application/rss+xml" title="Cathode" href="/en/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0d13">
+<style>
+  :root { color-scheme:dark; --fondo:#0e0d13; --texto:#ecece8; --suave:#9a9aa8; --acento:#22d3ee; --borde:#25242e; --caja:#16151d; }
+  html { background:var(--fondo); }
+  body { margin:0; background:var(--fondo); color:var(--texto); font-family:system-ui,-apple-system,sans-serif;
+         line-height:1.6; padding:0 16px; }
+  main { max-width:680px; margin:48px auto 64px; }
+  a { color:var(--acento); }
+  h1 { font-size:clamp(2.2rem,7vw,3.4rem); margin:0; letter-spacing:-0.02em; }
+  h1 span { color:var(--acento); }
+  @font-face { font-family:'Tilt Neon'; font-style:normal; font-weight:400; font-display:swap;
+               src:url(/fuentes/tilt-neon-latin.woff2) format('woff2'); }
+  .neon { font-family:'Tilt Neon',system-ui,sans-serif; font-weight:400; letter-spacing:0; color:#e8feff; text-shadow:0 0 4px #22d3ee,0 0 12px #22d3ee,0 0 30px rgba(34,211,238,.6),0 0 70px rgba(34,211,238,.35); }
+  .suave { color:var(--suave); }
+  .episodio { padding:20px 0; border-top:1px solid var(--borde); }
+  .episodio h2 { font-size:1.15rem; margin:0 0 4px; }
+  audio { width:100%; margin:10px 0; }
+  details summary { cursor:pointer; color:var(--suave); margin-top:24px; }
+  .con-portada { display:grid; grid-template-columns:112px 1fr; gap:0 18px; align-items:center; }
+  .cabecera { margin:20px 0 16px; }
+  .cabecera.con-portada { grid-template-columns:168px 1fr; gap:20px; align-items:center; }
+  .cabecera .portada-ep { display:block; line-height:0; }
+  .cabecera .portada-ep img { width:168px; height:168px; border-radius:14px; display:block;
+                              box-shadow:0 0 32px rgba(34,211,238,.18); }
+  .dato { font-size:0.85rem; color:var(--suave); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px; }
+  .cabecera h1 { font-size:1.6rem; line-height:1.2; letter-spacing:-0.01em; }
+  @media (max-width:520px) {
+    .cabecera.con-portada { grid-template-columns:96px 1fr; gap:14px; }
+    .cabecera .portada-ep img { width:96px; height:96px; border-radius:10px; }
+    .dato { font-size:0.75rem; letter-spacing:0.04em; }
+    .cabecera h1 { font-size:1.2rem; }
+  }
+
+  .capitulos { list-style:none; padding:0; margin:18px 0; }
+  .capitulos li { margin:4px 0; display:grid; grid-template-columns:auto 1fr; align-items:baseline; }
+  .capitulos button { font:inherit; font-variant-numeric:tabular-nums; color:var(--acento); background:none;
+                      border:1px solid var(--borde); border-radius:6px; padding:1px 8px; margin-right:10px; cursor:pointer; }
+  .capitulos button:hover { border-color:var(--acento); }
+  .capitulos span a { color:inherit; text-decoration:none; }
+  .capitulos span a:hover { color:var(--acento); text-decoration:underline; }
+  .vecinos { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; padding-top:20px; border-top:1px solid var(--borde); }
+  .vecinos a { display:block; text-decoration:none; line-height:1.35; }
+  .vecinos a .suave { display:block; font-size:0.85rem; margin-bottom:2px; }
+  .vecinos .siguiente { text-align:right; }
+  .temas-episodio { margin-top:28px; line-height:1.9; }
+  .temas-episodio a { white-space:nowrap; }
+  .entradilla { font-size:1.1rem; margin:0 0 12px; }
+  .entrada { padding:18px 0; border-top:1px solid var(--borde); }
+  .entrada h2 { font-size:1.15rem; line-height:1.35; margin:0 0 6px; }
+  .entrada h2 a { color:var(--texto); text-decoration:none; }
+  .entrada h2 a:hover { color:var(--acento); text-decoration:underline; }
+  .entrada p { margin:0; }
+  .temas { list-style:none; padding:0; margin:24px 0; }
+  .temas li { padding:10px 0; border-top:1px solid var(--borde); }
+  .temas li a { font-weight:600; }
+  .temas li .suave { display:block; font-size:0.85rem; }
+
+  .seccion { font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--suave);
+             margin:32px 0 12px; display:flex; align-items:center; gap:12px; }
+  .seccion::after { content:""; flex:1; height:1px; background:var(--borde); }
+  .escucha-y-sigue { margin:28px 0 8px; }
+  .escucha-y-sigue .seccion { margin-top:0; }
+  .donde + .donde { margin-top:24px; }
+  .degradados { position:absolute; width:0; height:0; overflow:hidden; }
+  .botones { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .marca { display:flex; align-items:center; gap:9px; height:42px; padding:0 14px 0 12px; box-sizing:border-box;
+           border:1px solid var(--borde); border-radius:10px; background:var(--caja); color:var(--texto);
+           text-decoration:none; font-size:0.9rem; white-space:nowrap;
+           transition:border-color .2s ease, box-shadow .2s ease; }
+  .marca svg { flex:none; color:#fff; transition:color .2s ease; }
+  .marca:hover, .marca:focus-visible { border-color:color-mix(in srgb, var(--marca) 65%, var(--borde));
+                                       box-shadow:0 0 14px color-mix(in srgb, var(--marca) 18%, transparent); }
+  .marca:hover svg, .marca:focus-visible svg { color:var(--marca); }
+  .marca:focus-visible { outline:2px solid var(--marca); outline-offset:2px; }
+  .m-applepodcasts:hover svg, .m-applepodcasts:focus-visible svg { fill:url(#g-applepodcasts) var(--marca); }
+  .m-instagram:hover svg, .m-instagram:focus-visible svg { fill:url(#g-instagram) var(--marca); }
+  @media (prefers-reduced-motion:reduce) { .marca, .marca svg { transition:none; } }
+
+  a:focus-visible, button:focus-visible { outline:2px solid var(--acento); outline-offset:3px; border-radius:6px; }
+  .intro { margin:4px 0 0; }
+  .intro a { white-space:nowrap; }
+  .destacado { display:grid; grid-template-columns:148px 1fr; gap:0 20px; align-items:center; }
+  .destacado.sin-portada { grid-template-columns:1fr; }
+  .destacado .portada-ep { display:block; line-height:0; }
+  .destacado .portada-ep img { width:148px; height:148px; border-radius:14px; display:block;
+                               box-shadow:0 0 32px rgba(34,211,238,.18); }
+  .destacado h3 { font-size:1.45rem; line-height:1.25; margin:0; letter-spacing:-0.01em; }
+  .destacado h3 a { color:var(--texto); text-decoration:none; }
+  .destacado h3 a:hover { color:var(--acento); text-decoration:underline; }
+  .destacado audio, .destacado .noticias, .destacado .notas { grid-column:1 / -1; }
+  .destacado audio { margin:16px 0 6px; }
+  .noticias { list-style:none; padding:0; margin:6px 0 4px; font-size:0.95rem; }
+  .noticias li { display:grid; grid-template-columns:3em 1fr; gap:0 8px; padding:3px 0; }
+  .noticias .t { color:var(--suave); font-size:0.8rem; font-variant-numeric:tabular-nums; padding-top:2px; }
+  .destacado .notas { font-size:0.9rem; margin-top:6px; }
+  .lista { list-style:none; padding:0; margin:0; border-top:1px solid var(--borde); }
+  .lista li { display:grid; grid-template-columns:4.6em 1fr auto; gap:0 14px; align-items:baseline;
+              padding:10px 0; border-bottom:1px solid var(--borde); }
+  .fecha { display:flex; flex-direction:column; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .fecha b { font-size:1.15rem; font-weight:600; }
+  .fecha small { font-size:0.72rem; color:var(--suave); }
+  .lista a { color:var(--texto); text-decoration:none; line-height:1.4; }
+  .lista a:hover { color:var(--acento); text-decoration:underline; }
+  .lista .meta { font-size:0.8rem; color:var(--suave); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .mas-episodios { list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .mas-episodios .marca { justify-content:center; height:48px; font-weight:600; font-size:0.95rem; }
+  .mas-episodios .marca svg { color:var(--suave); }
+  .mas-episodios .marca:hover svg, .mas-episodios .marca:focus-visible svg { color:var(--marca); }
+  .mas-episodios .marca small { font-weight:400; color:var(--suave); font-size:0.85rem; }
+  .logo { display:inline-block; font-size:1.6rem; line-height:1; text-decoration:none; margin:0 0 20px; }
+  .meses { list-style:none; font-size:0.9rem; margin:24px 0 0; padding:10px 0; border-top:1px solid var(--borde);
+           border-bottom:1px solid var(--borde); }
+  .meses li { display:flex; flex-wrap:wrap; gap:2px 14px; align-items:baseline; padding:2px 0; }
+  .meses .anio { font-weight:600; min-width:3em; font-variant-numeric:tabular-nums; }
+  .meses a { color:var(--suave); }
+  .meses a:hover { color:var(--acento); }
+  .mes { margin-top:28px; }
+  .mes h2 { position:sticky; top:0; z-index:1; margin:0; padding:10px 0 8px; background:var(--fondo);
+            font-size:1.05rem; display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+            scroll-margin-top:12px; }
+  .mes h2 .suave { font-size:0.85rem; font-weight:400; }
+  @media (max-width:520px) {
+    .destacado { grid-template-columns:88px 1fr; gap:0 14px; }
+    .destacado .portada-ep img { width:88px; height:88px; border-radius:10px; }
+    .destacado h3 { font-size:1.1rem; }
+    .destacado audio { margin-top:12px; }
+    .lista li { grid-template-columns:3.8em 1fr; gap:0 12px; }
+    .lista .meta { grid-column:2; }
+    .mas-episodios .marca { flex-direction:column; gap:2px; height:auto; padding:10px 8px; white-space:normal;
+                            text-align:center; line-height:1.25; }
+  }
+
+  .entradilla { font-size:1.15rem; line-height:1.5; margin:0 0 12px; }
+  .indice { font-size:0.9rem; color:var(--suave); margin:0 0 8px; }
+  .indice a { color:var(--suave); }
+  .tema { padding:20px 0 4px; border-top:1px solid var(--borde); margin-top:20px; }
+  .tema h2 { font-size:1.3rem; margin:0 0 10px; }
+  .linea, .breves { list-style:none; padding:0; margin:14px 0; }
+  .linea li, .breves li { display:grid; grid-template-columns:3.4em 1fr; gap:0 10px; margin:6px 0; align-items:baseline; }
+  .linea { border-left:2px solid var(--acento); padding-left:12px; }
+  .dia { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--suave);
+         font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .abierto { color:var(--suave); }
+  .abierto strong { color:var(--texto); font-weight:600; }
+  .aviso-semana { font-size:0.9rem; margin-top:32px; }
+  .portada-semana { display:flex; align-items:center; gap:12px; margin:32px 0 0; padding:12px 16px;
+                    border:1px solid var(--borde); border-radius:12px; background:var(--caja);
+                    text-decoration:none; color:var(--texto); transition:border-color .2s, box-shadow .2s; }
+  .portada-semana:hover { border-color:var(--acento); box-shadow:0 0 18px rgba(34,211,238,.15); }
+  .portada-semana .dato { font-size:0.75rem; margin-bottom:2px; }
+  .portada-semana strong { display:block; font-weight:600; line-height:1.35; }
+  .portada-semana .flecha { margin-left:auto; padding-left:8px; color:var(--acento); font-size:1.15rem; }
+  footer { margin-top:48px; font-size:0.85rem; color:var(--suave); display:flex; flex-wrap:wrap;
+           justify-content:space-between; align-items:center; gap:12px 24px;
+           padding-top:20px; border-top:1px solid var(--borde); }
+  footer a { color:var(--suave); }
+  footer nav { margin:0; }
+  footer nav a { white-space:nowrap; }
+  footer .redes { display:flex; gap:16px; }
+  footer .redes a { display:block; line-height:0; }
+  footer .redes a:hover { color:var(--texto); }
+  .contacto { width:min(480px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:0; font-size:1rem;
+              border:1px solid var(--borde); border-radius:14px; background:var(--caja); color:var(--texto); }
+  .contacto::backdrop { background:rgba(5,5,10,.75); }
+  .contacto form { position:relative; display:grid; gap:14px; padding:22px 22px 20px; }
+  .contacto h2 { margin:0; font-size:1.25rem; }
+  .contacto p { margin:0; }
+  .contacto .cerrar { position:absolute; top:10px; right:10px; width:36px; height:36px; font:inherit; font-size:1.5rem;
+                      line-height:1; color:var(--suave); background:none; border:0; border-radius:8px; cursor:pointer; }
+  .contacto .cerrar:hover { color:var(--texto); }
+  .contacto fieldset { border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .contacto legend { padding:0; margin-bottom:8px; font-size:0.9rem; color:var(--suave); }
+  .contacto .asunto { position:relative; }
+  .contacto .asunto input { position:absolute; opacity:0; inset:0; margin:0; }
+  .contacto .asunto span { display:block; padding:5px 12px; font-size:0.9rem; border:1px solid var(--borde);
+                           border-radius:999px; cursor:pointer; }
+  .contacto .asunto input:checked + span { color:var(--acento); border-color:var(--acento); }
+  .contacto .asunto input:focus-visible + span { outline:2px solid var(--acento); outline-offset:2px; }
+  .contacto .campo { display:grid; gap:4px; font-size:0.9rem; color:var(--suave); }
+  .contacto .fila { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .contacto input[type=text], .contacto input[type=email], .contacto textarea {
+    font:inherit; font-size:1rem; color:var(--texto); background:var(--fondo); border:1px solid var(--borde);
+    border-radius:8px; padding:8px 10px; }
+  .contacto input:focus, .contacto textarea:focus { outline:none; border-color:var(--acento); }
+  .contacto textarea { min-height:120px; resize:vertical; }
+  .contacto .aviso { font-size:0.8rem; color:var(--suave); }
+  .contacto .aviso a { color:var(--suave); }
+  .contacto .acciones { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+  .contacto .enviar { font:inherit; font-weight:600; color:var(--fondo); background:var(--acento); border:0;
+                      border-radius:8px; padding:8px 20px; cursor:pointer; }
+  .contacto .enviar:disabled { opacity:.6; cursor:wait; }
+  .contacto .estado { font-size:0.9rem; }
+  .contacto .estado.error { color:#fca5a5; }
+  .contacto .trampa { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  @media (max-width:520px) { .contacto .fila { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo neon" href="/en/" aria-label="Cathode, back to the home page">Cathode.</a>
+  <header class="cabecera">
+    <h1>About Cathode</h1>
+  </header>
+  <p>Cathode is a daily technology news podcast for listeners across Europe. Every weekday morning it tells you what matters in tech in about ten to fifteen minutes: calmly, with a healthy dose of scepticism and a bit of humour. Who pays, who's in control, and does it actually work?</p>
+<p>It is the English edition of <strong>Cátodo</strong>, a Spanish podcast. Each episode is the same episode as Cátodo's, with the same stories and the same fact-checking, adapted for a European audience: the context is the European Union and its rules rather than Spain's.</p>
+<h3>How it's made</h3>
+<p>The script and the voice are generated with artificial intelligence. Claude (by Anthropic) picks the stories, reads the original articles, writes the Spanish script and checks every fact against the sources in several passes. Then another pass adapts it into English and a last one compares it with the Spanish version and checks anything added for European listeners. The voice is Gemini's (by Google).</p>
+<p>People review it afterwards, by listening to every episode, and correct whatever needs correcting. If you spot a mistake, write to us using the Contact link at the bottom of the page and we'll correct it.</p>
+<h3>The rules</h3>
+<p>• A story only makes it into the show if at least two independent media groups have reported it.</p>
+<p>• The sources are always linked in the show notes, with the outlet's name and never its headline.</p>
+<p>• The stories are told in our own words: articles are never read out or copied.</p>
+<p>• Nothing is made up: if something isn't clear in the sources, Cathode says so or leaves it out.</p>
+  <div class="escucha-y-sigue"><svg class="degradados" aria-hidden="true" focusable="false" width="0" height="0"><defs><linearGradient id="g-applepodcasts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F452FF"/><stop offset="1" stop-color="#832BC1"/></linearGradient><radialGradient id="g-instagram" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFDD55"/><stop offset=".1" stop-color="#FFDD55"/><stop offset=".5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs></svg>
+  <nav class="donde" aria-labelledby="donde-escucha"><h2 class="seccion" id="donde-escucha">Listen on</h2><ul class="botones"><li><a class="marca m-rss" style="--marca:#FFA500" href="/en/feed.xml" aria-label="Subscribe via RSS"><svg aria-hidden="true" focusable="false" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></svg><span>RSS</span></a></li></ul></nav>
+  </div>
+  <footer><nav class="enlaces-pie" aria-label="More about Cathode"><a href="/en/">Cathode</a> · <a href="/en/about.html">About Cathode</a> · <a href="/legal.html" hreflang="es">Legal notice and privacy (in Spanish)</a> · <a href="#contacto">Contact</a> · <a href="/" hreflang="es" lang="es">Cátodo</a></nav>
+  
+  <dialog id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+    <form action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="e50ea0a5-ab8f-4b61-95c8-f5dfff5bb73b">
+    <input type="hidden" name="from_name" value="Cathode website">
+    <h2 id="contacto-titulo">Write to Cathode</h2>
+    <button type="button" class="cerrar" aria-label="Close">×</button>
+    <fieldset>
+      <legend>What about?</legend>
+      <label class="asunto"><input type="radio" name="asunto" value="A mistake in an episode" data-pista="Which episode and what&#x27;s wrong. If you know the minute, even better." checked><span>A mistake in an episode</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="A story or a suggestion" data-pista="Which story, what you miss or what you&#x27;d change."><span>A story or a suggestion</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Press or partnerships" data-pista="Who you are and what you have in mind."><span>Press or partnerships</span></label>
+      <label class="asunto"><input type="radio" name="asunto" value="Something else" data-pista="Tell us."><span>Something else</span></label>
+    </fieldset>
+    <label class="campo">Message<textarea name="message" required maxlength="4000" rows="5"></textarea></label>
+    <div class="fila">
+      <label class="campo">Name (optional)<input type="text" name="name" maxlength="100" autocomplete="name"></label>
+      <label class="campo">Your email, so we can reply<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+    </div>
+    <label class="trampa" aria-hidden="true">Don't tick this box<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <p class="aviso">We'll only use your email to reply to you. More in our <a href="/legal.html#privacidad">privacy policy</a> (in Spanish).</p>
+    <div class="acciones"><button type="submit" class="enviar">Send</button><p class="estado" role="status"></p></div>
+    </form>
+  </dialog>
+  <script>
+  (() => {
+    const d = document.getElementById('contacto'), f = d.querySelector('form'), estado = d.querySelector('.estado');
+    const boton = f.querySelector('.enviar'), mensaje = f.elements.message;
+    const abrir = e => { if (e) e.preventDefault(); estado.textContent = ''; d.showModal(); };
+    document.querySelectorAll('a[href="#contacto"]').forEach(a => a.addEventListener('click', abrir));
+    if (location.hash === '#contacto') abrir();
+    d.addEventListener('close', () => { if (location.hash === '#contacto') history.replaceState(null, '', location.pathname + location.search); });
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });  // fuera del cuadro
+    d.querySelector('.cerrar').addEventListener('click', () => d.close());
+    const pista = () => { mensaje.placeholder = f.querySelector('[name=asunto]:checked').dataset.pista; };
+    f.querySelectorAll('[name=asunto]').forEach(r => r.addEventListener('change', pista));
+    pista();
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(f));
+      datos.subject = 'Cathode · ' + datos.asunto;
+      datos.pagina = location.origin + location.pathname;
+      boton.disabled = true; estado.className = 'estado'; estado.textContent = 'Sending…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: JSON.stringify(datos),
+                                          headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+        if (!(await r.json()).success) throw new Error();
+        f.reset(); pista();
+        estado.textContent = 'Sent. Thank you: we\'ll reply to your email.';
+      } catch {
+        estado.className = 'estado error';
+        estado.textContent = 'It couldn\'t be sent. Please try again in a while.';
+      } finally { boton.disabled = false; }
+    });
+  })();
+  </script></footer>
+</main>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b047a776884c4415905340bf03ed3bc9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
