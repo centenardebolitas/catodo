@@ -67,11 +67,35 @@ class ErrorFuente(Exception):
     pass
 
 
+def motivo_error(r):
+    """Lo que dice una respuesta de error, en una línea. Si es una API de Google desactivada en
+    su proyecto (SERVICE_DISABLED), cuál y dónde se activa: el JSON entero no cabe en el aviso
+    y el recorte dejaba el enlace a medias."""
+    try:
+        cuerpo = r.json()
+    except ValueError:
+        return " ".join(r.text.split())[:300]
+    error = cuerpo.get("error") if isinstance(cuerpo, dict) else None
+    if isinstance(error, dict):
+        for detalle in error.get("details") or []:
+            meta = detalle.get("metadata") or {}
+            if detalle.get("reason") == "SERVICE_DISABLED" and meta.get("activationUrl"):
+                api = meta.get("serviceTitle") or meta.get("service") or "la API"
+                proyecto = str(meta.get("consumer") or "").removeprefix("projects/")
+                return (f"{api} desactivada en el proyecto {proyecto} de Google Cloud; "
+                        f"se activa en {meta['activationUrl']}")
+        if error.get("message"):
+            return " ".join(str(error["message"]).split())[:300]
+    if isinstance(error, str):  # OAuth: {"error": "invalid_grant", "error_description": "..."}
+        return f"{error}: {cuerpo.get('error_description', '')}".rstrip(": ")[:300]
+    return " ".join(r.text.split())[:300]
+
+
 def pedir(metodo, url, **kwargs):
     kwargs.setdefault("timeout", 60)
     r = requests.request(metodo, url, **kwargs)
     if r.status_code >= 400:
-        raise ErrorFuente(f"{metodo} {url.split('?')[0]}: HTTP {r.status_code}: {r.text[:300]}")
+        raise ErrorFuente(f"{metodo} {url.split('?')[0]}: HTTP {r.status_code}: {motivo_error(r)}")
     return r.json() if r.content else {}
 
 
@@ -287,7 +311,15 @@ def descargas(env, lunes, domingo):
     resumen = resumen_descargas(lista, pubs, lunes, domingo)
     resumen["peticiones"] = len([f for f in filas if lunes.isoformat() <= f["dia"]])
     resumen["filtro_robots"] = "OPAWG" if robots is not None else "básico"
+    resumen["contador_desde"] = contador_desde(filas, desde)
     return resumen
+
+
+def contador_desde(filas, desde):
+    """El primer día con peticiones si es posterior al primero consultado (AAAA-MM-DD), o None.
+    El contador empezó el 15 de diciembre de 2026: lo de antes no es «nadie», es «sin medir»."""
+    primero = min((f["dia"] for f in filas), default=None)
+    return primero if primero and primero > desde.isoformat() else None
 
 
 # ---------------------------------------------------------------- YouTube
@@ -467,10 +499,61 @@ def numero(n):
     return f"{int(round(n or 0)):,}".replace(",", ".")
 
 
+DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+NOMBRES_FUENTES = {"descargas": "Descargas", "youtube": "YouTube", "instagram": "Instagram", "bluesky": "Bluesky",
+                   "web": "Web", "histórico": "Histórico (R2)", "semana anterior": "Semana anterior"}
+
+
+def dia_mes(dia):
+    return f"{dia.day:02d}/{dia.month:02d}"
+
+
+def tabla(cabecera, filas):
+    """Una tabla de markdown (GFM: el hilo de ops la pinta y en el móvil se desplaza)."""
+    def celda(valor):
+        return str(valor).replace("|", "\\|").replace("\n", " ")
+    lineas = ["| " + " | ".join(cabecera) + " |", "|" + "|".join(" --- " for _ in cabecera) + "|"]
+    lineas += ["| " + " | ".join(celda(v) for v in fila) + " |" for fila in filas]
+    return lineas
+
+
+def cuantos(n, singular, plural):
+    return f"{numero(n)} {singular if int(round(n or 0)) == 1 else plural}"
+
+
+def porcentaje(n, total):
+    return f"{n / total * 100:.0f} %" if total else "–"
+
+
+def filas_episodios(d, domingo, generado):
+    """El más reciente primero. La ventana de un episodio son sus 7 primeros días: abierta si
+    no ha acabado (o no ha acabado la semana del informe); sin contador si acabó antes de que
+    el contador empezara, y a medias si empezó antes."""
+    desde_contador = date.fromisoformat(d["contador_desde"]) if d.get("contador_desde") else None
+    filas = []
+    for e in sorted(d["por_episodio"], key=lambda e: e["fecha"], reverse=True):
+        fecha = date.fromisoformat(e["fecha"])
+        cierre = fecha + timedelta(days=6)
+        if desde_contador and cierre < desde_contador:
+            cifra, nota = "–", "sin medir"
+        else:
+            cifra = numero(e["a_7_dias"])
+            notas = []
+            if desde_contador and fecha < desde_contador:
+                notas.append(f"medido desde el {dia_mes(desde_contador)}")
+            if not e["completo"] or cierre >= generado:
+                notas.append(f"cuenta hasta el {dia_mes(cierre)}")
+            nota = "; ".join(notas)
+        filas.append([f"nº {e['numero']}" if e.get("numero") else "–", f"{DIAS[fecha.weekday()]} {dia_mes(fecha)}",
+                      cifra, nota])
+    return filas
+
+
 def texto_informe(datos, anterior=None, en_curso=False):
-    """«La semana en cifras» en markdown, para el aviso de ops. `en_curso`: la semana de hoy,
-    sin acabar (otro título y sin comparar con la anterior, que sí está entera)."""
+    """«La semana en cifras» en markdown, para el aviso de ops, con tablas. `en_curso`: la semana
+    de hoy, sin acabar (otro título y sin comparar con la anterior, que sí está entera)."""
     lunes, domingo = date.fromisoformat(datos["desde"]), date.fromisoformat(datos["hasta"])
+    generado = date.fromisoformat(str(datos.get("generado") or datos["hasta"])[:10])
     if en_curso:
         titulo = f"## Esta semana, hasta hoy (desde el lunes {lunes.day} de {MESES[lunes.month - 1]})"
         anterior = None
@@ -489,60 +572,66 @@ def texto_informe(datos, anterior=None, en_curso=False):
     d = datos.get("descargas")
     if d:
         previo = ((anterior or {}).get("descargas") or {}).get("total")
-        lineas.append(f"**Descargas: {numero(d['total'])}**{comparar(d['total'], previo)}. Según IAB v2.3: sin robots "
-                      "ni centros de datos, una por oyente, episodio y día, y con al menos un minuto bajado. "
-                      "No incluye Spotify (sirve el audio desde sus servidores).")
+        lineas += [f"### Descargas: {numero(d['total'])}{comparar(d['total'], previo)}", ""]
         if d["por_episodio"]:
-            lineas.append("")
-            lineas.append("- Por episodio, en sus 7 primeros días: " + ", ".join(
-                f"{e['fecha'][8:10]}/{e['fecha'][5:7]} {numero(e['a_7_dias'])}{'' if e['completo'] else ' (aún no)'}"
-                for e in d["por_episodio"]))
+            lineas += tabla(["Episodio", "Publicado", "Descargas en sus 7 primeros días", "Nota"],
+                            filas_episodios(d, domingo, generado)) + [""]
+        total = d["total"]
         if d["por_app"]:
-            lineas.append("- Apps: " + ", ".join(f"{a} {numero(n)}" for a, n in list(d["por_app"].items())[:6]))
+            lineas += tabla(["App", "Descargas", "Parte"], [[a, numero(n), porcentaje(n, total)]
+                                                           for a, n in list(d["por_app"].items())[:6]]) + [""]
         if d["por_pais"]:
-            lineas.append("- Países: " + ", ".join(f"{p} {numero(n)}" for p, n in list(d["por_pais"].items())[:5]))
-        lineas.append("")
+            lineas += tabla(["País", "Descargas", "Parte"], [[p, numero(n), porcentaje(n, total)]
+                                                            for p, n in list(d["por_pais"].items())[:5]]) + [""]
+        lineas += ["_Según IAB v2.3: sin robots ni centros de datos, una por oyente, episodio y día, y con al "
+                   "menos un minuto bajado. No incluye Spotify, que sirve el audio desde sus servidores._", ""]
 
+    redes = []
     y = datos.get("youtube")
     if y:
         tipos = y.get("por_tipo", {})
         video, shorts = tipos.get("video_on_demand", {}), tipos.get("shorts", {})
         ganados = sum(t.get("subscribersGained", 0) - t.get("subscribersLost", 0) for t in tipos.values())
-        lineas.append(f"**YouTube:** episodios enteros, {numero(video.get('views'))} vistas "
-                      f"({numero(video.get('engagedViews'))} comprometidas) y {numero(video.get('estimatedMinutesWatched'))} "
-                      f"minutos; Shorts, {numero(shorts.get('views'))} vistas. Suscriptores: {numero(y['suscriptores'])} "
-                      f"({'+' if ganados >= 0 else ''}{ganados} en la semana). Los últimos 2 o 3 días pueden faltar.")
-        lineas.append("")
-
+        redes.append(["YouTube", "–",
+                      f"{numero(video.get('views'))} episodios ({numero(video.get('engagedViews'))} comprometidas), "
+                      f"{numero(shorts.get('views'))} Shorts",
+                      "–", "–", f"{numero(video.get('estimatedMinutesWatched'))} min vistos de episodios",
+                      f"{numero(y['suscriptores'])} ({'+' if ganados >= 0 else ''}{ganados})"])
     i = datos.get("instagram")
     if i:
         m = i["metricas"]
-        partes = [f"{numero(m[k])} {n}" for k, n in (("views", "reproducciones"), ("reach", "de alcance"),
-                                                       ("reactions", "me gusta"), ("comments", "comentarios"),
-                                                       ("shares", "compartidos"), ("saves", "guardados")) if m.get(k)]
-        lineas.append(f"**Instagram** ({numero(m.get('postCount'))} Reels): " + (", ".join(partes) or "sin datos aún") + ".")
-        lineas.append("")
-
+        otras = [cuantos(m[k], *n) for k, n in (("comments", ("comentario", "comentarios")),
+                                                ("shares", ("compartido", "compartidos")),
+                                                ("saves", ("guardado", "guardados"))) if m.get(k)]
+        redes.append(["Instagram", cuantos(m.get("postCount"), "Reel", "Reels"), numero(m.get("views")),
+                      numero(m.get("reach")), numero(m.get("reactions")), ", ".join(otras) or "–", "–"])
     b = datos.get("bluesky")
     if b:
         t = b["interacciones"]
-        lineas.append(f"**Bluesky** ({b['posts']} posts): {numero(t.get('likeCount'))} me gusta, "
-                      f"{numero(t.get('repostCount'))} reposts, {numero(t.get('replyCount'))} respuestas. "
-                      f"Seguidores: {numero(b['seguidores'])}.")
-        lineas.append("")
+        otras = [cuantos(t[k], *n) for k, n in (("repostCount", ("repost", "reposts")),
+                                                ("replyCount", ("respuesta", "respuestas")),
+                                                ("quoteCount", ("cita", "citas"))) if t.get(k)]
+        redes.append(["Bluesky", cuantos(b["posts"], "post", "posts"), "–", "–", numero(t.get("likeCount")),
+                      ", ".join(otras) or "–", numero(b["seguidores"])])
+    if redes:
+        lineas += ["### Redes", ""]
+        lineas += tabla(["Red", "Publicado", "Vistas", "Alcance", "Me gusta", "Otras", "Seguidores"], redes) + [""]
+        if y:
+            lineas += ["_YouTube tarda 2 o 3 días: los últimos pueden faltar. Seguidores, entre paréntesis, "
+                       "lo ganado en la semana._", ""]
 
     w = datos.get("web")
     if w:
-        lineas.append(f"**Web:** {numero(w['visitas'])} visitas y {numero(w['paginas_vistas'])} páginas vistas.")
+        lineas += [f"### Web: {numero(w['visitas'])} visitas, {numero(w['paginas_vistas'])} páginas vistas", ""]
         if w["paginas"]:
-            lineas.append("- Páginas más vistas: " + ", ".join(f"{p['ruta']} {numero(p['vistas'])}" for p in w["paginas"][:5]))
-        if w["referentes"]:
-            lineas.append("- Llegan desde: " + ", ".join(f"{r['host']} {numero(r['visitas'])}"
-                                                         for r in w["referentes"][:5] if r["visitas"]))
-        lineas.append("")
+            lineas += tabla(["Página", "Vistas"], [[p["ruta"], numero(p["vistas"])] for p in w["paginas"][:5]]) + [""]
+        referentes = [r for r in w["referentes"][:5] if r["visitas"]]
+        if referentes:
+            lineas += tabla(["Llegan desde", "Visitas"], [[r["host"], numero(r["visitas"])] for r in referentes]) + [""]
 
     if errores:
-        lineas.append("Sin datos de: " + "; ".join(f"{n} ({e})" for n, e in errores.items()) + ".")
+        lineas += ["### Sin datos", ""]
+        lineas += [f"- **{NOMBRES_FUENTES.get(n, n)}:** {e}" for n, e in errores.items()]
         lineas.append("")
     return "\n".join(lineas).strip()
 
@@ -639,7 +728,7 @@ def main():
             Path(destino).write_text(json.dumps(aviso, ensure_ascii=False), encoding="utf-8")
             marca.write_text(date.today().isoformat())
         if not guardada:
-            sys.exit("No se ha podido guardar la semana pasada en el histórico (ver «Sin datos de»).")
+            sys.exit("No se ha podido guardar la semana pasada en el histórico (ver «Sin datos»).")
         return
     if args.cifras:
         print(apuntar_cifras(env, args.cifras, args.mes or mes_anterior(date.today())))
