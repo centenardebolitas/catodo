@@ -1,7 +1,7 @@
 """Fase 3, paso 1: sintetiza el guion por bloques con Gemini TTS.
 
 Uso:
-    python src/tts.py [--fecha AAAA-MM-DD] [--prueba]
+    python src/tts.py [--fecha AAAA-MM-DD] [--edicion en] [--prueba]
 
 Dos vías (tts.via en settings.yaml):
   - agent_platform: Agent Platform de Google Cloud (antes Vertex AI). Se factura a la
@@ -14,6 +14,8 @@ Lee episodes/AAAA-MM-DD/guion.md, lo divide por los encabezados "## ",
 aplica las sustituciones de config/pronunciacion.yaml y sintetiza cada bloque
 con el modelo, la voz y el estilo de settings.yaml. Deja un WAV por bloque en
 episodes/AAAA-MM-DD/bloques/ (si ya existe y el texto no ha cambiado, no lo repite).
+Con --edicion, el de esa edición (episodes/AAAA-MM-DD/<edición>/), con su voz
+(settings.yaml, ediciones) y su pronunciación (config/<edición>/pronunciacion.yaml).
 Con --prueba, además une los bloques en prueba.wav (sin sintonía ni normalizar)
 y, si está afconvert (macOS), crea prueba.m4a.
 """
@@ -34,7 +36,8 @@ from datetime import date
 
 import requests
 
-from comun import EPISODIOS, cargar_env, cargar_yaml
+import ediciones
+from comun import EPISODIOS, cargar_env
 
 URL_GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 BASES_AGENT_PLATFORM = {
@@ -240,15 +243,17 @@ def main():
     parser = argparse.ArgumentParser(description="Sintetiza el guion de Cátodo por bloques")
     parser.add_argument("--fecha", default=date.today().isoformat())
     parser.add_argument("--prueba", action="store_true", help="une los bloques en prueba.wav / prueba.m4a")
+    ediciones.opcion(parser)
     args = parser.parse_args()
 
-    tts = cargar_yaml("settings.yaml")["tts"]
-    sustituciones = cargar_yaml("pronunciacion.yaml").get("sustituciones")
+    edicion = ediciones.Edicion(args.edicion)
+    tts = edicion.tts()
+    sustituciones = edicion.pronunciacion()
     clave = cargar_env().get("GEMINI_API_KEY")
     if tts.get("via", "gemini_api") == "gemini_api" and not clave:
         sys.exit("Falta GEMINI_API_KEY en .env")
 
-    carpeta = EPISODIOS / args.fecha
+    carpeta = edicion.carpeta(args.fecha)
     guion = (carpeta / "guion.md").read_text(encoding="utf-8")
     destino = carpeta / "bloques"
     destino.mkdir(exist_ok=True)

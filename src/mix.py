@@ -1,7 +1,7 @@
 """Fase 3, paso 2: monta el episodio con ffmpeg.
 
 Uso:
-    python src/mix.py [--fecha AAAA-MM-DD]
+    python src/mix.py [--fecha AAAA-MM-DD] [--edicion en]
 
 Dos etapas:
   1. Voz: baja las inspiraciones de cada bloque (src/respiraciones.py, audio.respiraciones_db)
@@ -13,6 +13,8 @@ Dos etapas:
      Un limitador evita que nada pase de -1,5 dB.
 Exporta episodes/AAAA-MM-DD/catodo-AAAA-MM-DD.mp3 en mono con las etiquetas del episodio y sus
 capítulos (src/capitulos.py: capitulos.json y etiquetas ID3 en el MP3).
+Con --edicion, el de esa edición: episodes/AAAA-MM-DD/<edición>/<archivo>-AAAA-MM-DD.mp3, con el
+nombre del programa y el aviso de IA de config/<edición>/podcast.yaml (aviso_mp3).
 """
 
 import argparse
@@ -25,6 +27,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+import ediciones
 import respiraciones
 from comun import EPISODIOS, RAIZ, cargar_yaml
 
@@ -65,12 +68,14 @@ def medir_y_normalizar(entrada, objetivo):
 def main():
     parser = argparse.ArgumentParser(description="Monta el audio del episodio de Cátodo")
     parser.add_argument("--fecha", default=date.today().isoformat())
+    ediciones.opcion(parser)
     args = parser.parse_args()
+    edicion = ediciones.Edicion(args.edicion)
     if not shutil.which("ffmpeg"):
         sys.exit("Falta ffmpeg: instálalo con `brew install ffmpeg`.")
 
     audio = cargar_yaml("settings.yaml")["audio"]
-    carpeta = EPISODIOS / args.fecha
+    carpeta = edicion.carpeta(args.fecha)
     guion = (carpeta / "guion.md").read_text(encoding="utf-8")
     titulos = re.findall(r"(?m)^## (.+)$", guion)
     n_bloques = len(titulos)
@@ -108,7 +113,7 @@ def main():
         piezas.append((b, 0))
         if n == len(bloques) - 1:
             continue
-        if separador.exists() and titulos[n].lower().startswith("noticia"):
+        if separador.exists() and edicion.es_noticia(titulos[n]):
             # El «bzz» marca el final de cada noticia.
             piezas += [(None, PAUSA_ANTES_SEPARADOR_S), (separador, 0), (None, PAUSA_TRAS_SEPARADOR_S)]
         else:
@@ -169,17 +174,18 @@ def main():
     objetivo_final = f"I={audio['loudness_lufs'] + 1}:TP={PICO_MAXIMO_DB - 0.5}:LRA=11"
     final, _ = medir_y_normalizar(mezcla, objetivo_final)
     limite = 10 ** ((PICO_MAXIMO_DB - 0.5) / 20)
-    mp3 = carpeta / f"catodo-{args.fecha}.mp3"
+    mp3 = edicion.mp3(args.fecha)
+    nombre = edicion.podcast["titulo"]
     ffmpeg("-i", str(mezcla), "-af", f"{final},alimiter=limit={limite:.3f}:level=disabled",
            "-ar", str(FRECUENCIA), "-ac", str(audio["canales"]), "-c:a", "libmp3lame", "-b:a", f"{audio['bitrate_kbps']}k",
-           "-metadata", f"title=Cátodo · {args.fecha}", "-metadata", "artist=Cátodo",
-           "-metadata", "album=Cátodo", "-metadata", "genre=Podcast",
-           "-metadata", f"date={args.fecha[:4]}", "-metadata", f"comment={AVISO_IA}", str(mp3))
+           "-metadata", f"title={nombre} · {args.fecha}", "-metadata", f"artist={nombre}",
+           "-metadata", f"album={nombre}", "-metadata", "genre=Podcast", "-metadata", f"date={args.fecha[:4]}",
+           "-metadata", f"comment={edicion.podcast.get('aviso_mp3') or AVISO_IA}", str(mp3))
     mezcla.unlink()
 
     # Capítulos (apertura, cada noticia y cierre): capitulos.json para el feed y la web, y ID3 en el MP3.
     import capitulos  # aquí: capitulos importa mix
-    capitulos.incrustar(mp3, capitulos.escribir(carpeta))
+    capitulos.incrustar(mp3, capitulos.escribir(carpeta, edicion))
 
     segundos = duracion(mp3)
     print(f"Episodio: {mp3.relative_to(EPISODIOS.parent)} — {int(segundos // 60)} min {int(segundos % 60)} s, "

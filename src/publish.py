@@ -1,7 +1,7 @@
 """Fase 4: publica un episodio aprobado.
 
 Uso:
-    python src/publish.py [--fecha AAAA-MM-DD] [--simulacro] [--sin-push] [--programar]
+    python src/publish.py [--fecha AAAA-MM-DD] [--edicion en] [--simulacro] [--sin-push] [--programar]
 
 Pasos:
   1. Comprueba que el episodio está aprobado (make aprobar) y que existe su MP3 (make audio).
@@ -22,6 +22,11 @@ HORA_PUBLICACION de Madrid. La pasa a main, a mano, la tarea de GitHub
 (.github/workflows/publicar.yml: Actions › Publicar episodio programado › Run workflow), y
 GitHub Pages actualiza la web y el feed. Hasta el 26 de noviembre de 2026 lo hacía sola a
 las 6:00; desde entonces el episodio lo publica ops al terminar (src/ops.py publicar).
+
+Con --edicion publica la adaptación de ese día (src/ediciones.py, src/adaptar.py), que necesita
+el episodio en español ya publicado: lleva su mismo número, su MP3 va a <edición>/episodios/ en
+R2, sin portada propia ni memoria (la del episodio es la española), y feed.py regenera su feed y
+su web (docs/<edición>/) con las de siempre. --programar no vale para una edición.
 """
 
 import argparse
@@ -36,6 +41,7 @@ from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import ediciones
 import enlaces
 import feed
 import memoria
@@ -124,6 +130,70 @@ def git(*argumentos):
     subprocess.run(["git", *argumentos], cwd=RAIZ, check=True)
 
 
+def publicar_edicion(edicion, fecha, simulacro=False, sin_push=False):
+    """Publica la adaptación de `fecha` (publish.py --edicion): MP3 a R2, publicacion.json, feed y web,
+    y el commit (con push, salvo sin_push). Con simulacro, el feed y la web en una carpeta temporal."""
+    original = ediciones.Edicion().carpeta(fecha) / "publicacion.json"
+    if not original.exists():
+        sys.exit(f"El episodio en español del {fecha} no está publicado: la adaptación sale después.")
+    carpeta = edicion.carpeta(fecha)
+    mp3 = edicion.mp3(fecha)
+    if not mp3.exists():
+        sys.exit(f"No existe {mp3.relative_to(RAIZ)}: adáptalo y móntalo antes (`make ingles FECHA={fecha}`).")
+    env = cargar_env()
+    clave_r2 = f"{edicion.carpeta_r2}/{edicion.archivo}-{fecha}-{hashlib.sha256(mp3.read_bytes()).hexdigest()[:8]}.mp3"
+    url_audio = f"{env.get('R2_PUBLIC_BASE_URL', 'https://audio.catodo.es').rstrip('/')}/{clave_r2}"
+    publicacion = carpeta / "publicacion.json"
+    datos = {
+        "fecha": fecha,
+        "numero": json.loads(original.read_text(encoding="utf-8"))["numero"],  # el mismo que en español
+        "url_audio": url_audio,
+        "bytes": mp3.stat().st_size,
+        "duracion_s": round(duracion(mp3), 1),
+        "publicado_en": datetime.now().astimezone().isoformat(timespec="seconds"),
+    }
+    if publicacion.exists():  # se vuelve a publicar: se queda con su fecha de publicación
+        datos["publicado_en"] = json.loads(publicacion.read_text(encoding="utf-8"))["publicado_en"]
+    nombre = edicion.podcast["titulo"]
+
+    if simulacro:
+        temporal = Path(tempfile.mkdtemp(prefix=f"{edicion.archivo}-simulacro-"))
+        copia_notas = (carpeta / "notas.md").read_text(encoding="utf-8")
+        habia = publicacion.read_text(encoding="utf-8") if publicacion.exists() else None
+        try:
+            limpiar_notas(carpeta / "notas.md")
+            publicacion.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+            shutil.copy(RAIZ / "docs" / "legal.html", temporal / "legal.html")
+            feed.generar_todo(temporal)
+        finally:
+            if habia is None:
+                publicacion.unlink(missing_ok=True)
+            else:
+                publicacion.write_text(habia, encoding="utf-8")
+            (carpeta / "notas.md").write_text(copia_notas, encoding="utf-8")
+        print(f"Simulacro de {nombre} {datos['numero']}: web en {temporal / edicion.codigo}")
+        print(f"  (el audio se publicaría en {url_audio}, {datos['bytes'] / 1e6:.1f} MB)")
+        return
+
+    print(f"Publicando {nombre} {datos['numero']} ({fecha})…")
+    limpiar_notas(carpeta / "notas.md")
+    print(f"  Subiendo {mp3.name} a R2…")
+    subir_a_r2(mp3, clave_r2, env)
+    comprobar_url(url_audio, datos["bytes"])
+    print(f"  Audio disponible en {url_audio}")
+    publicacion.write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+    feed.generar_todo()
+    print("  Feed y web actualizados.")
+    relativa = carpeta.relative_to(RAIZ)
+    publicos = ["docs"] + [str(relativa / f) for f in ("guion.md", "notas.md", "publicacion.json", "capitulos.json")
+                           if (carpeta / f).exists()]
+    git("add", *publicos)
+    git("commit", "-q", "-m", f"{nombre} {datos['numero']} ({fecha})")
+    if not sin_push:
+        git("push", "-q")
+        print(f"  Publicado: GitHub Pages actualizará {edicion.podcast['web']}/feed.xml en uno o dos minutos.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Publica un episodio de Cátodo")
     parser.add_argument("--fecha", default=date.today().isoformat())
@@ -131,7 +201,13 @@ def main():
     parser.add_argument("--sin-push", action="store_true", help="hace commit pero no push")
     parser.add_argument("--programar", action="store_true",
                         help="deja el episodio en la rama programado (se pasa a main a mano, con publicar.yml)")
+    ediciones.opcion(parser)
     args = parser.parse_args()
+    if args.edicion != ediciones.ORIGINAL:
+        if args.programar:
+            sys.exit("--programar solo vale para el episodio en español.")
+        publicar_edicion(ediciones.Edicion(args.edicion), args.fecha, args.simulacro, args.sin_push)
+        return
 
     carpeta = EPISODIOS / args.fecha
     mem = memoria.leer(args.fecha)

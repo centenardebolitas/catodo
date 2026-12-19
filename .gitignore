@@ -50,3 +50,11 @@ episodes/*/portada.jpg
 episodes/*/portada-web.jpg
 # Vídeos para las redes (src/difusion.py): se rehacen cuando haga falta
 episodes/*/difusion/
+# Lo mismo en las ediciones adaptadas (episodes/FECHA/<edición>/, src/ediciones.py): solo se
+# publican su guion, sus notas, sus capítulos y su publicacion.json.
+episodes/*/*/bloques/
+episodes/*/*/pasadas/
+episodes/*/*/revision.md
+episodes/*/*/*.wav
+episodes/*/*/*.m4a
+episodes/*/*/*.mp3
