@@ -467,12 +467,17 @@ El mismo episodio, contado en inglés para oyentes de toda Europa (Reino Unido, 
 - **Cada día, en ops:** un trabajo aparte, `catodo.ingles` (`scripts/ops/edicion.sh`, `src/ops.py edicion`), después de `catodo.preparar`, para que un fallo de la adaptación no retrase ni haga fallar el español. Necesita el episodio en español ya en `main`; retoma desde el paso que falló como el del español, publica sin push (lo empuja ops) y abre un aviso con el enlace, lo añadido y los puntos a comprobar, con «Visto». Necesita el token de Claude, la cuenta de servicio de Google para la voz y las claves de R2, como `catodo.preparar`.
 - **En el Mac:** `make ingles FECHA=…` (adapta, voz y montaje, sin publicar), `make simulacro-ingles` y `make publicar-ingles`.
 
-**Pendiente, y nada se publica sin que Ulises lo pida:**
+**En marcha desde el 19 de diciembre de 2026:**
 
-1. Dar de alta `catodo.ingles` en el manifiesto de ops (repositorio ops, `jobs/manifest.json`), de lunes a viernes después de `catodo.preparar` (por ejemplo, a las 6:00), con los mismos secretos y `commandGitPush` a `main`. Es lo que lo pone en marcha.
-2. Con el primer episodio publicado, el alta del feed `https://catodo.es/en/feed.xml` en Apple Podcasts y Spotify como programa aparte, desde las cuentas de hola@catodo.es, y sus enlaces en `escuchar` de `config/en/podcast.yaml`.
-3. Audiencia: el informe solo cuenta los MP3 de Cátodo (`catodo-…`); los de Cathode (`cathode-…`) no se mezclan, pero tampoco se cuentan todavía.
-4. Más adelante: dominio propio y redes en inglés.
+- Primer episodio publicado: Cathode 19 (2026-12-18), el que Ulises aprobó al escucharlo, publicado a mano desde el Mac.
+- `catodo.ingles` dado de alta en ops (ops#163): de lunes a viernes a las 6:30, con `previousDecisions: sustituye` (el aviso de hoy cierra el de ayer si no se ha visto). El primero, el lunes 21 de diciembre de 2026.
+- Apple Podcasts: «Cathode's Tech News», ID 6849674110, https://podcasts.apple.com/us/podcast/cathodes-tech-news/id6849674110. Declarado «sin contenido de terceros», frecuencia diaria, todos los países, como Cátodo.
+- Spotify: https://open.spotify.com/show/2XcdmelsCVMvN3Y2kfIOBr (alta con feed externo y código a hola@catodo.es; país España, categoría Business & Technology > Technology).
+
+**Pendiente:**
+
+1. Audiencia: el informe solo cuenta los MP3 de Cátodo (`catodo-…`); los de Cathode (`cathode-…`) no se mezclan, pero tampoco se cuentan todavía.
+2. Más adelante: dominio propio y redes en inglés.
 
 ## Decisiones pendientes
 

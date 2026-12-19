@@ -33,8 +33,6 @@ categoria: Technology
 subcategoria: Tech News
 explicito: false
 web: https://catodo.es/en
-# Pendiente: una portada propia de 3000x3000 px con «Cathode» (assets/portada/generar.py) antes del
-# alta en Apple y Spotify. Hasta entonces, la de Cátodo.
 imagen: https://catodo.es/en/portada.jpg   # 3000x3000 px: config/en/portada.jpg, que se copia a docs/en/
 copyright: Cátodo
 analitica_cloudflare: b047a776884c4415905340bf03ed3bc9
@@ -50,14 +48,14 @@ bloques:                    # los encabezados del guion (config/en/persona.md, �
   noticia: Story
   cierre: Closing
 
-# Dónde escucharlo. Apple y Spotify, sin url hasta el alta (desde las cuentas de hola@catodo.es).
+# Dónde escucharlo. Dados de alta el 19 de diciembre de 2026 desde las cuentas de hola@catodo.es.
 escuchar:
   - nombre: Apple Podcasts
-    url:
+    url: https://podcasts.apple.com/us/podcast/cathodes-tech-news/id6849674110
     icono: applepodcasts
     color: "#B150E2"
   - nombre: Spotify
-    url:
+    url: https://open.spotify.com/show/2XcdmelsCVMvN3Y2kfIOBr
     icono: spotify
     color: "#1ED760"
   - nombre: RSS
