@@ -8,7 +8,9 @@ Dos vías (tts.via en settings.yaml):
     cuenta de Google Cloud y usa las credenciales de gcloud
     (`gcloud auth application-default login`, una sola vez). En ops, la clave de la
     cuenta de servicio catodo-tts (solo roles/aiplatform.user) en CATODO_GCP_SA_KEY.
-  - gemini_api: API de Gemini de AI Studio, con GEMINI_API_KEY en .env.
+  - gemini_api: API de Gemini de AI Studio, con GEMINI_API_KEY en .env (en ops, su secreto).
+    Es la vía de Cathode desde el 21-12-2026: su voz es una remezcla guardada en el proyecto
+    de AI Studio (voice_...), y la Agent Platform no la encuentra.
 
 Lee episodes/AAAA-MM-DD/guion.md, lo divide por los encabezados "## ",
 aplica las sustituciones de config/pronunciacion.yaml y sintetiza cada bloque
@@ -46,7 +48,6 @@ BASES_AGENT_PLATFORM = {
     "eu": "https://aiplatform.eu.rep.googleapis.com",
 }
 _TOKEN = {"valor": None, "hasta": 0}
-CARACTERES_POR_SEGUNDO = 17  # ritmo aproximado de lectura, para detectar audios anómalos
 ESPERA_LIMITE_MINUTO_S = 65
 SILENCIO_ENTRE_BLOQUES_S = 0.7
 
@@ -142,10 +143,12 @@ def _preparar(texto, tts, clave, con_estilo):
         }
         cabeceras = {"Authorization": f"Bearer {_token_gcloud()}", "x-goog-user-project": tts["proyecto_gcp"]}
         return url, cuerpo, cabeceras
+    parte = {"text": texto}
     if estilo:
-        texto = f"{estilo}\n\nLee en voz alta el siguiente texto, sin decir estas indicaciones:\n\n{texto}"
+        # Gemini 3.8 TTS lee el texto tal cual: el estilo va en su campo, como en la Agent Platform.
+        parte["speechMetadata"] = {"style": " ".join(estilo.split())}
     cuerpo = {
-        "contents": [{"parts": [{"text": texto}]}],
+        "contents": [{"parts": [parte]}],
         "generationConfig": {"responseModalities": ["AUDIO"],
                              "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": tts["voz"]}}}},
     }
@@ -192,22 +195,9 @@ def _peticion(texto, tts, clave, con_estilo, reintentos):
 
 
 def sintetizar(texto, tts, clave, reintentos=8):
-    """Sintetiza un bloque. Si con estilo el audio dura demasiado (señal de que la voz ha
-    leído también las indicaciones), lo repite sin estilo."""
+    """Sintetiza un bloque, con estilo salvo que estilo_modo sea «ninguno»."""
     con_estilo = tts.get("estilo_modo", "prefijo") != "ninguno"
-    audio = _peticion(texto, tts, clave, con_estilo, reintentos)
-    esperado = len(texto) / CARACTERES_POR_SEGUNDO
-    real = duracion_bytes(audio)
-    if con_estilo and tts.get("via") != "agent_platform" and real > esperado * 1.4 + 5:
-        print(f"    el audio dura {real:.0f} s y se esperaban unos {esperado:.0f} s: repito sin estilo")
-        time.sleep(ESPERA_LIMITE_MINUTO_S)
-        audio = _peticion(texto, tts, clave, False, reintentos)
-    return audio
-
-
-def duracion_bytes(wav_bytes):
-    with wave.open(io.BytesIO(wav_bytes)) as w:
-        return w.getnframes() / w.getframerate()
+    return _peticion(texto, tts, clave, con_estilo, reintentos)
 
 
 def envolver_wav(pcm, frecuencia=24000):
@@ -272,8 +262,9 @@ def main():
         else:
             print(f"[{n}/{len(bloques)}] {titulo} ({len(texto)} caracteres)…", flush=True)
             inicio = time.time()
-            if sintetizados and tts.get("via") != "agent_platform":
-                time.sleep(ESPERA_LIMITE_MINUTO_S)  # la API de AI Studio admite muy pocas por minuto
+            pausa = tts.get("pausa_bloques_s", 0 if tts.get("via") == "agent_platform" else ESPERA_LIMITE_MINUTO_S)
+            if sintetizados and pausa:
+                time.sleep(pausa)  # la API de AI Studio admite pocas por minuto (10 en el nivel 1)
             ruta.write_bytes(sintetizar(texto, tts, clave))
             sintetizados += 1
             indice[ruta.name] = huella

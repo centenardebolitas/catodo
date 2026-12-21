@@ -67,13 +67,15 @@ class Rutas(unittest.TestCase):
         self.assertEqual(en.podcast["idioma"], "en")
         self.assertIn("en", ediciones.adaptaciones())
 
-    def test_la_voz_es_la_misma_con_el_estilo_en_ingles(self):
-        """Decidido el 19 de diciembre de 2026: la voz de Cátodo hablando inglés, con su estilo."""
+    def test_la_voz_es_la_remezcla_de_catodo_por_la_api_de_gemini(self):
+        """Decidido el 21 de diciembre de 2026: la voz de Cátodo remezclada al inglés, que solo
+        existe en el proyecto de AI Studio; el español sigue en la Agent Platform."""
         es, en = ediciones.Edicion().tts(), ediciones.Edicion("en").tts()
-        self.assertEqual(en["voz"], "es-es-csagent-3")
+        self.assertEqual(en["voz"], "voice_c4l27ca4w0a4")
+        self.assertEqual(en["via"], "gemini_api")
+        self.assertEqual(es["via"], "agent_platform")
         self.assertEqual(en["modelo"], es["modelo"])
-        self.assertIn("low, relaxed, deep register", en["estilo"])
-        self.assertIn("light Spanish accent is fine", en["estilo"])
+        self.assertIn("smile in the voice", en["estilo"])
         self.assertNotEqual(en["estilo"], es["estilo"])
 
     def test_una_edicion_que_no_existe(self):

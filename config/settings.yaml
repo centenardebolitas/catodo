@@ -54,7 +54,7 @@ tts:
   region: eu                       # eu | us | global (Agent Platform)
   modelo: gemini-3.8-flash-tts
   voz: es-es-csagent-3             # Call Center Agent 3: castellano, 32 años
-  estilo_modo: prefijo             # con estilo | ninguno (en Agent Platform va en su campo propio)
+  estilo_modo: prefijo             # con estilo | ninguno (el estilo va en su campo propio, speechMetadata)
   estilo: >-
     Habla en español de España, con acento castellano peninsular.
     Tono cálido, cercano y simpático, como el presentador de un podcast
@@ -66,14 +66,16 @@ tts:
 ediciones:                         # adaptaciones del episodio a otros idiomas (src/ediciones.py, src/adaptar.py)
   en:                              # Cathode, en inglés para Europa (config/en/); su voz se suma a la de tts
     tts:
-      voz: es-es-csagent-3         # la misma de Cátodo hablando inglés (decidido el 19-12-2026: ni acento británico ni americano)
-      estilo: >-
-        Speak in a low, relaxed, deep register, the same calm voice you use in Spanish: do not raise your pitch
-        and keep the intonation gentle, without big rises. Clear, neutral international English, the way an
-        educated European speaks it; a light Spanish accent is fine.
-        Warm, close and friendly, like the host of a morning technology podcast, telling the news over a coffee.
-        Calm, unhurried pace: let the sentences breathe, with a brief pause after each full stop.
-        A touch of humour; never a newsreader tone.
+      # Decidido el 21-12-2026: la voz de Cátodo remezclada al inglés (voice remixing de AI Studio, base
+      # es-es-csagent-3: «Change the language to English. Keep this exact speaker: the same low, warm
+      # timbre, age and relaxed manner. Speak clear, neutral international English, like an educated
+      # European professional, with no British or American regional accent.»). La remezcla vive en el
+      # proyecto de AI Studio y la Agent Platform no la encuentra: por eso Cathode va por la API de
+      # Gemini. Caduca si pasa un año sin usarse.
+      via: gemini_api
+      voz: voice_c4l27ca4w0a4
+      pausa_bloques_s: 8           # nivel 1 de la API de Gemini: 10 peticiones por minuto con este modelo
+      estilo: warm, upbeat and friendly, with a smile in the voice, like a morning tech podcast host
 
 audio:
   loudness_lufs: -16
