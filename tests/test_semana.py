@@ -245,6 +245,38 @@ class Redes(ConEpisodios):
         self.assertEqual(list(resultados), ["threads"])
         self.assertEqual(guardar.call_args.args[2], "semana-2026-W50")
 
+    def test_si_una_red_falla_las_demas_salen_y_quedan_apuntadas(self):
+        # El reintento de ops (la respuesta sale con error) solo repite la que falló.
+        self.guardar()
+        estado = {}
+        bien = mock.Mock(return_value={"id": "1", "url": "https://bsky.app/x"})
+        mal = mock.Mock(side_effect=redes.ErrorRed("HTTP 500"))
+        with mock.patch.dict(redes.AJUSTES, {"activas": ["threads", "bluesky"]}), \
+                mock.patch.dict(redes.PUBLICAR_SEMANA, {"threads": mal, "bluesky": bien}), \
+                mock.patch.object(redes, "esperar_web", return_value=None), \
+                mock.patch.object(redes, "cliente_r2"), \
+                mock.patch.object(redes, "leer_estado", return_value=estado), \
+                mock.patch.object(redes, "guardar_estado"):
+            resultados = redes.difundir_semana("2026-W50")
+            self.assertEqual(resultados["threads"], {"error": "HTTP 500"})
+            self.assertEqual(list(estado["redes"]), ["bluesky"])
+            bien.reset_mock()
+            mal.side_effect, mal.return_value = None, {"id": "2", "url": "https://threads.net/x"}
+            resultados = redes.difundir_semana("2026-W50")
+        bien.assert_not_called()
+        self.assertEqual(list(resultados), ["threads"])
+        self.assertEqual(set(estado["redes"]), {"bluesky", "threads"})
+
+    def test_si_no_esta_en_la_web_falla(self):
+        self.guardar()
+        with mock.patch.dict(redes.AJUSTES, {"activas": ["bluesky"]}), \
+                mock.patch.object(redes, "esperar_web", return_value="HTTP 404"), \
+                mock.patch.object(redes, "cliente_r2") as r2:
+            with self.assertRaises(SystemExit) as error:
+                redes.difundir_semana("2026-W50")
+        self.assertIn("aún no está en la web", str(error.exception.code))
+        r2.assert_not_called()
+
 
 class Ops(ConEpisodios):
     def setUp(self):
@@ -274,26 +306,55 @@ class Ops(ConEpisodios):
         self.assertIn("Resumen de la semana 2026-W50 difundido", nota)
         self.assertIn("- Bluesky: https://bsky.app/x", nota)
 
-    def test_no_difundir_la_semana(self):
-        with mock.patch.object(ops, "difundir_semana") as d:
-            nota = self.responder(ops.OPCION_VISTO, ops.titulo_semana("2026-W50"))
-        d.assert_not_called()
-        self.assertIn("Visto el resumen de la semana 2026-W50", nota)
+    def test_si_falla_una_red_la_respuesta_sale_con_error(self):
+        # Para que ops avise de la respuesta fallida y la reintente: lo único que llega a Ulises.
+        resultados = {"bluesky": {"url": "https://bsky.app/x"}, "telegram": {"error": "HTTP 502"}}
+        with mock.patch.object(redes, "difundir_semana", return_value=resultados):
+            with self.assertRaises(SystemExit) as error:
+                self.responder(ops.OPCION_DIFUNDIR, ops.titulo_semana("2026-W50"))
+        self.assertNotIn(error.exception.code, (0, None))
+        self.assertIn("telegram: HTTP 502", error.exception.code)
 
-    def test_aviso(self):
-        datos = self.guardar()
+    def test_no_difundir_la_semana(self):
+        for opcion in (ops.OPCION_NO_DIFUNDIR, ops.OPCION_VISTO):
+            with mock.patch.object(ops, "difundir_semana") as d:
+                nota = self.responder(opcion, ops.titulo_semana("2026-W50"))
+            d.assert_not_called()
+            self.assertIn("Visto el resumen de la semana 2026-W50", nota)
+
+    def aviso(self, activas):
         destino = Path(self.dir.name) / "decision.json"
         os.environ["OPS_DECISION_FILE"] = str(destino)
-        with mock.patch.object(ops, "redes_semana", return_value=["bluesky", "threads"]):
+        with mock.patch.object(ops, "redes_semana", return_value=activas):
             ops.aviso_semana("2026-W50")
-        aviso = json.loads(destino.read_text(encoding="utf-8"))
-        self.assertEqual(aviso["decision"]["title"], "Cátodo semana 2026-W50: publicado")
-        self.assertEqual(aviso["decision"]["defaultOption"], ops.OPCION_VISTO)
-        self.assertEqual([o["key"] for o in aviso["decision"]["options"]], [ops.OPCION_DIFUNDIR, ops.OPCION_VISTO])
+        return json.loads(destino.read_text(encoding="utf-8"))
+
+    def test_aviso_que_se_difunde_solo(self):
+        datos = self.guardar()
+        aviso = self.aviso(["bluesky", "threads"])
+        decision = aviso["decision"]
+        self.assertEqual(decision["title"], "Cátodo semana 2026-W50: publicado")
+        self.assertEqual([o["key"] for o in decision["options"]], [ops.OPCION_DIFUNDIR, ops.OPCION_NO_DIFUNDIR])
+        self.assertEqual([o["label"] for o in decision["options"]], ["Difundir en redes", "No difundir"])
+        self.assertEqual(decision["defaultOption"], ops.OPCION_NO_DIFUNDIR)
+        self.assertEqual(decision["autoOption"], ops.OPCION_DIFUNDIR)  # ops la aplica sin avisar (ops#166)
         self.assertIn("https://catodo.es/semana/2026-W50.html", aviso["message"])
         self.assertIn(datos["titulo"], aviso["message"])
-        self.assertIn("Bluesky, Threads", aviso["message"])
+        self.assertIn("se difunde solo en Bluesky, Threads", aviso["message"])
+        self.assertNotIn("«No difundir»", aviso["message"])  # ya no pide elegir
 
+    def test_aviso_sin_redes_activas_solo_visto(self):
+        self.guardar()
+        decision = self.aviso([])["decision"]
+        self.assertEqual(decision["options"], [{"key": ops.OPCION_VISTO, "label": "Visto"}])
+        self.assertNotIn("autoOption", decision)  # ops no lo abre: un aviso sin nada que decidir
+
+    def test_aviso_sin_poder_leer_las_redes_se_intenta_igual(self):
+        # Si no se pueden leer, la respuesta lo intenta y, si falla, ops avisa: no se queda sin difundir callando.
+        self.guardar()
+        aviso = self.aviso(None)
+        self.assertEqual(aviso["decision"]["autoOption"], ops.OPCION_DIFUNDIR)
+        self.assertIn("No se han podido leer las redes activas", aviso["message"])
 
 if __name__ == "__main__":
     unittest.main()

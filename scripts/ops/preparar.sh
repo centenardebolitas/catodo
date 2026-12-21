@@ -8,7 +8,8 @@
 # $CATODO_ESTADO, fuera del clon que ops limpia).
 #
 # Los sábados, a la misma hora, el resumen de la semana que acaba de terminar
-# (src/ops.py semana): la página /semana/AAAA-Www.html y su aviso. Va en el mismo trabajo
+# (src/ops.py semana): la página /semana/AAAA-Www.html y su decisión, que se difunde sola
+# en redes (autoOption, ops#166: sin aviso salvo que falle). Va en el mismo trabajo
 # para compartir credenciales y estado (el token de Threads renovado vive en su HOME).
 # CATODO_SEMANA=AAAA-Www lo lanza a mano para otra semana, cualquier día.
 source "$(dirname "$0")/lib.sh"

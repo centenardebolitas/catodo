@@ -12,9 +12,11 @@ Uso (lo lanzan scripts/ops/preparar.sh y scripts/ops/responder.sh):
 semana: lo del sábado a las 5:00 (el mismo trabajo catodo.preparar: scripts/ops/preparar.sh
 lo lanza si es sábado, para compartir credenciales y el token de Threads renovado de su HOME). Escribe el resumen de
 la semana que termina (src/semana.py, una pasada de Claude), regenera la web con su página y
-deja el commit, que ops empuja a main. Abre un aviso con el enlace y, con redes activas que
-lo admitan (Bluesky, Threads y Facebook), «Difundir en redes» y «No difundir». La respuesta
-la atiende responder, como la del episodio: el título del aviso lleva la semana.
+deja el commit, que ops empuja a main. Con redes activas que lo admitan (Bluesky, Threads,
+Facebook y Telegram), la decisión trae «Difundir en redes» como autoOption (ops#166): ops la abre
+ya cerrada con esa opción, sin avisar a Ulises, y en cuanto sale el push la atiende responder,
+como la del episodio (el título lleva la semana). Si alguna red falla, responder sale con error
+y ops avisa y lo reintenta. Sin redes activas, solo «Visto»: un aviso que ops no abre.
 
 edicion: la adaptación del episodio del día a otra edición (de momento, «en»: Cathode), en su propio
 trabajo de ops (scripts/ops/edicion.sh), después de catodo.preparar: necesita el episodio en
@@ -412,12 +414,28 @@ def resumen_semana(nombre):
 
 
 def redes_semana():
+    """Las redes activas del resumen, o None si no se han podido leer."""
     try:  # el resumen ya está publicado: nada de aquí puede tumbar el aviso
         import redes
         return redes.activas_semana()
     except Exception as e:  # noqa: BLE001
         print(f"Aviso: no se han podido leer las redes activas ({e}).")
-        return []
+        return None
+
+
+def decision_semana(nombre, activas):
+    """Con redes activas (o sin saber cuáles, si no se han podido leer), «Difundir en redes» se
+    aplica sola (autoOption, ops#166): el resumen es texto y no hace falta revisarlo. ops abre la
+    decisión ya cerrada, sin aviso, y responder la difunde tras el push; si falla (también si no
+    se pueden leer las redes), sale con error y ops avisa. Sin redes activas, solo «Visto», que ops
+    no abre (un aviso sin nada que decidir)."""
+    decision = {"title": titulo_semana(nombre), "allowFreeText": False}
+    if activas == []:
+        return {**decision, "options": [{"key": OPCION_VISTO, "label": "Visto"}], "defaultOption": OPCION_VISTO}
+    return {**decision,
+            "options": [{"key": OPCION_DIFUNDIR, "label": "Difundir en redes"},
+                        {"key": OPCION_NO_DIFUNDIR, "label": "No difundir"}],
+            "defaultOption": OPCION_NO_DIFUNDIR, "autoOption": OPCION_DIFUNDIR}
 
 
 def cuerpo_aviso_semana(nombre, resumen, url, redes_activas=()):
@@ -436,8 +454,10 @@ def cuerpo_aviso_semana(nombre, resumen, url, redes_activas=()):
         "",
         f"Y {len(resumen['breves'])} breves.",
         "",
-        *([f"«Difundir en redes» lo publica en {', '.join(nombre_red(r) for r in redes_activas)}; "
-           "«No difundir» no hace nada.", ""] if redes_activas else []),
+        *([f"En cuanto esté en la web se difunde solo en {', '.join(nombre_red(r) for r in redes_activas)}. "
+           "Solo te avisa ops si falla alguna red.", ""] if redes_activas else []),
+        *(["No se han podido leer las redes activas: se intenta difundir igual y, si falla, te avisa ops.", ""]
+          if redes_activas is None else []),
         "Si algo no cuadra, corrige el episodio de ese día con `make corregir` y vuelve a escribir el "
         f"resumen con `make semana SEMANA={nombre}`.",
     ]
@@ -445,7 +465,8 @@ def cuerpo_aviso_semana(nombre, resumen, url, redes_activas=()):
 
 
 def aviso_semana(nombre):
-    """Deja en OPS_DECISION_FILE el aviso del resumen publicado (opciones como el del episodio)."""
+    """Deja en OPS_DECISION_FILE el aviso del resumen publicado. Con redes activas, la difusión
+    se aplica sola (decision_semana): Ulises no recibe nada salvo que falle."""
     import semana
     destino = os.environ.get("OPS_DECISION_FILE")
     if not destino:
@@ -456,11 +477,11 @@ def aviso_semana(nombre):
     activas = redes_semana()
     datos = {
         "message": cuerpo_aviso_semana(nombre, resumen, semana.url(cargar_yaml("podcast.yaml"), nombre), activas),
-        "decision": {"title": titulo_semana(nombre), "options": opciones_aviso(activas),
-                     "defaultOption": OPCION_VISTO, "allowFreeText": False},
+        "decision": decision_semana(nombre, activas),
     }
     Path(destino).write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
-    print(f"Aviso listo para ops: {titulo_semana(nombre)}")
+    print(f"Aviso listo para ops: {titulo_semana(nombre)}"
+          + (" (se difunde solo)" if "autoOption" in datos["decision"] else ""))
 
 
 def titulo_semana(nombre):
@@ -469,7 +490,9 @@ def titulo_semana(nombre):
 
 
 def difundir_semana(nombre, esperar=ESPERA_WEB_S):
-    """El resumen de la semana en las redes activas que lo admiten. Falla si alguna red falla."""
+    """El resumen de la semana en las redes activas que lo admiten. Falla (código distinto de 0)
+    si alguna red falla, para que ops avise de la respuesta fallida y la reintente; las demás se
+    publican igual y, apuntadas en R2, el reintento no las repite."""
     import redes
     resultados = redes.difundir_semana(nombre, esperar=esperar)
     fallos = {r: v["error"] for r, v in resultados.items() if "error" in v}
