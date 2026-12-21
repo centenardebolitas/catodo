@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 27.54,
+      "title": "OpenAI's agents that went their own way"
+    },
+    {
+      "startTime": 201.3,
+      "title": "Anthropic bars Claude from pre-training research"
+    },
+    {
+      "startTime": 325.5,
+      "title": "The US Senate passes new chip controls"
+    },
+    {
+      "startTime": 419.18,
+      "title": "ARTEX, from defence tool to attack weapon"
+    },
+    {
+      "startTime": 526.74,
+      "title": "OpenAI and a Millennium Problem, with caveats"
+    },
+    {
+      "startTime": 630.9,
+      "title": "Australia, now the Department of Home Affairs"
+    },
+    {
+      "startTime": 685.18,
+      "title": "Closing"
+    }
+  ]
+}
