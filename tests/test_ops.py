@@ -102,6 +102,24 @@ class PublicacionSola(unittest.TestCase):
             self.assertFalse(datos["decision"]["allowFreeText"])
             self.assertEqual(ops.fecha_de_titulo(datos["decision"]["title"]), "2026-11-26")
 
+    def test_el_episodio_sigue_pidiendo_difundir_a_ulises(self):
+        # Solo el resumen de la semana se difunde solo (autoOption): el episodio se escucha antes.
+        with tempfile.TemporaryDirectory() as dir:
+            carpeta = Path(dir) / "2026-11-26"
+            carpeta.mkdir()
+            (carpeta / "revision.md").write_text(REVISION)
+            (carpeta / "publicacion.json").write_text(json.dumps({"numero": 2, "url_audio": "u", "duracion_s": 60}))
+            destino = Path(dir) / "decision.json"
+            entorno = dict(os.environ)
+            self.addCleanup(lambda: (os.environ.clear(), os.environ.update(entorno)))
+            os.environ["OPS_DECISION_FILE"] = str(destino)
+            with unittest.mock.patch.object(ops, "EPISODIOS", Path(dir)), \
+                    unittest.mock.patch.object(ops, "redes_activas", return_value=["bluesky"]):
+                ops.aviso_publicado("2026-11-26")
+            decision = json.loads(destino.read_text())["decision"]
+            self.assertEqual([o["key"] for o in decision["options"]], ["difundir", "visto"])
+            self.assertNotIn("autoOption", decision)
+
     def test_se_puede_publicar_aprobado_o_solo(self):
         import memoria
         self.assertTrue(memoria.se_puede_publicar({"revision_humana": {"aprobado": True}}))
