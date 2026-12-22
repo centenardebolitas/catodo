@@ -55,9 +55,16 @@ class Subtitulos(unittest.TestCase):
 
     def test_textos_y_onda_dentro_de_la_zona_segura(self):
         x0, y0, x1, y1 = difusion.ZONA_SEGURA
-        self.assertGreaterEqual(difusion.PORTADA_Y, y0)
+        self.assertGreaterEqual(difusion.DATO_Y, y0)
+        self.assertLessEqual(difusion.TITULO_Y + difusion.LINEAS_TEXTO * round(difusion.TITULO_TAM * 1.2), difusion.ONDA_Y)
         self.assertLessEqual(difusion.ONDA_Y + difusion.ONDA_ALTO, difusion.SUBTITULO_Y)
-        self.assertLessEqual(difusion.SUBTITULO_Y + 3 * round(54 * 1.2), y1)
+        self.assertLessEqual(difusion.SUBTITULO_Y + difusion.LINEAS_TEXTO * round(difusion.SUBTITULO_TAM * 1.2), y1)
+
+    def test_la_portada_del_clip_a_todo_el_ancho_util_sin_pisar_el_texto(self):
+        x0, _, x1, _ = difusion.ZONA_SEGURA
+        self.assertEqual(difusion.PORTADA_LADO, x1 - x0)
+        self.assertGreaterEqual(difusion.PORTADA_Y, 0)
+        self.assertLessEqual(difusion.PORTADA_Y + difusion.PORTADA_LADO, difusion.DATO_Y)
 
     def test_el_clip_acaba_en_una_frase_y_no_se_pasa(self):
         texto = " ".join(f"Frase número {i} con unas cuantas palabras más." for i in range(40))

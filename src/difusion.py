@@ -7,8 +7,8 @@ Deja en episodes/FECHA/difusion/ (o en --salida):
   - clip.mp4: vertical (1080x1920), de unos 45-60 s, con la primera noticia del episodio:
     la portada del episodio, el título de la noticia, la forma de onda y subtítulos, y al final
     unos segundos que dicen dónde escuchar el episodio entero. Para Instagram (Reels), Facebook,
-    Threads y YouTube Shorts. Todo va dentro de la zona que no tapan los botones y el texto de
-    esas apps (ZONA_SEGURA).
+    Threads y YouTube Shorts. Los textos y la onda van dentro de la zona que no tapan los botones
+    y el texto de esas apps (ZONA_SEGURA).
   - episodio.mp4: horizontal (1920x1080), el episodio entero con la portada y el título de
     cada capítulo mientras suena. Para YouTube.
 
@@ -41,7 +41,9 @@ CLIP_MIN_S, CLIP_MAX_S = 20.0, 58.0
 CIERRE_S = 3.5                  # el final del clip: dónde escuchar el episodio entero (va dentro de los 60 s)
 # Lo que se ve del vertical en Instagram, Facebook y YouTube Shorts: arriba van el «Reels» y la
 # cámara; abajo, la cuenta, el texto y el audio (más de un 20 % de la altura); a la derecha, los
-# botones de me gusta, comentar y compartir. Los textos y la onda van en (x0, y0, x1, y1).
+# botones de me gusta, comentar y compartir. Los textos y la onda van en (x0, y0, x1, y1). No hay
+# medidas oficiales y cambian con el móvil: por debajo de 1500, Shorts lo tapa siempre (mediciones
+# de terceros, diciembre de 2026). La miniatura del perfil de Instagram es otro recorte: 240 → 1680.
 ZONA_SEGURA = (110, 200, 970, 1500)
 PALABRAS_SUBTITULO = 9          # palabras como mucho en cada subtítulo
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
@@ -225,27 +227,32 @@ def cargar_portada(publicacion):
     return Image.open(local).convert("RGB")
 
 
-# Dónde va cada cosa del clip, de arriba abajo, dentro de ZONA_SEGURA.
+# Dónde va cada cosa del clip, de arriba abajo. Los textos y la onda, dentro de ZONA_SEGURA; la
+# portada, a todo su ancho, y por arriba se sale un poco: es una imagen y no importa que la tape
+# el «Reels». Los textos que no caben en sus líneas salen con la letra más pequeña.
 ANCHO_TEXTO = ZONA_SEGURA[2] - ZONA_SEGURA[0]          # 860
-PORTADA_LADO, PORTADA_Y = 580, ZONA_SEGURA[1]           # 200 → 780
-DATO_Y, TITULO_Y = 810, 870                             # el episodio y la fecha; el título (hasta 3 líneas)
-ONDA_Y, ONDA_ALTO = 1130, 140                           # la forma de onda: 1130 → 1270
-SUBTITULO_Y = 1285                                      # hasta 3 líneas de 54 px: acaba antes de 1500
+PORTADA_LADO, PORTADA_Y = ANCHO_TEXTO, 130              # 130 → 990
+DATO_Y, TITULO_Y, TITULO_TAM = 1016, 1070, 62           # el episodio y la fecha; el título (hasta 2 líneas)
+ONDA_Y, ONDA_ALTO = 1250, 90                            # la forma de onda: 1250 → 1340
+ONDA_BARRA, ONDA_PASO, ONDA_OPACIDAD = 2, 7, 0.55       # ligera: barras de 2 px cada 7, translúcidas
+SUBTITULO_Y, SUBTITULO_TAM = 1376, 52                   # hasta 2 líneas: acaba en 1500
+LINEAS_TEXTO = 2                                        # como mucho, en el título y en cada subtítulo
 
 
 def fondo_vertical(portada, titulo_noticia, publicacion, fecha):
     lienzo = Image.new("RGBA", (1080, 1920), NOCHE)
     lienzo.paste(portada.resize((PORTADA_LADO, PORTADA_LADO), Image.LANCZOS),
                  ((1080 - PORTADA_LADO) // 2, PORTADA_Y))
-    texto_centrado(lienzo, f"catodo.es · episodio {publicacion['numero']} · {fecha_larga(fecha)}", DATO_Y, 38, GRIS,
+    texto_centrado(lienzo, f"catodo.es · episodio {publicacion['numero']} · {fecha_larga(fecha)}", DATO_Y, 36, GRIS,
                    ANCHO_TEXTO, 1)
-    con_halo(lienzo, lambda capa: texto_centrado(capa, titulo_noticia, TITULO_Y, 64, CIAN, ANCHO_TEXTO, 3))
+    con_halo(lienzo, lambda capa: texto_centrado(capa, titulo_noticia, TITULO_Y, TITULO_TAM, CIAN,
+                                                   ANCHO_TEXTO, LINEAS_TEXTO))
     return lienzo
 
 
 def subtitulo(texto):
-    capa = Image.new("RGBA", (1080, 1500 - SUBTITULO_Y), (0, 0, 0, 0))
-    texto_centrado(capa, texto, 0, 54, NUCLEO, ANCHO_TEXTO, 3)
+    capa = Image.new("RGBA", (1080, ZONA_SEGURA[3] - SUBTITULO_Y), (0, 0, 0, 0))
+    texto_centrado(capa, texto, 0, SUBTITULO_TAM, NUCLEO, ANCHO_TEXTO, LINEAS_TEXTO)
     return capa
 
 
@@ -306,8 +313,9 @@ def hacer_clip(datos, mp3, portada, salida, tmp):
     x0 = ZONA_SEGURA[0]
     filtros = [f"[0:a]afade=t=in:d=0.2,afade=t=out:st={voz - 0.6:.2f}:d=0.6,"
                "aresample=44100,aformat=channel_layouts=stereo,asplit[voz][w]",
-               f"[w]showwaves=s={ANCHO_TEXTO}x{ONDA_ALTO}:mode=cline:rate=30:colors=0x22d3ee@0.85:scale=sqrt:draw=full,"
-               "format=rgba[onda]",
+               f"[w]aformat=channel_layouts=mono,showwaves=s={ANCHO_TEXTO}x{ONDA_ALTO}:mode=cline:rate=30:"
+               "colors=0x22d3ee:scale=sqrt:draw=full,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':"
+               f"a='if(lt(mod(X,{ONDA_PASO}),{ONDA_BARRA}),{ONDA_OPACIDAD}*alpha(X,Y),0)'[onda]",
                f"[1:v][onda]overlay={x0}:{ONDA_Y}[v0]"]
     for i, (parte, a, b) in enumerate(plan):
         ruta = tmp / f"sub{i:03d}.png"
