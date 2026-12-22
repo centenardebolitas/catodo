@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 25.88,
+      "title": "Cyberattack on Spain's DGT"
+    },
+    {
+      "startTime": 158.67,
+      "title": "Claude Opus 5.6 and Sonnet 5.6, with their restrictions"
+    },
+    {
+      "startTime": 277.07,
+      "title": "OpenAI picks who gets its best models"
+    },
+    {
+      "startTime": 389.77,
+      "title": "A Google DeepMind researcher quits and calls for a slowdown"
+    },
+    {
+      "startTime": 447.65,
+      "title": "The chip bill lands on Trump's desk"
+    },
+    {
+      "startTime": 555.85,
+      "title": "Starship catches its booster"
+    },
+    {
+      "startTime": 625.21,
+      "title": "Closing"
+    }
+  ]
+}
