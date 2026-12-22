@@ -66,15 +66,16 @@ tts:
 ediciones:                         # adaptaciones del episodio a otros idiomas (src/ediciones.py, src/adaptar.py)
   en:                              # Cathode, en inglés para Europa (config/en/); su voz se suma a la de tts
     tts:
-      # Decidido el 21-12-2026: la voz de Cátodo remezclada al inglés (voice remixing de AI Studio, base
+      # Decidido el 21-12-2026: la voz de Cátodo remezclada al inglés (voice remixing, base
       # es-es-csagent-3: «Change the language to English. Keep this exact speaker: the same low, warm
       # timbre, age and relaxed manner. Speak clear, neutral international English, like an educated
-      # European professional, with no British or American regional accent.»). La remezcla vive en el
-      # proyecto de AI Studio y la Agent Platform no la encuentra: por eso Cathode va por la API de
-      # Gemini. Caduca si pasa un año sin usarse.
-      via: gemini_api
-      voz: voice_c4l27ca4w0a4
-      pausa_bloques_s: 8           # nivel 1 de la API de Gemini: 10 peticiones por minuto con este modelo
+      # European professional, with no British or American regional accent.»). Desde el 22-12-2026 es
+      # la remezcla creada con esa receta en Google Cloud («Cathode (Cloud 3)»), para que la pague el
+      # mismo crédito que el español; las voces propias solo existen en la región global. La de AI
+      # Studio (via: gemini_api, voz: voice_c4l27ca4w0a4, pausa_bloques_s: 8) queda de respaldo:
+      # ninguna de las dos plataformas ve las voces de la otra. Caducan si pasan un año sin usarse.
+      region: global
+      voz: voice_a0d2f6e9-044b-4212-95cf-fd4831bb3839
       estilo: warm, upbeat and friendly, with a smile in the voice, like a morning tech podcast host
 
 audio:

@@ -67,13 +67,13 @@ class Rutas(unittest.TestCase):
         self.assertEqual(en.podcast["idioma"], "en")
         self.assertIn("en", ediciones.adaptaciones())
 
-    def test_la_voz_es_la_remezcla_de_catodo_por_la_api_de_gemini(self):
-        """Decidido el 21 de diciembre de 2026: la voz de Cátodo remezclada al inglés, que solo
-        existe en el proyecto de AI Studio; el español sigue en la Agent Platform."""
+    def test_la_voz_es_la_remezcla_de_catodo_en_google_cloud(self):
+        """Decidido el 21 de diciembre de 2026: la voz de Cátodo remezclada al inglés.
+        Desde el 22, la creada en la Agent Platform: las voces propias solo están en global."""
         es, en = ediciones.Edicion().tts(), ediciones.Edicion("en").tts()
-        self.assertEqual(en["voz"], "voice_c4l27ca4w0a4")
-        self.assertEqual(en["via"], "gemini_api")
-        self.assertEqual(es["via"], "agent_platform")
+        self.assertEqual(en["voz"], "voice_a0d2f6e9-044b-4212-95cf-fd4831bb3839")
+        self.assertEqual((en["via"], en["region"]), ("agent_platform", "global"))
+        self.assertEqual((es["via"], es["region"]), ("agent_platform", "eu"))
         self.assertEqual(en["modelo"], es["modelo"])
         self.assertIn("smile in the voice", en["estilo"])
         self.assertNotEqual(en["estilo"], es["estilo"])

@@ -9,8 +9,8 @@ Dos vías (tts.via en settings.yaml):
     (`gcloud auth application-default login`, una sola vez). En ops, la clave de la
     cuenta de servicio catodo-tts (solo roles/aiplatform.user) en CATODO_GCP_SA_KEY.
   - gemini_api: API de Gemini de AI Studio, con GEMINI_API_KEY en .env (en ops, su secreto).
-    Es la vía de Cathode desde el 21-12-2026: su voz es una remezcla guardada en el proyecto
-    de AI Studio (voice_...), y la Agent Platform no la encuentra.
+    Es la vía de respaldo: el crédito de bienvenida de Google Cloud no la paga. Las voces
+    propias (voice_...) de una vía no existen en la otra.
 
 Lee episodes/AAAA-MM-DD/guion.md, lo divide por los encabezados "## ",
 aplica las sustituciones de config/pronunciacion.yaml y sintetiza cada bloque
