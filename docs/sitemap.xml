@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://catodo.es/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://catodo.es/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://catodo.es/sobre.html</loc></url>
-  <url><loc>https://catodo.es/episodios/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://catodo.es/episodios/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://catodo.es/episodios/2026-12-22.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://catodo.es/episodios/2026-12-21.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://catodo.es/episodios/2026-12-18.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://catodo.es/episodios/2026-12-17.html</loc><lastmod>2026-12-17</lastmod></url>
@@ -24,16 +25,17 @@
   <url><loc>https://catodo.es/episodios/2026-11-25.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://catodo.es/episodios/2026-11-24.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://catodo.es/semana/2026-W51.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://catodo.es/temas/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://catodo.es/temas/nvidia.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://catodo.es/temas/controles-de-exportacion-de-chips.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://catodo.es/temas/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://catodo.es/temas/nvidia.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://catodo.es/temas/controles-de-exportacion-de-chips.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://catodo.es/temas/megaspeed.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://catodo.es/temas/anthropic.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://catodo.es/temas/anthropic.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://catodo.es/temas/openai.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://catodo.es/temas/spacex.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://catodo.es/temas/howard-lutnick.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://catodo.es/temas/meta.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://catodo.es/temas/openai.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://catodo.es/temas/spacex.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://catodo.es/temas/comision-europea.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://catodo.es/temas/apple.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://catodo.es/temas/artex.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://catodo.es/temas/criptografia-poscuantica.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://catodo.es/temas/elon-musk.html</loc><lastmod>2026-12-21</lastmod></url>
@@ -42,7 +44,6 @@
   <url><loc>https://catodo.es/temas/microsoft.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://catodo.es/temas/muse.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://catodo.es/temas/nemesiis.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://catodo.es/temas/apple.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://catodo.es/temas/curvas-elipticas.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://catodo.es/temas/dots-de-chatgpt.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://catodo.es/temas/gemini.html</loc><lastmod>2026-12-17</lastmod></url>
@@ -51,6 +52,7 @@
   <url><loc>https://catodo.es/temas/nsa.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://catodo.es/temas/rockstar-games.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://catodo.es/temas/xai.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://catodo.es/temas/asml.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://catodo.es/temas/dario-amodei.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://catodo.es/temas/esa.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://catodo.es/temas/gina-raimondo.html</loc><lastmod>2026-12-17</lastmod></url>
@@ -58,6 +60,7 @@
   <url><loc>https://catodo.es/temas/ley-de-servicios-digitales.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://catodo.es/temas/microsoft-iis.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://catodo.es/temas/modelos-de-pesos-abiertos.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://catodo.es/temas/starlink.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://catodo.es/temas/starmind.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://catodo.es/temas/take-two.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://catodo.es/temas/verificacion-de-edad.html</loc><lastmod>2026-12-10</lastmod></url>
