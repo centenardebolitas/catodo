@@ -30,6 +30,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -37,6 +38,7 @@ import wave
 from datetime import date
 
 import requests
+import urllib3.util.connection
 
 import ediciones
 from comun import EPISODIOS, cargar_env
@@ -155,6 +157,12 @@ def _preparar(texto, tts, clave, con_estilo):
     return URL_GEMINI.format(modelo=tts["modelo"]), cuerpo, {"x-goog-api-key": clave}
 
 
+def solo_ipv4():
+    """Las conexiones de este proceso, solo por IPv4. Google sitúa la IPv6 del VPS de ops en Rusia
+    (22-12-2026), y la API de Gemini la rechaza: «User location is not supported for the API use»."""
+    urllib3.util.connection.allowed_gai_family = lambda: socket.AF_INET
+
+
 def _peticion(texto, tts, clave, con_estilo, reintentos):
     """Una síntesis. Devuelve los bytes WAV."""
     error = "sin intentos"
@@ -242,6 +250,8 @@ def main():
     clave = cargar_env().get("GEMINI_API_KEY")
     if tts.get("via", "gemini_api") == "gemini_api" and not clave:
         sys.exit("Falta GEMINI_API_KEY en .env")
+    if tts.get("via", "gemini_api") == "gemini_api":
+        solo_ipv4()
 
     carpeta = edicion.carpeta(args.fecha)
     guion = (carpeta / "guion.md").read_text(encoding="utf-8")
