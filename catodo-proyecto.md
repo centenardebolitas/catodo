@@ -431,6 +431,7 @@ Para algún día poder ofrecer un patrocinio con cifras creíbles. La propuesta 
 El informe lleva:
 - descargas totales, con su tendencia frente a la semana anterior;
 - descargas de cada episodio en sus 7 primeros días;
+- descargas a 30 días de los episodios que los cumplen esa semana (desde el 22 de diciembre de 2026). Cada episodio queda así una vez en el histórico con su cifra a 30 días, antes de que Analytics Engine borre el detalle a los tres meses. El primero medido entero es el nº 16 (15 de diciembre), que los cumple el 13 de enero de 2027; los anteriores salen «medido desde el 15/12»;
 - apps y países;
 - YouTube, Instagram, Bluesky y web.
 

@@ -283,24 +283,35 @@ def filas_contador(env, desde, hasta):
     return filas
 
 
+def en_sus_primeros_dias(descargas, pubs, dias, desde, hasta, domingo):
+    """Las descargas en sus `dias` primeros días de cada episodio publicado entre dos fechas
+    (incluidas), el más antiguo primero. «completo»: esa ventana acaba dentro de la semana."""
+    resultado = []
+    for clave, pub in sorted(pubs.items(), key=lambda kv: kv[1]["fecha"]):
+        fecha = date.fromisoformat(pub["fecha"])
+        if not desde <= fecha <= hasta:
+            continue
+        cierre = fecha + timedelta(days=dias - 1)
+        n = sum(d["peso"] for d in descargas if d["clave"] == clave and pub["fecha"] <= d["dia"] <= cierre.isoformat())
+        resultado.append({"fecha": pub["fecha"], "numero": pub.get("numero"), f"a_{dias}_dias": n,
+                          "completo": cierre <= domingo})
+    return resultado
+
+
 def resumen_descargas(descargas, pubs, lunes, domingo):
-    """Lo que va al informe: total de la semana, por app y país, y cada episodio a 7 días."""
+    """Lo que va al informe: total de la semana, por app y país, cada episodio de esta semana y
+    la anterior a 7 días, y a 30 los que los cumplen esta semana: así cada episodio queda una
+    vez en el histórico con su cifra a 30 días, antes de que el contador borre el detalle."""
     semana = [d for d in descargas if lunes.isoformat() <= d["dia"] <= domingo.isoformat()]
     por_app, por_pais = Counter(), Counter()
     for d in semana:
         por_app[d["app"]] += d["peso"]
         por_pais[d["pais"]] += d["peso"]
-    por_episodio = []
-    for clave, pub in sorted(pubs.items(), key=lambda kv: kv[1]["fecha"]):
-        fecha = date.fromisoformat(pub["fecha"])
-        if not (lunes - timedelta(days=7) <= fecha <= domingo):
-            continue
-        tope = (fecha + timedelta(days=6)).isoformat()
-        n = sum(d["peso"] for d in descargas if d["clave"] == clave and pub["fecha"] <= d["dia"] <= tope)
-        por_episodio.append({"fecha": pub["fecha"], "numero": pub.get("numero"), "a_7_dias": n,
-                             "completo": fecha + timedelta(days=6) <= domingo})
     return {"total": sum(d["peso"] for d in semana), "por_app": dict(por_app.most_common()),
-            "por_pais": dict(por_pais.most_common()), "por_episodio": por_episodio}
+            "por_pais": dict(por_pais.most_common()),
+            "por_episodio": en_sus_primeros_dias(descargas, pubs, 7, lunes - timedelta(days=7), domingo, domingo),
+            "por_episodio_30": en_sus_primeros_dias(descargas, pubs, 30, lunes - timedelta(days=29),
+                                                    domingo - timedelta(days=29), domingo)}
 
 
 def descargas(env, lunes, domingo):
@@ -310,7 +321,7 @@ def descargas(env, lunes, domingo):
     otras = {codigo: episodios(codigo) for codigo in ediciones.adaptaciones()}
     otras = {codigo: p for codigo, p in otras.items() if p}
     todas = {**pubs, **{c: pub for p in otras.values() for c, pub in p.items()}}
-    desde = lunes - timedelta(days=7)  # para tener los 7 días de los episodios de la semana anterior
+    desde = lunes - timedelta(days=29)  # para tener los 30 días de los episodios que los cumplen esta semana
     filas = filas_contador(env, desde, domingo)
     claves = {f["clave"] for f in filas} & set(todas)
     id3 = leer_id3(env, claves)
@@ -543,19 +554,20 @@ def porcentaje(n, total):
     return f"{n / total * 100:.0f} %" if total else "–"
 
 
-def filas_episodios(d, domingo, generado):
-    """El más reciente primero. La ventana de un episodio son sus 7 primeros días: abierta si
+def filas_episodios(d, domingo, generado, dias=7):
+    """El más reciente primero. La ventana de un episodio son sus `dias` primeros días: abierta si
     no ha acabado (o no ha acabado la semana del informe); sin contador si acabó antes de que
     el contador empezara, y a medias si empezó antes."""
     desde_contador = date.fromisoformat(d["contador_desde"]) if d.get("contador_desde") else None
     filas = []
-    for e in sorted(d["por_episodio"], key=lambda e: e["fecha"], reverse=True):
+    episodios_ventana = d["por_episodio"] if dias == 7 else d[f"por_episodio_{dias}"]
+    for e in sorted(episodios_ventana, key=lambda e: e["fecha"], reverse=True):
         fecha = date.fromisoformat(e["fecha"])
-        cierre = fecha + timedelta(days=6)
+        cierre = fecha + timedelta(days=dias - 1)
         if desde_contador and cierre < desde_contador:
             cifra, nota = "–", "sin medir"
         else:
-            cifra = numero(e["a_7_dias"])
+            cifra = numero(e[f"a_{dias}_dias"])
             notas = []
             if desde_contador and fecha < desde_contador:
                 notas.append(f"medido desde el {dia_mes(desde_contador)}")
@@ -595,12 +607,16 @@ def texto_informe(datos, anterior=None, en_curso=False):
         return inicio > datos["hasta"], f" (desde el {dia_mes(date.fromisoformat(inicio))})"
 
     def bloque_descargas(d, previo, nombre="Descargas"):
-        """El total, cada episodio en sus 7 primeros días, apps y países, de una edición."""
+        """El total, cada episodio en sus 7 primeros días y los que cumplen 30, apps y países, de
+        una edición."""
         total = d["total"]
         salida = [f"### {nombre}: {numero(total)}{parcial}{comparar(total, previo)}", ""]
         if d["por_episodio"]:
             salida += tabla(["Episodio", "Publicado", "Descargas en sus 7 primeros días", "Nota"],
                             filas_episodios(d, domingo, generado)) + [""]
+        if d.get("por_episodio_30"):
+            salida += tabla(["Episodio", "Publicado", "Descargas en sus 30 primeros días", "Nota"],
+                            filas_episodios(d, domingo, generado, 30)) + [""]
         if d["por_app"]:
             salida += tabla(["App", "Descargas", "Parte"], [[a, numero(n), porcentaje(n, total)]
                                                            for a, n in list(d["por_app"].items())[:6]]) + [""]
