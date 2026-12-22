@@ -6,7 +6,7 @@ import re
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -93,6 +93,25 @@ class Iab(unittest.TestCase):
         self.assertTrue(ep["2026-12-08"]["completo"])
         self.assertEqual(ep["2026-12-18"]["a_7_dias"], 1)
         self.assertFalse(ep["2026-12-18"]["completo"])
+        self.assertEqual(r["por_episodio_30"], [])  # ninguno cumple 30 días esa semana
+
+    def test_a_30_dias_los_que_los_cumplen_esa_semana(self):
+        def uno(dia):
+            return {"dia": dia, "clave": CLAVE, "app": "Otras", "pais": "ES", "peso": 1}
+        # Publicado el 8 de diciembre: su día 30 es el 6 de enero (semana del 4 al 10).
+        descargas = [uno("2026-12-07"), uno("2026-12-08"), uno("2027-01-06"), uno("2027-01-07")]
+        r = audiencia.resumen_descargas(descargas, {CLAVE: PUB}, date(2027, 1, 4), date(2027, 1, 10))
+        self.assertEqual(r["por_episodio_30"],
+                         [{"fecha": "2026-12-08", "numero": PUB["numero"], "a_30_dias": 2, "completo": True}])
+        self.assertEqual(r["por_episodio"], [])
+
+    def test_cada_episodio_una_sola_vez_a_30_dias(self):
+        lunes = date(2026, 12, 14)
+        for resto in range(7):  # publicado cualquier día de la semana
+            pub = {**PUB, "fecha": date(2026, 12, 7 + resto).isoformat()}
+            veces = [s for s in range(8) if audiencia.resumen_descargas(
+                [], {CLAVE: pub}, lunes + timedelta(days=7 * s), lunes + timedelta(days=7 * s + 6))["por_episodio_30"]]
+            self.assertEqual(len(veces), 1, pub["fecha"])
 
 
 class Ediciones(unittest.TestCase):
@@ -202,6 +221,20 @@ class Informe(unittest.TestCase):
         self.assertIn("| Instagram | 5 Reels | 900 | 700 | 30 | – | – |", texto)
         self.assertIn("| Bluesky | 5 posts | – | – | 7 | 2 reposts, 1 respuesta | 40 |", texto)
         self.assertIn("### Sin datos\n\n- **Web:** HTTP 403", texto)
+
+    def test_tabla_a_30_dias(self):
+        d = {**DATOS["descargas"], "contador_desde": "2026-12-15", "por_episodio_30": [
+            {"fecha": "2026-12-14", "numero": 15, "a_30_dias": 60, "completo": True},
+            {"fecha": "2026-12-15", "numero": 16, "a_30_dias": 75, "completo": True}]}
+        datos = {**DATOS, "desde": "2027-01-11", "hasta": "2027-01-17", "descargas": d}
+        texto = audiencia.texto_informe({**datos, "generado": "2027-01-18T07:00:00+00:00"})
+        self.assertIn("| Episodio | Publicado | Descargas en sus 30 primeros días | Nota |\n| --- | --- | --- | --- |\n"
+                      "| nº 16 | mar 15/12 | 75 |  |\n| nº 15 | lun 14/12 | 60 | medido desde el 15/12 |", texto)
+        # A media semana, la ventana que no se ha cerrado lo dice.
+        texto = audiencia.texto_informe({**datos, "generado": "2027-01-13T07:00:00+00:00"}, en_curso=True)
+        self.assertIn("| nº 16 | mar 15/12 | 75 | cuenta hasta el 13/01 |", texto)
+        # Las semanas guardadas antes de tener esta cifra siguen saliendo.
+        self.assertNotIn("30 primeros días", audiencia.texto_informe(DATOS))
 
     def test_tabla_escapa_las_barras(self):
         self.assertEqual(audiencia.tabla(["A"], [["x|y"]])[-1], "| x\\|y |")
