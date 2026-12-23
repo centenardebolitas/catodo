@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 20.3,
+      "title": "Starship recovers both stages"
+    },
+    {
+      "startTime": 113.46,
+      "title": "The chips law, Europe and Nvidia"
+    },
+    {
+      "startTime": 258.38,
+      "title": "The FTC sues Roblox"
+    },
+    {
+      "startTime": 354.42,
+      "title": "Google and the visits AI takes away"
+    },
+    {
+      "startTime": 428.46,
+      "title": "OpenAI wants a safety case for every experiment"
+    },
+    {
+      "startTime": 524.58,
+      "title": "Epic, AI and GTA"
+    },
+    {
+      "startTime": 611.02,
+      "title": "Closing"
+    }
+  ]
+}
