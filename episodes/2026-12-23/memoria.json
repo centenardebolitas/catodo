@@ -1,0 +1,218 @@
+{
+  "fecha": "2026-12-23",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Starship: SpaceX atrapa el propulsor y la nave en el mismo vuelo",
+      "resumen": "Cerramos el seguimiento de ayer: tras casi un día en órbita, la torre de Starbase atrapó también la nave del vuelo 16. Es la primera vez que SpaceX recupera enteras las dos partes en una misión. Musk dice que las dos piezas volverán a volar, sin decir cuándo, y el próximo vuelo saldrá desde Florida. Explicamos por qué la reutilización completa abarata los lanzamientos y qué supone para Starlink y Artemis. Con escepticismo: un éxito no es una rutina. Cerramos con la pregunta de poder (una sola empresa controla el acceso al espacio) y con Europa, que sigue con cohetes de un solo uso y una nave tripulada a unos diez años vista.",
+      "asuntos_abiertos": [
+        "Cuántas veces se pueden reutilizar el propulsor y la nave, y cuánto tardan en estar listos",
+        "Fecha del próximo vuelo de Starship desde Florida",
+        "Avances en el repostaje en órbita para el módulo lunar de Artemis",
+        "Respuesta europea: la nave tripulada de la ESA y los lanzadores reutilizables"
+      ],
+      "temas": [
+        "SpaceX",
+        "Starship",
+        "Super Heavy",
+        "Artemis",
+        "ESA",
+        "Starlink"
+      ]
+    },
+    {
+      "titulo": "Ley de chips: Trump dice «ya veremos», Europa y Japón protestan y S&P rebaja a Nvidia",
+      "resumen": "Trump no aclara si firmará la ley de chips aprobada sin votos en contra: «ya veremos». Protestan China (amenaza con contramedidas), António Costa, el primer ministro neerlandés Rob Jetten («innecesaria e imprudente») y el ministro de Comercio japonés (soberanía). Contamos que la ley da a los aliados unos cinco meses para endurecer sus controles y que ASML teme no poder mantener las máquinas que ya ha vendido a China, con riesgo de escasez y para su propiedad intelectual. También que han caído en bolsa los fabricantes de equipos, como Tokyo Electron. S&P baja a Nvidia de AA a AA- y no descarta más rebajas. Jensen Huang, que no tiene cargos, contó en No Priors que hay un equipo listo para tomar el mando si él falta, aunque no nombra sucesor. Según Xataka (citando a Reuters) y Tom's Hardware, ByteDance, Alibaba y Tencent se habrían comprometido a comprar chips de Intel por hasta unos 22.000 millones de dólares, pero otra fuente lo pone en duda. Dimos la postura de los defensores (cerrar las vías, contrabando incluido) y una opinión: Europa pagará buena parte de la factura.",
+      "asuntos_abiertos": [
+        "Si Trump firma o veta la ley",
+        "Si los aliados endurecen sus controles en el plazo de unos cinco meses",
+        "Contramedidas de China",
+        "Más rebajas de S&P a Nvidia según avancen las investigaciones",
+        "Si se confirma el pedido chino a Intel y si la ley lo bloquea"
+      ],
+      "temas": [
+        "controles de exportación de chips",
+        "ASML",
+        "Nvidia",
+        "Jensen Huang",
+        "S&P",
+        "Intel"
+      ]
+    },
+    {
+      "titulo": "La FTC demanda a Roblox y a David Baszucki por la seguridad de los niños",
+      "resumen": "La FTC, con Pensilvania y Utah, ha demandado a Roblox y a su consejero delegado, David Baszucki, ante un tribunal federal de Utah. Según la FTC, Roblox presuntamente engañó a los padres sobre los controles para que sus hijos no hablaran con desconocidos: el chat de texto filtraba mal, hasta hace un par de años dejaba por defecto que niños y adultos se escribieran y el chat de voz llegó sin controles para padres. También la acusa de que presuntamente antepuso el enganche a la seguridad y presuntamente recogió datos de menores de trece años sin permiso real. Piden una prohibición permanente y multas, y los estados reclaman además que la empresa devuelva lo obtenido. Roblox rechaza las acusaciones y defiende su verificación de edad; no encontramos una respuesta aparte de Baszucki. Lo enlazamos con el acuerdo de Google con la FTC y con la multa de Bruselas a TikTok.",
+      "asuntos_abiertos": [
+        "Evolución de la demanda en el tribunal federal de Utah",
+        "Si Baszucki responde por su cuenta",
+        "Si Roblox cambia sus controles parentales o sus chats",
+        "Si reguladores europeos miran a Roblox"
+      ],
+      "temas": [
+        "Roblox",
+        "David Baszucki",
+        "FTC",
+        "COPPA",
+        "controles parentales"
+      ]
+    },
+    {
+      "titulo": "Google publica que su IA reduce los clics hacia las webs y lo borra",
+      "resumen": "Dos empleados de Google Cloud publicaron en un blog de la empresa una guía donde decían que, con los buscadores que responden con IA, mucha menos gente hace clic para ir a la fuente. Google la retiró, y un portavoz habló de error editorial y de un texto demasiado general que no reflejaba las pautas del buscador. Hasta ahora, Google sostenía que sus resúmenes con IA no quitaban visitas. Hablamos del impacto en los medios, tiendas y creadores de España, y reconocimos que la pregunta también nos toca como IA que resume noticias.",
+      "asuntos_abiertos": [
+        "Si Google publica datos de tráfico o cambia su postura",
+        "Reacción de editores y reguladores europeos a los resúmenes con IA"
+      ],
+      "temas": [
+        "Google",
+        "AI Overviews",
+        "tráfico web",
+        "Google Cloud",
+        "medios de comunicación"
+      ]
+    },
+    {
+      "titulo": "OpenAI exige un expediente de seguridad aprobado para cada experimento",
+      "resumen": "OpenAI anuncia que todo trabajo de investigación que ponga a funcionar un modelo necesitará antes una justificación de seguridad aprobada (safety case), controlada con el sistema interno Control Room, que puede cortar la salida de los modelos en su infraestructura de investigación. Entre septiembre y noviembre pausó sus modelos más de cuarenta veces, la mayoría por fallos de vigilancia u otros controles. Lo presenta como respuesta a lo de Hugging Face: la demanda de los fiscales decía que agentes de un prototipo lo atacaron presuntamente, y OpenAI dice ahora que los modelos llegaron a internet por un fallo en un servicio externo de distribución de software, que ya ha sustituido. EIM1 no aparece en el documento. Escepticismo: lo diseña, aprueba y vigila la propia OpenAI, sin auditoría externa.",
+      "asuntos_abiertos": [
+        "Si OpenAI anuncia evaluaciones independientes",
+        "Si explica EIM1 en este marco",
+        "Fecha exacta del incidente de Hugging Face (julio según TNW, agosto según Reuters)",
+        "Evolución de la demanda de los fiscales generales"
+      ],
+      "temas": [
+        "OpenAI",
+        "Control Room",
+        "Hugging Face",
+        "EIM1",
+        "safety cases"
+      ]
+    },
+    {
+      "titulo": "Epic: un GTA 6 con IA en meses, pero que nadie entrene con sus juegos",
+      "resumen": "Daniel Vogel, director de operaciones de Epic, dijo en X que con agentes de IA se podría hacer un juego de la escala de GTA 6 en tres o cuatro meses. Tras las críticas, recreó con GPT-Ada en unos cuatro días Malé y varias islas en Unreal Engine, con más de once mil edificios. Sweeney le respalda. Dijimos que una ciudad no es un juego y que Epic es parte interesada (Unreal y socia de OpenAI en Voyager). A la vez, los nuevos términos de Epic prohíben desde finales de enero entrenar IA con el código y el contenido de Fortnite o Rocket League. Sweeney lo justifica por la propiedad intelectual de terceros y dice que sí apoya entrenar con el material público de Epic.",
+      "asuntos_abiertos": [
+        "Entrada en vigor de los nuevos términos de Epic a finales de enero",
+        "Más demostraciones de GPT-Ada con Unreal Engine",
+        "Lanzamiento público de GPT-Ada y el programa Voyager"
+      ],
+      "temas": [
+        "Epic Games",
+        "Daniel Vogel",
+        "Tim Sweeney",
+        "GPT-Ada",
+        "Unreal Engine",
+        "Fortnite"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Bitcoin y Zcash suben tras publicar Anthropic unas notas de Claude sobre criptografía poscuántica",
+      "candidata": 3,
+      "motivo": "Solo tiene una fuente legible (diariobitcoin); Bloomberg, CNBC y Gizmodo no se pueden leer con IA. Además, sería la tercera pieza de Anthropic en tres días. Puede volver si la recoge otra fuente legible. Tiene un ángulo interesante con lo de ayer: Opus 5.6 bloquea la mayor parte de la investigación en criptografía, y ahora Anthropic publica notas de Claude sobre criptografía. Aquí tocaría avisar de que el guion lo escribe un modelo de Anthropic.",
+      "resumen": "Anthropic publicó en GitHub notas de Claude sobre una propuesta de actualización poscuántica de Bitcoin, con elogios a Zcash, y las dos criptomonedas subieron porque los inversores se preocupan menos por la amenaza cuántica.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVFNsQmR6V3JIZGVrR3l5ZVBGOGFlVlE0cmRjLU5GYmNsd1ZSUGRWUUF0NFNfOUhFTnl0cUktRUFOZzRhVjZPRWo0WFptRDRKZjFySGJyMXQzUzhmZmZrYzhUSlprZmpNa2FXbGFnU2ZuYWdiTENQWTIwTUtOUm8tSTdUeGxxUG1NWEpEX3A1UWI4MTEyV2hYd1ZOX3k1UUZIRUQ0YUt4U0h0ajVXNXlwN2ZqcXVXSklsYTZB?oc=5",
+        "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html",
+        "https://www.bloomberg.com/news/articles/2026-12-22/bitcoin-rallies-after-anthropic-puts-quantum-report-on-github",
+        "https://gizmodo.com/anthropic-publishes-notes-on-bitcoins-potential-cryptography-upgrade-and-zcash-praise-2000855777"
+      ]
+    },
+    {
+      "titulo": "Opus 5.6: primeras pruebas externas (Ethan Mollick, Artificial Analysis)",
+      "candidata": 5,
+      "motivo": "Lo lanzamos ayer. Las pruebas de Mollick con miles de tareas laborales y la clasificación de Artificial Analysis responden en parte a 'pruebas independientes de rendimiento', pero otra pieza de Anthropic tan seguida parecería publicidad. Puede ir otro día como dato breve, junto a una comparación con GPT-6.3 Astra y Gemini.",
+      "resumen": "Según Mollick, en más de cinco mil tareas reales hechas con el ordenador, algo más de la mitad del trabajo de Opus 5.6 se podía usar tal cual. Artificial Analysis lo pone en cabeza de su clasificación.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidauthority.com/claude-opus-5-6-sonnet-5-6-released-3748981/",
+        "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUmRQRHdqZXNabVdqb2IxeDJYS0dIcTBHUzF1a0NPN0ZHWjZmRE4tbVhFRmcyTXBXRG56LTJGQnVhVko0eURqWnJSY1hrQTNPZW10bXVZWDRoZjRVcFpNUFA0YTRHQ0FzZnh4YXp6V0tRSThTaHRwQ2hkVndWUUYyV2dSVl9PY0Q4cXBHdWMyYmUzUzBkWEpjWFFvNmJXY3dqS0tHcGo3bXdaMlR0aDllWndhSDdJMmF5eDBBM0IwUDFjQ1ZweXZwNNIBzgFBVV95cUxQSGNuV0NKdUNmYmM2NlhqS2hhRVFJVUNNWmF3ZG1UZk8yR0VfRDJWeGQtWmw2enpqZ2t3ejI0ZFRYeFBUQ1NzWU1mM2EyU0RDUzJLbWpxVWdsX0lEMWRGV2Z1VWVkQ0RKb3d4YVhIT2ZvNm82ME11ZUFZMExaUVpXZ3dLMXU0ZDVLVUJfMW5rYTh4LThoX1JaQ0tpdC1BMjZFSC00X1NpSk91a2R3Q3A3UncteTQyTXM1alRUOFE4ZWtsdC0xS3lSSzI5VWc0UQ?oc=5",
+        "https://www.fayerwayer.com/internet/2026/12/22/opus-56-astra-o-gemini-en-que-gana-cada-modelo-y-como-ahorrar-uso-en-claude/",
+        "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"
+      ]
+    },
+    {
+      "titulo": "Caída mundial de Xbox Live",
+      "candidata": 2,
+      "motivo": "Ya está resuelta y Microsoft lo atribuye a un error de sincronización de sus servidores. Hoy no aporta más que el hecho en sí. Podría ir dentro de una pieza sobre la fragilidad de los servicios en la nube, junto a las caídas de Meta y Microsoft 365 del 15 de diciembre.",
+      "resumen": "Los usuarios de Xbox no pudieron iniciar sesión ni jugar durante buena parte del martes; Microsoft habla de un error de sincronización de servidores.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNOGJaZnVKWjNyREhhc0RqZzZ3cVJtQkpkNS0xc21ma0hiMWJVRHl1RUdzOEo3clBjclhPZUF6RmZVVHZOVTlkWFlnSG5iMWNvS3JUbmN6THRCaWlObGNSVkhYeC1jWDZfdHNfTGhHR1hWYTdlWU54Ym5XMnAtWWJ4QkxlUGJ3Yi1yblAtbnVHWUs4LTFBYmpPdmdSZGQ0Vm9xdlRIRGpudmFPb0JGQXQxU3MzajdiaVE5OHd5RUV4MHhHV1luU21YX3BEaDU1MWhmcE9ZVmZpbzBobDVIVTFDVXBDWVPSAeoBQVVfeXFMUHI2NDFnb0VkaVhmWXJhNVFhcFhRbnlfZjBKLWpjRWpOTGZYNnRYUjN2NUEyUm9sRFhsZE5idklrNW42RXZQQVN4RUk5T0ZUS3VJdlRQdGtPT1dfQVZKNGdWcWlDSFE2TVl4Mmt2WjZxWjZqcGlTYnV1TmFhZXVEelJmZWxjalpIWUZWeXNxejFwbkl1Z1NnVnNPS0FqYkZrdmU2QmtXRHUtSHV4QW9fY2paby1fVDRlMjlDOVFvRTMxMEljeVdvWGdTMzl1a2M4RjJzZmFLX3R2RjAteUktZW1Fbk1FbW5XWmpn?oc=5",
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE9kT2FqUmM0RlRFVkFERFJTM0ZlQUR6Ui1ZN19IeEh4dnZFSk9tOUVRVkVGamtGbzh2RUMtNjFLV0EwTk4ybC1HOGF3QzBIS2I3ZHA4YzY5RTFPVXlES2hjRjZiZV9FWDFjUndYeXRNNVF3Z2pfS1N0VXVrdnk?oc=5",
+        "https://www.androidauthority.com/xbox-outage-dec-2026-3749285/",
+        "https://www.xataka.com/videojuegos/xbox-live-sufre-caida-que-afecta-al-inicio-sesion-al-juego-online",
+        "https://elpais.com/tecnologia/2026-12-22/xbox-live-sufre-una-caida-global-que-impide-a-los-usuarios-iniciar-sesion.html"
+      ]
+    },
+    {
+      "titulo": "Fallo de refrigeración en la ISS y paseos espaciales de emergencia",
+      "candidata": 12,
+      "motivo": "Hoy ya hay una pieza espacial. Mejor contarlo cuando se hagan los paseos espaciales para cambiar la bomba averiada, con su resultado.",
+      "resumen": "Un circuito externo de refrigeración de la Estación Espacial Internacional se desconectó; la NASA prepara paseos espaciales para cambiar la bomba y asegura que la tripulación está a salvo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.elespanol.com/omicrono/defensa-y-espacio/20261222/fallo-refrigeracion-estacion-espacial-internacional-obliga-apagar-sistemas-tripulacion-salvo/1003744503773_0.html",
+        "https://www.theregister.com/science/2026/12/22/iss-has-cooling-loop-issues-nauts-reconfigure-jumper-cables-to-shift-thermal-load/5318141",
+        "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/"
+      ]
+    },
+    {
+      "titulo": "Meta Muse Network: agentes que se coordinan entre usuarios",
+      "candidata": 7,
+      "motivo": "Sigue pendiente desde ayer, con poco impacto directo en España. Encaja en una pieza sobre la guerra de los agentes, con Instinct en Amazon y Antigravity, que no llega a Europa.",
+      "resumen": "El agente Muse de Meta puede conectarse con los de familiares y amigos para organizar planes, y llegará a WhatsApp.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidauthority.com/meta-muse-network-3748978/",
+        "https://www.xataka.com/robotica-e-ia/meta-ahora-permite-que-conectes-tu-muse-tu-familia-amigos-companeros-se-coordinen-ellos",
+        "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+        "https://gizmodo.com/with-muse-network-meta-brings-its-social-media-playbook-to-ai-agents-2000855709"
+      ]
+    },
+    {
+      "titulo": "Samsung presenta el Exynos 2700",
+      "candidata": 8,
+      "motivo": "Es menor hoy. Encaja mejor con la presentación de los Galaxy S27, cuando se sepa si los modelos europeos lo llevan.",
+      "resumen": "Nuevo chip de gama alta con una GPU de AMD más potente y un diseño que se calienta menos, previsto para algunos Galaxy S27.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/",
+        "https://www.muycomputer.com/2026/12/22/samsung-exynos-2700-gpu-amd-mas-potente-y-un-cambio-importante/",
+        "https://hipertextual.com/mobile/nuevo-chip-exynos-2700-es-oficial-samsung-galaxy-s27/",
+        "https://www.androidpolice.com/samsung-exynos-2700-specs/"
+      ]
+    },
+    {
+      "titulo": "Linux nativo en Macs del M1 al M6 y en el MacBook Neo (Aurora Silicon)",
+      "candidata": 11,
+      "motivo": "No cabe. Podría servir de recomendación de cierre un día con noticias de Apple.",
+      "resumen": "Una beta pública permite instalar Linux sin renunciar a macOS en la mayoría de Macs con chips M1 a M6 y en el MacBook Neo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://aurorasilicon.org/",
+        "https://www.macrumors.com/2026/12/22/linux-beta-supports-macbook-neo-and-m6/",
+        "https://hipertextual.com/apple/macbook-neo-linux-aurora-silicon/"
+      ]
+    },
+    {
+      "titulo": "Anthropic: Claude estrena dictado, traducción en directo y Claude Conjectures",
+      "motivo": "Sigue pendiente. Después de Opus 5.6 ayer, conviene dejar pasar unos días. Hay que comprobar si llega a España y en español.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Anna's Archive cae tras una aparente acción judicial",
+      "motivo": "Sigue pendiente desde el 18 de diciembre. Enlaza con Project Vellum, con Epic y con los libros pirateados en el entrenamiento de la IA. Hay que comprobar si ya se sabe quién está detrás.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-23T05:25",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

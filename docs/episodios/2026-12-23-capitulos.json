@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 22.22,
+      "title": "Starship recupera las dos etapas"
+    },
+    {
+      "startTime": 117.7,
+      "title": "La ley de chips, Europa y Nvidia"
+    },
+    {
+      "startTime": 255.46,
+      "title": "La FTC demanda a Roblox"
+    },
+    {
+      "startTime": 344.54,
+      "title": "Google y las visitas que se lleva la IA"
+    },
+    {
+      "startTime": 418.78,
+      "title": "OpenAI pide un expediente de seguridad a cada experimento"
+    },
+    {
+      "startTime": 511.02,
+      "title": "Epic, la IA y GTA"
+    },
+    {
+      "startTime": 591.7,
+      "title": "Cierre"
+    }
+  ]
+}
