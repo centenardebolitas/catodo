@@ -4,7 +4,7 @@
      xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters">
   <channel>
     <title>Cathode's Tech News</title>
-    <link>https://catodo.es/en</link>
+    <link>https://catodo.es/en/</link>
     <atom:link href="https://catodo.es/en/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
     <copyright>Cátodo</copyright>
@@ -18,7 +18,7 @@
       <itunes:email>hola@catodo.es</itunes:email>
     </itunes:owner>
     <itunes:image href="https://catodo.es/en/portada.jpg"/>
-    <image><url>https://catodo.es/en/portada.jpg</url><title>Cathode's Tech News</title><link>https://catodo.es/en</link></image>
+    <image><url>https://catodo.es/en/portada.jpg</url><title>Cathode's Tech News</title><link>https://catodo.es/en/</link></image>
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
