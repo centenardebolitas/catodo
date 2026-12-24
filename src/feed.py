@@ -261,7 +261,7 @@ def generar_feed(episodios, cfg):
      xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters">
   <channel>
     <title>{escape(cfg.get('titulo_feed') or cfg['titulo'])}</title>
-    <link>{web}</link>
+    <link>{web}/</link>
     <atom:link href="{web}/feed.xml" rel="self" type="application/rss+xml"/>
     <language>{cfg['idioma']}</language>
     <copyright>{escape(cfg['copyright'])}</copyright>
@@ -275,7 +275,7 @@ def generar_feed(episodios, cfg):
       <itunes:email>{escape(cfg['email'])}</itunes:email>
     </itunes:owner>
     <itunes:image href="{escape(cfg['imagen'])}"/>
-    <image><url>{escape(cfg['imagen'])}</url><title>{escape(cfg.get('titulo_feed') or cfg['titulo'])}</title><link>{web}</link></image>
+    <image><url>{escape(cfg['imagen'])}</url><title>{escape(cfg.get('titulo_feed') or cfg['titulo'])}</title><link>{web}/</link></image>
     <itunes:category text="{escape(cfg['categoria'])}"><itunes:category text="{escape(cfg['subcategoria'])}"/></itunes:category>
     <itunes:explicit>{'true' if cfg['explicito'] else 'false'}</itunes:explicit>
     <itunes:type>episodic</itunes:type>

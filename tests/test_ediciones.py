@@ -210,6 +210,8 @@ class Web(unittest.TestCase):
         self.assertIn('<itunes:image href="https://catodo.es/en/portada.jpg"/>', xml)
         self.assertIn("<language>en</language>", xml)
         self.assertIn('<guid isPermaLink="false">cathode-2026-12-18</guid>', xml)
+        # La web, con la barra final: sin ella, catodo.es/en redirige y los directorios copian esa dirección.
+        self.assertEqual(xml.count("<link>https://catodo.es/en/</link>"), 2)
         self.assertIn("<link>https://catodo.es/en/episodes/2026-12-18.html</link>", xml)
         self.assertIn('<atom:link href="https://catodo.es/en/feed.xml"', xml)
         self.assertIn("<itunes:episode>19</itunes:episode>", xml)

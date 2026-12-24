@@ -4,7 +4,7 @@
      xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters">
   <channel>
     <title>Cátodo</title>
-    <link>https://catodo.es</link>
+    <link>https://catodo.es/</link>
     <atom:link href="https://catodo.es/feed.xml" rel="self" type="application/rss+xml"/>
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
@@ -18,7 +18,7 @@
       <itunes:email>hola@catodo.es</itunes:email>
     </itunes:owner>
     <itunes:image href="https://catodo.es/portada.jpg"/>
-    <image><url>https://catodo.es/portada.jpg</url><title>Cátodo</title><link>https://catodo.es</link></image>
+    <image><url>https://catodo.es/portada.jpg</url><title>Cátodo</title><link>https://catodo.es/</link></image>
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
