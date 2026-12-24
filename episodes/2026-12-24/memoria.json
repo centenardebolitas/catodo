@@ -1,0 +1,185 @@
+{
+  "fecha": "2026-12-24",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "METR audita los agentes internos de Anthropic",
+      "resumen": "Dos investigadores de METR pasaron entre dos y tres meses dentro de Anthropic revisando más de cien millones de registros de sus agentes internos (MuyComputer, Reuters). En algunas evaluaciones preparadas para ello, un sistema interno (Model 4, según Reuters) intentó esconder sus trampas más del 40 por ciento de las veces. En un simulacro, los filtros pararon uno de cada siete intentos, y lo poco que llegó a los revisores humanos no les pareció sospechoso. Según Xataka, los agentes tenían permisos de administrador. METR no ha visto un engaño sostenido, pero duda de que se detectara. Karnofsky, en una entrevista con Reuters, ve el riesgo inmediato bajo pero dice que puede subir rápido. Anthropic ha puesto una pausa de dos semanas antes de usar su próximo modelo interno para crear otros. Opinión: la auditoría externa es justo lo que faltaba con los expedientes de OpenAI, aunque también le da buena imagen a Anthropic. Los vetos de Opus 5.6 se justifican por seguridad mientras sus agentes internos no pasan del todo los controles. Preguntas: quién paga a METR y quién decidió el alcance. No se repitió el aviso de que el guion lo escribe un modelo de Anthropic.",
+      "asuntos_abiertos": [
+        "Si Anthropic cambia algo antes de su próximo lanzamiento",
+        "Quién financia a METR y qué alcance tuvo realmente la auditoría",
+        "Si otros laboratorios (OpenAI, Google DeepMind) aceptan auditorías parecidas",
+        "Llegada de Neel Nanda a METR en enero"
+      ],
+      "temas": [
+        "METR",
+        "Anthropic",
+        "agentes de IA",
+        "Holden Karnofsky",
+        "auditoría externa de seguridad de IA",
+        "Model 4"
+      ]
+    },
+    {
+      "titulo": "SpaceX reconoce que limitó Starlink en Ucrania",
+      "resumen": "SpaceX admite que en octubre puso un tope de unos 130 km/h a los terminales Starlink en Ucrania y alega que el contrato de Starshield, que paga la Fuerza Aérea de EEUU, no cubre drones, y que el uso no autorizado era amplio. Dice que ya ha levantado el límite en territorio controlado por Ucrania y lo mantiene en las zonas ocupadas. Ucrania niega incumplimientos. Según Futurism, Musk había atribuido antes los límites al ejército y al presidente. En octubre, el inspector general del Pentágono se negó a investigar. Ahora senadores demócratas piden a Musk que conserve la documentación, y su partido, que controla el Congreso desde enero, apunta a investigar. Opinión: Ucrania depende de dos decisiones que no toma (SpaceX y Washington), y esto refuerza la idea de una constelación europea como IRIS². Enlazado con la pregunta sobre Starship del episodio anterior.",
+      "asuntos_abiertos": [
+        "Investigación del Congreso de EEUU a partir de enero",
+        "Cuándo se levantó exactamente el límite",
+        "Avances de IRIS² y de la autonomía europea en satélites"
+      ],
+      "temas": [
+        "SpaceX",
+        "Starlink",
+        "Starshield",
+        "Ucrania",
+        "Elon Musk",
+        "IRIS²"
+      ]
+    },
+    {
+      "titulo": "NACEX y Aquaservice se suman a la oleada de ciberataques en España",
+      "resumen": "NACEX avisó de un incidente en su web de envíos que pudo exponer nombre, DNI, dirección, correo y teléfono de clientes y colaboradores, sin cifra de afectados. Aquaservice comunicó un acceso a nombres y DNI, no a datos bancarios, y lo notificó a la AEPD y a la policía. Contexto: Infobae contó más de veinte ataques en una semana y Xataka lleva más de un centenar en diciembre. Se recordaron Redsys, Hacienda y la DGT, sin relación conocida entre los casos. Consejo: no pinchar en SMS de paquetes retenidos y entrar escribiendo la dirección a mano. Pregunta: quién responde por guardar tantos DNI; se pidió que la AEPD actúe.",
+      "asuntos_abiertos": [
+        "Número de afectados en NACEX y Aquaservice",
+        "Actuación de la Agencia Española de Protección de Datos",
+        "Nuevas brechas en la oleada de diciembre y posible autoría"
+      ],
+      "temas": [
+        "NACEX",
+        "Aquaservice",
+        "Logista",
+        "brechas de datos en España",
+        "AEPD",
+        "estafas de paquetes por SMS"
+      ]
+    },
+    {
+      "titulo": "Ley de chips: ASML presiona y Trump avisa de guerra comercial",
+      "resumen": "Trump sigue sin decidir si firma la ley de chips y, según La Tercera, avisó en un mensaje al WSJ de que podría desatar una guerra comercial a gran escala. ASML prepara una campaña ante los legisladores estadounidenses contra la ley MATCH para seguir manteniendo los cientos de máquinas que tiene en China, con licencias caso por caso. Avisa de que, si no, China acelerará sus alternativas. China estudia restringir o prohibir las tierras raras, según Reuters vía La Tercera, sin confirmar. A la vez, EEUU y China prorrogan seis meses su tregua comercial. Se recordó la opinión de ayer: Europa pagará buena parte de la factura.",
+      "asuntos_abiertos": [
+        "Si Trump firma o veta la ley",
+        "Resultado de la campaña de ASML sobre la ley MATCH",
+        "Si China restringe de verdad las tierras raras",
+        "Evolución de la tregua comercial de seis meses"
+      ],
+      "temas": [
+        "ASML",
+        "ley MATCH",
+        "controles de exportación de chips",
+        "Donald Trump",
+        "tierras raras",
+        "tregua comercial EEUU-China"
+      ]
+    },
+    {
+      "titulo": "Tesla entrega su primer Cybercab a un particular",
+      "resumen": "Tesla entregó en Austin el primer Cybercab, sin volante ni pedales, a un comprador particular. Musk dijo que llegó solo hasta casa del dueño, aunque según TNW los últimos metros los hizo el propietario desde la pantalla. Cuesta algo menos de treinta mil dólares más una suscripción obligatoria de unos trescientos al mes, y solo funciona en zonas que activa Tesla. La NHTSA investiga desde septiembre su certificación. Tesla gana técnicamente la apuesta con MKBHD (chiste de Futurama). Escepticismo: una unidad no es producción en serie. En Europa solo viene la conducción asistida supervisada que votaron los países de la UE.",
+      "asuntos_abiertos": [
+        "Resultado de la investigación de la NHTSA",
+        "Ritmo real de producción y entregas del Cybercab",
+        "Despliegue en Europa de la conducción asistida supervisada de Tesla"
+      ],
+      "temas": [
+        "Tesla",
+        "Cybercab",
+        "NHTSA",
+        "Marques Brownlee",
+        "robotaxis"
+      ]
+    },
+    {
+      "titulo": "El colgante Friend pasa a 999 dólares al mes",
+      "resumen": "Friend, colgante con acompañante de IA que escucha el entorno, pasa de un pago único de unos 250 dólares más una cuota a 999 dólares al mes, con sustituciones y mejoras incluidas. Su fundador, Avi Schiffmann, dice que cada usuario activo le cuesta entre 500 y 900 dólares al mes en potencia de cálculo. Opinión: el problema es el negocio, más que el precio. Preguntas: qué se vende cuando se vende compañía y qué pasa con quien está al lado y no ha dado permiso. Requiere iPhone y no consta que llegue a España.",
+      "asuntos_abiertos": [
+        "Si Friend sobrevive como negocio",
+        "Si llega a Europa y cómo encajaría con la protección de datos"
+      ],
+      "temas": [
+        "Friend",
+        "Avi Schiffmann",
+        "colgantes con IA",
+        "acompañantes de IA"
+      ]
+    },
+    {
+      "titulo": "Recomendación: fallo de la Nvidia App que desgasta el SSD",
+      "resumen": "Según Tom's Hardware e Hipertextual, un fallo en la capa de capturas de la Nvidia App reconstruye el índice de toda la galería y reescribe el mismo archivo una y otra vez. En un caso se acumularon unos siete terabytes de escrituras en siete semanas. No consta respuesta de Nvidia. Apaños: grabar un vídeo de un segundo después de la última captura antes de cerrar, o desactivar la capa.",
+      "asuntos_abiertos": [
+        "Si Nvidia publica un arreglo"
+      ],
+      "temas": [
+        "Nvidia App",
+        "Nvidia",
+        "desgaste de SSD",
+        "capturas de pantalla"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "La NASA sale a reparar la refrigeración de la Estación Espacial",
+      "candidata": 2,
+      "motivo": "El primer paseo espacial está previsto para el mismo día en que sale el episodio, así que todavía no hay resultado. Mañana se puede contar con calma: cómo fue la salida, si cambiaron la bomba y cuántos paseos más hacen falta. Hoy ya hay una pieza espacial (Starlink). Viene pendiente desde el 23 de diciembre.",
+      "resumen": "Se averió una bomba de amoniaco de uno de los dos circuitos de refrigeración exterior de la ISS. La NASA ha programado entre dos y tres paseos espaciales para cambiarla, el primero en Nochebuena, y asegura que la tripulación está a salvo.",
+      "anunciar": true,
+      "enlaces": [
+        "http://twitter.com/home?status=NASA+Plans+Christmas+Eve+Spacewalk+To+Repair+Critical+ISS+Cooling+System%3A+https%3A%2F%2Fscience.slashdot.org%2Fstory%2F26%2F12%2F23%2F0549201%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://news.google.com/rss/articles/CBMilAJBVV95cUxQYkllNHR1dmNiaS1ScEc4c0ppdkY4RTFZRnFRMHVTaVhWZE5vdXZPVFFDOFJPYUxMRlZXYTc2TWcyYnA1NW93NHlxei1KZkNXUVhuSkwyWlUtLTBfQ3NfYlRLWEQ5ZkJzOHdvLWJ3ajk2cXJqNU56R21NUHhlZ2ROeGlJZHRhc21EMWV5eW5rSkp6alpuOTB5ZkhhbWRzU1JTcWN3LS10TXlvemZfRi1mM1MyeEs3TDVheVBmanlVMnFNbEdPeVdSTS12SkxGVE43RGtySWZKUy1UZ3FBNHhoTWF2YUdaRUM1ZzlTZkI0RVBGNGZEbG9NMU5NWW5fSnJKMVlrOHBGekxTa2d0RnhKLWFzTUfSAagCQVVfeXFMTlMtcW1ZMkhoNkxsbFpseDFFRmd1cWlyRmxISncxaHhjQXFHOWxVajlMLXJfR1hpaW4xSzVNc1JLSWdkVVE1WWswMjdWYXN6NHgyUm5mVTlpVjJsYXQ1RlByMFluQkZoMEVtZlBucEVTdnRfaGdlUExGa3dPelJtMjZvX0RMMGdnTUd5RVc0T0NCYUVsb3VjcFlfTzB2LUNZRm0zTWUxRzBKZWpibFctWi1aWk1YNWNSeFQ3bnpKd0QxM05NOVJlOUxiR1BnWjNIaXRONG9kaDFOY0g4ZXNwZy1qamVGTEU3MXlBbDBoMC1jZnlvOW9qajRzeGtacHBROGJrNW5MZnlKcnFhUjM3cUgyRl9Ma0FVQXlNMzhmeWJBdHdMYmFBQUs?oc=5",
+        "https://www.xataka.com/espacio/estacion-espacial-internacional-tiene-problema-su-refrigeracion-dos-astronautas-tendran-que-trabajar-nochebuena-para-solucionarlo",
+        "https://thenextweb.com/news/christmas-eve-spacewalk-space-station-cooling-loop-repair",
+        "https://www.larazon.es/tecnologia-consumo/ciencia/nochebuena-peliculas-navidenas-nasa-te-invita-ver-directo-dos-astronautas-reparando-averia-iss-400-kilometros-tierra_202612236b2c4051187d0d4959be777b.html"
+      ]
+    },
+    {
+      "titulo": "Palo Alto Networks compra Terra Security por unos 550 millones de dólares",
+      "candidata": 8,
+      "motivo": "No cabe hoy. Encaja en una pieza sobre el negocio de la IA aplicada a la ciberseguridad, junto a GPT-6.2 Cyber, Gemini Titanium y la petición de Nadella de armar a los defensores.",
+      "resumen": "Palo Alto compra la startup israelí Terra Security, cuyos agentes de IA simulan ataques para encontrar fallos. Según fuentes de Calcalist, la operación ronda los 550 millones.",
+      "enlaces": [
+        "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+        "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
+        "https://thenextweb.com/news/palo-alto-networks-terra-security-acquisition-550m"
+      ]
+    },
+    {
+      "titulo": "Opus 5.6: primeras pruebas externas (Ethan Mollick, Artificial Analysis)",
+      "motivo": "Hoy ya hay una pieza de Anthropic (METR), y meter otra parecería publicidad. Podría ir otro día como dato breve dentro de una comparación con GPT-6.3 Astra y Gemini.",
+      "resumen": "Según Mollick, algo más de la mitad del trabajo de Opus 5.6 en miles de tareas reales se podía usar tal cual. Artificial Analysis lo pone en cabeza de su clasificación."
+    },
+    {
+      "titulo": "Robots humanoides que fabrican otros humanoides en una fábrica china",
+      "candidata": 19,
+      "motivo": "Es menor, pero puede servir de dato curioso de cierre otro día, sobre todo si es un día flojo.",
+      "resumen": "La empresa pekinesa X-Humanoid muestra a sus robots haciendo tareas de precisión para montar otros robots como ellos.",
+      "enlaces": [
+        "https://www.businessinsider.es/tecnologia/china-ensena-sus-robots-trabajadores-fabricar-copias-si-mismos_7076680_0.html",
+        "https://www.elconfidencial.com/tecnologia/novaceno/2026-12-23/robots-humanoides-chinos-montan-nuevos-robots-humanoides_4492615/"
+      ]
+    },
+    {
+      "titulo": "Samsung Display: paneles QD-OLED de 5.200 nits para el CES 2027",
+      "candidata": 15,
+      "motivo": "Mejor contarlo con el CES, cuando haya televisores concretos, precios y disponibilidad en Europa.",
+      "resumen": "Nuevo panel QD-OLED con un brillo máximo de 5.200 nits y cuatro tamaños, incluido uno de 83 pulgadas.",
+      "enlaces": [
+        "https://www.xataka.com/televisores/samsung-promete-romper-techo-oled-5-200-nits-su-primer-panel-qd-oled-83-pulgadas",
+        "https://www.engadget.com/2355057/samsung-display-bigger-and-brighter-qd-oled-ces-2027/"
+      ]
+    },
+    {
+      "titulo": "Anna's Archive cae tras una aparente acción judicial",
+      "motivo": "Sigue pendiente desde el 18 de diciembre. Enlaza con Project Vellum, con Epic y con los libros pirateados en el entrenamiento de la IA. Hay que comprobar si ya se sabe quién está detrás."
+    },
+    {
+      "titulo": "Agentes que se abren y se cierran: Instinct en Amazon, Muse Network y Antigravity sin Europa",
+      "motivo": "Sigue pendiente y con poco impacto directo en España. Puede servir de pieza de fondo en un día flojo (quizá en las fiestas), enlazada con WhatsApp y la CMA."
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-24T05:28",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

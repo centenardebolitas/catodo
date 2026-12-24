@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 35.06,
+      "title": "METR examina por dentro a los agentes de Anthropic"
+    },
+    {
+      "startTime": 199.54,
+      "title": "SpaceX reconoce que frenó Starlink en Ucrania"
+    },
+    {
+      "startTime": 311.1,
+      "title": "NACEX y Aquaservice se suman a la oleada"
+    },
+    {
+      "startTime": 400.38,
+      "title": "Ley de chips: ASML presiona y Trump sube el tono"
+    },
+    {
+      "startTime": 473.5,
+      "title": "Tesla entrega su primer Cybercab"
+    },
+    {
+      "startTime": 547.1,
+      "title": "El colgante Friend, a 999 dólares al mes"
+    },
+    {
+      "startTime": 600.26,
+      "title": "Cierre"
+    }
+  ]
+}
