@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 29.62,
+      "title": "The Netherlands stops Meta's glasses"
+    },
+    {
+      "startTime": 150.86,
+      "title": "Spain's traffic authority can't register cars"
+    },
+    {
+      "startTime": 253.46,
+      "title": "OpenAI corrects its story about the agents' wedding"
+    },
+    {
+      "startTime": 351.7,
+      "title": "WhatsApp gets ready for quantum computers"
+    },
+    {
+      "startTime": 429.94,
+      "title": "Trump will sign the chip law"
+    },
+    {
+      "startTime": 517.78,
+      "title": "The Christmas Eve spacewalk"
+    },
+    {
+      "startTime": 592.58,
+      "title": "Closing"
+    }
+  ]
+}
