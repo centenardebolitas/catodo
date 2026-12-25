@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 28.62,
+      "title": "Países Bajos frena las gafas de Meta"
+    },
+    {
+      "startTime": 142.46,
+      "title": "La DGT, sin matriculaciones"
+    },
+    {
+      "startTime": 228.3,
+      "title": "OpenAI corrige su versión de la boda de sus agentes"
+    },
+    {
+      "startTime": 330.78,
+      "title": "WhatsApp se prepara para los ordenadores cuánticos"
+    },
+    {
+      "startTime": 408.42,
+      "title": "Trump firmará la ley de chips"
+    },
+    {
+      "startTime": 487.02,
+      "title": "El paseo espacial de Nochebuena"
+    },
+    {
+      "startTime": 559.94,
+      "title": "Cierre"
+    }
+  ]
+}
