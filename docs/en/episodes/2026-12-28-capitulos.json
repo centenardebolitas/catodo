@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 24.14,
+      "title": "Trump won't sign the chip bill, but lets it pass"
+    },
+    {
+      "startTime": 167.66,
+      "title": "Google puts limits on Gemini and cryptography"
+    },
+    {
+      "startTime": 294.46,
+      "title": "AI on the attack, from Washington to China"
+    },
+    {
+      "startTime": 390.98,
+      "title": "Spain expects more attacks, and Vodafone is hit in the UK"
+    },
+    {
+      "startTime": 498.34,
+      "title": "Roblox pays 75 million in Texas"
+    },
+    {
+      "startTime": 559.86,
+      "title": "Closing"
+    }
+  ]
+}

@@ -9,7 +9,7 @@
     <language>en</language>
     <copyright>Cátodo</copyright>
     <description>Cathode is a daily technology news podcast for Europe, Monday to Friday, in about ten to fifteen minutes. What matters in tech, told calmly, with a healthy dose of scepticism and a bit of humour. It only covers stories reported by at least two independent media groups and always links its sources. It is the English edition of Cátodo, a Spanish podcast. Script and voice generated with artificial intelligence (Claude and Gemini) and reviewed by people, who listen to every episode and correct whatever needs correcting.</description>
-    <lastBuildDate>Fri, 25 Dec 2026 06:38:02 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 06:37:57 +0100</lastBuildDate>
     <itunes:subtitle>Tech news every morning</itunes:subtitle>
     <itunes:summary>Cathode is a daily technology news podcast for Europe, Monday to Friday, in about ten to fifteen minutes. What matters in tech, told calmly, with a healthy dose of scepticism and a bit of humour. It only covers stories reported by at least two independent media groups and always links its sources. It is the English edition of Cátodo, a Spanish podcast. Script and voice generated with artificial intelligence (Claude and Gemini) and reviewed by people, who listen to every episode and correct whatever needs correcting.</itunes:summary>
     <itunes:author>Cathode</itunes:author>
@@ -22,6 +22,43 @@
     <itunes:category text="Technology"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Trump lets the chip bill pass, Gemini and encryption, and AI on the attack</title>
+      <link>https://catodo.es/en/episodes/2026-12-28.html</link>
+      <guid isPermaLink="false">cathode-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 06:37:57 +0100</pubDate>
+      <description><![CDATA[<p><strong>Chapters</strong><br>0:00 Opening<br>0:24 Trump won&#x27;t sign the chip bill, but lets it pass<br>2:47 Google puts limits on Gemini and cryptography<br>4:54 AI on the attack, from Washington to China<br>6:30 Spain expects more attacks, and Vodafone is hit in the UK<br>8:18 Roblox pays 75 million in Texas<br>9:19 Closing</p>
+<h4>Trump won't sign the chip bill, but will let it become law</h4>
+<p>Trump backs down and won't sign the bill against chip smuggling, but he won't veto it either, so it becomes law in early January. Meanwhile, Singapore charges Megaspeed and ASML watches the deadline for allies.<br><a href="https://www.axios.com/2026/12/27/trump-china-taiwan-invasion">Axios</a> · <a href="https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/">TechCrunch</a> · <a href="https://www.tomshardware.com/tech-industry/semiconductors/trump-warns-new-chip-export-restrictions-could-spur-china-to-invade-taiwan-trigger-world-war-iii-says-taiwan-is-china-demands-emergency-meeting-with-congress">Tom's Hardware</a> · <a href="https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507">ABC News</a> · <a href="https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142">NBC News</a> · <a href="https://www.upi.com/Top_News/US/2026/12/27/artificial-intelligence-microchips-china/8291798417474/">UPI</a> · <a href="https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips">Al Jazeera</a> · <a href="https://cnn.com/2026/12/27/politics/trump-ai-chip-smuggling-bill-sign">CNN</a> · <a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html">CNBC</a> · <a href="https://gizmodo.com/in-u-turn-trump-says-he-will-not-sign-chip-export-control-bill-2000856846">Gizmodo</a></p>
+<h4>Gemini won't help you break encryption</h4>
+<p>Google limits Gemini Carbon and Neon so they won't help weaken the most widely used cryptography. It's the same line Anthropic has taken with Claude, and it raises the same doubts about who sets the limit.<br><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind</a> · <a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/">TechCrunch</a> · <a href="https://gizmodo.com/google-says-its-adding-safeguards-to-gemini-aimed-at-preventing-a-cryptography-apocalypse-2000856815">Gizmodo</a></p>
+<h4>ARTEX and the AI agents on the attack</h4>
+<p>According to SOCRadar, attackers used AI agents with ARTEX against US public bodies and even impersonated a colonel on a Pentagon platform. In China, dozens of payment companies were hit by attacks over Christmas.<br><a href="https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429">The Register</a> · <a href="https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/">CyberScoop</a> · <a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/">TechCrunch</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-27/china-payment-accounts-hit-in-christmas-eve-cyberattacks-caixin">Bloomberg</a></p>
+<h4>Spain expects more cyberattacks and Vodafone suffers a breach in the UK</h4>
+<p>Experts expect Spain's wave of attacks to continue, fraud with the Redsys data may come later, and virtual or prepaid cards limit the damage. Vodafone confirms an attack affecting UK customers.<br><a href="https://www.segre.com/es/economia/261227/expertos-preven-ciberataques-continuen-recomiendan-utilizar-tarjetas-monedero_1439971.html">Segre</a> · <a href="https://naiz.eus/info/noticia/amp/20261227/ciberataques-filtraciones-y-phishing-como-protegerse-ante-una-realidad-cada-vez-mas-comun">Naiz</a> · <a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/">TechCrunch</a> · <a href="https://thenextweb.com/news/vodafone-uk-data-breach-bank-details-customers">The Next Web</a></p>
+<h4>Roblox settles the Texas lawsuit for 75 million</h4>
+<p>Roblox pays and promises more protections for minors without admitting wrongdoing. Meanwhile, the FTC lawsuit is still open.<br><a href="https://www.engadget.com/2356172/roblox-will-pay-75-million-to-settle-lawsuit-by-texas-ag-ken-paxton/">Engadget</a> · <a href="https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/">TechCrunch</a></p>
+<h4>Gmail stops fetching mail from other accounts</h4>
+<p>In January, POP fetching and Gmailify disappear from Gmail on the web: it's worth setting up forwarding now or adding the account in the app.<br><a href="https://www.macrumors.com/2026/12/27/gmail-to-lose-two-features/">MacRumors</a> · <a href="https://www.androidauthority.com/gmail-pop-support-gmailify-ending-january-3750007/">Android Authority</a> · <a href="https://www.captaindns.com/en/blog/gmail-pop-checkmail-2026">CaptainDNS</a></p>
+<hr>
+<p>Script and voice generated with artificial intelligence (Claude and Gemini) and reviewed by people, who listen to every episode and correct whatever needs correcting. If you spot a mistake, write to us at <a href="https://catodo.es/en/#contacto">catodo.es/en/#contacto</a>.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/en/episodios/cathode-2026-12-28-36dc3f69.mp3" length="7624244" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/en/episodios/cathode-2026-12-28-7a945ec7.jpg"/>
+      <podcast:chapters url="https://catodo.es/en/episodes/2026-12-28-capitulos.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00.000" title="Opening"/>
+        <psc:chapter start="00:00:24.140" title="Trump won't sign the chip bill, but lets it pass"/>
+        <psc:chapter start="00:02:47.660" title="Google puts limits on Gemini and cryptography"/>
+        <psc:chapter start="00:04:54.460" title="AI on the attack, from Washington to China"/>
+        <psc:chapter start="00:06:30.980" title="Spain expects more attacks, and Vodafone is hit in the UK"/>
+        <psc:chapter start="00:08:18.340" title="Roblox pays 75 million in Texas"/>
+        <psc:chapter start="00:09:19.860" title="Closing"/>
+      </psc:chapters>
+      <itunes:duration>00:10:35</itunes:duration>
+      <itunes:episode>25</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>Dutch ban on Meta's glasses, Spain's DGT stalled and OpenAI's agent wedding</title>
       <link>https://catodo.es/en/episodes/2026-12-25.html</link>
