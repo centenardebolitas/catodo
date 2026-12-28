@@ -1,0 +1,184 @@
+{
+  "fecha": "2026-12-28",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Trump no firma la ley de chips, pero dejará que entre en vigor",
+      "resumen": "Trump cambió de idea respecto a lo del 25/12: no firmará la ley de control de exportación de chips, porque dice que perjudica la relación con China, empujará a China a hacer sus propios chips y daña a los agricultores. Tampoco la veta, así que será ley automáticamente a primeros de enero. Según Axios, que lo recoge también TechCrunch, a los republicanos les llegó un mensaje en su nombre que avisaba de que la ley haría «inevitable» un ataque chino a Taiwán. NBC habló de advertencias de una tercera guerra mundial y de que en su publicación situaba a Taiwán dentro de China. Nvidia y AMD estaban en contra, y el Congreso la aprobó por unanimidad. En Singapur se presentaron dos cargos contra Megaspeed por presunta transferencia ilegal de servidores con chips de Nvidia: ya lo había negado antes y no ha respondido a estos cargos. ASML y el plazo de unos cinco meses para los aliados. Opinión: con unanimidad, un veto tenía poco recorrido, y habrá que ver si se aplica a fondo o a medio gas.",
+      "asuntos_abiertos": [
+        "Entrada en vigor efectiva a primeros de enero",
+        "Cómo la aplica el Departamento de Comercio",
+        "Respuesta de los aliados en el plazo de cinco meses, sobre todo Países Bajos y la UE con ASML",
+        "Represalias de China (tierras raras)",
+        "Proceso judicial contra Megaspeed en Singapur y su respuesta",
+        "Reacciones a lo de Taiwán dentro de China"
+      ],
+      "temas": [
+        "controles de exportación de chips",
+        "Donald Trump",
+        "Megaspeed",
+        "ASML",
+        "Nvidia",
+        "Taiwán"
+      ]
+    },
+    {
+      "titulo": "Google limita Gemini para que no ayude a romper la criptografía",
+      "resumen": "Google limitó Gemini Carbon y Neon para que no ayuden a romper o debilitar el cifrado más usado, ni con avances teóricos que lo afecten, y lo prohíbe en su política de uso. Según DeepMind, el criptoanálisis con IA ha mostrado debilidades. TechCrunch lo vincula con trabajos de Anthropic y OpenAI. Google dice que afectará a pocas peticiones y admite que habrá negativas innecesarias. Con Claude, ya son dos laboratorios en la misma línea. Dudas: quién decide qué investigación es legítima, si se aplica a los modelos internos y a los abiertos, y que no hay control externo.",
+      "asuntos_abiertos": [
+        "Reacciones de criptógrafos e investigadores",
+        "Si los modelos internos de Google tienen los mismos límites",
+        "Si otros laboratorios (OpenAI) adoptan la misma línea",
+        "Paso al cifrado poscuántico"
+      ],
+      "temas": [
+        "Gemini",
+        "Google DeepMind",
+        "criptoanálisis",
+        "cifrado poscuántico",
+        "restricciones de criptografía en modelos de IA"
+      ]
+    },
+    {
+      "titulo": "ARTEX y agentes de IA contra organismos de EEUU; ataques a empresas de pago chinas",
+      "resumen": "Según SOCRadar, que recogen CyberScoop y The Register, unos atacantes usaron agentes de IA, sobre todo con ARTEX, contra medio centenar de organismos públicos de EEUU, entraron en tres proveedores de defensa y registraron identidades falsas en una plataforma del Pentágono, una de ellas como coronel de la Fuerza Aérea. Hay más de veinte mil servidores con ARTEX u otras dos herramientas parecidas en un centenar de países. Sin indicios de que haya un Estado detrás, y SOCRadar es parte interesada. Según TechCrunch, más de cincuenta empresas de pago chinas sufrieron ataques con IA en Navidad. Opinión: quien ataca va por delante y el miedo beneficia al negocio de la seguridad. Se mencionó la petición de Nadella de armar a los defensores.",
+      "asuntos_abiertos": [
+        "Atribución oficial de los ataques",
+        "Respuesta del Pentágono",
+        "Más datos sobre los ataques a las entidades de pago chinas",
+        "Evolución de ARTEX y sus variantes"
+      ],
+      "temas": [
+        "ARTEX",
+        "SOCRadar",
+        "Pentágono",
+        "agentes de IA ofensivos",
+        "ciberataques en China"
+      ]
+    },
+    {
+      "titulo": "España espera más ciberataques y Vodafone sufre una brecha en Reino Unido",
+      "resumen": "España cierra el año en plena oleada (Redsys, Hacienda, la DGT, NACEX, Aquaservice). Los expertos consultados por ACN prevén que siga. Anneli Tuominen, del BCE, contó en Handelsblatt que los ciberincidentes notificados por los bancos se han duplicado este año. El Banco de España pidió anular las tarjetas afectadas y avisar a los clientes. Vodafone Reino Unido: un ataque justo antes de Navidad afectó a menos de 25.000 clientes, en algunos casos con datos bancarios. Vodafone España es de Zegona y no consta impacto aquí. Los datos de Redsys pueden usarse más adelante. Consejo: tarjetas virtuales, de un solo uso o monedero para comprar en rebajas.",
+      "asuntos_abiertos": [
+        "Fraude con los datos robados en Redsys",
+        "Quién asume el coste de renovar las tarjetas",
+        "Vuelta de las matriculaciones de la DGT (sin novedades hoy)",
+        "Actuación de la AEPD"
+      ],
+      "temas": [
+        "Redsys",
+        "Vodafone",
+        "Banco de España",
+        "tarjetas virtuales",
+        "oleada de ciberataques en España"
+      ]
+    },
+    {
+      "titulo": "Roblox pagará 75 millones de dólares para cerrar la demanda de Texas",
+      "resumen": "Roblox pagará 75 millones de dólares para cerrar la demanda del fiscal general de Texas, Ken Paxton, que la acusaba de exagerar presuntamente su seguridad, exponer a menores a contenido sexual y no avisar a los padres. No reconoce culpa. Se compromete a reforzar la verificación de edad, limitar el contacto entre adultos y niños y someterse a auditorías externas. No consta si los cambios llegan fuera de Texas. La demanda de la FTC sigue en Utah.",
+      "asuntos_abiertos": [
+        "Si los cambios se aplican fuera de Texas, en España",
+        "Demanda de la FTC, Pensilvania y Utah"
+      ],
+      "temas": [
+        "Roblox",
+        "Ken Paxton",
+        "FTC",
+        "protección de menores online"
+      ]
+    },
+    {
+      "titulo": "Gmail deja de traer el correo de otras cuentas en enero",
+      "resumen": "Recomendación del cierre: en enero Gmail web retira la recogida de correo por POP y Gmailify. Lo ya importado no se borra. Alternativas: reenvío desde la otra cuenta (Yahoo lo cobra) o añadir la cuenta en la app de Gmail o en otro programa de correo. El envío desde otras direcciones se mantiene.",
+      "asuntos_abiertos": [
+        "Fecha exacta de la retirada"
+      ],
+      "temas": [
+        "Gmail",
+        "Gmailify",
+        "POP",
+        "Google"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Singapur presenta cargos penales contra Megaspeed por el supuesto contrabando de chips de Nvidia",
+      "motivo": "Sus dos fuentes (BBC y Bloomberg) no se pueden leer con IA. Entra si una fuente legible lo recoge, o con la vista judicial de febrero, siempre con «presuntamente» y con la negativa de Megaspeed.",
+      "candidata": 4,
+      "resumen": "Singapur es el primer país que imputa a Megaspeed: dos cargos con una ley contra el blanqueo de capitales y una vista judicial en febrero.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-28/megaspeed-granted-until-february-to-process-criminal-charges",
+        "https://www.bbc.com/news/articles/c6wyy9080x2mo",
+        "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "titulo": "Se filtra el código fuente de Windows 3.1",
+      "motivo": "Es curiosa pero menor, y plantea dudas legales sobre material filtrado. Podría servir de dato curioso un día flojo, sin las bromas sobre escándalos de personas reales que recoge Tom's Hardware.",
+      "candidata": 8,
+      "resumen": "El código de Windows 3.1 aparece en Internet Archive a partir de un viejo disco de OS/2 de IBM, con comentarios de los programadores de los noventa.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPQTEyV2g0cDJpMEtWUTJTYldaZkpjRFpRcUY0dTdBT0F6TklkMmp6ZnNmMzh4SWJKT1RTRW9mT2g5SXhWV3NVYm40ME5rNkItbzhLVkt4aEN6TUxiaEdMUm1oSmpUTTBVMmlaTTdnWVp3dlByWlViY3pMYmNRZWhFUE1rRHRFT2hOZHBJcXJLUm9yUmt0RVBfUGVJTE54STVGRnFlQW5VTWxQcEVwaXg0ZjdJVENRS0VtZGd4bVRyZzY?oc=5",
+        "https://www.tomshardware.com/software/windows/34-year-old-windows-3-1-source-code-leaks-includes-jokes-about-donald-trumps-old-sex-scandals-bill-gates-and-gabe-newell-at-least-two-coders-have-already-shared-os-build-and-booting-guides",
+        "http://twitter.com/home?status=Windows+3.1+Source+Code+Leaks+-+Including+Strange+Comments+From+the+1990s%3A+https%3A%2F%2Ftech.slashdot.org%2Fstory%2F26%2F12%2F27%2F2035204%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter"
+      ]
+    },
+    {
+      "titulo": "Una PS5 con jailbreak ejecuta Windows 11 en Geekbench 7",
+      "motivo": "Es menor y de nicho. Podría ser dato curioso de cierre otro día.",
+      "candidata": 9,
+      "resumen": "En Geekbench 7 aparece una PS5 con jailbreak ejecutando Windows 11, y su gráfica rinde cerca de una RTX 4060 en Vulkan.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMijwFBVV95cUxQb1hDbl9VYVdseS1GVEZ3WEwzWTdka0NDQ0NyRHE3ZlA1SkNFNkUyel9FYmlrWnp5N1dGZWhTRUpHbG1ZaXNuSnpGNXNBNDNWdnhOT01rYkxtTnFTMDVyczEzMTFSZm8xVWNCdmpKSlpZQnQxY3hkTDlLNHYySUFqUjJXVU5xQmFvM2RSYnJQaw?oc=5",
+        "https://www.tomshardware.com/video-games/playstation/jailbroken-ps5-and-ps5-pro-run-windows-11-natively-in-geekbench-7-vulkan-score-of-101-048-rivals-desktop-rtx-4060"
+      ]
+    },
+    {
+      "titulo": "Apple vende fundas de AirTag en cajas sorpresa en Japón",
+      "motivo": "Es anecdótica y solo afecta a Japón.",
+      "candidata": 7,
+      "resumen": "Desde el 2 de enero, en las rebajas de Año Nuevo de Japón, Apple venderá fundas de AirTag de edición limitada en cajas sorpresa, con seis diseños al azar.",
+      "anunciar": false,
+      "enlaces": [
+        "https://9to5mac.com/2026/12/26/daruma-airtag-case-japan-blind-box/",
+        "https://www.macrumors.com/2026/12/27/apple-to-sell-airtag-cases-in-blind-boxes/",
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxPS3hLU1hHTkMzalBIRFNPSnRvTks1S0xMTmVDZy12LUxnZFg4SFR0b3FGZUdDRlhEQi1iSk1aUTl4MzhyOVRSa2NmblNHeEtCbDktcDJrY1FzbXlrbk9HZ2o2N0p1cExzOEVWeTVhTmRVNnIyVjhzN3Uxdk1QdnlEQVk4djNEZw?oc=5"
+      ]
+    },
+    {
+      "titulo": "Palo Alto Networks compra Terra Security por unos 550 millones de dólares",
+      "motivo": "Sigue pendiente. Encaja en una pieza sobre el negocio de la IA en la ciberseguridad. Hoy ya hay mucha ciberseguridad y no tiene enlaces en la memoria.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Opus 5.6: primeras pruebas externas (Ethan Mollick, Artificial Analysis)",
+      "motivo": "Sigue pendiente para un día sin otras piezas de IA de laboratorio. Ese día tocaría el aviso de que el guion lo escribe un modelo de Anthropic.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Fallo de SMB sin parche en Windows 11 y Windows Server",
+      "motivo": "Sirve de recomendación de cierre cuando salga el parche o si se ve que lo están aprovechando.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Controlador NVMe nativo para Windows 11",
+      "motivo": "Por ahora solo para Windows Insiders. Mejor cuando llegue a todo el mundo.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Robots humanoides que fabrican otros humanoides en una fábrica china",
+      "motivo": "Dato curioso de cierre para un día flojo.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-28T05:23",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

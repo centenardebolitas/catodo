@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 22.66,
+      "title": "Trump no firma la ley de chips, pero la deja pasar"
+    },
+    {
+      "startTime": 166.62,
+      "title": "Google frena a Gemini con la criptografía"
+    },
+    {
+      "startTime": 286.1,
+      "title": "La IA ya ataca, de Washington a China"
+    },
+    {
+      "startTime": 382.22,
+      "title": "España espera más ataques, y Vodafone cae en Reino Unido"
+    },
+    {
+      "startTime": 481.58,
+      "title": "Roblox paga 75 millones en Texas"
+    },
+    {
+      "startTime": 544.62,
+      "title": "Cierre"
+    }
+  ]
+}
