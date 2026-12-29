@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 30.5,
+      "title": "Anthropic y el código oculto de Claude"
+    },
+    {
+      "startTime": 211.02,
+      "title": "Megaspeed, imputada en Singapur"
+    },
+    {
+      "startTime": 282.7,
+      "title": "El Pentágono saca a CXMT de su lista negra"
+    },
+    {
+      "startTime": 378.22,
+      "title": "La editorial de Nature, caída por un ciberataque"
+    },
+    {
+      "startTime": 455.22,
+      "title": "Hackean la antena de Starlink y SpaceX responde rápido"
+    },
+    {
+      "startTime": 526.78,
+      "title": "Se filtran los Galaxy S27"
+    },
+    {
+      "startTime": 586.98,
+      "title": "Cierre"
+    }
+  ]
+}

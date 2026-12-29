@@ -1,0 +1,202 @@
+{
+  "fecha": "2026-12-29",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Anthropic retira Umber Finch, la prueba oculta de Claude Desktop",
+      "resumen": "Anthropic desactivó una prueba antifraude oculta (Umber Finch) en la app de escritorio de Claude, y reconoce que hubo código parecido en iOS y Android. Según su página de ayuda, recogía identificadores y números de serie del equipo, el estado del antivirus, el uso de VPN e indicios de acceso remoto o de gestión por una empresa. Los análisis independientes (MuyComputer, Hipertextual) añaden el cifrado del disco y que el código podía contar pulsaciones de teclado y ratón, no qué teclas se pulsaban. No se sabe qué datos llegaron a Anthropic. Lo descubrió un programador chino al que le cerraron dos cuentas, y lo publicó en GitHub. Anthropic dice que era para detectar granjas de cuentas y la reventa de acceso, que llegó a menos del 10 por ciento de las cuentas personales durante un par de semanas de diciembre, que no tocó las cuentas de empresa ni la API, que borrará los datos y que recogió más de lo necesario. Los críticos lo llaman software espía. Se planteó la pregunta de si encaja con las normas europeas y si la AEPD pedirá explicaciones, se contrastó con la auditoría de METR y se comparó con los vetos de Opus 5.6. Se recomendó actualizar la app. Se avisó de que el guion lo escribe un modelo de Anthropic.",
+      "asuntos_abiertos": [
+        "Si la AEPD u otro regulador europeo pide explicaciones o abre una investigación",
+        "Si Anthropic aclara qué datos llegaron realmente a sus servidores y en qué países se hizo la prueba",
+        "Retirada del código en las apps de iOS y Android con las próximas actualizaciones",
+        "Posibles demandas o cambios en la política de privacidad de Anthropic"
+      ],
+      "temas": [
+        "Anthropic",
+        "Claude Desktop",
+        "Umber Finch",
+        "Addy Osmani",
+        "reventa de cuentas",
+        "AEPD"
+      ]
+    },
+    {
+      "titulo": "Megaspeed, imputada en Singapur",
+      "resumen": "La fiscalía de Singapur imputa dos cargos a Megaspeed, antigua clienta de Nvidia. La acusa de conspirar presuntamente con Aperia para traspasar a una tercera empresa unos 576 servidores con chips de Nvidia (unos 162 millones de dólares), que considera fruto de un delito, porque Aperia ya estaba acusada de comprarlos con declaraciones falsas. Los cargos se basan en una ley contra el blanqueo, y las multas pueden llegar al doble de lo presuntamente obtenido. Megaspeed niega cualquier delito, no ha respondido a estos cargos y su abogado no quiso comentar. El caso vuelve al juzgado a finales de febrero. Nvidia no está acusada. La ley de chips de EEUU entra en vigor en enero sin la firma de Trump, y Comercio prepara normas para rastrear los chips que ya circulan.",
+      "asuntos_abiertos": [
+        "Vista judicial de Megaspeed a finales de febrero",
+        "Respuesta de Megaspeed a los cargos concretos",
+        "Normas del Departamento de Comercio para aplicar la ley de chips y rastrear los que ya circulan",
+        "Si el contrabando se desplaza a otros países intermediarios"
+      ],
+      "temas": [
+        "Megaspeed",
+        "Aperia",
+        "Nvidia",
+        "Singapur",
+        "ley de chips de EEUU",
+        "contrabando de chips de IA"
+      ]
+    },
+    {
+      "titulo": "El Pentágono saca a CXMT de su lista negra",
+      "resumen": "El Pentágono retiró a CXMT, mayor fabricante de memoria de China y cuarta del mundo según Engadget, de su lista de empresas vinculadas al ejército chino. No es un cambio de política: aplica una sentencia de agosto sobre Hesai, a la que incluyeron en la lista sin darle opción a defenderse. Defensa avisa de que CXMT podría volver a entrar, y los controles a la exportación que pesan sobre ella y las futuras restricciones a las compras públicas siguen igual, así que el efecto práctico es limitado. Según 9to5Mac, Apple probó chips de CXMT. Es una posibilidad, no un contrato. Como ejemplo de la crisis de la memoria se citó el Nothing Phone 4c, lanzado en la India con 4 GB de RAM, sin anuncio para España.",
+      "asuntos_abiertos": [
+        "Si CXMT vuelve a la lista del Pentágono",
+        "Si Apple firma con CXMT como proveedora de memoria",
+        "Restricciones a las compras federales que están por llegar",
+        "Si el Nothing Phone 4c llega a España"
+      ],
+      "temas": [
+        "CXMT",
+        "Pentágono",
+        "Hesai",
+        "Apple",
+        "Nothing Phone 4c",
+        "crisis de la memoria RAM"
+      ]
+    },
+    {
+      "titulo": "Springer Nature, caída por un ciberataque",
+      "resumen": "Springer Nature (Nature, BioMed Central, su biblioteca de libros y artículos y la plataforma de envío y revisión que usan más de mil revistas) desconectó sus sistemas tras detectar un incidente el 24 de diciembre. Dice que no hay pruebas de que los datos de investigación se hayan visto afectados y que recuperará el servicio por fases a partir de esta semana, pero no aclara si los manuscritos sin publicar y las revisiones están a salvo. No consta quién está detrás ni si pidió rescate. Afecta a universidades y al CSIC, e incluso los artículos en abierto están caídos. Se mencionó la oleada de ataques de estas fiestas (DGT, Redsys, Vodafone en Reino Unido), sin relación conocida entre ellos.",
+      "asuntos_abiertos": [
+        "Restablecimiento del servicio y fecha real",
+        "Si se confirma una filtración de manuscritos o revisiones",
+        "Autoría del ataque y si hubo petición de rescate"
+      ],
+      "temas": [
+        "Springer Nature",
+        "revista Nature",
+        "BioMed Central",
+        "CSIC",
+        "ciberataque"
+      ]
+    },
+    {
+      "titulo": "Hackean la antena de Starlink y SpaceX lo corrigió rápido",
+      "resumen": "En el congreso del Chaos Computer Club (Hamburgo), dos investigadores de la Universidad Técnica de Viena mostraron cómo tomar el control total de la antena de Starlink desde su red local, haciéndose pasar por el servidor de actualizaciones de una de sus piezas. Según The Register, SpaceX lo corrigió en marzo tras el aviso privado, pagó una recompensa y los invitó a seguir colaborando. Johannes Berndorfer dijo a The Register que esa rapidez no es habitual. Como reflexión propia, se enlazó con la limitación de Starlink en Ucrania (24/12): depender de una sola empresa funciona mientras esa empresa decida bien.",
+      "asuntos_abiertos": [
+        "Nuevos fallos que publiquen los investigadores en colaboración con SpaceX",
+        "Dependencia de Starlink en Ucrania y en zonas rurales"
+      ],
+      "temas": [
+        "Starlink",
+        "SpaceX",
+        "Chaos Computer Club",
+        "Universidad Técnica de Viena",
+        "Johannes Berndorfer"
+      ]
+    },
+    {
+      "titulo": "Filtraciones de los Galaxy S27",
+      "resumen": "Todo filtraciones, sin confirmar por Samsung. Según una filtración que recoge MuyComputer, en Europa los modelos que no son Ultra llevarían Exynos 2700, con memoria y almacenamiento de la generación actual por el precio de los componentes. Evan Blass da cinco colores para el Ultra, entre ellos un frambuesa (que fuera exclusivo de la web es una suposición de algunos medios), y la fecha oscila entre finales de enero y febrero. Samsung ya fabrica en serie el sensor ISOCELL HPU de 200 megapíxeles, más grande y con algo más de un tercio más de luz, que podría estrenar antes otra marca que el Ultra.",
+      "asuntos_abiertos": [
+        "Fecha oficial del Unpacked de los Galaxy S27",
+        "Precio en España y efecto de la crisis de la memoria",
+        "Qué marca estrena el sensor ISOCELL HPU"
+      ],
+      "temas": [
+        "Samsung Galaxy S27",
+        "Exynos 2700",
+        "Evan Blass",
+        "ISOCELL HPU"
+      ]
+    },
+    {
+      "titulo": "Dato curioso: se filtra el código de Windows 3.1",
+      "resumen": "El código fuente de Windows 3.1, de 1992, apareció en Internet Archive a partir de un viejo disco de OS/2 de IBM de finales de los noventa. Incluye las herramientas de compilación, controladores, el Buscaminas y el Solitario, con los comentarios originales de los programadores. Es material filtrado, sigue siendo de Microsoft, no se recomienda descargarlo y Microsoft no ha dicho nada.",
+      "asuntos_abiertos": [
+        "Si Microsoft pide retirarlo de Internet Archive"
+      ],
+      "temas": [
+        "Windows 3.1",
+        "Microsoft",
+        "Internet Archive",
+        "IBM OS/2"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Hackean Ansible Galaxy, el registro oficial de código de automatización",
+      "motivo": "Hoy ya hay mucha seguridad (Anthropic, Springer Nature, Starlink). Además, la fuente principal es la propia empresa que lo descubre, Lava, que es parte interesada. Puede entrar si Red Hat confirma lo ocurrido o publica conclusiones.",
+      "candidata": 13,
+      "resumen": "Según Lava Security, un atacante entró en Ansible Galaxy el 7 de diciembre aprovechando un zero-day. El servicio está caído desde el 26 de diciembre mientras Red Hat investiga.",
+      "anunciar": false,
+      "enlaces": [
+        "https://lava.security/blog/ansible-galaxy-compromise",
+        "https://thenextweb.com/news/ansible-galaxy-breach-lava-security-red-hat-offline",
+        "https://lava.security/blog/ansible-galaxy-compromise"
+      ]
+    },
+    {
+      "titulo": "Codex Cloud permite previsualizar apps de iPhone y iPad sin Xcode",
+      "motivo": "Novedad de producto menor. Encaja otro día que haya hueco para herramientas de programación con IA.",
+      "candidata": 14,
+      "resumen": "OpenAI añade a Codex Cloud vistas previas en vivo de apps para iPhone y iPad, que se pueden prototipar desde ChatGPT. Para instalarlas sigue haciendo falta un Mac con Xcode.",
+      "anunciar": false,
+      "enlaces": [
+        "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTE01NlhpTU9GNC1hMXBuZHgyWjI1cWM2c19rdlJFd01PZ0pGbEF6dG1ONncyZ2tsNGtCMXUzdjFOZU1YejdDRUlWUTg3ZGx6Z0NSUVNFSUVwaXdkMjZHRHlsSWEtNzBMbEFqWTJlWGt0QVQ5OV9xMTJF?oc=5",
+        "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+        "https://thenextweb.com/news/openai-codex-cloud-iphone-apps-without-xcode",
+        "http://twitter.com/home?status=Codex+Cloud+Lets+You+Preview+iPhone+Apps+Without+a+Mac%3A+https%3A%2F%2Fapple.slashdot.org%2Fstory%2F26%2F12%2F28%2F2037241%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter"
+      ]
+    },
+    {
+      "titulo": "Los inversores dudan de que OpenAI valga más de un billón de dólares",
+      "motivo": "Sus dos fuentes (FT y Gizmodo) son difíciles o imposibles de leer con IA. Entra si la recoge un medio legible o si hay novedades sobre la salida a bolsa.",
+      "candidata": 16,
+      "resumen": "Según el FT, para justificar una salida a bolsa por encima del billón de dólares el año que viene, OpenAI tendría que aumentar mucho sus ingresos, entre otras cosas vendiendo chips propios.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a?accessToken=zwAAAaK9CG21kc8gQbrcfVBBndOqdvpAwB1TCg.MEUCIQD7P6n8cSyRTgQPXuZu3qYmT4wvOx4B8Zjg1ZHinb-UYwIgaVSFuJCd25yVD22ZvETExbfdPk6F-VQOXjt2hnMg8jI&amp;sharetype=gift&amp;token=eb633f90-86cf-4368-ad49-0d7955a5122a&amp;syn-25a6b1a6=1",
+        "https://gizmodo.com/investors-finally-start-to-question-if-openai-is-worth-its-trillion-dollar-valuation-2000857231"
+      ]
+    },
+    {
+      "titulo": "Opus 5.6: primeras pruebas externas (Ethan Mollick, Artificial Analysis)",
+      "motivo": "Sigue pendiente. Hoy ya hay una pieza larga sobre Anthropic, y otra seguida sonaría a monográfico. El aviso de que el guion lo escribe un modelo de Anthropic ya se da hoy.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Intel Core Ultra Nova Lake BFC: primeros precios en tiendas",
+      "motivo": "Son listados de una tienda británica, todavía sin precio oficial. Mejor cuando Intel lo confirme o lleguen a España.",
+      "candidata": 9,
+      "resumen": "Una tienda británica lista los Core Ultra 9 4970K y Core Ultra 7 4870K BFC, con 144 MB de caché L3, a entre unos 500 y 713 dólares.",
+      "anunciar": false,
+      "enlaces": [
+        "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPbXVUVzZRajhEX0EyYmYxTXhSUEJWd1ZLQnJ2bzdCdVVibVdwdWIwY2dOVXM1NmhYQV9QRnNLSldkX0NZcnE5Yk1ZOTE2THUteFk4YzdZYngyeEhmS3dvaVF0Xy1MZFdJRFJ1VndrenltR3VMM2FZaU9TWC10dHF1N0UxOERrbmpIRmdiVWh1QWU4RmdlOXJnRHU4SDJBT1FlRnhKa0p6TGwyTTBHX1VSOTZYMkItc1pvTkxORmxSWDAtT0NoNks0b3FKb2Z1N1F3dHZWbzBkSEo2bHJmZkt2aGZyRWU?oc=5",
+        "https://www.muycomputer.com/2026/12/28/precio-de-los-intel-core-ultra-9-4970k-y-4870k-bfc-28-nucleos-y-144-mb-de-cache-l3/",
+        "https://www.tomshardware.com/pc-components/cpus/early-uk-listings-peg-intels-144mb-cache-nova-lake-bfc-cpus-at-usd500-to-usd713-core-ultra-9-4970k-and-core-ultra-7-4870k-hint-at-higher-prices"
+      ]
+    },
+    {
+      "titulo": "Robbyant, la filial de humanoides de Ant Group, levanta unos 900 millones de dólares",
+      "motivo": "Sus dos fuentes (Bloomberg y Reuters) no se pueden leer con IA. Podría entrar junto a la pendiente de los robots humanoides que fabrican otros humanoides, en una pieza sobre los robots humanoides en China.",
+      "candidata": 17,
+      "resumen": "Ronda Serie A de entre 840 y 898 millones de dólares para crecer en humanoides y modelos fundacionales.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion",
+        "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/"
+      ]
+    },
+    {
+      "titulo": "Fallo de SMB sin parche en Windows 11 y Windows Server",
+      "motivo": "Sigue pendiente. Sirve de recomendación de cierre cuando salga el parche o si se ve que lo están aprovechando.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Palo Alto Networks compra Terra Security por unos 550 millones de dólares",
+      "motivo": "Sigue pendiente para una pieza sobre el negocio de la IA en la ciberseguridad.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-29T05:27",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
