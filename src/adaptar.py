@@ -111,7 +111,7 @@ VERIFICACION = """Eres el verificador de {nombre}, la edición en otro idioma de
 1. Fidelidad: cada noticia de la adaptación tiene que decir lo mismo que el español, ni más ni menos: hechos, cifras, nombres, cargos, atribuciones, cautelas sobre personas y acusaciones. Señala como "infiel" lo que cambie, falte o sobre, y corrígelo.
 2. Lo añadido: todo lo que no está en el español (lo de la lista de arriba y lo que encuentres tú) se comprueba con WebSearch y WebFetch en fuentes oficiales (la web del organismo, de la norma o del servicio). No abras los artículos de los medios de las notas: lo que cuentan ya está verificado en español. Si algo no se puede confirmar, quítalo ("anadido_sin_comprobar"). Los teléfonos de ayuda, uno a uno, en la web del propio servicio.
 3. Forma: la firma y la parte fija del cierre palabra por palabra, la despedida de hoy, el formato de los bloques y de las notas (los mismos enlaces, en una línea separados por « · »), nada que la voz lea mal. Señala los fallos como "formato" y corrígelos.
-4. Idioma: frases que suenen a traducción, modismos que no se entiendan en el resto de Europa, chistes que no funcionen. Señálalos como "idioma" y corrígelos.
+4. Idioma: frases que suenen a traducción, modismos que no se entiendan en el resto de Europa, chistes que no funcionen o que atribuyan a {nombre}, que es una IA, cuerpo, objetos o vida de humano («my desk», «my coffee»), aunque vengan del español. Señálalos como "idioma" y corrígelos.
 5. Devuelve en "guion" y "notas" la versión final con todo corregido (si no hay nada que corregir, la misma), en "problemas" lo que has cambiado y por qué, en "dudas_para_revisor" lo que debería mirar quien lo escuche, y una valoración breve.
 """
 

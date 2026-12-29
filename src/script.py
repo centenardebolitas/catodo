@@ -249,6 +249,8 @@ CRITICA = """Eres el abogado del diablo de Cátodo. Tu trabajo es rebatir el gui
 - Exceso de fechas o cifras; frases difíciles de seguir al oído.
 - Calcos del inglés y expresiones que suenan a traducción o a doblaje ("con una pizca de sal", "al final del día", "hacer sentido"…): señálalos todos con su alternativa natural en español de España.
 - Humor: ¿funciona?, ¿sobra?, ¿falta?, ¿es geek sin ser forzado?
+- Cátodo es una IA: repasa cada broma y cada frase en primera persona y señala todas las que le atribuyan cuerpo, objetos o vida de humano ("mi escritorio", "mi café", "mi micrófono"), aunque la broma tenga gracia. Propón otra que tenga sentido en una IA (circuitos, chips, servidores) o quitarla.
+- Palabras que la persona dice que no se usan: señálalas todas, con su alternativa.
 - Noticias de Anthropic: no pidas un aviso de conflicto de interés por sistema; sigue la regla de la persona. Si el guion lo dice más de una vez, con bromas o "pinzas", o cuando la memoria dice que ya se avisó en un episodio anterior, pide quitarlo o dejarlo en una frase sobria.
 - Memoria: ¿se aprovechan los episodios anteriores?, ¿se repite algo ya contado?, ¿se finge recordar algo que no está en la memoria? ¿Alguna referencia suena forzada (la misma fórmula repetida, recordar por recordar)? Un "¿te acuerdas de…?" de vez en cuando es natural; lo que no debe es repetirse en cada noticia ni cada día.
 - Anuncio del próximo episodio: si lo hay, ¿es breve y natural?, ¿está en la escaleta como pendiente anunciada? Si no lo está, quítalo.
@@ -276,8 +278,11 @@ Entre {palabras_min} y {palabras_max} palabras. Es un límite: si el guion se pa
 # URL originales que ha leído la redacción (úsalas en las notas en lugar de las de Google News)
 {fuentes_leidas}
 
-# Críticas del abogado del diablo (aplica las que mejoren el guion; ignora las que no, y di por qué en "cambios")
+# Críticas del abogado del diablo (aplica las que mejoren el guion; ignora las que no, y di por qué en "cambios"). Las que señalan que Cátodo habla como si tuviera cuerpo, objetos o vida de humano, o que usa una palabra vetada, se aplican siempre
 {critica}
+
+# Último repaso
+Después de ti nadie más corrige el guion antes de grabarlo. Relee la versión final, también lo que hayas añadido tú, y comprueba que ninguna broma ni frase en primera persona le atribuye a Cátodo cuerpo, objetos o vida de humano, y que no queda ninguna de las palabras que la persona dice que no se usan.
 
 # Qué devolver
 - "guion": el guion final, en el mismo formato de bloques.
