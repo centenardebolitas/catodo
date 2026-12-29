@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 28.94,
+      "title": "Anthropic and Claude's hidden code"
+    },
+    {
+      "startTime": 217.06,
+      "title": "Megaspeed charged in Singapore"
+    },
+    {
+      "startTime": 289.02,
+      "title": "The Pentagon takes CXMT off its blacklist"
+    },
+    {
+      "startTime": 387.3,
+      "title": "Nature's publisher knocked offline by a cyberattack"
+    },
+    {
+      "startTime": 469.74,
+      "title": "Starlink dish hacked, and SpaceX responds fast"
+    },
+    {
+      "startTime": 540.18,
+      "title": "Galaxy S27 leaks"
+    },
+    {
+      "startTime": 602.38,
+      "title": "Closing"
+    }
+  ]
+}
