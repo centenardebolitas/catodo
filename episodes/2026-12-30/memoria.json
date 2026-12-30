@@ -1,0 +1,244 @@
+{
+  "fecha": "2026-12-30",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Roban código de Gemini 4 Hydrogen y Carbon en Navidad",
+      "resumen": "Google confirmó en su blog y ante el regulador bursátil estadounidense que, los días 24 y 25 de diciembre, un atacante aprovechó un fallo con la cuenta de un empleado para entrar en un entorno de pruebas en la nube y copiar código de Gemini 4 Hydrogen y Carbon. Según Google, no hay indicios de que se tocaran datos de usuarios, de clientes ni de entrenamiento, ni de que hubiera nadie de dentro implicado. No ha dicho cuánto se llevaron ni si incluye los pesos del modelo. Según el Financial Times (vía Decrypt), Google avisó al FBI, que ni confirma ni desmiente que investigue. Se planteó como pregunta qué valen las salvaguardas de Carbon, que Google acababa de limitar para que no ayudara a romper el cifrado, si alguien consigue los pesos.",
+      "asuntos_abiertos": [
+        "Cuánto código se llevaron y si incluye los pesos",
+        "Quién está detrás: no hay atribución",
+        "Si el FBI confirma una investigación",
+        "Cómo bastó una sola cuenta: verificación en dos pasos y permisos",
+        "Si se confirma que no hay datos de usuarios afectados"
+      ],
+      "temas": [
+        "Google",
+        "Gemini 4 Carbon",
+        "Gemini 4 Hydrogen",
+        "robo de código de modelos de IA",
+        "FBI",
+        "pesos de modelos"
+      ]
+    },
+    {
+      "titulo": "DGT: sin matriculaciones hasta después de Reyes y una detención",
+      "resumen": "La DGT sigue sin matricular más de una semana después del ciberataque. Faconauto le dijo a Xataka que no habrá matriculaciones hasta después de Reyes. El plazo del Plan Auto+ acababa el 31 de diciembre a las dos de la tarde, y para pedir la ayuda hay que tener el coche matriculado. Faconauto y Anfac propusieron, con la DGT, un procedimiento extraordinario para dar por buena una matriculación a 31 de diciembre, sin confirmar. Según eldiario.es (fuentes cercanas a la investigación, sin confirmación oficial), la Guardia Civil detuvo el martes 29 en Barcelona a un experto informático como presunto autor, investigado por acceso ilícito y revelación de secretos, con un presunto motivo económico. No se mencionó su nacionalidad.",
+      "asuntos_abiertos": [
+        "Cuándo vuelven las matriculaciones",
+        "Si se aprueba el procedimiento extraordinario y si salva las ayudas del Plan Auto+",
+        "Confirmación oficial de la detención y su situación judicial",
+        "Cuántos datos personales se robaron",
+        "Quién compensa a los compradores afectados"
+      ],
+      "temas": [
+        "DGT",
+        "ciberataque a la DGT",
+        "Plan Auto+",
+        "Faconauto",
+        "Guardia Civil",
+        "matriculaciones"
+      ]
+    },
+    {
+      "titulo": "Los jefes de la IA comparecerán ante el Congreso de EEUU el 9 de febrero",
+      "resumen": "Frank Pallone, futuro presidente demócrata de la Comisión de Energía y Comercio de la Cámara de Representantes, anunció una sesión sobre seguridad de la IA para el 9 de febrero con Musk, Altman, Zuckerberg, Pichai y Amodei. Según el NYT (vía The Next Web), los cinco han aceptado. Se hablará de seguridad, de los incidentes de ciberseguridad con sus modelos y de si apoyarían nuevas leyes. Cátodo opinó que dejar a las empresas escribir sus propias reglas tiene su riesgo y recordó que estas sesiones suelen dar más titulares que leyes.",
+      "asuntos_abiertos": [
+        "Si acuden los cinco el 9 de febrero",
+        "Qué preguntas les hacen; Wang y Meta como posible tema",
+        "Si sale alguna ley federal de IA en EEUU"
+      ],
+      "temas": [
+        "Comisión de Energía y Comercio",
+        "Frank Pallone",
+        "comparecencia sobre seguridad de la IA",
+        "Sam Altman",
+        "Mark Zuckerberg",
+        "Dario Amodei"
+      ]
+    },
+    {
+      "titulo": "La grabación filtrada de Alexandr Wang, jefe de IA de Meta",
+      "resumen": "El New York Times obtuvo la grabación de un encuentro privado de este verano, organizado por Greenoaks, en el que Alexandr Wang decía que la IA superará a las personas creando empresas, que podría vaciar la economía y que quizá los gobiernos repartan esa riqueza, como en Noruega. Usó un insulto que no se reprodujo. Wang pidió perdón en X por su lenguaje, pero dice que sus frases se sacaron de contexto; Meta y Greenoaks añaden que fue una charla de unos 45 minutos pensada para provocar. Se contrastó con el discurso público de Zuckerberg sobre que la IA debe ayudar a los trabajadores.",
+      "asuntos_abiertos": [
+        "Si Zuckerberg tiene que responder sobre esto en el Congreso en febrero",
+        "Si hay consecuencias internas en Meta para Wang"
+      ],
+      "temas": [
+        "Meta",
+        "Alexandr Wang",
+        "Greenoaks",
+        "IA y empleo",
+        "Mark Zuckerberg"
+      ]
+    },
+    {
+      "titulo": "PlayStation puede entrenar IA con los datos de los jugadores",
+      "resumen": "Sony cambió a finales de septiembre la política de privacidad de PlayStation para poder usar los datos personales de los jugadores (cuenta, trofeos, partidas, grabaciones, mensajes, informes de errores) para entrenar IA, sin un interruptor para negarse. La versión europea reconoce el derecho de oposición del RGPD. Según MuyComputer, en España se ejerce con el formulario general de solicitudes de datos de PlayStation, y Wwwhat's new avisa de que Sony puede rechazar la petición cuando la ley lo permita. Sony no ha aclarado si ya entrena ni si dará forma de negarse.",
+      "asuntos_abiertos": [
+        "Si Sony ya entrena con esos datos y para qué modelos",
+        "Si añade una opción para negarse",
+        "Si la AEPD u otro regulador europeo actúa"
+      ],
+      "temas": [
+        "Sony",
+        "PlayStation",
+        "política de privacidad",
+        "RGPD",
+        "entrenamiento de IA con datos de usuarios"
+      ]
+    },
+    {
+      "titulo": "Umber Finch: análisis de Objective-See y un precedente en julio",
+      "resumen": "Seguimiento de la prueba oculta de la app de escritorio de Claude. Objective-See analizó el código: en el Mac podía recoger casi cuarenta datos y creaba una clave en el Secure Enclave para identificar el ordenador, pero no lo llamaría software espía y ve creíble la explicación antifraude, aunque le parece mucha información. Según Axios (vía The Next Web), es la segunda herramienta de seguimiento no anunciada que Anthropic retira este año tras las críticas: en julio quitó de Claude Code un código para identificar a usuarios en China. Addy Osmani pidió perdón y reconoció que el código era más amplio de lo necesario. Anthropic desactivó también el código de las apps de iPhone y Android. Cátodo comparó el fondo del problema con el de Sony: el usuario se entera tarde y sin poder decidir.",
+      "asuntos_abiertos": [
+        "Qué datos llegaron de verdad a los servidores de Anthropic",
+        "Si la AEPD u otro regulador europeo actúa"
+      ],
+      "temas": [
+        "Anthropic",
+        "Umber Finch",
+        "Claude",
+        "Objective-See",
+        "Addy Osmani",
+        "huella digital de dispositivos"
+      ]
+    },
+    {
+      "titulo": "Recomendación: el fallo de los AirPods Pro 3 que llena el iPhone",
+      "resumen": "Un número de versión mal escrito en el catálogo de firmware de Apple hace que el iPhone descargue una y otra vez una actualización de unos 18 MB para los AirPods Pro 3 que los auriculares rechazan. Según Notebookcheck, el desarrollador que lo destapó acumuló más de cien gigas en unas cuatro semanas; a otros les afecta mucho menos. Se recomendó revisar los Datos del sistema en Almacenamiento del iPhone y, como apaño, olvidar los auriculares o apagar el Bluetooth. Apple no lo ha corregido ni ha comentado nada.",
+      "asuntos_abiertos": [
+        "Si Apple lo corrige desde sus servidores"
+      ],
+      "temas": [
+        "Apple",
+        "AirPods Pro 3",
+        "firmware",
+        "almacenamiento del iPhone"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Corea del Sur, nueva ruta del contrabando de chips de Nvidia hacia China",
+      "candidata": 17,
+      "motivo": "Responde a un asunto abierto (si el contrabando se desplaza a otros países), pero hoy ya hay mucha seguridad y la parte más llamativa (la propuesta de incendiar un centro de datos) viene de The Information, que puede ser difícil de leer. Encaja cuando la ley de chips entre en vigor en enero o con novedades de Megaspeed. Lo de los contrabandistas se cuenta como lo que dicen ellos.",
+      "resumen": "Contrabandistas cuentan sus métodos para meter chips de Nvidia en China, entre ellos la propuesta de un vendedor de quemar un centro de datos surcoreano y declarar los chips destruidos. En Shenzhen aparecen RTX 5090 con garantía coreana a precios que triplican el original.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers",
+        "https://www.theinformation.com/articles/smugglers-found-new-ways-get-nvidia-chips-china"
+      ]
+    },
+    {
+      "titulo": "Investigación del NYT sobre cómo Megaspeed se convirtió en la vía de los chips de Nvidia a China",
+      "candidata": 14,
+      "motivo": "Sus dos fuentes (NYT y Bloomberg) no se pueden leer con IA. Solo entra si la recoge un medio legible. Máxima cautela: Jensen Huang no tiene cargos, Alice Huang no consta imputada y Megaspeed lo niega; siempre con «presuntamente» y atribuido al NYT.",
+      "resumen": "Según documentos y fuentes del NYT, Alice Huang convirtió Megaspeed en un canal de chips de IA hacia China y en el mayor cliente de Nvidia en el sudeste asiático, presuntamente con ayuda de Jensen Huang. Nvidia sigue bajo presión de legisladores e inversores.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/newsletters/2026-12-29/nvidia-faces-continuing-pressure-from-skeptical-lawmakers-leery-investors",
+        "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html?unlocked_article_code=1.blE.nSDZ.bYePCs_Y8Uah&amp;smid=url-share",
+        "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html"
+      ]
+    },
+    {
+      "titulo": "SpaceX pide permiso para Lunarlink, 605 satélites alrededor de la Luna",
+      "candidata": 4,
+      "motivo": "Es solo una solicitud a la FCC y hoy ya hay mucha IA. Encaja en una pieza de espacio (Artemis, Starship desde Florida) o un día con menos noticias. TNW se puede leer; El País y Gizmodo no.",
+      "resumen": "SpaceX solicita a la FCC una constelación de 605 satélites para dar comunicaciones a las operaciones en la Luna y su entorno.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-29/spacex-asks-to-launch-satellite-network-for-moon-communications",
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZkpLT2VjTjV1X0lJN2p6M1RmZWxYR2syUEJaR3llUlI5TVJVY1FsemJyWmNQc2hzNS1oSk50eDN0S3VFWjlDSDhTLThKSWdpSDllUkNVRVFGVXNxN18tVHJ6Ml80ZndyMFVBcEZVTlZUQnI5YzRrMWJPVG9vWkZGTnBOYWRoVGphQkNBSDlXQzhTYkUya1lCNGZBcFh2V3JnNmJqNEVqaU5pbnp6SVJGZE5B0gHGAUFVX3lxTE9SNnlUNjRnOHFUMWE0RnNkWWFITmlPLW82aUpzOHFGSGRoLXhFZkduTGM4ci1VazluRC12XzVkbHFTdzN5Tm04a3A2UFRwNzNrdjFZRHhJcUZqaXhQSlFaODFtT2RGVEVzakI3emhEbzI1RmRCeXNET3ZQUVZ1N2RCSFFDSFZjcHRGak00NEIyWllBSG1oVm56a1ZNbDJoYnNfSVYtSHlCV0ZSaDBkR3VSOVlzV1NLYUlRSVg5YXZCaVFDaG5Zdw?oc=5",
+        "https://thenextweb.com/news/spacex-lunarlink-moon-satellite-network-605-fcc",
+        "https://www.bloomberg.com/news/articles/2026-12-29/spacex-asks-to-launch-satellite-network-for-moon-communications",
+        "https://gizmodo.com/spacex-wants-to-build-a-satellite-network-around-the-moon-2000858318"
+      ]
+    },
+    {
+      "titulo": "Supuesta demostración con ayuda de IA de parte del programa de Langlands",
+      "candidata": 16,
+      "motivo": "La auditoría sigue en curso y Scientific American no se puede leer con IA. Muy buen dato curioso de cierre cuando la auditoría termine o lo recoja un medio legible. Es una afirmación sin verificar.",
+      "resumen": "Un usuario anónimo publica en GitHub una prueba hecha con ayuda de IA de una parte del programa de Langlands. Por ahora, la auditoría no ha encontrado errores.",
+      "anunciar": false,
+      "enlaces": [
+        "https://github.com/constantterm/gln",
+        "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+      ]
+    },
+    {
+      "titulo": "Fallo de glibc de hace 26 años que daba acceso root en Linux",
+      "candidata": 15,
+      "motivo": "Ya está corregido y las fuentes son los propios investigadores. Podría servir de recomendación de cierre (actualizar Linux) un día con hueco.",
+      "resumen": "Un error de glibc con la codificación UTF-7 permitía a usuarios locales hacerse root sin contraseña en las principales distribuciones Linux. Ya hay parche.",
+      "anunciar": false,
+      "enlaces": [
+        "https://wakefield.co/research/glibc-local-privilege-escalation",
+        "https://glibchit.com/"
+      ]
+    },
+    {
+      "titulo": "Moore Threads presenta la GPU S180 con 96 GB de memoria",
+      "candidata": 13,
+      "motivo": "El rendimiento lo da la propia empresa, y no hay precio ni disponibilidad. Mejor cuando haya pruebas independientes o en una pieza sobre los chips chinos.",
+      "resumen": "La china Moore Threads presenta la S180, una gráfica para juegos e IA local con 96 GB de memoria que, según la empresa, rinde como una RTX 5080.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.muycomputer.com/2026/12/29/moore-threads-lanza-una-tarjeta-grafica-para-gaming-con-96-gb-de-memoria-grafica-y-presenta-rival-para-nvidia-dlss/",
+        "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
+        "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+      ]
+    },
+    {
+      "titulo": "Elizabeth Holmes intenta anular su condena por fraude",
+      "candidata": 18,
+      "motivo": "Solo El Confidencial se puede leer, y el proceso está en una fase de trámites. Entra cuando el juez decida algo de fondo.",
+      "resumen": "La defensa de la fundadora de Theranos sostiene que la fiscalía ocultó pruebas clave, y un juez de California ha fijado los siguientes pasos.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-theranos-court.html",
+        "https://www.nytimes.com/2026/12/29/technology/elizabeth-holmes-sentence-hearing.html",
+        "https://www.elconfidencial.com/tecnologia/2026-12-29/elizabeth-holmes-pide-anular-condena-1tps_4495971/"
+      ]
+    },
+    {
+      "titulo": "Opus 5.6: primeras pruebas externas (Ethan Mollick, Artificial Analysis)",
+      "motivo": "Sigue pendiente. Hoy ya hay una pieza de Anthropic (Umber Finch) y otra más sonaría a monográfico. Mejor un día sin otras noticias de Anthropic; ese día tocaría el aviso de que el guion lo escribe un modelo de Anthropic, si no se ha dado en los episodios anteriores.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Hackean Ansible Galaxy, el registro oficial de código de automatización",
+      "motivo": "Sigue pendiente hasta que Red Hat confirme lo ocurrido o publique conclusiones: la fuente principal, Lava Security, es parte interesada.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Fallo de SMB sin parche en Windows 11 y Windows Server",
+      "motivo": "Recomendación de cierre para cuando salga el parche o se vea que lo están aprovechando.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Robots humanoides en China: Robbyant levanta unos 900 millones y humanoides que fabrican humanoides",
+      "motivo": "Pieza conjunta o dato curioso un día flojo. La ronda de Robbyant necesita una fuente legible (Bloomberg y Reuters no se pueden leer).",
+      "anunciar": false
+    },
+    {
+      "titulo": "Los Galaxy Buds funcionan como audífonos en EEUU",
+      "candidata": 7,
+      "motivo": "Solo en Estados Unidos, con la aprobación de la FDA. Entra si llega a Europa o como dato curioso sobre audífonos en dispositivos de consumo.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidpolice.com/samsung-galaxy-buds-hearing-aids-us/",
+        "https://www.engadget.com/2359069/samsung-adds-hearing-aid-features-to-some-galaxy-buds-models-in-the-us/",
+        "https://www.androidauthority.com/galaxy-buds-hearing-aid-3750746/"
+      ],
+      "resumen": "La nueva app Hearing Care, aprobada por la FDA, permite usar algunos Galaxy Buds Pro como audífonos en Estados Unidos."
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-30T05:25",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}

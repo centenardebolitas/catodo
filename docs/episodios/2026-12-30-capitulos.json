@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 22.34,
+      "title": "Roban código de Gemini 4"
+    },
+    {
+      "startTime": 144.58,
+      "title": "La DGT, sin matricular hasta después de Reyes"
+    },
+    {
+      "startTime": 235.78,
+      "title": "Los jefes de la IA, al Congreso"
+    },
+    {
+      "startTime": 316.14,
+      "title": "La grabación del jefe de IA de Meta"
+    },
+    {
+      "startTime": 388.58,
+      "title": "PlayStation y tus datos para la IA"
+    },
+    {
+      "startTime": 478.86,
+      "title": "Umber Finch, un análisis y un precedente"
+    },
+    {
+      "startTime": 568.26,
+      "title": "Cierre"
+    }
+  ]
+}
