@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Apertura"
+    },
+    {
+      "startTime": 27.42,
+      "title": "La NSA señala el cifrado en riesgo"
+    },
+    {
+      "startTime": 173.94,
+      "title": "DGT, prisión provisional para el presunto autor, y otra brecha en Hacienda"
+    },
+    {
+      "startTime": 290.46,
+      "title": "Intentos de intrusión también en Anthropic"
+    },
+    {
+      "startTime": 351.18,
+      "title": "Según el NYT, SpaceX usó Claude para entrenar Grok"
+    },
+    {
+      "startTime": 445.86,
+      "title": "Snap paga y California frena los feeds para menores"
+    },
+    {
+      "startTime": 545.22,
+      "title": "La ISS recupera la refrigeración"
+    },
+    {
+      "startTime": 595.18,
+      "title": "Cierre"
+    }
+  ]
+}

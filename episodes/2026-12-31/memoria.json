@@ -1,0 +1,204 @@
+{
+  "fecha": "2026-12-31",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "La NSA señala el cifrado en riesgo por los hallazgos de la IA",
+      "resumen": "La NSA y otras agencias de EEUU publicaron una lista de algoritmos expuestos a los atajos matemáticos que encontraron investigadores de OpenAI y Anthropic con modelos no públicos. Para algunos sistemas no haría falta necesariamente un ordenador cuántico. Hay dos niveles: el primero, sistemas antiguos o poco extendidos que hay que cambiar ya; el segundo, P-256 (candado HTTPS) y Ed25519 (claves SSH). No se dicen rotos, pero piden abandonarlos cuanto antes. Según TNW, el NIST dejará de darlos por buenos en usos nuevos a partir de finales de 2027. Las agencias no ven una amenaza inmediata y generalizada ni se conocen ataques reales. Google lleva en enero el cifrado híbrido poscuántico a Android 12 o posterior, WhatsApp ya ha empezado e iMessage ya lo combina. Se dijo que no está confirmado que el poscuántico aguante estos atajos. Opinión: el conocimiento está en pocas manos, la NSA no siempre ha sido un árbitro neutral y haría falta una revisión independiente; la migración la pagarán bancos, empresas y administraciones.",
+      "asuntos_abiertos": [
+        "Qué encontraron exactamente los laboratorios y si se publicará",
+        "Si otros países, como China, han llegado a lo mismo",
+        "Calendario definitivo del NIST para P-256 y Ed25519",
+        "El despliegue del cifrado híbrido en Android a partir de enero",
+        "Qué hacen el Centro Criptológico Nacional y la UE con los sistemas públicos",
+        "Si el cifrado poscuántico resiste también los atajos de la IA"
+      ],
+      "temas": [
+        "NSA",
+        "P-256",
+        "Ed25519",
+        "criptografía poscuántica",
+        "NIST",
+        "cifrado híbrido en Android"
+      ]
+    },
+    {
+      "titulo": "DGT: prisión provisional para el presunto autor, matriculaciones a mano y otra brecha en Hacienda",
+      "resumen": "Según el TSJC, un juzgado de Barcelona envió a prisión provisional sin fianza al presunto autor del ciberataque a la DGT, un joven de 21 años investigado por acceso ilegal a sistemas informáticos y revelación de secretos. Según fuentes de la investigación, estudiaba informática; el día anterior se había hablado de un experto informático. Según la Guardia Civil, presuntamente usó una herramienta de IA ofensiva que automatiza fases del ataque, sin que se haya dicho cuál. No se sabe cuántos datos salieron ni consta petición de rescate. Tráfico ha vuelto a matricular a mano antes de lo que preveía Faconauto (después de Reyes). No está claro qué pasa con el Plan Auto+ ni consta aprobado el procedimiento extraordinario. Hacienda sufrió la segunda brecha en pocas semanas: entraron con certificados válidos (robados a gestores, según Xataka) y consultaron nombres, domicilios fiscales y fechas de nacimiento. No parece que llegaran a datos bancarios y no hay cifra de afectados. Se aconsejó desconfiar de mensajes que dicen venir de Hacienda o Tráfico.",
+      "asuntos_abiertos": [
+        "Evolución judicial del investigado (sigue siendo presunto autor)",
+        "Qué herramienta de IA usó presuntamente",
+        "Cuántos datos salieron de la DGT",
+        "Qué pasa con el Plan Auto+ y el procedimiento extraordinario",
+        "Número de afectados por la brecha de Hacienda y quién responde"
+      ],
+      "temas": [
+        "DGT ciberataque",
+        "Plan Auto+",
+        "Faconauto",
+        "Agencia Tributaria brecha",
+        "TSJC",
+        "IA ofensiva"
+      ]
+    },
+    {
+      "titulo": "Robo de Gemini: Reuters dice que Anthropic también sufrió intentos de intrusión",
+      "resumen": "Seguimiento del robo de código de Gemini 4 Hydrogen y Carbon. Según Reuters, recogido por TNW, una fuente anónima dijo que Anthropic detectó y frenó intentos de intrusión en las mismas fechas, sin afectar a su código, modelos, pesos ni datos. Se subrayó que viene de una sola fuente, que Anthropic no lo ha confirmado públicamente y que a la empresa le conviene esa versión. Nadie ha atribuido ninguno de los dos casos ni consta relación entre ellos. Google sigue sin aclarar si se llevaron los pesos. Se enlazó con la criptografía: los modelos son un botín apetecible.",
+      "asuntos_abiertos": [
+        "Si Anthropic confirma públicamente los intentos",
+        "Quién está detrás de ambos casos y si están relacionados",
+        "Si se robaron los pesos de Gemini",
+        "Si el FBI confirma una investigación"
+      ],
+      "temas": [
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon",
+        "robo de código de Google",
+        "Anthropic intentos de intrusión",
+        "pesos de modelos"
+      ]
+    },
+    {
+      "titulo": "Según el NYT, SpaceX usó modelos de Anthropic para entrenar Grok",
+      "resumen": "Según el New York Times, ingenieros de SpaceX usaron durante más de un año los modelos de Anthropic para mejorar Grok mediante destilación. Reunieron unos cien mil ejemplos de programación y presuntamente se saltaron varias veces los vetos con cuentas personales o servicios de terceros. El acceso se cortó y se devolvió varias veces, también a empleados de Tesla, hasta que en noviembre se cerró para los implicados. Según TNW, Anthropic podrá auditar el uso. Musk dice que el acceso lo cortó él por un desacuerdo sobre datos, que lo restableció a los pocos días y que los ejemplos son irrelevantes. Anthropic no ha comentado. Opinión: el doble rasero de los laboratorios, Anthropic incluida, que entrenaron con contenido ajeno. Puede salir en la comparecencia de Musk ante el Congreso en febrero.",
+      "asuntos_abiertos": [
+        "Qué se pactó para restablecer el acceso",
+        "Cómo funciona la auditoría de Anthropic sobre SpaceX",
+        "Si sale en la comparecencia ante el Congreso de EEUU de febrero",
+        "Respuesta pública de Anthropic"
+      ],
+      "temas": [
+        "SpaceX",
+        "Grok",
+        "Elon Musk",
+        "destilación de modelos",
+        "Anthropic",
+        "Tesla"
+      ]
+    },
+    {
+      "titulo": "Snap paga a los fiscales de EEUU y California mantiene su ley de feeds para menores",
+      "resumen": "Después de lo de Roblox con Texas, Snap cerró un acuerdo con decenas de fiscales generales que la acusaban de enganchar presuntamente a los adolescentes y de engañar sobre su seguridad. Paga unos 350 millones de dólares, que podrían llegar a 500 si se suman estados, sin admitir culpa. Cambios pendientes de aprobación judicial: tope de noventa minutos diarios solo en el feed (chatear y llamar quedan fuera), nada de feed de madrugada, notificaciones en silencio en clase, más control parental, verificación de edad cruzando indicios y un auditor independiente durante cinco años. Dudas: la verificación de edad y que exige más datos de los menores. Un juez federal se negó a frenar la ley de California que limita feeds personalizados y reproducción automática a menores de 16 desde primeros de enero; Google, Meta y TikTok alegaban libertad de expresión. No consta que nada de esto llegue a España.",
+      "asuntos_abiertos": [
+        "Aprobación judicial del acuerdo de Snap",
+        "Si se suman más estados y el pago sube hacia 500 millones",
+        "Recurso de Google, Meta y TikTok contra la ley de California",
+        "Aplicación de la ley de California en enero",
+        "Si los cambios llegan a Europa"
+      ],
+      "temas": [
+        "Snap",
+        "Snapchat",
+        "ley de California sobre feeds para menores",
+        "verificación de edad",
+        "Meta",
+        "TikTok"
+      ]
+    },
+    {
+      "titulo": "La Estación Espacial recupera la refrigeración",
+      "resumen": "Hicieron falta tres paseos espaciales, casi diecinueve horas en total: en el segundo se cambió la bomba de amoniaco averiada por una de repuesto y en el tercero se conectaron las tuberías. Según Xataka y Spaceflight Now, la estación recupera sus dos circuitos de refrigeración. Queda por saber si se han encendido todos los equipos apagados, también los del módulo europeo Columbus. Habrá más averías porque la estación envejece y tiene la retirada prevista a final de la década.",
+      "asuntos_abiertos": [
+        "Si han vuelto a funcionar todos los equipos de Columbus",
+        "Nuevas averías antes de la retirada de la estación"
+      ],
+      "temas": [
+        "Estación Espacial Internacional",
+        "módulo Columbus",
+        "bomba de amoniaco",
+        "paseos espaciales"
+      ]
+    },
+    {
+      "titulo": "Cierre: Firefox gana usuarios con las pantallas de elección de la DMA",
+      "resumen": "En una entrevista con Fortune, el consejero delegado de Mozilla, Anthony Enzor-DeMeo, dijo que las pantallas de elección de navegador de la ley europea de mercados digitales dieron a Firefox más de ocho millones de usuarios, y que un aviso de Windows 11 a favor de Edge le quitó cerca de un millón. Son cifras de Mozilla. Se recomendó cambiar de navegador predeterminado si se quiere y tenerlo siempre actualizado.",
+      "asuntos_abiertos": [
+        "Respuesta de Microsoft al aviso de Windows 11",
+        "El objetivo de ingresos de Mozilla para el año que viene"
+      ],
+      "temas": [
+        "Mozilla",
+        "Firefox",
+        "Ley de Mercados Digitales",
+        "pantallas de elección de navegador",
+        "Microsoft Edge",
+        "Windows 11"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "La ley de chips entra en vigor y China prepara una respuesta medida",
+      "candidata": 19,
+      "motivo": "Según Bloomberg, recogido por TNW, China empezará con represalias pequeñas cuando la ley entre en vigor este fin de semana. Ahora mismo es una previsión. Encaja mejor cuando la ley esté en vigor y haya medidas concretas, y se puede juntar con la pendiente del contrabando por Corea del Sur y con las normas de Comercio. Bloomberg no se puede leer: los datos, vía TNW.",
+      "resumen": "China respondería al principio con medidas comedidas a las restricciones de chips de EEUU y se guardaría las más duras, como las tierras raras.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs",
+        "https://thenextweb.com/news/china-retaliation-us-chip-law-early-warning-taiwan"
+      ]
+    },
+    {
+      "titulo": "Trump firma la Death Bets Act contra las apuestas sobre guerras y muertes",
+      "candidata": 6,
+      "motivo": "Curiosa y con fondo (mercados de predicción como Polymarket o Kalshi), pero de alcance solo estadounidense, y solo Politico se puede leer. Encaja otro día con hueco o en una pieza sobre mercados de predicción.",
+      "resumen": "La ley prohíbe los contratos de los mercados de predicción vinculados a terrorismo, asesinatos, guerras, operaciones militares de EEUU o la muerte de una persona.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.politico.com/news/2026/12/30/trump-signs-ban-on-prediction-market-death-bets-01231024",
+        "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
+        "https://gizmodo.com/trump-signs-law-banning-prediction-market-bets-on-warfare-and-death-2000858945"
+      ]
+    },
+    {
+      "titulo": "SpaceX pide permiso para Lunarlink, 605 satélites alrededor de la Luna",
+      "candidata": 5,
+      "motivo": "Sigue siendo solo una solicitud a la FCC, sin fecha ni precio, y hoy ya hay una pieza de espacio (la ISS) y otra de SpaceX. Encaja en una pieza de espacio (Artemis, Starship desde Florida) o en un día flojo. Xataka, El Español, Wwwhat's new y The Register se pueden leer.",
+      "resumen": "Constelación inspirada en Starlink para dar comunicaciones, imágenes y navegación en la Luna y su entorno.",
+      "anunciar": false,
+      "enlaces": [
+        "http://twitter.com/home?status=SpaceX+Plans+'Lunarlink'+Satellite+Network+Around+Moon%3A+https%3A%2F%2Fscience.slashdot.org%2Fstory%2F26%2F12%2F30%2F0713256%2F%3Futm_source%3Dtwitter%26utm_medium%3Dtwitter",
+        "https://www.xataka.com/espacio/spacex-tiene-plan-para-llevar-internet-a-luna-se-llama-lunarlink-ha-pedido-permiso-para-desplegar-605-satelites",
+        "https://www.elespanol.com/omicrono/defensa-y-espacio/20261230/plan-elon-musk-conectar-luna-internet-satelites-lunarlink-vinculados-starlink/1003744511103_0.html",
+        "https://wwwhatsnew.com/2026/12/30/spacex-lunarlink-red-605-satelites-luna-solicitud-fcc/",
+        "https://www.theregister.com/science/2026/12/30/spacex-unveils-plans-to-sling-satellites-at-the-the-moon/5318627"
+      ]
+    },
+    {
+      "titulo": "Se filtra que el Unpacked de los Galaxy S27 será en febrero",
+      "candidata": 17,
+      "motivo": "Sigue siendo filtración, sin confirmar por Samsung. Entra cuando Samsung lo anuncie oficialmente, o como breve en un día de móviles. Responde al asunto abierto del 29/12 sobre la fecha.",
+      "resumen": "Según una filtración, el primer Unpacked de 2027 será en febrero, con cuatro móviles de gama alta de la familia Galaxy S27.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.androidauthority.com/samsung-galaxy-s27-series-leaked-launch-date-3750964/",
+        "https://hipertextual.com/mobile/samsung-galaxy-s27-filtrada-fecha-presentacion/"
+      ]
+    },
+    {
+      "titulo": "Opus 5.6: primeras pruebas externas (Ethan Mollick, Artificial Analysis)",
+      "motivo": "Sigue pendiente. Hoy ya hay dos piezas con Anthropic (los intentos de intrusión y lo de SpaceX con Claude), y otra más sonaría a monográfico. Mejor un día sin otras noticias de Anthropic.",
+      "anunciar": false
+    },
+    {
+      "titulo": "Alexandr Wang: análisis y reacciones a la grabación filtrada",
+      "candidata": 1,
+      "motivo": "Ayer ya se contó la grabación, la disculpa y la versión de Meta. Hoy solo hay opinión (Nate Silver, MuyComputer) y la disculpa recogida por Bloomberg. Solo volvería con consecuencias internas en Meta o si sale en la comparecencia del 9 de febrero.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-30/meta-ai-chief-apologizes-for-totally-dumb-remarks-to-founders",
+        "https://www.elespanol.com/omicrono/20261230/jefe-ia-meta-llama-imbeciles-humanos-opina-tecnologia-acabara-sustituyendo/1003744510925_0.html",
+        "https://www.xataka.com/robotica-e-ia/alexandr-wang-jefe-ia-meta-ia-va-a-ser-duda-mejor-que-humanos-creando-empresas",
+        "https://elpais.com/us/2026-12-30/el-jefe-de-ia-de-meta-califica-de-retrasados-a-los-humanos-y-vaticina-que-la-tecnologia-terminara-por-suplantarlos.html",
+        "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss"
+      ],
+      "resumen": "En una grabación filtrada de un evento privado, Alexandr Wang usaba insultos contra los humanos y afirmaba que la IA será mejor que las personas creando empresas. Ha pedido perdón alegando que sus palabras se sacaron de contexto, y la polémica ha reavivado las críticas a los laboratorios de IA."
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2026-12-31T05:42",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
