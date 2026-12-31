@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 27.38,
+      "title": "The NSA names the encryption at risk"
+    },
+    {
+      "startTime": 172.9,
+      "title": "DGT suspect held without bail, and another breach at Spain's tax agency"
+    },
+    {
+      "startTime": 310.58,
+      "title": "Break-in attempts at Anthropic too"
+    },
+    {
+      "startTime": 372.5,
+      "title": "NYT says SpaceX used Claude to train Grok"
+    },
+    {
+      "startTime": 467.54,
+      "title": "Snap pays, and California limits feeds for minors"
+    },
+    {
+      "startTime": 571.3,
+      "title": "The ISS gets its cooling back"
+    },
+    {
+      "startTime": 619.02,
+      "title": "Closing"
+    }
+  ]
+}
