@@ -1,0 +1,13 @@
+# Fechas señaladas de Cátodo: ese día felicita a los oyentes tras la firma y el dato curioso del
+# cierre tiene que ver con la fecha (config/persona.md, «Fechas señaladas»; src/comun.py, fecha_senalada).
+# Pocas y de las de verdad: si se felicita cada semana, deja de tener gracia. Cathode tiene las
+# suyas en config/en/fechas.yaml.
+#   dia: MM-DD
+#   ejemplo: una felicitación posible; el guion la escribe cada año con sus palabras
+#   finde: si cae en sábado o domingo, que no hay episodio: «antes» (se felicita el viernes),
+#          «despues» (el lunes) o nada (ese año no se felicita)
+- {dia: "12-24", nombre: Nochebuena, ejemplo: "Y feliz Nochebuena."}
+- {dia: "12-25", nombre: Navidad, ejemplo: "Y feliz Navidad.", finde: antes}
+- {dia: "12-31", nombre: Nochevieja, ejemplo: "Y feliz Nochevieja."}
+- {dia: "01-01", nombre: Año Nuevo, ejemplo: "Y feliz año nuevo.", finde: despues}
+- {dia: "01-06", nombre: el día de Reyes, ejemplo: "Y feliz día de Reyes.", finde: antes}

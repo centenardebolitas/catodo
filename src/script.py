@@ -154,6 +154,10 @@ ESQUEMA_FINAL = {
 
 # ---------------------------------------------------------------- prompts
 
+# Cuántos antecedentes ve el editor: más que la redacción, porque casan con todas las candidatas del
+# día y no solo con las de la escaleta (con 8, el 1-1-2027 se quedaba fuera una noticia repetida).
+ANTECEDENTES_EDITOR = 20
+
 EDITOR = """Eres el editor jefe de Cátodo. Esta noche preparas la escaleta del episodio de mañana.
 
 {persona}
@@ -174,7 +178,7 @@ Cada candidata ya cumple la regla de al menos dos grupos editoriales independien
 # Tu tarea
 1. Elige y ordena las noticias del episodio. La más importante primero.
 2. Para cada una, define el ángulo: qué contar, por qué le importa al oyente de España, y la pregunta escéptica (quién paga, quién controla, si de verdad funciona).
-3. Usa la memoria: si una candidata continúa una historia ya contada, márcala como "seguimiento" y explica la conexión en "conexion_con_anteriores". No repitas lo ya contado salvo lo necesario para entender la novedad. Los antecedentes de hace más de una semana, solo si la noticia de hoy de verdad depende de ellos o los completa; si no, ignóralos.
+3. Usa la memoria: si una candidata continúa una historia ya contada, márcala como "seguimiento" y explica la conexión en "conexion_con_anteriores". No repitas lo ya contado salvo lo necesario para entender la novedad. Los antecedentes de hace más de una semana, solo si la noticia de hoy de verdad depende de ellos o los completa; si no, ignóralos. Excepción: si un antecedente ya contó lo mismo que una candidata, no la presentes como nueva; entra como "seguimiento" solo si hay una novedad de verdad, y el ángulo es esa novedad. Fíjate en cuándo pasó cada cosa: algo anunciado antes no puede ser consecuencia de algo posterior.
 4. Las pendientes de días anteriores pueden entrar (tipo "pendiente") si siguen siendo relevantes; sus enlaces están en la memoria.
 5. Si el día es flojo, en vez de rellenar, profundiza en una noticia o cuenta su contexto (tipo "profundizacion").
 6. En "enlaces" pon las URL de la noticia: al menos dos de grupos distintos, preferiblemente artículos originales y no agregadores ni redes sociales. Los enlaces marcados "NO LEER CON IA" son de medios que no permiten que una IA lea sus artículos: cuentan como cobertura y se citan en las notas, pero la redacción no podrá abrirlos. Asegúrate de que cada noticia tenga al menos un enlace legible (mejor dos).
@@ -433,7 +437,8 @@ def main():
     try:
         candidatas = texto_candidatas(news, reservas)
         escaleta = pasada(1, "editor", EDITOR.format(
-            candidatas=candidatas, antecedentes=memoria.antecedentes(args.fecha, candidatas, mem["dias"]),
+            candidatas=candidatas, antecedentes=memoria.antecedentes(
+                args.fecha, candidatas, mem["dias"], maximo=ANTECEDENTES_EDITOR),
             **comunes), ESQUEMA_ESCALETA)
         # Las pendientes guardan los enlaces de su candidata para poder contarlas otro día.
         for p in escaleta["pendientes"]:
