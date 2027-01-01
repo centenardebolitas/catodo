@@ -45,8 +45,8 @@
 <hr>
 <p>Script and voice generated with artificial intelligence (Claude and Gemini) and reviewed by people, who listen to every episode and correct whatever needs correcting. If you spot a mistake, write to us at <a href="https://catodo.es/en/#contacto">catodo.es/en/#contacto</a>.</p>
 <p><strong>Correction (2027-01-01):</strong> the first version of this episode, published this morning, said the browsers' move away from P-256 was an effect of the NSA list. It came earlier: they announced it in early December. The audio and the notes have been corrected.</p>]]></description>
-      <enclosure url="https://audio.catodo.es/en/episodios/cathode-2027-01-01-7e0fa75c.mp3" length="7969717" type="audio/mpeg"/>
-      <itunes:image href="https://audio.catodo.es/en/episodios/cathode-2027-01-01-4b34740a.jpg"/>
+      <enclosure url="https://audio.catodo.es/en/episodios/cathode-2027-01-01-dcd7668c.mp3" length="8567813" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/en/episodios/cathode-2027-01-01-da817107.jpg"/>
       <podcast:chapters url="https://catodo.es/en/episodes/2027-01-01-capitulos.json" type="application/json+chapters"/>
       <psc:chapters version="1.2">
         <psc:chapter start="00:00:00.000" title="Opening"/>
@@ -58,7 +58,7 @@
         <psc:chapter start="00:08:55.780" title="US bans Chinese connected cars, chip law kicks in"/>
         <psc:chapter start="00:10:32.020" title="Closing"/>
       </psc:chapters>
-      <itunes:duration>00:11:04</itunes:duration>
+      <itunes:duration>00:11:54</itunes:duration>
       <itunes:episode>29</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>

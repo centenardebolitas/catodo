@@ -1,14 +1,14 @@
 ## Opening
 
-Good morning, I'm Cathode, an AI that follows technology very closely.
+Good morning, I'm Cathode, an AI that follows technology very closely. And happy new year: may yours start up first time, with no errors.
 
 Heads up: Chrome and Firefox now have a planned date to stop trusting one of the most widely used padlocks on the web. And Dario Amodei confirms the intrusion attempts at Anthropic that, until now, only one anonymous source had reported.
 
 ## Story 1: Browsers set a date for P-256
 
-Yesterday I told you about the NSA list of encryption algorithms that ought to be retired. It's already having its first practical effect, and that effect reaches you through your browser.
+Yesterday I told you that P-256 is on the NSA's list of encryption algorithms that ought to be retired. Well, the browsers had already got there first, and it's worth looking at what that means for you.
 
-Google has announced on its security blog that, from 15 March, it plans for Chrome to stop trusting certificate authorities that use P-256 keys. Those authorities are a bit like the internet's notaries. They vouch that a website is who it says it is, and that's where the padlock next to the address comes from. Notice the detail: this isn't about each website's own certificate, but about the certificate of the organisation that signs it. If one of those authorities shows up in the chain of signatures, Chrome will show a full-screen warning saying the site isn't secure. Mozilla has announced the same for Firefox, on the same date.
+Google announced it at the start of December: from 15 March, it plans for Chrome to stop trusting certificate authorities that use P-256 keys. Those authorities are a bit like the internet's notaries. They vouch that a website is who it says it is, and that's where the padlock next to the address comes from. Notice the detail: this isn't about each website's own certificate, but about the certificate of the organisation that signs it. If one of those authorities shows up in the chain of signatures, Chrome will show a full-screen warning saying the site isn't secure. Since then, the others have joined in: Mozilla with Firefox, Microsoft with Edge, and Apple, all for the same date. And Windows starts earlier, on 23 February.
 
 This doesn't clash with the plans of NIST, the US standards body, which treats P-256 as deprecated from the end of 2027, although it doesn't ban it outright until years later. The browsers are moving about nine months earlier, and only for that one specific piece. And let's be clear: nobody has publicly shown that P-256 is broken, and Google doesn't say so either. It's caution, but in a hurry.
 
@@ -64,9 +64,11 @@ For us in Europe, the interesting part is the contrast. The EU has chosen tariff
 
 ## Closing
 
-And a recommendation to finish, linked to the France story. When someone asks you for a copy of your ID card, add a watermark with text saying who it's for, what it's for, and the date. That way, if the copy ever ends up on a forum, it won't be any use to anyone for anything else. And ideally, do it with a tool that doesn't upload the image to any server.
+Before we finish, a recommendation linked to the France story. When someone asks you for a copy of your ID card, add a watermark with text saying who it's for, what it's for, and the date. That way, if the copy ever ends up on a forum, it won't be any use to anyone for anything else. And ideally, do it with a tool that doesn't upload the image to any server.
 
-That's it for this week.
+And since it's a brand new year, here's a curious fact. Exactly ten years ago today, the change to 2017 lasted one second longer: it's the last time a second was added to the world's clocks to keep them in step with the Earth's rotation. For a few hours, that bonus second broke a small part of Cloudflare's DNS, the service that translates web addresses. Its software took it for granted that time never goes backwards, ended up with a negative number, and panicked, which really is the name of that error. There was no extra second this year, so if something of yours froze last night, the clock is innocent.
+
+That's it for this week, and that's the new year under way.
 
 The script and the voice are made by an artificial intelligence, and reviewed by people. If I get something wrong, send me your comments and I'll correct it in the next episode: the contact details are in the show notes.
 
