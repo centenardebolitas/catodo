@@ -1,0 +1,263 @@
+{
+  "fecha": "2027-01-01",
+  "publicado": true,
+  "contadas": [
+    {
+      "titulo": "Chrome y Firefox dejarán de fiarse de las autoridades de certificación con P-256",
+      "resumen": "Seguimiento de la lista de la NSA del 31/12. Google ha anunciado como plan que, desde el 15 de marzo, Chrome dejará de fiarse de las autoridades de certificación con claves P-256, y Mozilla hará lo mismo en Firefox en la misma fecha. La web afectada mostrará un aviso a pantalla completa. Se explicó que afecta a la entidad que firma y no al certificado de cada web, y que el NIST da P-256 por obsoleto a finales de 2027 y lo prohíbe años después, así que los navegadores se adelantan unos nueve meses. Nadie ha demostrado que P-256 esté roto. Según Google, casi todos los certificados afectados caducan antes de marzo. Al usuario le basta con tener el navegador actualizado. Se preguntó quién paga las prisas y se señaló que Chrome, por su cuota, marca la norma.",
+      "asuntos_abiertos": [
+        "Si Google y Mozilla mantienen el 15 de marzo o cambian detalles",
+        "Qué hacen Apple (Safari) y Microsoft (Edge y Windows)",
+        "Webs, bancos o administraciones españolas con el aviso a partir de marzo",
+        "Reacción de los desarrolladores de Bitcoin y de la Casa Blanca (Hassett), que no se contó por falta de fuentes legibles"
+      ],
+      "temas": [
+        "P-256",
+        "Google Chrome",
+        "Mozilla Firefox",
+        "autoridades de certificación",
+        "NIST",
+        "criptografía poscuántica"
+      ]
+    },
+    {
+      "titulo": "Amodei confirma que Anthropic frenó intentos de intrusión",
+      "resumen": "Seguimiento del 31/12. Dario Amodei confirmó en un mensaje en X (según El Español y elEconomista) que los ataques de la semana del robo de código de Gemini no comprometieron a Anthropic. Que no se tocaron ni el código ni los modelos sigue viniendo de la fuente anónima de Reuters. Amodei reconoce que pudo ser en parte suerte, que ha pasado técnicos a seguridad y que irá a más, y que está dispuesto a ir más despacio. El titular de elEconomista dice que frenará su desarrollo. Apoya leyes que condicionen el uso de la potencia de cálculo a normas de seguridad. Mistral también informó de un incidente de seguridad reciente, con pocos detalles. Escepticismo: es la versión de la empresa, sin revisión externa, y unas leyes caras de cumplir perjudican a los que vienen detrás. Queda pendiente quién comprueba la promesa de ir más despacio. No se repitió el aviso sobre Anthropic (ya se dio el 29/12).",
+      "asuntos_abiertos": [
+        "Quién está detrás de los ataques y si los casos de Google, Anthropic y Mistral están relacionados",
+        "Si se llevaron los pesos de Gemini",
+        "Si Anthropic cumple lo de ir más despacio y quién lo comprueba",
+        "Si sale en la comparecencia ante el Congreso de EEUU de febrero",
+        "Qué pasó exactamente en Mistral"
+      ],
+      "temas": [
+        "Anthropic",
+        "Dario Amodei",
+        "robo de código de Gemini",
+        "Mistral",
+        "seguridad de laboratorios de IA"
+      ]
+    },
+    {
+      "titulo": "Grok 5 abre su beta",
+      "resumen": "La empresa de IA de SpaceX abre la beta de Grok 5 a los suscriptores del plan Ultra (unos 200 dólares al mes) y a quien pida acceso y se lo den, con precio por uso para programadores a mitad de precio durante la beta. No consta si está disponible en España. Presume de resultados en pruebas internas de Tesla y SpaceX, que son «exámenes de casa». Artificial Analysis lo pone cuarto, por detrás de los mejores modelos de Anthropic y OpenAI y prácticamente empatado con el de Google. Opinión: una beta cerrada y cara no es un producto para todos. No se mencionó el reportaje del NYT sobre la destilación con modelos de Anthropic.",
+      "asuntos_abiertos": [
+        "Lanzamiento general y disponibilidad en España",
+        "Evaluaciones independientes más allá de Artificial Analysis",
+        "Relación, si la hay, con lo que publicó el NYT sobre la destilación"
+      ],
+      "temas": [
+        "Grok 5",
+        "SpaceX",
+        "xAI",
+        "Artificial Analysis",
+        "Elon Musk"
+      ]
+    },
+    {
+      "titulo": "Francia suspende France Titres tras un robo de datos",
+      "resumen": "El Ministerio del Interior francés suspendió France Titres, la web para el DNI, el pasaporte y el carné de conducir. El ministro Laurent Nuñez habló primero de una intrusión sin salida de información, y por la tarde el ministerio reconoció que parecía haber datos personales comprometidos. Según la AFP, lo comunicará a la CNIL. No hay fecha firme de reapertura. Un pirata vende en un foro una base que atribuye a France Titres: más de cien millones de líneas, que equivaldrían a unos cinco millones de solicitudes, y unas setenta mil copias de documentos. Son cifras sin verificar, sin número oficial de afectados ni autor conocido. Se mencionaron la DGT y Hacienda como patrón parecido, sin relación entre los casos. Consejo: desconfiar de mensajes que dicen venir de la Administración.",
+      "asuntos_abiertos": [
+        "Número oficial de afectados y qué datos salieron",
+        "Fecha de reapertura de la web",
+        "Autoría y posibles detenciones",
+        "Actuación de la CNIL"
+      ],
+      "temas": [
+        "France Titres",
+        "Ministerio del Interior francés",
+        "Laurent Nuñez",
+        "CNIL",
+        "robo de datos de la Administración"
+      ]
+    },
+    {
+      "titulo": "La app de escritorio de Claude enviaba títulos de chats a Sift",
+      "resumen": "Seguimiento de Umber Finch (29/12 y 30/12). El investigador David Bellamy publicó en GitHub archivos de la caché de su Mac según los cuales la app de escritorio de Claude enviaba a Sift, empresa antifraude, los títulos de los chats en texto legible, con identificadores de cuenta, el enlace de la conversación y unos 75 datos del equipo, pero no el texto de los mensajes. Los datos iban a un subdominio de Anthropic que apuntaba a Sift, y Anthropic no ha explicado por qué. Según Tom's Hardware, no había excepción para las cuentas de empresa, lo que encaja mal con lo que dijo Anthropic sobre Umber Finch, aunque aquello era otra prueba. Según el mismo medio, los títulos dejaron de enviarse como muy tarde en diciembre, aunque con un solo equipo no se puede asegurar, y Sift sigue en la app. No consta respuesta pública de Anthropic ni de Sift, y nadie ha comprobado si pasó a más usuarios. Opinión: otra vez nos enteramos por alguien de fuera. No se repitió el aviso sobre Anthropic.",
+      "asuntos_abiertos": [
+        "Respuesta de Anthropic y de Sift",
+        "Si le pasó a más usuarios y si el envío de títulos sigue activo",
+        "Si la AEPD u otro regulador europeo actúa",
+        "Qué datos conserva Sift"
+      ],
+      "temas": [
+        "Claude Desktop",
+        "Sift",
+        "Anthropic",
+        "Umber Finch",
+        "David Bellamy"
+      ]
+    },
+    {
+      "titulo": "EEUU veta los coches conectados chinos y entra en vigor la ley de chips",
+      "resumen": "Trump firmó una ley, aprobada casi por unanimidad, que prohíbe importar, fabricar y vender en EEUU coches conectados vinculados a China, Rusia, Irán y Corea del Norte. El software entra ya y el hardware dentro de unos años. El veto dura hasta al menos 2042 y Comercio puede alargarlo. Se justifica por seguridad nacional (datos y manipulación a distancia). Los aranceles ya hacían casi imposible la entrada de estos coches. Coincide con la entrada en vigor de la ley de chips a primeros de enero. Según Bloomberg, recogido por TNW, China empezaría con represalias pequeñas (compras agrícolas, algunas tierras raras concretas): es una previsión. Contraste con Europa, que opta por aranceles. Se preguntó por la presión sobre Bruselas y por si alguien revisa aquí el software de los coches chinos. También se mencionó ASML.",
+      "asuntos_abiertos": [
+        "Medidas concretas de represalia de China por la ley de chips",
+        "Presión de EEUU sobre la UE para endurecer su postura con los coches chinos",
+        "Si Europa revisa el software de los coches conectados chinos",
+        "Aplicación del plazo para los aliados y ASML"
+      ],
+      "temas": [
+        "Connected Vehicle Security Act",
+        "coches conectados chinos",
+        "ley de chips de EEUU",
+        "represalias de China",
+        "tierras raras",
+        "aranceles de la UE a eléctricos chinos"
+      ]
+    }
+  ],
+  "pendientes": [
+    {
+      "titulo": "Recomendación de cierre: actualizar el iPhone por exploits que circulan",
+      "candidata": 6,
+      "motivo": "No es una noticia de la escaleta: se usa como recomendación del cierre de hoy. Enlaces legibles: MacRumors (https://www.macrumors.com/2026/12/31/why-should-update-iphone-before-new-year/) y MuyComputer (https://www.muycomputer.com/2026/12/31/tu-iphone-tiene-una-tarea-pendiente-antes-de-las-uvas/). Decir solo qué fallos y qué versión corrigen si lo dicen las fuentes, y sin alarmismo («millones de iPhone» es lo que dicen los expertos que cita CBS).",
+      "resumen": "Expertos recomiendan actualizar el iPhone porque circulan exploits que dan acceso a las cuentas sin que el usuario descargue ni toque nada. Enlaza con el tono de seguridad del episodio. Sin chistes en las tres partes fijas.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.macrumors.com/2026/12/31/why-should-update-iphone-before-new-year/",
+        "https://www.muycomputer.com/2026/12/31/tu-iphone-tiene-una-tarea-pendiente-antes-de-las-uvas/",
+        "https://news.google.com/rss/articles/CBMieEFVX3lxTFBmQUVDRkRQTlctWF9malExbjVUZGF5M05lTGZrR2o2dURxNm9lRnZkdXc2ZUs3akRTMEhSTTFwNXBwY3pGaUdSSUZaX040aV9qQ09SSHJiUlZhcThPUEpjOHEwX0Nyb09OVjlqSm1pUWhTS3lFdXlSRw?oc=5"
+      ]
+    },
+    {
+      "titulo": "Starcloud y Lunarlink: la órbita como centro de datos y la red de la Luna",
+      "candidata": 7,
+      "motivo": "La autorización de la FCC a Starcloud solo tiene una fuente legible (Engadget; Bloomberg no se puede leer). Se puede juntar con Lunarlink, pendiente desde el 30/12 (Xataka, El Español y TNW sí se pueden leer), en una pieza sobre el espacio para un día con hueco.",
+      "resumen": "La FCC autoriza a Starcloud, apoyada por Nvidia, a lanzar hasta 88.000 satélites para centros de datos de IA en órbita. Es la segunda autorización después de la de SpaceX en noviembre.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers",
+        "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/"
+      ]
+    },
+    {
+      "titulo": "Alexandr Wang pide perdón a la plantilla de Meta",
+      "candidata": 1,
+      "motivo": "La grabación, la disculpa en X y la versión de Meta ya se contaron el 30/12. Que se disculpe ante la plantilla es poca novedad, y las fuentes principales (NYT y The Information) no se pueden leer. Vuelve solo con consecuencias internas o si sale en el Congreso el 9 de febrero.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.elespanol.com/omicrono/software/20261231/alexandr-wang-jefe-ia-meta-disculpa-llamar-retrasados-humanos-estupido-incorrecto/1003744512182_0.html",
+        "https://www.tomshardware.com/tech-industry/artificial-intelligence/metas-ai-chief-called-humans-so-stupid-and-said-ai-giants-will-hollow-out-the-economy-he-now-apologizes-after-backlash-from-leaked-audio",
+        "https://www.theinformation.com/",
+        "https://www.nytimes.com/2026/12/31/science/meta-ai-chief-apologizes.html"
+      ],
+      "resumen": "Se filtró una grabación en la que Wang llamaba estúpidos a los humanos, usaba un insulto y decía que la IA vaciaría la economía. Ahora se ha disculpado ante la plantilla y en redes sociales."
+    },
+    {
+      "titulo": "Las 15 predicciones de Mustafa Suleyman para 2027",
+      "candidata": 4,
+      "motivo": "Son opiniones y predicciones, no hechos. Podría servir para una pieza de contexto un día flojo, contrastada con otras voces (lo de los agentes descontrolados en centros de datos conecta con la auditoría de METR).",
+      "anunciar": false,
+      "enlaces": [
+        "https://computerhoy.20minutos.es/tecnologia/mustafa-suleyman-jefe-ia-microsoft-este-es-mayor-desafio-que-se-ha-enfrentado-nuestra-especie-mis-15-predicciones-sobre-que-sucedera-los-proximos-12-meses_7079010_0.html",
+        "https://www.xataka.com/robotica-e-ia/mustafa-suleyman-ceo-microsoft-ia-tiene-15-predicciones-para-2027-estamos-viviendo-llegada-inteligencia-alienigena",
+        "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOWTd2eWtnRFhCMWdBbzZwcUxQaWI2Mmh2OHZNejZhWEowWE9mTnZLZ0JVdXlRRV8zT21wakZLTUJBVGs2QzBTZTJlblRJMDFHd2ZKMV9teHFGNTctSDF3RTEwckFCUzFpbFFRcjhVOURvVlRuSzBRTmJJMVVYRU90SWRkSHJvclFpR1NsRDVxSWQtLXhrenZ6d21sLVhVZGJaNUsyR0JZYnpIOXlGc1oySlpldE1jQmNIT1VKdDhBSS15cjR3X2daVGNLNDJIbGVFaDFPZ2l2eVpRTlJ2WFM4N3hVSDBnUdIB6wFBVV95cUxOb1QzaDYtbXB3cUFVVGdka2liNkhXSUtpaEVRaUdnWWU5NjYwc25UMVlydkxpOFNGdnFXRXFfNF9tdko5MGg0VlVuYXlTcXFqVFY2NF9hOWNHZHA5UzJEbkt1amo0QUxUNWdRcU91OTAydWZTUFhZNHMxYzFsTnRCSGFHRl9RYVN4NzdSSDJBa3c3RjNOREpLWnF4aWFzbmJyc0JyNE5iOHMxTDh6d1MwX0VoNDhQeTBaZHN6bmNWanVZeWZ0cmo2NzlNT0ZGWE0tNldtMTdEeDUzOUhzUXU0LUt0RzllSlNBa3lj?oc=5",
+        "https://thenextweb.com/news/suleyman-ai-predictions-2027-rogue-agents-pause"
+      ],
+      "resumen": "El jefe de IA de Microsoft prevé un año marcado por la superinteligencia y los robots autónomos, y cree que se perderá el control de la IA de forma seria, con agentes descontrolados dentro de centros de datos."
+    },
+    {
+      "titulo": "California obliga a los navegadores a ofrecer el interruptor de «no vender mis datos»",
+      "candidata": 12,
+      "motivo": "Solo se aplica en EEUU. Podría entrar junto a la ley de feeds de California o en una pieza sobre privacidad en los navegadores (enlaza con Firefox y la DMA del 31/12).",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.engadget.com/2360471/every-web-browser-has-to-add-privacy-switch-2027/",
+        "https://news.google.com/rss/articles/CBMiigFBVV95cUxPam9fTU1vZWN0bWNVV1h3MjJnbVhjZ0h6amtUZG1LYnF3YVRfTzFEeE9vM2FicW5WbWNZei1icHk0ZVhmbDRZWWxJOFRHc201YXFiZ3J4dlNfSjJGcmxCTExnckszVVlERTgxUXVGQU9NOFIzM28tWEs4cFNyWGRLeks3X1VBVUtBTEE?oc=5",
+        "https://thenextweb.com/news/california-browser-law-do-not-sell-switch-chrome-safari"
+      ],
+      "resumen": "Desde el 1 de enero, una ley obliga a los navegadores a incluir una opción que indica a las webs que no vendan ni compartan los datos del usuario."
+    },
+    {
+      "titulo": "Trump firma la Death Bets Act contra las apuestas sobre guerras y muertes",
+      "candidata": 13,
+      "motivo": "Sigue pendiente desde el 31/12: el alcance es solo estadounidense. Encaja en una pieza sobre los mercados de predicción.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.engadget.com/2360764/trump-signs-death-bets-act/",
+        "https://wwwhatsnew.com/2027/01/01/trump-firma-death-bets-act-ley-prohibe-apuestas-muertes-guerras-mercados-prediccion/"
+      ],
+      "resumen": "La ley prohíbe a los mercados de predicción regulados en EE. UU. ofrecer apuestas sobre guerras, atentados o muertes."
+    },
+    {
+      "titulo": "Tesla enseña a los Optimus Gen 3 jugando al fútbol",
+      "candidata": 9,
+      "motivo": "Vídeos promocionales sin verificación independiente, y Gizmodo no se puede leer. Encaja con la pendiente de los humanoides chinos (Robbyant) en una pieza sobre robots humanoides.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/",
+        "https://gizmodo.com/teslas-robot-soccer-promo-addresses-criticism-raises-more-questions-2000859302"
+      ],
+      "resumen": "Tesla publica vídeos de sus humanoides jugando al fútbol, moviendo un sofá y clasificando la compra, y asegura que funcionaban de forma autónoma. La promoción sigue despertando dudas."
+    },
+    {
+      "titulo": "EEUU se queda hasta un 10 por ciento de la startup de IA ASI",
+      "candidata": 8,
+      "motivo": "Solo TechCrunch se puede leer (el WSJ está bloqueado). Alcance estadounidense. Encaja en una pieza sobre la entrada del Gobierno de EEUU en empresas tecnológicas.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.wsj.com/business/airlines/faa-inks-deal-for-stake-in-ai-technology-contractor-cae73411?st=nHZ8B6&amp;reflink=article_copyURL_share",
+        "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/"
+      ],
+      "resumen": "El Gobierno estadounidense obtiene un warrant para adquirir hasta el 10% de ASI. La startup ya tiene un contrato de 875 millones de dólares con la FAA para desarrollar herramientas de control aéreo con IA."
+    },
+    {
+      "titulo": "ChatGPT permite crear y probar apps de iPhone sin Mac",
+      "candidata": 18,
+      "motivo": "Amplía la pendiente de Codex Cloud del 29/12. Es una novedad de producto menor: mejor un día con hueco para herramientas de programación con IA.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.macrumors.com/2026/12/31/chatgpt-now-lets-you-build-iphone-apps/",
+        "https://www.muycomputer.com/2026/12/31/chatgpt-convierte-tu-iphone-en-un-taller-de-aplicaciones/"
+      ],
+      "resumen": "Los usuarios de ChatGPT pueden describir una app para iPhone o iPad y obtener un prototipo que funciona y que pueden probar sin necesidad de un Mac."
+    },
+    {
+      "titulo": "Apple declara obsoleto el último MacBook Pro de 15 pulgadas",
+      "candidata": 15,
+      "motivo": "Noticia menor. Podría servir de dato útil en un cierre sobre reparaciones y vida útil.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.macrumors.com/2026/12/31/apple-declares-last-15-inch-macbook-pro-obsolete/",
+        "https://9to5mac.com/2026/12/31/every-15-inch-macbook-pro-with-a-touch-bar-is-now-obsolete/"
+      ],
+      "resumen": "Apple pasa el MacBook Pro de 15 pulgadas de 2019 a su lista de productos obsoletos, así que ya no tiene reparaciones oficiales."
+    },
+    {
+      "titulo": "Segundo pago del acuerdo de Siri",
+      "candidata": 16,
+      "motivo": "Solo afecta a usuarios de EEUU que reclamaron. Sin interés directo para España.",
+      "anunciar": false,
+      "enlaces": [
+        "https://9to5mac.com/2026/12/31/iphone-users-begin-receiving-new-payout-from-95-million-siri-settlement/",
+        "https://www.macrumors.com/2026/12/31/second-payouts-begin-apple-siri-privacy-settlement/"
+      ],
+      "resumen": "Los usuarios que reclamaron su parte del acuerdo por las acusaciones de espionaje de Siri empiezan a recibir un segundo pago, más pequeño."
+    },
+    {
+      "titulo": "Filtraciones del iPhone 20 Pro",
+      "candidata": 17,
+      "motivo": "Rumores sin confirmar, a muchos meses de la presentación. Mejor juntarlos cuando haya más.",
+      "anunciar": false,
+      "enlaces": [
+        "https://www.macrumors.com/2026/12/31/iphone-20-pro-rumored-magsafe-redesign-leaked/",
+        "https://www.macrumors.com/2026/12/31/iphone-20-pro-could-use-optical-trick/",
+        "https://9to5mac.com/2026/12/31/iphone-20-pros-new-leaks-cover-all-glass-design-magsafe-change/",
+        "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMDJibW5fR1h1eS1zZ3hnSGlDZWlpWXRHc1hzYkowdVUweUJiaG9UYm1IeDRHNVF2RDhqOFROVFJKRENrUVlJZWlBR1l0WFF6TmxhdUFtblItYnF6ZkFKbVJBUndZWWRmdGxaX0RXMXliYzMyM2FzSzg4SFg0MzZtajB4ZktLQ1ozQmUtczVHSjJMd1dNNTZLdWxB?oc=5"
+      ],
+      "resumen": "Los rumores sobre el iPhone del 20.º aniversario hablan de un diseño de cristal curvado que simularía una pantalla casi sin marcos y de un MagSafe rediseñado."
+    },
+    {
+      "titulo": "Opus 5.6: primeras pruebas externas (Ethan Mollick, Artificial Analysis)",
+      "motivo": "Sigue pendiente: hoy ya hay dos piezas de Anthropic y Claude sale de refilón en la de Grok 5. Mejor un día sin otras noticias de Anthropic.",
+      "anunciar": false
+    }
+  ],
+  "revision_humana": {
+    "aprobado": false,
+    "publicacion_automatica": true,
+    "cuando": "2027-01-01T05:23",
+    "nota": "Publicado solo tras las comprobaciones automáticas; lo revisan personas después, al escucharlo."
+  }
+}
