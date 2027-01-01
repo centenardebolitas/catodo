@@ -21,6 +21,7 @@ import sys
 from datetime import date
 
 import claude_cli
+import comun
 import ediciones
 from comun import CONFIG, cargar_yaml, enlaces_en_linea
 from comun import persona as persona_es
@@ -122,8 +123,16 @@ def persona_del_dia(edicion, fecha):
     despedidas = edicion.podcast.get("despedidas") or {}
     viernes = date.fromisoformat(fecha).weekday() >= 4
     despedida = despedidas.get("viernes" if viernes else "semana", "")
+    senalada = comun.fecha_senalada(fecha, edicion.config)
+    if senalada:
+        cuando = {"hoy": "Today is {}", "finde_proximo": "This weekend is {}",
+                  "finde_pasado": "This past weekend was {}"}[senalada["cuando"]].format(senalada["nombre"])
+        felicitar = f"- {cuando}: greet the listeners right after the signature. For example: \"{senalada['ejemplo']}\"\n"
+    else:
+        felicitar = "- No holiday greeting today, even if the Spanish episode has one.\n"
     return (f"{texto.rstrip()}\n\n## This episode\n\n"
             f"- The sign-off today is exactly: \"{despedida}\"\n"
+            f"{felicitar}"
             f"- The next episode comes out {'on Monday' if viernes else 'tomorrow'}.\n")
 
 

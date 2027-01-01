@@ -1,0 +1,6 @@
+# Fechas señaladas de Cathode, para oyentes de toda Europa (mismo formato que config/fechas.yaml).
+# Sin Reyes: en gran parte de Europa no se celebra.
+- {dia: "12-24", nombre: Christmas Eve, ejemplo: "And a happy Christmas Eve to you."}
+- {dia: "12-25", nombre: Christmas Day, ejemplo: "And merry Christmas.", finde: antes}
+- {dia: "12-31", nombre: New Year's Eve, ejemplo: "And a happy New Year's Eve to you."}
+- {dia: "01-01", nombre: New Year's Day, ejemplo: "And happy new year.", finde: despues}

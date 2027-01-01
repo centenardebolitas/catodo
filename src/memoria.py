@@ -21,9 +21,10 @@ import json
 import re
 import sys
 import unicodedata
+from collections import Counter
 from datetime import date, datetime, timedelta
 
-from comun import EPISODIOS, cargar_yaml
+from comun import EPISODIOS, cargar_yaml, fecha_senalada
 
 
 def leer(fecha):
@@ -31,17 +32,31 @@ def leer(fecha):
     return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else None
 
 
-def _frases(fecha, bloque):
-    """Las frases de un bloque del guion de un episodio («Apertura», «Cierre»), o []."""
+def _frases(fecha, bloque, parrafo=None):
+    """Las frases de un bloque del guion de un episodio («Apertura», «Cierre»), o []. Con
+    `parrafo`, solo las de ese párrafo (desde 0)."""
     ruta = EPISODIOS / fecha / "guion.md"
     if not ruta.exists():
         return []
     m = re.search(rf"(?ms)^## {bloque}\s*\n(.*?)(?=^## |\Z)", ruta.read_text(encoding="utf-8"))
-    return re.split(r"(?<=[.:!?])\s+", " ".join(m.group(1).split())) if m else []
+    if not m:
+        return []
+    texto = m.group(1)
+    if parrafo is not None:
+        parrafos = [p for p in re.split(r"\n\s*\n", texto) if p.strip()]
+        if parrafo >= len(parrafos):
+            return []
+        texto = parrafos[parrafo]
+    return re.split(r"(?<=[.:!?])\s+", " ".join(texto.split()))
 
 
 def apertura(fecha):
-    """La frase que sigue a la firma en la apertura de un episodio (el enlace al gancho), o None."""
+    """La frase que sigue a la firma en la apertura de un episodio (el enlace al gancho), o None.
+    En las fechas señaladas, tras la firma va la felicitación y el gancho empieza otro párrafo."""
+    if fecha_senalada(fecha):
+        gancho = _frases(fecha, "Apertura", parrafo=1)
+        if gancho:
+            return gancho[0]
     frases = _frases(fecha, "Apertura")
     return frases[1] if len(frases) > 1 else None
 
@@ -134,31 +149,64 @@ def temas(contada):
     return [w for w in palabras[1:] if w[0].isupper() and len(w) >= 3 and _normal(w) not in GENERICOS]
 
 
-def antecedentes(fecha, texto, dias=7, maximo=8):
+def _clave(tema):
+    """Cómo se busca un tema: las siglas («ESA»), en mayúsculas, para que no casen con una
+    palabra («esa»); lo demás, sin mayúsculas ni tildes. «P-256» no es una sigla: en las
+    candidatas puede salir solo en un enlace, en minúsculas."""
+    return tema if tema.isalpha() and tema.isupper() else _normal(tema)
+
+
+def claves(contada):
+    """{clave: tema} con lo que se busca de una noticia contada: sus temas enteros y, de los de
+    varias palabras, las que llevan letras y cifras («P-256» en «curva elíptica P-256»), que
+    bastan para saber de qué se habla."""
+    resultado = {}
+    for tema in temas(contada):
+        resultado[_clave(tema)] = tema
+        palabras = tema.split()
+        if len(palabras) > 1:
+            for p in palabras:
+                if len(p) >= 4 and re.search(r"\d", p) and re.search(r"[^\W\d_]", p):
+                    resultado.setdefault(_clave(p), p)
+    return resultado
+
+
+def antecedentes(fecha, texto, dias=7, maximo=20):
     """Índice de temas: lo que se contó hace más de `dias` días sobre algo que aparece en
-    `texto` (las candidatas o la escaleta de hoy). Texto en Markdown, o "" si no hay nada."""
+    `texto` (las candidatas o la escaleta de hoy). Texto en Markdown, o "" si no hay nada.
+
+    Salen primero las que comparten los temas menos frecuentes: «P-256» dice mucho más que
+    «Anthropic», que sale casi a diario y por sí solo llenaría la lista. A igualdad, la más
+    reciente."""
     hoy = date.fromisoformat(fecha)
     limite = (hoy - timedelta(days=dias)).isoformat()
-    buscado = _normal(texto)
+    buscado = {True: texto, False: _normal(texto)}  # las claves en mayúsculas, en el texto tal cual (ver _clave)
+    frecuencia = Counter()
     encontradas = []
     for ruta in sorted(EPISODIOS.glob("*/memoria.json"), reverse=True):
         dia = ruta.parent.name
-        if dia >= limite:
-            continue
+        if dia >= limite:  # lo de esta semana ya está en la memoria normal, y que un tema haya salido
+            continue       # estos días no lo hace menos concreto: tampoco cuenta en la frecuencia
         m = json.loads(ruta.read_text(encoding="utf-8"))
         if not m.get("publicado"):
             continue
         for c in m.get("contadas", []):
-            coinciden = [t for t in temas(c) if re.search(rf"\b{re.escape(_normal(t))}\b", buscado)]
+            suyas = claves(c)
+            frecuencia.update(suyas.keys())
+            coinciden = {k: t for k, t in suyas.items()
+                         if re.search(rf"(?<!\w){re.escape(k)}(?!\w)", buscado[k.isupper()])}
             if coinciden:
                 encontradas.append((dia, c, coinciden))
     if not encontradas:
         return ""
+    encontradas.sort(key=lambda e: sum(1 / frecuencia[k] for k in e[2]), reverse=True)
     partes = ["## Antecedentes de hace más de una semana (índice de temas)",
               "Noticias antiguas que comparten tema con las de hoy. Úsalas solo si la de hoy depende de "
-              "ellas o las completa, con una mención breve dentro de la frase. Lo normal es no usarlas."]
+              "ellas o las completa, con una mención breve dentro de la frase. Lo normal es no usarlas. Pero "
+              "si una ya contó lo mismo que una candidata de hoy, no es noticia nueva: o hay una novedad "
+              "de verdad y se cuenta como seguimiento, diciendo que ya se contó, o no entra."]
     for dia, c, coinciden in encontradas[:maximo]:
-        partes.append(f"- ({dia}, por {', '.join(coinciden)}) **{c['titulo']}**: {c['resumen']}")
+        partes.append(f"- ({dia}, por {', '.join(coinciden.values())}) **{c['titulo']}**: {c['resumen']}")
     return "\n".join(partes)
 
 

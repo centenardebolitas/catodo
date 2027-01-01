@@ -106,6 +106,12 @@ class Adaptacion(unittest.TestCase):
         self.assertIn('"Have a good weekend."', viernes)
         self.assertIn("on Monday", viernes)
 
+    def test_cada_edicion_felicita_sus_fechas(self):
+        en = ediciones.Edicion("en")
+        self.assertIn("Today is New Year's Day: greet", adaptar.persona_del_dia(en, "2027-01-01"))
+        self.assertIn("This past weekend was New Year's Day", adaptar.persona_del_dia(en, "2028-01-03"))
+        self.assertIn("No holiday greeting today", adaptar.persona_del_dia(en, "2027-01-06"))  # Reyes, solo en español
+
     def test_la_persona_trae_la_firma_y_el_cierre(self):
         texto = (ediciones.Edicion("en").config / "persona.md").read_text(encoding="utf-8")
         self.assertIn("Good morning, I'm Cathode, an AI that follows technology very closely.", texto)
