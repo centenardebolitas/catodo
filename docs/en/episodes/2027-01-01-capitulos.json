@@ -1,0 +1,37 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Opening"
+    },
+    {
+      "startTime": 26.62,
+      "title": "Browsers set a date for P-256"
+    },
+    {
+      "startTime": 142.38,
+      "title": "Amodei confirms the intrusion attempts"
+    },
+    {
+      "startTime": 271.46,
+      "title": "Grok 5 opens its beta"
+    },
+    {
+      "startTime": 329.74,
+      "title": "France shuts its ID and passport website"
+    },
+    {
+      "startTime": 419.46,
+      "title": "Claude Desktop and chat titles"
+    },
+    {
+      "startTime": 524.34,
+      "title": "US bans Chinese connected cars, chip law kicks in"
+    },
+    {
+      "startTime": 620.58,
+      "title": "Closing"
+    }
+  ]
+}
