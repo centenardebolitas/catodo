@@ -154,10 +154,6 @@ ESQUEMA_FINAL = {
 
 # ---------------------------------------------------------------- prompts
 
-# Cuántos antecedentes ve el editor: más que la redacción, porque casan con todas las candidatas del
-# día y no solo con las de la escaleta (con 8, el 1-1-2027 se quedaba fuera una noticia repetida).
-ANTECEDENTES_EDITOR = 20
-
 EDITOR = """Eres el editor jefe de Cátodo. Esta noche preparas la escaleta del episodio de mañana.
 
 {persona}
@@ -437,8 +433,7 @@ def main():
     try:
         candidatas = texto_candidatas(news, reservas)
         escaleta = pasada(1, "editor", EDITOR.format(
-            candidatas=candidatas, antecedentes=memoria.antecedentes(
-                args.fecha, candidatas, mem["dias"], maximo=ANTECEDENTES_EDITOR),
+            candidatas=candidatas, antecedentes=memoria.antecedentes(args.fecha, candidatas, mem["dias"]),
             **comunes), ESQUEMA_ESCALETA)
         # Las pendientes guardan los enlaces de su candidata para poder contarlas otro día.
         for p in escaleta["pendientes"]:

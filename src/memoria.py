@@ -151,8 +151,9 @@ def temas(contada):
 
 def _clave(tema):
     """Cómo se busca un tema: las siglas («ESA»), en mayúsculas, para que no casen con una
-    palabra («esa»); lo demás, sin mayúsculas ni tildes."""
-    return tema if tema.isupper() else _normal(tema)
+    palabra («esa»); lo demás, sin mayúsculas ni tildes. «P-256» no es una sigla: en las
+    candidatas puede salir solo en un enlace, en minúsculas."""
+    return tema if tema.isalpha() and tema.isupper() else _normal(tema)
 
 
 def claves(contada):
@@ -170,7 +171,7 @@ def claves(contada):
     return resultado
 
 
-def antecedentes(fecha, texto, dias=7, maximo=8):
+def antecedentes(fecha, texto, dias=7, maximo=20):
     """Índice de temas: lo que se contó hace más de `dias` días sobre algo que aparece en
     `texto` (las candidatas o la escaleta de hoy). Texto en Markdown, o "" si no hay nada.
 
@@ -184,16 +185,14 @@ def antecedentes(fecha, texto, dias=7, maximo=8):
     encontradas = []
     for ruta in sorted(EPISODIOS.glob("*/memoria.json"), reverse=True):
         dia = ruta.parent.name
-        if dia >= fecha:
-            continue
+        if dia >= limite:  # lo de esta semana ya está en la memoria normal, y que un tema haya salido
+            continue       # estos días no lo hace menos concreto: tampoco cuenta en la frecuencia
         m = json.loads(ruta.read_text(encoding="utf-8"))
         if not m.get("publicado"):
             continue
         for c in m.get("contadas", []):
             suyas = claves(c)
             frecuencia.update(suyas.keys())
-            if dia >= limite:  # de esta semana: ya está en la memoria normal
-                continue
             coinciden = {k: t for k, t in suyas.items()
                          if re.search(rf"(?<!\w){re.escape(k)}(?!\w)", buscado[k.isupper()])}
             if coinciden:

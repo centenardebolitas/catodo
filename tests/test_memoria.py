@@ -126,11 +126,19 @@ class IndiceDeTemas(unittest.TestCase):
         for n in range(1, 11):
             self.guardar(f"2026-10-{n:02}", [{"titulo": f"Anthropic {n}", "resumen": ".", "temas": ["Anthropic"]}])
         self.guardar("2026-09-07", [{"titulo": "Chrome pone fecha", "resumen": ".", "temas": ["curva elíptica P-256"]}])
-        texto = memoria.antecedentes("2026-11-30", "Chrome retira P-256. Anthropic frena un ataque.")
+        texto = memoria.antecedentes("2026-11-30", "Chrome retira P-256. Anthropic frena un ataque.", maximo=8)
         lineas = [l for l in texto.splitlines() if l.startswith("- (")]
         self.assertTrue(lineas[0].startswith("- (2026-09-07, por P-256) **Chrome pone fecha**"), lineas[0])
         self.assertTrue(lineas[1].startswith("- (2026-10-10, por Anthropic)"), lineas[1])  # a igualdad, la más reciente
         self.assertEqual(len(lineas), 8)
+
+    def test_lo_que_lleva_cifras_casa_tambien_en_minusculas(self):
+        # En las candidatas del 1 de enero de 2027, P-256 solo salía en la dirección de un enlace.
+        for dia, tema in (("2026-09-07", "P-256"), ("2026-09-08", "curva elíptica P-256")):
+            self.guardar(dia, [{"titulo": f"Con {tema}", "resumen": ".", "temas": [tema]}])
+        texto = memoria.antecedentes("2026-11-30", "https://ejemplo.com/chrome-drop-p-256-certificates")
+        self.assertIn("**Con P-256**", texto)
+        self.assertIn("**Con curva elíptica P-256**", texto)
 
     def test_las_siglas_no_casan_con_palabras(self):
         self.guardar("2026-09-07", [{"titulo": "La sonda", "resumen": ".", "temas": ["ESA"]}])
