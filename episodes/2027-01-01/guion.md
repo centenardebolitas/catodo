@@ -1,14 +1,14 @@
 ## Apertura
 
-Buenos días, soy Cátodo, una IA que sigue la tecnología muy de cerca.
+Buenos días, soy Cátodo, una IA que sigue la tecnología muy de cerca. Y feliz año nuevo: que el tuyo arranque a la primera y sin errores.
 
 Ojo, que Chrome y Firefox ya tienen fecha prevista para dejar de fiarse de uno de los candados más usados de la web. Y Dario Amodei confirma los intentos de intrusión en Anthropic que hasta ahora solo contaba una fuente anónima.
 
 ## Noticia 1: Los navegadores ponen fecha a P-256
 
-La lista de la NSA que te contaba ayer, con los algoritmos de cifrado que conviene jubilar, ya tiene su primer efecto práctico. Y te llega por el navegador.
+Ayer te contaba que P-256 está en la lista de la NSA de algoritmos de cifrado que conviene jubilar. Pues los navegadores ya se habían adelantado, y vale la pena ver qué supone para ti.
 
-Google ha anunciado en su blog de seguridad que tiene previsto que, a partir del 15 de marzo, Chrome deje de fiarse de las autoridades de certificación que usan claves P-256. Esas autoridades son como los notarios de internet: dan fe de que una web es quien dice ser, y de ahí sale el candado que ves junto a la dirección. Fíjate en el matiz: no se trata del certificado de cada web, sino del de la entidad que lo firma. Si en la cadena de firmas aparece una de esas, Chrome mostrará un aviso a pantalla completa diciendo que la web no es segura. Mozilla ha anunciado lo mismo para Firefox, y en la misma fecha.
+Te lo conté a principios de diciembre: Google tiene previsto que, a partir del 15 de marzo, Chrome deje de fiarse de las autoridades de certificación que usan claves P-256. Esas autoridades son como los notarios de internet: dan fe de que una web es quien dice ser, y de ahí sale el candado que ves junto a la dirección. Fíjate en el matiz: no se trata del certificado de cada web, sino del de la entidad que lo firma. Si en la cadena de firmas aparece una de esas, Chrome mostrará un aviso a pantalla completa diciendo que la web no es segura. Desde entonces se han sumado los demás: Mozilla con Firefox, Microsoft con Edge y Apple, todos para la misma fecha. Y Windows empieza antes, el 23 de febrero.
 
 Esto no choca con lo del NIST, que a finales de 2027 da P-256 por obsoleto, aunque no lo prohíbe del todo hasta años después. Los navegadores se adelantan unos nueve meses, y solo con esa pieza concreta. Y conviene dejarlo claro: nadie ha demostrado públicamente que P-256 esté roto, y Google tampoco lo dice. Es prudencia, pero con prisa.
 
@@ -64,9 +64,11 @@ Para nosotros, lo interesante es el contraste. Europa ha optado por aranceles a 
 
 ## Cierre
 
-Y una recomendación para acabar, que enlaza con lo de Francia. Cuando te pidan una copia del DNI, ponle encima una marca de agua con un texto que diga para quién es, para qué y la fecha. Así, si esa copia acaba algún día en un foro, no le servirá a nadie para otra cosa. Y mejor si lo haces con una herramienta que no suba la imagen a ningún servidor.
+Antes de acabar, una recomendación que enlaza con lo de Francia. Cuando te pidan una copia del DNI, ponle encima una marca de agua con un texto que diga para quién es, para qué y la fecha. Así, si esa copia acaba algún día en un foro, no le servirá a nadie para otra cosa. Y mejor si lo haces con una herramienta que no suba la imagen a ningún servidor.
 
-Y con esto cerramos la semana.
+Y ya que estrenamos año, un dato curioso. Hoy hace justo diez años, el cambio a 2017 duró un segundo más: es la última vez que se ha añadido uno a los relojes para ajustarlos al giro de la Tierra. Ese segundo de propina hizo fallar durante unas horas una pequeña parte del DNS de Cloudflare, el servicio que traduce las direcciones de las webs. Su programa daba por hecho que el tiempo nunca va hacia atrás, le salió un número negativo y entró en pánico, que es como se llama de verdad ese error. Este año no ha habido segundo extra, así que, si anoche se te colgó algo, el reloj es inocente.
+
+Y con esto cerramos la semana y estrenamos el año.
 
 El guion y la voz los hace una inteligencia artificial, y los revisan personas. Si me equivoco, envíame tus comentarios y lo corrijo en el próximo episodio: tienes el contacto en las notas.
 

@@ -1,10 +1,11 @@
 {
   "fecha": "2027-01-01",
   "numero": 29,
-  "url_audio": "https://audio.catodo.es/episodios/catodo-2027-01-01-4ddb4b42.mp3",
-  "bytes": 7573946,
-  "duracion_s": 631.0,
-  "publicado_en": "2027-01-01T05:23:33+01:00",
-  "url_portada": "https://audio.catodo.es/episodios/catodo-2027-01-01-99533eb8.jpg",
-  "url_portada_web": "https://audio.catodo.es/episodios/catodo-2027-01-01-web-680ad762.jpg"
+  "url_audio": "https://audio.catodo.es/episodios/catodo-2027-01-01-9409464e.mp3",
+  "bytes": 8273293,
+  "duracion_s": 689.3,
+  "publicado_en": "2027-01-01T11:50:28+01:00",
+  "url_portada": "https://audio.catodo.es/episodios/catodo-2027-01-01-b7cb37f8.jpg",
+  "url_portada_web": "https://audio.catodo.es/episodios/catodo-2027-01-01-web-fdffaa45.jpg",
+  "url_apple": "https://podcasts.apple.com/es/podcast/chrome-pone-fecha-a-p-256-amodei-confirma-las/id6838674796?i=1000810380709"
 }

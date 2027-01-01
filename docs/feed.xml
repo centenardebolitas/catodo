@@ -9,7 +9,7 @@
     <language>es-ES</language>
     <copyright>Cátodo</copyright>
     <description>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</description>
-    <lastBuildDate>Fri, 01 Jan 2027 05:23:33 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:50:28 +0100</lastBuildDate>
     <itunes:subtitle>Tecnología cada mañana</itunes:subtitle>
     <itunes:summary>Cátodo es un podcast diario de noticias de tecnología en español, de lunes a viernes, en unos diez o quince minutos. Lo que importa de la tecnología, contado con calma, con un punto de escepticismo y algo de humor. Solo cuenta noticias publicadas por al menos dos grupos editoriales independientes y enlaza siempre las fuentes. Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta.</itunes:summary>
     <itunes:author>Cátodo</itunes:author>
@@ -26,10 +26,10 @@
       <title>Chrome pone fecha a P-256, Amodei confirma las intrusiones y llega Grok 5</title>
       <link>https://catodo.es/episodios/2027-01-01.html</link>
       <guid isPermaLink="false">catodo-2027-01-01</guid>
-      <pubDate>Fri, 01 Jan 2027 05:23:33 +0100</pubDate>
-      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:24 Los navegadores ponen fecha a P-256<br>2:06 Amodei confirma los intentos de intrusión<br>4:11 Grok 5 abre su beta<br>5:10 Francia cierra la web del DNI y el pasaporte<br>6:36 Claude Desktop y los títulos de los chats<br>8:16 Veto a los coches conectados chinos y ley de chips<br>9:44 Cierre</p>
+      <pubDate>Fri, 01 Jan 2027 11:50:28 +0100</pubDate>
+      <description><![CDATA[<p><strong>Capítulos</strong><br>0:00 Apertura<br>0:29 Los navegadores ponen fecha a P-256<br>2:28 Amodei confirma los intentos de intrusión<br>4:33 Grok 5 abre su beta<br>5:32 Francia cierra la web del DNI y el pasaporte<br>6:58 Claude Desktop y los títulos de los chats<br>8:38 Veto a los coches conectados chinos y ley de chips<br>10:06 Cierre</p>
 <h4>Chrome y Firefox dejarán de fiarse de P-256</h4>
-<p>Google y Mozilla prevén que, desde el 15 de marzo, sus navegadores avisen en las webs cuya cadena de certificados pase por autoridades con claves P-256: el primer efecto práctico de la lista de algoritmos que las agencias de EEUU quieren jubilar.<br><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google</a> · <a href="https://www.tomshardware.com/tech-industry/cyber-security/nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key-cryptography-us-government-urges-immediate-mitigation-as-chrome-and-firefox-prepare-to-drop-p-256-certificates-by-march-2027">Tom's Hardware</a> · <a href="https://www.xataka.com/seguridad/nsa-vuelve-a-carga-migracion-poscuantica-estos-algoritmos-que-quiere-jubilar-cuanto-antes">Xataka</a> · <a href="https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764">The Register</a> · <a href="https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/">Engadget</a> · <a href="https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html">CNBC</a> · <a href="https://gizmodo.com/bitcoin-takes-major-step-toward-securing-itself-against-quantum-ai-attacks-2000859286">Gizmodo</a></p>
+<p>Desde el 15 de marzo, los navegadores avisarán en las webs cuya cadena de certificados pase por autoridades con claves P-256. Lo anunciaron a principios de diciembre, antes de que la NSA pusiera P-256 en su lista de algoritmos que conviene jubilar.<br><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google</a> · <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla</a> · <a href="https://postquantum.com/security-pqc/cloudflare-p256-windows-certificate-deadlines/">PostQuantum</a> · <a href="https://www.tomshardware.com/tech-industry/cyber-security/nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key-cryptography-us-government-urges-immediate-mitigation-as-chrome-and-firefox-prepare-to-drop-p-256-certificates-by-march-2027">Tom's Hardware</a> · <a href="https://www.xataka.com/seguridad/nsa-vuelve-a-carga-migracion-poscuantica-estos-algoritmos-que-quiere-jubilar-cuanto-antes">Xataka</a> · <a href="https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764">The Register</a> · <a href="https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/">Engadget</a> · <a href="https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html">CNBC</a> · <a href="https://gizmodo.com/bitcoin-takes-major-step-toward-securing-itself-against-quantum-ai-attacks-2000859286">Gizmodo</a></p>
 <h4>Amodei confirma que Anthropic frenó una intrusión</h4>
 <p>El consejero delegado de Anthropic confirma en X que los ataques de la semana del robo a Google no lograron comprometer a la empresa, y promete más recursos para seguridad; de momento es la versión de la propia empresa, sin detalles técnicos ni revisión externa.<br><a href="https://www.elespanol.com/omicrono/20261231/anthropic-sufrio-intentos-hackeos-fallidos-mismo-tiempo-brecha-seguridad-google/1003744512199_0.html">El Español</a> · <a href="https://interestingengineering.com/ai-robotics/anthropic-foils-hacking-attempts-google-gemini-code-theft">Interesting Engineering</a> · <a href="https://elpais.com/tecnologia/2026-12-31/anthropic-frena-una-tentativa-de-ciberataque-apenas-dias-despues-del-robo-de-codigo-que-sufrio-la-ia-de-google.html">El País</a></p>
 <h4>Grok 5, en beta cerrada</h4>
@@ -40,21 +40,25 @@
 <p>Un investigador publica archivos de su Mac según los cuales la app de escritorio de Claude enviaba a la empresa antifraude Sift los títulos de las conversaciones, junto a datos de la cuenta y del equipo.<br><a href="https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers">Tom's Hardware</a> · <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">GitHub</a></p>
 <h4>EEUU veta los coches conectados chinos</h4>
 <p>Trump firma una ley que cierra EEUU a los coches conectados vinculados a China hasta al menos 2042, a la vez que entra en vigor la ley de chips y se espera una primera respuesta china comedida.<br><a href="https://wwwhatsnew.com/2027/01/01/trump-firma-ley-veto-coches-chinos-eeuu-2042-connected-vehicle-security-act/">Wwwhat's new</a> · <a href="https://chinaselectcommittee.house.gov/media/press-releases/president-trump-drives-american-national-security-forward-signs-ban-on-chinese-vehicles">House Select Committee on the CCP</a> · <a href="https://motorquant.com/news/trump-signs-law-banning-chinese-cars-through-at-least-2042/">Motorquant</a> · <a href="https://thenextweb.com/news/china-retaliation-us-chip-law-early-warning-taiwan">The Next Web</a> · <a href="https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&amp;amp;at_campaign=rss">BBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs">Bloomberg</a></p>
-<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>]]></description>
-      <enclosure url="https://audio.catodo.es/episodios/catodo-2027-01-01-4ddb4b42.mp3" length="7573946" type="audio/mpeg"/>
-      <itunes:image href="https://audio.catodo.es/episodios/catodo-2027-01-01-99533eb8.jpg"/>
+<h4>El segundo de más que tumbó parte del DNS de Cloudflare</h4>
+<p>El cambio de año a 2017 fue la última vez que se añadió un segundo a los relojes, y un programa de Cloudflare no estaba preparado para que el tiempo fuera hacia atrás.<br><a href="https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/">Cloudflare</a> · <a href="https://www.theregister.com/2017/01/04/cloudflare_trips_over_leap_second/">The Register</a> · <a href="https://lists.iana.org/hyperkitty/list/tz@iana.org/thread/QXCI2R2IOCR6XHSWBBTYXXE4WT2LEY3R/">IERS</a></p>
+<hr>
+<p>Guion y voz generados con inteligencia artificial (Claude y Gemini) y revisados por personas, que escuchan cada episodio y corrigen lo que haga falta. Si ves un error, escríbenos desde <a href="https://catodo.es/#contacto">catodo.es/#contacto</a>.</p>
+<p><strong>Corrección (2027-01-01):</strong> la primera versión de este episodio, publicada esta mañana, decía que la retirada de P-256 en los navegadores era un efecto de la lista de la NSA. Es anterior: la anunciaron a principios de diciembre. El audio y las notas ya están corregidos.</p>]]></description>
+      <enclosure url="https://audio.catodo.es/episodios/catodo-2027-01-01-9409464e.mp3" length="8273293" type="audio/mpeg"/>
+      <itunes:image href="https://audio.catodo.es/episodios/catodo-2027-01-01-b7cb37f8.jpg"/>
       <podcast:chapters url="https://catodo.es/episodios/2027-01-01-capitulos.json" type="application/json+chapters"/>
       <psc:chapters version="1.2">
         <psc:chapter start="00:00:00.000" title="Apertura"/>
-        <psc:chapter start="00:00:24.020" title="Los navegadores ponen fecha a P-256"/>
-        <psc:chapter start="00:02:06.420" title="Amodei confirma los intentos de intrusión"/>
-        <psc:chapter start="00:04:11.700" title="Grok 5 abre su beta"/>
-        <psc:chapter start="00:05:10.060" title="Francia cierra la web del DNI y el pasaporte"/>
-        <psc:chapter start="00:06:36.820" title="Claude Desktop y los títulos de los chats"/>
-        <psc:chapter start="00:08:16.340" title="Veto a los coches conectados chinos y ley de chips"/>
-        <psc:chapter start="00:09:44.420" title="Cierre"/>
+        <psc:chapter start="00:00:29.740" title="Los navegadores ponen fecha a P-256"/>
+        <psc:chapter start="00:02:28.540" title="Amodei confirma los intentos de intrusión"/>
+        <psc:chapter start="00:04:33.820" title="Grok 5 abre su beta"/>
+        <psc:chapter start="00:05:32.180" title="Francia cierra la web del DNI y el pasaporte"/>
+        <psc:chapter start="00:06:58.940" title="Claude Desktop y los títulos de los chats"/>
+        <psc:chapter start="00:08:38.460" title="Veto a los coches conectados chinos y ley de chips"/>
+        <psc:chapter start="00:10:06.540" title="Cierre"/>
       </psc:chapters>
-      <itunes:duration>00:10:31</itunes:duration>
+      <itunes:duration>00:11:29</itunes:duration>
       <itunes:episode>29</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>

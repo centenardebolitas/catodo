@@ -3,11 +3,10 @@
   "publicado": true,
   "contadas": [
     {
-      "titulo": "Chrome y Firefox dejarán de fiarse de las autoridades de certificación con P-256",
-      "resumen": "Seguimiento de la lista de la NSA del 31/12. Google ha anunciado como plan que, desde el 15 de marzo, Chrome dejará de fiarse de las autoridades de certificación con claves P-256, y Mozilla hará lo mismo en Firefox en la misma fecha. La web afectada mostrará un aviso a pantalla completa. Se explicó que afecta a la entidad que firma y no al certificado de cada web, y que el NIST da P-256 por obsoleto a finales de 2027 y lo prohíbe años después, así que los navegadores se adelantan unos nueve meses. Nadie ha demostrado que P-256 esté roto. Según Google, casi todos los certificados afectados caducan antes de marzo. Al usuario le basta con tener el navegador actualizado. Se preguntó quién paga las prisas y se señaló que Chrome, por su cuota, marca la norma.",
+      "titulo": "Los navegadores dejarán de fiarse de las autoridades de certificación con P-256",
+      "resumen": "Seguimiento de la lista de la NSA del 31/12 y de la noticia de Chrome del 7/12. Los navegadores se adelantaron a la lista: Google anunció a principios de diciembre que, desde el 15 de marzo, Chrome dejará de fiarse de las autoridades de certificación con claves P-256, y después se sumaron Mozilla (Firefox), Microsoft (Edge) y Apple con la misma fecha; Windows empieza el 23 de febrero. La web afectada mostrará un aviso a pantalla completa. Se explicó que afecta a la entidad que firma y no al certificado de cada web, y que el NIST da P-256 por obsoleto a finales de 2027 y lo prohíbe años después, así que los navegadores se adelantan unos nueve meses. Nadie ha demostrado que P-256 esté roto. Según Google, casi todos los certificados afectados caducan antes de marzo. Al usuario le basta con tener el navegador actualizado. Se preguntó quién paga las prisas y se señaló que Chrome, por su cuota, marca la norma.",
       "asuntos_abiertos": [
-        "Si Google y Mozilla mantienen el 15 de marzo o cambian detalles",
-        "Qué hacen Apple (Safari) y Microsoft (Edge y Windows)",
+        "Si los navegadores mantienen el 15 de marzo o cambian detalles",
         "Webs, bancos o administraciones españolas con el aviso a partir de marzo",
         "Reacción de los desarrolladores de Bitcoin y de la Casa Blanca (Hassett), que no se contó por falta de fuentes legibles"
       ],
@@ -104,6 +103,16 @@
         "represalias de China",
         "tierras raras",
         "aranceles de la UE a eléctricos chinos"
+      ]
+    },
+    {
+      "titulo": "Dato de cierre: el segundo de más que tumbó parte del DNS de Cloudflare",
+      "resumen": "Fue el dato curioso de Año Nuevo. El último segundo intercalar se añadió en el cambio de año a 2017, hace diez años, y provocó un fallo en una pequeña parte del DNS de Cloudflare porque su programa daba por hecho que el tiempo nunca va hacia atrás. Este año no ha habido segundo extra. En la apertura se felicitó el año nuevo.",
+      "asuntos_abiertos": [],
+      "temas": [
+        "segundo intercalar",
+        "Cloudflare",
+        "DNS"
       ]
     }
   ],
