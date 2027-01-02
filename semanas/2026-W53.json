@@ -1,0 +1,134 @@
+{
+  "semana": "2026-W53",
+  "dias": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+  ],
+  "escrito": "2027-01-02",
+  "titulo": "El cifrado se blinda ante la IA, roban código de Gemini y sigue la oleada de ciberataques",
+  "entradilla": "Una semana de seguridad de principio a fin: la NSA y los navegadores empiezan a jubilar cifrados que la IA ha puesto en duda, Google sufre un robo de código, la app de Claude suma dudas de privacidad y España encadena ciberataques. Además, la ley de chips de EEUU ya está en vigor.",
+  "temas": [
+    {
+      "nombre": "Chips y China: la ley que Trump no firmó",
+      "texto": "El lunes Trump cambió de idea. No firmará la ley de control de exportación de chips, porque a su juicio daña la relación con China y empuja a Pekín a fabricar los suyos. Pero tampoco la vetó, así que entraría en vigor sola a primeros de enero. El Congreso la había aprobado por unanimidad, con Nvidia y AMD en contra.\n\nEl martes llegaron dos derivadas. La fiscalía de Singapur imputó a Megaspeed por presuntamente conspirar con Aperia para traspasar unos 576 servidores con chips de Nvidia que considera fruto de un delito. Megaspeed niega cualquier delito y Nvidia no está acusada. Ese mismo día, el Pentágono sacó al fabricante de memoria CXMT de su lista negra, por una sentencia y no por un cambio de política. El viernes la ley de chips ya estaba en vigor, junto a otra, esta sí firmada por Trump, que veta los coches conectados vinculados a China. Según Bloomberg, Pekín respondería con represalias pequeñas, aunque es solo una previsión. Habrá que ver si Comercio aplica la ley a fondo o a medio gas.",
+      "abierto": "Cómo aplica Comercio la ley de chips, qué represalias toma China, cómo responden los aliados como Países Bajos con ASML y la vista de Megaspeed a finales de febrero.",
+      "noticias": [
+        "2026-12-28#1",
+        "2026-12-29#2",
+        "2026-12-29#3",
+        "2027-01-01#6"
+      ]
+    },
+    {
+      "nombre": "La IA pone en duda el cifrado de siempre",
+      "texto": "El lunes Google limitó Gemini Carbon y Neon para que no ayuden a romper o debilitar el cifrado más usado, ni siquiera con avances teóricos. DeepMind explicó que el criptoanálisis con IA ya había mostrado debilidades, y con Claude ya eran dos los laboratorios que iban en esa línea. La duda era quién decide qué investigación es legítima, sin ningún control externo.\n\nEl jueves se entendió mejor el porqué. La NSA y otras agencias de EEUU publicaron una lista de algoritmos expuestos a los atajos matemáticos que investigadores de OpenAI y Anthropic encontraron con modelos no públicos. En la lista están P-256, el del candado HTTPS, y Ed25519, el de las claves SSH. No se dan por rotos ni se conocen ataques reales, pero piden abandonarlos cuanto antes. El viernes quedó claro que los navegadores se habían adelantado: desde el 15 de marzo, Chrome, Firefox, Edge y los de Apple dejarán de fiarse de las autoridades de certificación con P-256. A ti te basta con tener el navegador actualizado. Lo que inquieta es que ese conocimiento esté en tan pocas manos, sin ninguna revisión independiente.",
+      "abierto": "Si los navegadores mantienen el 15 de marzo, si aparecen webs españolas con el aviso, qué encontraron exactamente los laboratorios y si el cifrado poscuántico aguanta estos atajos.",
+      "noticias": [
+        "2026-12-28#2",
+        "2026-12-31#1",
+        "2027-01-01#1"
+      ]
+    },
+    {
+      "nombre": "Roban código de Gemini y los laboratorios se blindan",
+      "texto": "El miércoles Google confirmó que, en plena Navidad, un atacante aprovechó un fallo con la cuenta de un empleado para entrar en un entorno de pruebas en la nube y copiar código de Gemini 4 Hydrogen y Carbon. Según Google, no hay indicios de que se tocaran datos de usuarios ni de que hubiera nadie de dentro implicado, pero no ha aclarado si se llevaron los pesos del modelo. Según el Financial Times, avisó al FBI.\n\nEl jueves, Reuters añadió, a partir de una sola fuente anónima, que Anthropic había frenado intentos de intrusión en las mismas fechas. El viernes Dario Amodei lo confirmó en X. Reconoce que pudo ser en parte suerte, dice que ha pasado técnicos a seguridad y que está dispuesto a ir más despacio, y apoya leyes que condicionen el uso de la potencia de cálculo a normas de seguridad. Mistral también informó de un incidente, con pocos detalles. Nadie ha atribuido los ataques. Conviene no olvidar que todo es la versión de las propias empresas, sin revisión externa, y que unas leyes caras de cumplir perjudican a los que vienen detrás.",
+      "abierto": "Quién está detrás y si los casos están relacionados, si se llevaron los pesos de Gemini, qué pasó en Mistral y si sale en la comparecencia del 9 de febrero.",
+      "noticias": [
+        "2026-12-30#1",
+        "2026-12-31#3",
+        "2027-01-01#2"
+      ]
+    },
+    {
+      "nombre": "Umber Finch y los datos de la app de Claude",
+      "texto": "El martes Anthropic reconoció que había desactivado Umber Finch, una prueba antifraude oculta en la app de escritorio de Claude, y que hubo código parecido en iOS y Android. Recogía identificadores del equipo, el estado del antivirus o el uso de VPN, y según análisis independientes podía contar pulsaciones de teclado, aunque no qué teclas se pulsaban. Lo destapó en GitHub un programador chino al que le habían cerrado dos cuentas. La empresa dice que buscaba granjas de cuentas, que la prueba llegó a menos del 10 por ciento de las cuentas personales, que borrará los datos y que recogió más de lo necesario.\n\nEl miércoles, Objective-See vio creíble la explicación antifraude, aunque le pareció mucha información, y Axios recordó que en julio Anthropic ya había retirado otro código de seguimiento no anunciado en Claude Code. El viernes el investigador David Bellamy publicó archivos según los cuales la app enviaba a Sift, una empresa antifraude, los títulos de los chats en texto legible, sin el contenido de los mensajes y, según Tom's Hardware, sin excepción para las cuentas de empresa. Ni Anthropic ni Sift han respondido. Otra vez nos enteramos por alguien de fuera.",
+      "abierto": "Si Anthropic y Sift explican los envíos, qué datos llegaron de verdad a sus servidores, si afectó a más usuarios y si la AEPD u otro regulador europeo actúa.",
+      "noticias": [
+        "2026-12-29#1",
+        "2026-12-30#6",
+        "2027-01-01#5"
+      ]
+    },
+    {
+      "nombre": "La oleada de ciberataques: DGT, Hacienda y más",
+      "texto": "El lunes España cerraba el año en plena oleada de ciberataques, con Redsys, Hacienda, la DGT, NACEX o Aquaservice, y los expertos daban por hecho que seguiría. Desde el BCE se contaba que los incidentes notificados por los bancos se han duplicado este año, y Vodafone sufría una brecha en Reino Unido sin impacto conocido aquí. El martes cayó Springer Nature, con la plataforma que usan más de mil revistas desconectada, un golpe para universidades y el CSIC.\n\nEl miércoles la DGT seguía sin matricular, con las ayudas del Plan Auto+ en el aire, y eldiario.es adelantó una detención en Barcelona. El jueves el TSJC confirmó la prisión provisional sin fianza para el presunto autor, un joven de 21 años investigado por acceso ilegal a sistemas y revelación de secretos; según la Guardia Civil, presuntamente usó una herramienta de IA ofensiva. Tráfico volvió a matricular a mano antes de lo esperado, y Hacienda sufrió otra brecha en la que entraron con certificados válidos. El viernes le tocó a Francia, que suspendió la web de sus documentos de identidad tras un robo de datos. Si te llega un mensaje que dice venir de la Administración, desconfía.",
+      "abierto": "Cuántos datos salieron de la DGT y de Hacienda, qué pasa con el Plan Auto+, la situación judicial del investigado y las cifras oficiales y la reapertura de France Titres.",
+      "noticias": [
+        "2026-12-28#4",
+        "2026-12-29#4",
+        "2026-12-30#2",
+        "2026-12-31#2",
+        "2027-01-01#4"
+      ]
+    }
+  ],
+  "breves": [
+    {
+      "noticia": "2026-12-28#3",
+      "texto": "Según SOCRadar, que es parte interesada, unos atacantes usaron agentes de IA, sobre todo ARTEX, contra medio centenar de organismos de EEUU y entraron en tres proveedores de defensa. Según TechCrunch, más de cincuenta empresas de pago chinas sufrieron ataques con IA en Navidad."
+    },
+    {
+      "noticia": "2026-12-28#5",
+      "texto": "Roblox pagará 75 millones de dólares para cerrar la demanda de Texas, que la acusaba de exagerar presuntamente su seguridad y de exponer a menores a contenido sexual. No reconoce culpa, promete verificación de edad y auditorías, y no consta que los cambios salgan de Texas."
+    },
+    {
+      "noticia": "2026-12-28#6",
+      "texto": "Si usas Gmail para traer el correo de otras cuentas, en enero la versión web retira la recogida por POP y Gmailify. Lo ya importado se queda; las alternativas son reenviar desde la otra cuenta o añadirla en la app de Gmail o en otro programa."
+    },
+    {
+      "noticia": "2026-12-29#5",
+      "texto": "En el congreso del Chaos Computer Club, dos investigadores de la Universidad Técnica de Viena enseñaron cómo tomar el control de la antena de Starlink desde la red local. SpaceX lo había corregido en marzo tras el aviso y les pagó una recompensa."
+    },
+    {
+      "noticia": "2026-12-29#6",
+      "texto": "Los Galaxy S27 siguen en fase de filtraciones: en Europa los modelos que no son Ultra llevarían Exynos 2700, y la presentación se movería entre finales de enero y febrero. Samsung no ha confirmado nada."
+    },
+    {
+      "noticia": "2026-12-29#7",
+      "texto": "El código fuente de Windows 3.1 apareció en Internet Archive a partir de un viejo disco de OS/2 de IBM, con el Buscaminas, el Solitario y los comentarios de los programadores. Es material filtrado y Microsoft no ha dicho nada."
+    },
+    {
+      "noticia": "2026-12-30#3",
+      "texto": "Musk, Altman, Zuckerberg, Pichai y Amodei comparecerán el 9 de febrero ante una comisión de la Cámara de Representantes sobre seguridad de la IA; según el NYT, los cinco han aceptado. Estas sesiones suelen dar más titulares que leyes."
+    },
+    {
+      "noticia": "2026-12-30#4",
+      "texto": "El New York Times obtuvo la grabación de una charla privada en la que Alexandr Wang, jefe de IA de Meta, decía que la IA podría vaciar la economía. Pidió perdón por su lenguaje, pero sostiene que se le sacó de contexto."
+    },
+    {
+      "noticia": "2026-12-30#5",
+      "texto": "Sony cambió en septiembre la política de privacidad de PlayStation para poder entrenar IA con los datos de los jugadores, sin interruptor para negarse. Según MuyComputer, el derecho de oposición del RGPD se ejerce en España con su formulario general de datos."
+    },
+    {
+      "noticia": "2026-12-30#7",
+      "texto": "Un error en el catálogo de firmware de Apple hace que el iPhone descargue una y otra vez una actualización para los AirPods Pro 3, que puede ir llenando el almacenamiento. Conviene revisar los Datos del sistema; Apple aún no lo ha corregido."
+    },
+    {
+      "noticia": "2026-12-31#4",
+      "texto": "Según el New York Times, ingenieros de SpaceX usaron durante más de un año modelos de Anthropic para mejorar Grok mediante destilación, presuntamente saltándose sus vetos. Musk dice que los ejemplos son irrelevantes y Anthropic no ha comentado."
+    },
+    {
+      "noticia": "2026-12-31#5",
+      "texto": "Snap pagará unos 350 millones de dólares a decenas de fiscales de EEUU que la acusaban de enganchar presuntamente a los adolescentes, sin admitir culpa. Además, un juez federal mantuvo la ley de California que limita los feeds personalizados a menores de 16."
+    },
+    {
+      "noticia": "2026-12-31#6",
+      "texto": "Tras tres paseos espaciales y el cambio de una bomba de amoniaco averiada, la Estación Espacial Internacional recupera sus dos circuitos de refrigeración. Falta saber si han vuelto a funcionar todos los equipos del módulo europeo Columbus."
+    },
+    {
+      "noticia": "2026-12-31#7",
+      "texto": "Según contó a Fortune el consejero delegado de Mozilla, las pantallas de elección de navegador de la DMA europea dieron a Firefox más de ocho millones de usuarios, y un aviso de Windows 11 a favor de Edge le quitó cerca de uno. Son cifras de Mozilla."
+    },
+    {
+      "noticia": "2027-01-01#3",
+      "texto": "La empresa de IA de SpaceX abre la beta de Grok 5 a los suscriptores del plan Ultra, de unos 200 dólares al mes, y a quien consiga acceso. Artificial Analysis lo sitúa cuarto, detrás de Anthropic y OpenAI y casi empatado con Google."
+    },
+    {
+      "noticia": "2027-01-01#7",
+      "texto": "Para empezar el año, el recuerdo del último segundo intercalar, añadido al llegar 2017, que tumbó una pequeña parte del DNS de Cloudflare porque su programa daba por hecho que el tiempo nunca va hacia atrás. Este año no ha habido segundo extra."
+    }
+  ]
+}
